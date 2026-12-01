@@ -531,6 +531,56 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
 .wlink.play small{color:rgba(255,255,255,.85);font-weight:500;margin-left:4px}
 .btn.freebtn{background:linear-gradient(135deg,#1fae62,#2fd17f);box-shadow:0 8px 22px -8px rgba(47,191,113,.8)}
 .badge.gb{background:linear-gradient(135deg,#1fae62,#2fd17f)}
+/* search suggestions */
+.search{position:relative;overflow:visible}
+.search input{border-radius:999px 0 0 999px}
+.search button{border-radius:0 999px 999px 0}
+.suggest{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:40;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 24px 48px -14px rgba(0,0,0,.55);max-height:min(70vh,560px);overflow:auto}
+.suggest[hidden]{display:none}
+.sgh{margin:8px 10px 4px;font-size:12px;font-weight:700;color:var(--mute)}
+.sgi{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:6px 8px;border-radius:12px;text-decoration:none}
+.sgi img,.sgi .ph{width:40px;height:56px;object-fit:cover;border-radius:7px;background:var(--surf2)}
+.sgi img.round{height:40px;border-radius:50%}
+.sgi b{display:block;font-size:15px;line-height:1.25}.sgi small{color:var(--mute);font-size:13px}
+.sgi:hover,.sgi[aria-selected=true]{background:var(--surf2)}
+.sgi.all{display:block;font-weight:700;color:var(--acc);padding:12px;border-top:1px solid var(--line);border-radius:0 0 12px 12px;margin-top:4px}
+/* people + studio pages */
+.phead{position:relative;padding:34px 0 0;background:radial-gradient(700px 300px at 10% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%)}
+.pgrid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;align-items:start}
+.pimg{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:20px;background:var(--surf2);box-shadow:0 30px 60px -16px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.pname{font-family:var(--disp);font-weight:400;font-size:clamp(32px,4.8vw,54px);line-height:1.05;margin:4px 0 0;text-wrap:balance}
+.facts .fav{color:#ff6f91;font-weight:700}
+.bfacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:6px 0 16px}
+.bfacts div{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.bfacts dt{font-size:12px;font-weight:700;color:var(--mute)}.bfacts dd{margin:2px 0 0;font-size:15px}
+.bio p{margin:0 0 12px}
+.spoiler{display:inline;font:inherit;color:inherit;border:0;padding:0 4px;margin:0;border-radius:5px;background:var(--surf2);filter:blur(5px);cursor:pointer;text-align:inherit;line-height:inherit}
+.spoiler.shown{filter:none;background:color-mix(in srgb,var(--acc) 12%,transparent);cursor:text}
+.people{display:flex;flex-wrap:wrap;gap:12px}
+.person{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;background:var(--surf);border:1px solid var(--line);text-decoration:none;transition:transform .15s}
+.person:hover{transform:translateY(-2px);border-color:var(--acc)}
+.person img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--surf2)}
+.person b{display:block}.person small{color:var(--mute)}
+.vrole .poster{display:block}
+.vrole .inset{position:absolute;right:8px;bottom:8px;width:34%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.85)}
+.vrole a{text-decoration:none}.vrole h3{font-size:15px;margin:10px 0 2px}
+.vrole .vm{font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vrole .vm:hover{color:var(--acc)}
+.cname{text-decoration:none}.cname:hover h3{color:var(--acc)}
+.char .va a{color:inherit;font-weight:700}
+.shead{min-height:clamp(300px,40vh,420px)}
+.side dd a{color:var(--acc);font-weight:700;text-decoration:none}
+/* calendar */
+.calmenu{position:relative}
+.calmenu summary{list-style:none;cursor:pointer}.calmenu summary::-webkit-details-marker{display:none}
+.calpop{position:absolute;z-index:30;top:calc(100% + 8px);left:0;width:min(320px,86vw);background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 24px 48px -14px rgba(0,0,0,.55)}
+.calpop button,.calpop a{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;color:inherit;padding:10px 12px;border-radius:10px;cursor:pointer;text-decoration:none}
+.calpop button:hover,.calpop a:hover{background:var(--surf2)}
+.calpop small{display:block;color:var(--mute);font-size:13px}
+.dhead{z-index:3}
+.calbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:16px 0 0}
+.calbar .calmsg{margin:0}
+@media(max-width:700px){.pgrid{grid-template-columns:minmax(0,1fr)}.pimg{width:170px}}
 </style>
 </head>
 <body>
@@ -617,10 +667,10 @@ const Q_DETAIL = `query($id:Int){Media(id:$id,type:ANIME){
   id title{romaji english native} description(asHtml:false) synonyms
   coverImage{extraLarge large color} bannerImage genres averageScore popularity
   episodes duration status format season seasonYear source
-  studios(isMain:true){nodes{name}} siteUrl trailer{id site}
+  studios(isMain:true){nodes{id name}} siteUrl trailer{id site} nextAiringEpisode{episode airingAt}
   externalLinks{site url type color language}
   characters(role:MAIN,sort:[ROLE,RELEVANCE,ID],perPage:12){edges{role
-    voiceActors(language:JAPANESE,sort:[RELEVANCE,ID]){name{full}}
+    voiceActors(language:JAPANESE,sort:[RELEVANCE,ID]){id name{full}}
     node{id name{full native} image{large} description}}}
   relations{edges{relationType(version:2) node{id type format status seasonYear episodes title{romaji english} coverImage{large color}}}}
   recommendations(sort:RATING_DESC,perPage:18){nodes{mediaRecommendation{${CARD}}}}
@@ -1114,6 +1164,7 @@ async function renderDetail(id) {
           ${freeEmbed(m) ? `<button class="btn freebtn" data-play="${esc(freeEmbed(m))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch free</button>` : ''}
           ${trailerUrl(m.trailer) ? `<button class="btn ${freeEmbed(m) ? 'ghost' : ''}" id="trailerBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch trailer</button>` : ''}
           <a class="btn ghost" href="#/vs/${Number(m.id)}/0">Compare with…</a>
+          ${['RELEASING', 'NOT_YET_RELEASED'].includes(m.status) ? calMenu(m) : ''}
         </div>
         <div id="dTrack" class="dtrack" data-id="${Number(m.id)}">
         </div>
@@ -1123,7 +1174,7 @@ async function renderDetail(id) {
   <div class="wrap">
     <div class="dbody">
       <aside class="side"><dl>
-        ${studio ? `<div><dt>Studio</dt><dd>${esc(studio)}</dd></div>` : ''}
+        ${studio ? `<div><dt>Studio</dt><dd>${m.studios.nodes.map(x => `<a href="#/studio/${Number(x.id)}">${esc(x.name)}</a>`).join(', ')}</dd></div>` : ''}
         ${m.duration ? `<div><dt>Episode length</dt><dd>${Number(m.duration)} min</dd></div>` : ''}
         ${m.source ? `<div><dt>Based on</dt><dd>${esc(m.source.replace(/_/g, ' ').toLowerCase().replace(/^./, c => c.toUpperCase()))}</dd></div>` : ''}
         ${m.popularity ? `<div><dt>Fans on AniList</dt><dd>${Number(m.popularity).toLocaleString()}</dd></div>` : ''}
@@ -1141,12 +1192,13 @@ async function renderDetail(id) {
 
     <section class="sec">
       <h2>Main characters</h2>
-      <p class="sub">${chars.length ? 'The leads of this story.' : 'No character info available yet.'}</p>
+      <p class="sub">${chars.length ? 'The leads of this story. Tap a character or voice actor to learn more.' : 'No character info available yet.'}</p>
       <div class="chars">${chars.map(e => {
         const c = e.node, va = e.voiceActors?.[0]?.name?.full, b = charBlurb(c.description);
-        return `<article class="char"><img loading="lazy" src="${esc(c.image?.large || '')}" alt="${esc(c.name?.full)}">
-          <div><h3>${esc(c.name?.full)}</h3>${c.name?.native ? `<span class="jp">${esc(c.name.native)}</span>` : ''}
-          ${b ? `<p>${esc(b)}</p>` : ''}${va ? `<p class="va">Voiced by ${esc(va)}</p>` : ''}</div></article>`;
+        const vaId = e.voiceActors?.[0]?.id;
+        return `<article class="char"><a href="#/character/${Number(c.id)}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="${esc(c.image?.large || '')}" alt=""></a>
+          <div><a class="cname" href="#/character/${Number(c.id)}"><h3>${esc(c.name?.full)}</h3></a>${c.name?.native ? `<span class="jp">${esc(c.name.native)}</span>` : ''}
+          ${b ? `<p>${esc(b)}</p>` : ''}${va ? `<p class="va">Voiced by ${vaId ? `<a href="#/staff/${Number(vaId)}">${esc(va)}</a>` : esc(va)}</p>` : ''}</div></article>`;
       }).join('')}</div>
     </section>
 
@@ -1832,6 +1884,7 @@ async function renderSchedule(dayArg) {
       <label class="toggle"><input type="checkbox" id="sMine" ${sch.mine ? 'checked' : ''}> Only shows I'm watching</label></div></div>
     <p class="sub" style="margin:-6px 0 16px;color:var(--mute)">Release times are in your local time. Shows you're watching are highlighted.</p>
     <div class="daytabs" role="tablist">${DAYS.map((d, i) => `<a role="tab" href="#/schedule/${i}" aria-selected="${i === day}" class="${i === today ? 'today' : ''}"><b>${d.slice(0, 3)}</b><span>${dateOf(i).getDate()}</span><em id="dc${i}"></em></a>`).join('')}</div>
+    <div class="calbar"><button class="btn ghost" id="calMine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H4a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3V2h-2v2H9V2zM5 9h14v10H5z"/></svg>Add my Watching shows to calendar</button><span class="hint calmsg" id="calMineMsg" role="status">Works with Apple, Google, Outlook and phone calendars.</span></div>
     <h3 class="dayh">${DAYS[day]}${day === today ? ' · today' : ''}</h3>
     <ol class="sched" id="sched">${Array.from({length: 6}, () => '<li class="srow sk"><span class="poster"></span></li>').join('')}</ol>
   </section>`;
@@ -1883,6 +1936,239 @@ document.addEventListener('click', async e => {
 });
 if (location.protocol === 'https:' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
+/* ---------- search suggestions ---------- */
+const Q_SUGG = `query($q:String){a:Page(perPage:6){media(search:$q,type:ANIME,isAdult:false,sort:[SEARCH_MATCH]){id title{romaji english} coverImage{medium} seasonYear format averageScore}}
+  c:Page(perPage:3){characters(search:$q,sort:[SEARCH_MATCH,FAVOURITES_DESC]){id name{full} image{medium}}}}`;
+{
+  const form = document.getElementById('searchForm'), input = document.getElementById('q');
+  const box = document.createElement('div');
+  box.className = 'suggest'; box.id = 'suggest'; box.setAttribute('role', 'listbox'); box.hidden = true;
+  form.appendChild(box);
+  input.setAttribute('role', 'combobox'); input.setAttribute('aria-controls', 'suggest'); input.setAttribute('aria-expanded', 'false');
+  let timer, token = 0, active = -1;
+  const hide = () => { box.hidden = true; active = -1; input.setAttribute('aria-expanded', 'false'); };
+  const items = () => [...box.querySelectorAll('.sgi')];
+  const mark = () => items().forEach((el, i) => el.setAttribute('aria-selected', i === active));
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    const q = input.value.trim();
+    if (q.length < 2) { hide(); return; }
+    timer = setTimeout(async () => {
+      const my = ++token;
+      try {
+        const d = await gql(Q_SUGG, {q});
+        if (my !== token || input.value.trim() !== q) return;
+        const an = d.a.media, ch = d.c.characters;
+        box.innerHTML = (an.length ? `<p class="sgh">Anime</p>` + an.map(m => `<a class="sgi" role="option" href="#/anime/${Number(m.id)}">
+            ${m.coverImage?.medium ? `<img src="${esc(m.coverImage.medium)}" alt="">` : '<span class="ph"></span>'}
+            <span><b>${esc(titleOf(m))}</b><small>${esc([m.seasonYear, FMT[m.format], m.averageScore ? '★ ' + m.averageScore + '%' : ''].filter(Boolean).join(' · '))}</small></span></a>`).join('') : '')
+          + (ch.length ? `<p class="sgh">Characters</p>` + ch.map(c => `<a class="sgi" role="option" href="#/character/${Number(c.id)}">
+            ${c.image?.medium ? `<img class="round" src="${esc(c.image.medium)}" alt="">` : '<span class="ph"></span>'}<span><b>${esc(c.name?.full)}</b><small>Character</small></span></a>`).join('') : '')
+          + `<a class="sgi all" role="option" href="#/search/${encodeURIComponent(q)}">See all results for “${esc(q)}” →</a>`;
+        box.hidden = false; active = -1; input.setAttribute('aria-expanded', 'true');
+      } catch { hide(); }
+    }, 280);
+  });
+  input.addEventListener('keydown', e => {
+    if (box.hidden) return;
+    const n = items().length;
+    if (e.key === 'ArrowDown') { e.preventDefault(); active = (active + 1) % n; mark(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); active = (active - 1 + n) % n; mark(); }
+    else if (e.key === 'Escape') hide();
+    else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); location.hash = items()[active].getAttribute('href'); hide(); input.blur(); }
+  });
+  box.addEventListener('mousedown', e => e.preventDefault());
+  box.addEventListener('click', e => { if (e.target.closest('.sgi')) { hide(); input.blur(); } });
+  input.addEventListener('blur', () => setTimeout(hide, 150));
+  window.addEventListener('hashchange', hide);
+}
+
+/* ---------- rich bios with tap-to-reveal spoilers ---------- */
+function richBio(raw) {
+  if (!raw) return {facts: [], html: ''};
+  let t = new DOMParser().parseFromString(raw.replace(/<br\s*\/?>/gi, '\n'), 'text/html').body.textContent || '';
+  const spoilers = [];
+  t = t.replace(/~!([\s\S]*?)!~/g, (_, x) => { spoilers.push(x.trim()); return `\u0000${spoilers.length - 1}\u0000`; });
+  const facts = [];
+  t = t.replace(/^[ \t]*(?:__|\*\*)([^_*\n]{1,40}?):?(?:__|\*\*):?[ \t]*(.+)$/gm, (_, k, v) => { facts.push([k.replace(/:$/, '').trim(), v.trim()]); return ''; });
+  const clean = s => s.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/(__|\*\*)(.+?)\1/g, '$2').replace(/(^|\s)_(\S[^_]*?)_(?=\s|[.,!?]|$)/g, '$1$2');
+  const render = s => esc(clean(s)).replace(/\u0000(\d+)\u0000/g, (_, i) => `<button type="button" class="spoiler" title="Spoiler — tap to reveal">${esc(clean(spoilers[i] || '')).replace(/\n/g, ' ')}</button>`);
+  const html = t.split(/\n{2,}|\n(?=\S)/).map(p => p.trim()).filter(Boolean).map(p => `<p>${render(p)}</p>`).join('');
+  return {facts: facts.slice(0, 10).map(([k, v]) => [render(k), render(v)]), html};
+}
+document.addEventListener('click', e => { const sp = e.target.closest('.spoiler'); if (sp) sp.classList.add('shown'); });
+const bday = d => d?.month ? `${MONTHS[d.month - 1]} ${d.day || ''}`.trim() + (d.year ? `, ${d.year}` : '') : '';
+const favs = n => n ? `<li class="fav">♥ ${Number(n).toLocaleString()} fans</li>` : '';
+function personHero(kind, p, extra, bio) {
+  return `<section class="phead"><div class="wrap pgrid">
+    <img class="pimg" src="${esc(p.image?.large || '')}" alt="${esc(p.name?.full)}">
+    <div>
+      <a class="back" href="javascript:history.back()">← Back</a>
+      <p class="kicker" style="margin:0">${esc(kind)}</p>
+      <h1 class="pname">${esc(p.name?.full)}</h1>
+      ${p.name?.native ? `<p class="native" style="margin:4px 0 12px">${esc(p.name.native)}${p.name.alternative?.filter(Boolean).length ? ' · also ' + esc(p.name.alternative.filter(Boolean).slice(0, 3).join(', ')) : ''}</p>` : ''}
+      <ul class="facts">${extra}</ul>
+      ${bio.facts.length ? `<dl class="bfacts">${bio.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+      ${bio.html ? `<div class="syn bio ${bio.html.length > 900 ? 'clamp' : ''}" id="bio">${bio.html}</div>${bio.html.length > 900 ? `<button class="btn ghost" id="bioMore">Read full bio</button>` : ''}` : ''}
+      ${p.siteUrl ? `<p style="margin-top:14px"><a class="linkbtn" href="${esc(p.siteUrl)}" target="_blank" rel="noopener">View on AniList ↗</a></p>` : ''}
+    </div></div></section>`;
+}
+function wireBio() { const b = document.getElementById('bioMore'); if (b) b.onclick = () => { const open = document.getElementById('bio').classList.toggle('clamp'); b.textContent = open ? 'Read full bio' : 'Show less'; }; }
+
+/* ---------- character pages ---------- */
+const Q_CHAR = `query($id:Int){Character(id:$id){id name{full native alternative} image{large} description(asHtml:false) gender age dateOfBirth{month day} bloodType favourites siteUrl
+  media(sort:[POPULARITY_DESC],type:ANIME,perPage:30){edges{characterRole voiceActors(language:JAPANESE,sort:[RELEVANCE,ID]){id name{full} image{medium}} node{${CARD} isAdult}}}}}`;
+const ROLE = {MAIN: 'Main', SUPPORTING: 'Supporting', BACKGROUND: 'Background'};
+async function renderCharacter(id) {
+  app.innerHTML = `<div class="wrap"><p class="msg">Loading character…</p></div>`;
+  let c; try { c = (await gql(Q_CHAR, {id})).Character; } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this character (${esc(e.message)}).</p></div>`; return; }
+  if (!c) { app.innerHTML = `<div class="wrap"><p class="msg">Character not found.</p></div>`; return; }
+  document.title = `${c.name?.full} — AnimeScout`;
+  const edges = (c.media?.edges || []).filter(e => e.node && !e.node.isAdult);
+  const vas = []; edges.forEach(e => (e.voiceActors || []).forEach(v => { if (!vas.some(x => x.id === v.id)) vas.push(v); }));
+  const extra = [c.age ? `<li><b>Age</b>${esc(c.age)}</li>` : '', bday(c.dateOfBirth) ? `<li><b>Birthday</b>${esc(bday(c.dateOfBirth))}</li>` : '',
+    c.gender ? `<li><b>Gender</b>${esc(c.gender)}</li>` : '', c.bloodType ? `<li><b>Blood type</b>${esc(c.bloodType)}</li>` : '', favs(c.favourites)].join('');
+  app.innerHTML = personHero('Character', c, extra, richBio(c.description)) + `<div class="wrap">
+    ${vas.length ? `<section class="sec"><h2>Voiced by</h2><p class="sub">Japanese voice cast. Tap to see their other roles.</p>
+      <div class="people">${vas.slice(0, 6).map(v => `<a class="person" href="#/staff/${Number(v.id)}"><img src="${esc(v.image?.medium || '')}" alt=""><span><b>${esc(v.name?.full)}</b><small>Voice actor</small></span></a>`).join('')}</div></section>` : ''}
+    <section class="sec"><h2>Appears in</h2><p class="sub">${edges.length} anime, most popular first.</p>
+      <div class="grid">${edges.map(e => card(e.node, {badge: ROLE[e.characterRole] || ''})).join('')}</div></section></div>`;
+  wireBio();
+}
+
+/* ---------- voice actor / staff pages ---------- */
+const Q_STAFF = `query($id:Int){Staff(id:$id){id name{full native alternative} image{large} description(asHtml:false) primaryOccupations gender age dateOfBirth{year month day} homeTown yearsActive favourites siteUrl
+  characterMedia(sort:[POPULARITY_DESC],perPage:50){edges{characterRole node{${CARD} type isAdult} characters{id name{full} image{large}}}}}}`;
+async function renderStaff(id) {
+  app.innerHTML = `<div class="wrap"><p class="msg">Loading…</p></div>`;
+  let p; try { p = (await gql(Q_STAFF, {id})).Staff; } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this person (${esc(e.message)}).</p></div>`; return; }
+  if (!p) { app.innerHTML = `<div class="wrap"><p class="msg">Not found.</p></div>`; return; }
+  document.title = `${p.name?.full} — AnimeScout`;
+  const roles = [], seen = new Set();
+  (p.characterMedia?.edges || []).forEach(e => { if (e.node?.type !== 'ANIME' || e.node.isAdult) return; (e.characters || []).forEach(ch => { if (ch && !seen.has(ch.id)) { seen.add(ch.id); roles.push({ch, m: e.node, role: e.characterRole}); } }); });
+  const years = p.yearsActive?.length ? `${p.yearsActive[0]}–${p.yearsActive[1] || 'now'}` : '';
+  const extra = [(p.primaryOccupations || []).slice(0, 3).map(o => `<li>${esc(o)}</li>`).join(''), bday(p.dateOfBirth) ? `<li><b>Born</b>${esc(bday(p.dateOfBirth))}</li>` : '',
+    p.homeTown ? `<li><b>From</b>${esc(p.homeTown)}</li>` : '', years ? `<li><b>Active</b>${esc(years)}</li>` : '', favs(p.favourites)].join('');
+  app.innerHTML = personHero('Voice actor', p, extra, richBio(p.description)) + `<div class="wrap">
+    <section class="sec"><h2>Characters they voiced</h2><p class="sub">${roles.length ? `${roles.length} roles in popular anime — you may recognise more than you think.` : 'No anime voice roles listed.'}</p>
+    <div class="grid">${roles.map(r => `<div class="vrole"><a href="#/character/${Number(r.ch.id)}" class="poster" style="--c:${col(r.m.coverImage?.color)}">
+        <img loading="lazy" src="${esc(r.ch.image?.large || '')}" alt="">${r.role === 'MAIN' ? '<span class="badge">Main role</span>' : ''}
+        <img class="inset" loading="lazy" src="${esc(r.m.coverImage?.large || '')}" alt=""></a>
+      <a href="#/character/${Number(r.ch.id)}"><h3>${esc(r.ch.name?.full)}</h3></a>
+      <a class="vm" href="#/anime/${Number(r.m.id)}">${esc(titleOf(r.m))}</a></div>`).join('')}</div></section></div>`;
+  wireBio();
+}
+
+/* ---------- studio pages ---------- */
+const Q_STUDIO = `query($id:Int,$page:Int){Studio(id:$id){id name isAnimationStudio favourites siteUrl
+  media(sort:[POPULARITY_DESC],isMain:true,page:$page,perPage:36){pageInfo{hasNextPage} nodes{${CARD} type isAdult bannerImage}}}}`;
+const so = {id: 0, page: 1, items: [], hasNext: false};
+async function renderStudio(id) {
+  app.innerHTML = `<div class="wrap"><p class="msg">Loading studio…</p></div>`;
+  Object.assign(so, {id, page: 1, items: [], hasNext: false});
+  let s; try { s = (await gql(Q_STUDIO, {id, page: 1})).Studio; } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this studio (${esc(e.message)}).</p></div>`; return; }
+  if (!s) { app.innerHTML = `<div class="wrap"><p class="msg">Studio not found.</p></div>`; return; }
+  document.title = `${s.name} — AnimeScout`;
+  so.items = s.media.nodes.filter(m => m.type === 'ANIME' && !m.isAdult); so.hasNext = s.media.pageInfo.hasNextPage; so.page = 2;
+  const ban = so.items.find(m => m.bannerImage);
+  app.innerHTML = `<section class="dhead shead" style="--c:${col(so.items[0]?.coverImage?.color)}">
+      <div class="banner ${ban ? '' : 'blur'}">${ban ? `<img src="${esc(ban.bannerImage)}" alt="">` : ''}</div>
+      <div class="wrap" style="position:relative;padding-block:120px 10px">
+        <a class="back" href="javascript:history.back()">← Back</a>
+        <p class="kicker" style="margin:0">${s.isAnimationStudio ? 'Animation studio' : 'Studio'}</p>
+        <h1 class="pname">${esc(s.name)}</h1>
+        <ul class="facts" id="sfacts"></ul>
+        <div class="chips" id="sgen"></div>
+      </div></section>
+    <div class="wrap"><section class="sec"><h2>Everything they made</h2><p class="sub">Most popular first.</p>
+      <div class="grid" id="stGrid"></div><div class="more" id="stMore"></div></section></div>`;
+  paintStudio(s);
+}
+function paintStudio(s) {
+  const g = document.getElementById('stGrid'); if (!g) return;
+  g.innerHTML = so.items.map(m => card(m)).join('');
+  const scored = so.items.filter(m => m.averageScore);
+  const avg = scored.length ? Math.round(scored.reduce((a, m) => a + m.averageScore, 0) / scored.length) : 0;
+  document.getElementById('sfacts').innerHTML = `<li>${so.items.length} shows${so.hasNext ? ' and counting' : ''}</li>${avg ? `<li class="big">★ ${avg}% average</li>` : ''}${s?.favourites ? favs(s.favourites) : ''}`;
+  document.getElementById('sgen').innerHTML = tally(so.items.flatMap(m => m.genres || [])).slice(0, 5).map(([gn]) => `<a class="chip" href="#/genre/${encodeURIComponent(gn)}" style="${gstyle(gn)}"><i></i>${esc(gn)}</a>`).join('');
+  const more = document.getElementById('stMore');
+  more.innerHTML = so.hasNext ? `<button class="btn" id="stLoad">Load more</button>` : '';
+  const b = document.getElementById('stLoad');
+  if (b) b.onclick = async () => {
+    b.disabled = true; b.textContent = 'Loading…';
+    try { const d = (await gql(Q_STUDIO, {id: so.id, page: so.page})).Studio; so.items.push(...d.media.nodes.filter(m => m.type === 'ANIME' && !m.isAdult)); so.hasNext = d.media.pageInfo.hasNextPage; so.page++; paintStudio(d); }
+    catch { b.disabled = false; b.textContent = 'Try again'; }
+  };
+}
+
+/* ---------- add to calendar (.ics works with Apple, Google, Outlook and phone calendars) ---------- */
+const Q_CAL = `query($id:Int){Media(id:$id){id title{romaji english} duration siteUrl airingSchedule(notYetAired:true,perPage:50){nodes{episode airingAt}}}}`;
+const icsDate = t => new Date(t * 1000).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+const icsText = s => String(s).replace(/[\;,]/g, m => '\\' + m).replace(/\r?\n/g, '\\n');
+function buildICS(shows) {
+  const now = icsDate(Date.now() / 1000), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AnimeScout//Episodes//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Anime episodes'];
+  shows.forEach(m => (m.airingSchedule?.nodes || []).forEach(n => {
+    const title = titleOf(m);
+    L.push('BEGIN:VEVENT', `UID:anime-${m.id}-ep${n.episode}@animescout`, `DTSTAMP:${now}`, `DTSTART:${icsDate(n.airingAt)}`, `DTEND:${icsDate(n.airingAt + (m.duration || 24) * 60)}`,
+      `SUMMARY:${icsText(`${title} — Episode ${n.episode}`)}`, `DESCRIPTION:${icsText(`New episode of ${title}. Details: https://storyoftmd.github.io/AnimeSugg/#/anime/${m.id}`)}`,
+      'BEGIN:VALARM', 'TRIGGER:-PT10M', 'ACTION:DISPLAY', `DESCRIPTION:${icsText(title + ' starts in 10 minutes')}`, 'END:VALARM', 'END:VEVENT');
+  }));
+  L.push('END:VCALENDAR');
+  return L.join('\r\n');
+}
+function downloadFile(name, text, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], {type}));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'anime';
+function calMenu(m) {
+  const n = m.nextAiringEpisode;
+  const g = n ? `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${titleOf(m)} — Episode ${n.episode}`)}&dates=${icsDate(n.airingAt)}/${icsDate(n.airingAt + (m.duration || 24) * 60)}&details=${encodeURIComponent(`New episode of ${titleOf(m)}. https://storyoftmd.github.io/AnimeSugg/#/anime/${m.id}`)}` : '';
+  return `<details class="calmenu"><summary class="btn ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H4a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3V2h-2v2H9V2zM5 9h14v10H5z"/></svg>Add to calendar</summary>
+    <div class="calpop">
+      <button type="button" class="calics" data-id="${Number(m.id)}"><b>All upcoming episodes</b><small>Phone, Apple, Outlook or Google calendar (.ics file)</small></button>
+      ${g ? `<a href="${esc(g)}" target="_blank" rel="noopener"><b>Google Calendar</b><small>Just the next episode (Ep ${Number(n.episode)})</small></a>` : ''}
+      <p class="hint calmsg" role="status" style="margin:4px 8px 6px">Each episode gets a reminder 10 minutes before it airs.</p>
+    </div></details>`;
+}
+async function calForIds(ids, btn, filename) {
+  const msg = btn.closest('.calpop, .bar, section')?.querySelector('.calmsg');
+  const old = btn.innerHTML; btn.disabled = true; btn.textContent = 'Preparing…';
+  try {
+    const shows = [];
+    for (const id of ids) { const m = (await gql(Q_CAL, {id})).Media; if (m?.airingSchedule?.nodes?.length) shows.push(m); }
+    if (!shows.length) { if (msg) msg.textContent = 'No upcoming episodes are scheduled yet.'; return; }
+    downloadFile(filename, buildICS(shows), 'text/calendar;charset=utf-8');
+    const count = shows.reduce((a, m) => a + m.airingSchedule.nodes.length, 0);
+    if (msg) msg.textContent = `Downloaded ${count} episode${count > 1 ? 's' : ''}. Open the file to add them to your calendar.`;
+  } catch (e) { if (msg) msg.textContent = `Couldn't build the calendar (${e.message}).`; }
+  finally { btn.disabled = false; btn.innerHTML = old; }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.calics');
+  if (b) { const id = Number(b.dataset.id); calForIds([id], b, `${slug(document.title.split(' — ')[0])}-episodes.ics`); }
+  const all = e.target.closest('#calMine');
+  if (all) { const ids = watchlist.filter(x => x.s === 'watching').map(x => x.id); if (!ids.length) { document.getElementById('calMineMsg').textContent = 'Mark some shows as Watching first.'; return; } calForIds(ids, all, 'my-anime-episodes.ics'); }
+});
+
+/* ---------- visitor counter (GoatCounter: free, no cookies, no personal data) ---------- */
+const GOATCOUNTER = ''; // put your GoatCounter code here, e.g. 'animescout' for animescout.goatcounter.com
+function trackView() {
+  if (!GOATCOUNTER || !window.goatcounter?.count) return;
+  const path = '/' + (location.hash.replace(/^#\/?/, '').replace(/\/L1_.*$/, '/shared') || '');
+  window.goatcounter.count({path, title: document.title});
+}
+if (GOATCOUNTER && location.protocol === 'https:') {
+  const sc = document.createElement('script');
+  sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
+  sc.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`;
+  sc.dataset.goatcounterSettings = '{"no_onload": true}';
+  sc.onload = () => setTimeout(trackView, 600);
+  document.head.appendChild(sc);
+}
+
 /* ---------- routing ---------- */
 function route() {
   const h = location.hash.replace(/^#\/?/, '');
@@ -1892,6 +2178,9 @@ function route() {
   if (kind === 'anime' && /^\d+$/.test(arg)) return renderDetail(Number(arg));
   if (kind === 'watchlist') { window.scrollTo(0, 0); return renderWatchlist(); }
   if (kind === 'list') { window.scrollTo(0, 0); return renderSharedList(arg); }
+  if (kind === 'character' && /^\d+$/.test(rest[0] || '')) { window.scrollTo(0, 0); return renderCharacter(Number(rest[0])); }
+  if (kind === 'staff' && /^\d+$/.test(rest[0] || '')) { window.scrollTo(0, 0); return renderStaff(Number(rest[0])); }
+  if (kind === 'studio' && /^\d+$/.test(rest[0] || '')) { window.scrollTo(0, 0); return renderStudio(Number(rest[0])); }
   if (kind === 'free') { window.scrollTo(0, 0); return renderFree(); }
   if (kind === 'stats') { window.scrollTo(0, 0); return renderStats(); }
   if (kind === 'schedule') { window.scrollTo(0, 0); return renderSchedule(rest[0]); }
@@ -1912,7 +2201,7 @@ document.getElementById('searchForm').addEventListener('submit', e => {
   const v = document.getElementById('q').value.trim();
   location.hash = v ? `#/search/${encodeURIComponent(v)}` : '#/';
 });
-window.addEventListener('hashchange', () => { closeTrailer(); route(); });
+window.addEventListener('hashchange', () => { closeTrailer(); route(); setTimeout(trackView, 900); });
 saveWL();
 route();
 }
