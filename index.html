@@ -792,6 +792,46 @@ a.pav:hover{outline:2px solid var(--acc)}
 .toast .medal{width:42px;height:42px}.toast .medal svg{width:22px;height:22px}
 .toast small{display:block;color:var(--mute);font-size:12px}.toast b{font-size:16px}
 @media(max-width:720px){.ggrid{grid-template-columns:minmax(0,1fr)}.gimg{max-width:300px;margin:0 auto;width:100%}.mcard{grid-template-columns:70px minmax(0,1fr)}.mcard .poster{width:70px}}
+/* play hub, tiers, wheel, whoami */
+.playgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.playcard{display:grid;gap:4px;align-content:end;min-height:170px;padding:22px;border-radius:22px;color:#fff;text-decoration:none;box-shadow:0 18px 36px -22px rgba(0,0,0,.8);transition:transform .2s}
+.playcard:hover{transform:translateY(-3px) rotate(-.4deg)}
+.playcard b{font-family:var(--disp);font-weight:400;font-size:26px;line-height:1.08}.playcard span{opacity:.92}.playcard em{font-style:normal;font-weight:700;margin-top:6px}
+.minigames{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.minigames a{text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--surf);border:1px solid var(--line)}
+.minigames a:hover{border-color:var(--acc)}
+.tltitle{display:block;width:100%;border:0;background:none;font-family:var(--disp);font-size:clamp(28px,4vw,44px);color:var(--ink);padding:6px 0;margin:8px 0 4px;border-bottom:2px dashed transparent}
+.tltitle:hover,.tltitle:focus{outline:none;border-bottom-color:var(--line)}
+.tlboard{display:grid;gap:6px;border-radius:18px;overflow:hidden}
+.tlrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px;min-height:118px}
+.tllab{border:0;border-radius:12px;font-family:var(--disp);font-size:30px;color:#14110f;cursor:pointer;overflow-wrap:anywhere;padding:4px}
+.tlabin{width:96px;border-radius:12px;border:2px solid var(--acc);background:var(--surf);font-size:20px;text-align:center}
+.tlzone{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;padding:6px;border-radius:12px;background:var(--surf);border:2px dashed transparent;min-height:118px}
+.tlzone.target,.tlpool.target{border-color:color-mix(in srgb,var(--acc) 55%,transparent);cursor:pointer}
+.tlzone.over,.tlpool.over{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--surf))}
+.tli{width:72px;height:102px;padding:0;border:0;border-radius:8px;overflow:hidden;cursor:grab;background:var(--c,var(--surf2));flex:none;transition:transform .15s,box-shadow .15s}
+.tli img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.tli span{display:block;padding:4px;font-size:11px;font-weight:700;color:#fff;text-align:left}
+.tli.sel{transform:scale(1.08);box-shadow:0 0 0 3px var(--acc),0 10px 20px -8px rgba(0,0,0,.6)}
+.tlpoolhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:24px 0 10px}
+.tlpoolhead h3{margin:0}
+.tlpool{display:flex;flex-wrap:wrap;gap:6px;padding:10px;min-height:120px;border-radius:16px;background:var(--surf);border:2px dashed var(--line);margin-top:10px}
+.whgrid{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:34px;align-items:center}
+.whbox{position:relative;width:100%;max-width:480px;aspect-ratio:1}
+.whbox canvas{width:100%;height:100%;border-radius:50%;box-shadow:0 30px 60px -24px rgba(0,0,0,.7),0 0 0 8px var(--surf),0 0 0 10px var(--line)}
+.whptr{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid var(--ink);z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.whspin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;border:4px solid var(--bg);background:var(--grad);color:#fff;font-family:var(--disp);font-size:20px;cursor:pointer;box-shadow:0 10px 24px -8px rgba(255,59,92,.8);z-index:2}
+.whspin:disabled{opacity:.7;cursor:wait}
+.whpick{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 20px 40px -24px var(--c,#000);animation:rise .4s ease}
+.whpick .poster{border-radius:12px}
+.whpick h3{font-family:var(--disp);font-weight:400;font-size:clamp(24px,3vw,34px);line-height:1.08;margin:6px 0 4px}.whpick h3 a{text-decoration:none}
+.whdots{animation:pulse 1s ease-in-out infinite}
+.whome{display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:24px;padding:20px}
+.whimg{display:block;aspect-ratio:2/3;border-radius:18px;overflow:hidden;background:var(--surf2)}
+.whimg img{width:100%;height:100%;object-fit:cover}
+.traitbars{margin-top:24px;max-width:560px}
+.pwho{display:grid;gap:4px}.pwho small{color:var(--mute);padding-left:8px}
+@media(max-width:760px){.whgrid{grid-template-columns:minmax(0,1fr)}.whbox{margin:0 auto}.whome{grid-template-columns:120px minmax(0,1fr)}.whpick{grid-template-columns:100px minmax(0,1fr)}.tlrow{grid-template-columns:60px minmax(0,1fr)}.tllab{font-size:22px}.tli{width:56px;height:80px}}
 </style>
 </head>
 <body>
@@ -811,9 +851,7 @@ a.pav:hover{outline:2px solid var(--acc)}
  <a href="#/free" data-nav="free">Free to watch</a>
  <a href="#/top" data-nav="top">Top 100</a>
  <a href="#/powers" data-nav="powers">Power systems</a>
- <a href="#/guess" data-nav="guess">Daily game</a>
- <a href="#/quiz" data-nav="quiz">Find my anime</a>
- <a href="#/vs/0/0" data-nav="vs">Anime vs anime</a>
+ <a href="#/play" data-nav="play">Play</a>
  <button class="installbtn" hidden>Install app</button>
 </nav></header>
 
@@ -825,7 +863,7 @@ a.pav:hover{outline:2px solid var(--acc)}
 
 <footer><div class="wrap fgrid">
  <div><a class="logo" href="#/">Anime<b>Scout</b></a><p>Find your next favourite anime by genre, mood or season — then track every episode.</p></div>
- <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a><a href="#/stats">My stats</a><a href="#/achievements">Achievements</a><a href="#/guess">Daily game</a><a href="#/lists">My lists</a><a href="#/import">Import a list</a><a href="#/free">Free to watch</a><a href="#/powers">Power systems</a><a href="#/schedule">Schedule</a></nav>
+ <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a><a href="#/stats">My stats</a><a href="#/achievements">Achievements</a><a href="#/play">Play</a><a href="#/guess">Daily game</a><a href="#/wheel">Spin the wheel</a><a href="#/tiers">Tier list</a><a href="#/lists">My lists</a><a href="#/import">Import a list</a><a href="#/free">Free to watch</a><a href="#/powers">Power systems</a><a href="#/schedule">Schedule</a></nav>
  <p class="fapp"><button class="installbtn btn ghost" hidden>Install AnimeScout as an app</button> <span>On iPhone: tap Share, then “Add to Home Screen”.</span></p>
  <p class="fsmall">Visits are counted anonymously with GoatCounter (no cookies, no personal data). Anime data, artwork and character info from <a href="https://anilist.co" rel="noopener">AniList</a>. AnimeScout is a fan-made discovery tool.</p>
 </div></footer>
@@ -3205,7 +3243,8 @@ function submitGuess(id, t) {
 function guessCard() {
   const t = gs.today, today = t && t.day === dayNum();
   const status = today && t.done ? (t.won ? `Solved in ${t.guesses.length}/6 — come back tomorrow` : 'Better luck tomorrow!') : today && t.guesses?.length ? `${6 - t.guesses.length} guesses left` : 'A new blurry cover every day';
-  return `<section class="wrap sec"><a class="gcard" href="#/guess"><span class="gk">Daily game · puzzle #${puzzleNo(dayNum())}</span><b>Guess the anime</b><span>${esc(status)}${gs.stats.streak > 1 ? ` · ${gs.stats.streak}-day streak` : ''}</span><em>${today && t.done ? 'See results →' : 'Play now →'}</em></a></section>`;
+  return `<section class="wrap sec"><a class="gcard" href="#/guess"><span class="gk">Daily game · puzzle #${puzzleNo(dayNum())}</span><b>Guess the anime</b><span>${esc(status)}${gs.stats.streak > 1 ? ` · ${gs.stats.streak}-day streak` : ''}</span><em>${today && t.done ? 'See results →' : 'Play now →'}</em></a>
+    <div class="minigames"><a href="#/wheel">Spin the wheel</a><a href="#/tiers">Tier list maker</a><a href="#/whoami">Which character are you?</a><a href="#/play">All games →</a></div></section>`;
 }
 
 /* ================= Read the manga ================= */
@@ -3306,11 +3345,312 @@ async function renderAchievements() {
   }
 }
 
+/* ================= Play hub ================= */
+function renderPlay() {
+  document.title = 'Play — AnimeScout';
+  const t = gs.today, today = t && t.day === dayNum();
+  const games = [
+    ['#/guess', 'Guess the anime', today && t.done ? (t.won ? `Solved today in ${t.guesses.length}/6` : 'Come back tomorrow') : `Daily puzzle #${puzzleNo(dayNum())}`, 'linear-gradient(120deg,#1fae62,#29b6f6 60%,#7c5cff)'],
+    ['#/wheel', 'Spin the wheel', "Can't decide? Let the wheel pick tonight's anime.", 'linear-gradient(120deg,#ff3b5c,#ff7a3d 60%,#ffc93d)'],
+    ['#/tiers', 'Tier list maker', 'Rank your anime from S to D and download the image.', 'linear-gradient(120deg,#7c5cff,#ff3b5c)'],
+    ['#/whoami', 'Which character are you?', '8 quick questions — meet your anime match.', 'linear-gradient(120deg,#ff6f91,#b06bff)'],
+    ['#/quiz', 'Find my anime', '5 questions, 3 personal picks.', 'linear-gradient(120deg,#29b6f6,#5a6cff)'],
+    ['#/vs/0/0', 'Anime vs anime', 'Compare two shows side by side.', 'linear-gradient(120deg,#ffa62b,#e65050)']
+  ];
+  app.innerHTML = `<section class="wrap"><div class="bar" style="margin-top:34px"><h2>Play</h2><a class="btn ghost" href="#/achievements">Achievements</a></div>
+    <p class="sub" style="margin:-6px 0 18px;color:var(--mute)">Games and tools for picking, ranking and testing your anime knowledge.</p>
+    <div class="playgrid">${games.map(([h, n, d, bg]) => `<a class="playcard" href="${h}" style="background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.25),transparent 45%),${bg}"><b>${esc(n)}</b><span>${esc(d)}</span><em>Play →</em></a>`).join('')}</div></section>`;
+}
+
+/* ================= Tier list maker ================= */
+const TL_KEY = 'animescout.tiers.v1';
+const TL_DEFAULT = () => ({title: 'My anime tier list', tiers: [['S', '#ff3b5c'], ['A', '#ff8a3d'], ['B', '#ffc93d'], ['C', '#5cc97b'], ['D', '#29b6f6']].map(([l, c]) => ({l, c, ids: []})), pool: [], meta: {}});
+let tl = TL_DEFAULT();
+try { const x = JSON.parse(localStorage.getItem(TL_KEY)); if (x?.tiers) tl = {...TL_DEFAULT(), ...x}; } catch {}
+const saveTl = () => { try { localStorage.setItem(TL_KEY, JSON.stringify(tl)); } catch {} };
+let tlSel = 0;
+const tlAll = () => [...tl.pool, ...tl.tiers.flatMap(t => t.ids)];
+function tlAdd(m) {
+  const id = Number(m.id); if (!id || tlAll().includes(id)) return false;
+  tl.meta[id] = {t: titleOf(m), img: m.coverImage?.large || m.coverImage?.medium || '', c: m.coverImage?.color || ''};
+  tl.pool.push(id); return true;
+}
+function tlMove(id, dest) {
+  tl.pool = tl.pool.filter(x => x !== id); tl.tiers.forEach(t => { t.ids = t.ids.filter(x => x !== id); });
+  if (dest === 'pool') tl.pool.push(id); else if (dest !== 'remove') tl.tiers[dest].ids.push(id);
+  if (dest === 'remove') delete tl.meta[id];
+  saveTl();
+}
+const tlItem = id => { const m = tl.meta[id] || {}; return `<button class="tli ${tlSel === id ? 'sel' : ''}" draggable="true" data-tli="${id}" title="${esc(m.t || '')}" style="--c:${col(m.c)}">${m.img ? `<img src="${esc(m.img)}" alt="${esc(m.t || '')}" draggable="false">` : `<span>${esc(m.t || '')}</span>`}</button>`; };
+function renderTiers() {
+  document.title = 'Tier list maker — AnimeScout';
+  app.innerHTML = `<section class="wrap tlwrap">
+    <a class="back" href="#/play" style="margin-top:24px">← Play</a>
+    <input class="tltitle" id="tlTitle" maxlength="60" value="${esc(tl.title)}" aria-label="Tier list title">
+    <p class="sub" style="margin:0 0 14px;color:var(--mute)">Drag posters into tiers — or tap a poster, then tap a tier. Tap a tier letter to rename it.</p>
+    <div class="tlboard" id="tlBoard"></div>
+    <div class="tlpoolhead"><h3>Unranked <span class="cnt" id="tlCount"></span></h3>
+      <div class="linkrow" style="margin:0"><button class="btn ghost" id="tlFromWl">+ Add my watchlist</button>
+      ${lists.length ? `<select class="tsel" id="tlFromList" style="width:auto"><option value="">+ Add a list…</option>${lists.map(l => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('')}</select>` : ''}</div></div>
+    <div class="addbox" style="max-width:none"><input class="pickq" id="tlSearch" type="search" placeholder="Search to add any anime…" autocomplete="off"><div class="sugg" id="tlSugg"></div></div>
+    <div class="tlpool" id="tlPool" data-tdrop="pool"></div>
+    <div class="linkrow" style="margin-top:18px">
+      <button class="btn" id="tlDownload">Download image</button>
+      <button class="btn ghost" id="tlRemove" disabled>Remove selected</button>
+      <button class="btn ghost" id="tlReset">Start over</button></div>
+    <p class="hint" id="tlMsg" role="status"></p>
+  </section>`;
+  paintTiers();
+  document.getElementById('tlTitle').oninput = e => { tl.title = e.target.value; saveTl(); };
+  document.getElementById('tlFromWl').onclick = () => { let n = 0; watchlist.forEach(m => { if (tlAdd(m)) n++; }); saveTl(); paintTiers(); document.getElementById('tlMsg').textContent = n ? `Added ${n} from your watchlist.` : 'Everything from your watchlist is already here.'; };
+  const fl = document.getElementById('tlFromList');
+  if (fl) fl.onchange = () => { const l = getList(fl.value); if (!l) return; let n = 0; l.items.forEach(id => { const m = wlGet(id) || known.get(id); if (m && tlAdd(m)) n++; }); saveTl(); paintTiers(); fl.value = ''; document.getElementById('tlMsg').textContent = `Added ${n} from ${l.name}.`; };
+  let timer, tok = 0;
+  document.getElementById('tlSearch').oninput = ev => {
+    clearTimeout(timer); const q = ev.target.value.trim(), box = document.getElementById('tlSugg');
+    if (q.length < 2) { box.innerHTML = ''; return; }
+    timer = setTimeout(async () => { const my = ++tok;
+      try { const d = await gql(Q_FIND, {q}); if (my !== tok) return;
+        box.innerHTML = d.Page.media.map(m => { known.set(Number(m.id), slim({...m, coverImage: {large: m.coverImage?.medium}})); return `<button class="sg" data-tladd="${Number(m.id)}">${m.coverImage?.medium ? `<img src="${esc(m.coverImage.medium)}" alt="">` : '<span></span>'}<span><b>${esc(titleOf(m))}</b><small>${esc(metaLine(m))}</small></span></button>`; }).join('');
+      } catch { box.innerHTML = ''; } }, 300);
+  };
+  document.getElementById('tlSugg').onclick = e => { const b = e.target.closest('[data-tladd]'); if (!b) return; tlAdd(known.get(Number(b.dataset.tladd)) || {id: b.dataset.tladd}); saveTl(); paintTiers(); document.getElementById('tlSearch').value = ''; document.getElementById('tlSugg').innerHTML = ''; };
+  document.getElementById('tlRemove').onclick = () => { if (tlSel) { tlMove(tlSel, 'remove'); tlSel = 0; paintTiers(); } };
+  const rs = document.getElementById('tlReset');
+  rs.onclick = () => { if (!rs.dataset.sure) { rs.dataset.sure = 1; rs.textContent = 'Tap again to clear everything'; return; } tl = TL_DEFAULT(); saveTl(); renderTiers(); };
+  document.getElementById('tlDownload').onclick = tlDownload;
+  // drag and drop
+  const wrap = app.querySelector('.tlwrap');
+  wrap.addEventListener('dragstart', e => { const it = e.target.closest('[data-tli]'); if (it) { e.dataTransfer.setData('text/plain', it.dataset.tli); e.dataTransfer.effectAllowed = 'move'; } });
+  wrap.addEventListener('dragover', e => { const z = e.target.closest('[data-tdrop]'); if (z) { e.preventDefault(); z.classList.add('over'); } });
+  wrap.addEventListener('dragleave', e => { const z = e.target.closest('[data-tdrop]'); if (z) z.classList.remove('over'); });
+  wrap.addEventListener('drop', e => { const z = e.target.closest('[data-tdrop]'); if (!z) return; e.preventDefault(); const id = Number(e.dataTransfer.getData('text/plain')); if (id) { tlMove(id, z.dataset.tdrop === 'pool' ? 'pool' : Number(z.dataset.tdrop)); tlSel = 0; paintTiers(); } });
+  wrap.addEventListener('click', e => {
+    const it = e.target.closest('[data-tli]');
+    if (it) { const id = Number(it.dataset.tli); tlSel = tlSel === id ? 0 : id; paintTiers(); return; }
+    const lab = e.target.closest('[data-tlab]');
+    if (lab) { const i = Number(lab.dataset.tlab); const inp = document.createElement('input'); inp.className = 'tlabin'; inp.maxLength = 12; inp.value = tl.tiers[i].l; lab.replaceWith(inp); inp.focus(); inp.select();
+      const done = () => { tl.tiers[i].l = inp.value.trim() || tl.tiers[i].l; saveTl(); paintTiers(); }; inp.onblur = done; inp.onkeydown = k => { if (k.key === 'Enter') inp.blur(); }; return; }
+    const z = e.target.closest('[data-tdrop]');
+    if (z && tlSel) { tlMove(tlSel, z.dataset.tdrop === 'pool' ? 'pool' : Number(z.dataset.tdrop)); tlSel = 0; paintTiers(); }
+  });
+}
+function paintTiers() {
+  const b = document.getElementById('tlBoard'); if (!b) return;
+  b.innerHTML = tl.tiers.map((t, i) => `<div class="tlrow"><button class="tllab" data-tlab="${i}" style="background:${esc(t.c)}" aria-label="Rename tier ${esc(t.l)}">${esc(t.l)}</button>
+    <div class="tlzone ${tlSel ? 'target' : ''}" data-tdrop="${i}">${t.ids.map(tlItem).join('')}</div></div>`).join('');
+  const pool = document.getElementById('tlPool');
+  pool.innerHTML = tl.pool.length ? tl.pool.map(tlItem).join('') : `<p class="hint" style="margin:8px">${tlAll().length ? 'All ranked! Download your image below.' : 'Add anime from your watchlist, a list or search above.'}</p>`;
+  pool.classList.toggle('target', !!tlSel);
+  document.getElementById('tlCount').textContent = tl.pool.length || '';
+  document.getElementById('tlRemove').disabled = !tlSel;
+}
+function loadImg(src) {
+  return new Promise(res => { if (!src) return res(null); const im = new Image(); im.crossOrigin = 'anonymous'; const t = setTimeout(() => res(null), 8000);
+    im.onload = () => { clearTimeout(t); res(im); }; im.onerror = () => { clearTimeout(t); res(null); }; im.src = src; });
+}
+async function tlDownload() {
+  const btn = document.getElementById('tlDownload'), msg = document.getElementById('tlMsg');
+  btn.disabled = true; btn.textContent = 'Drawing…';
+  const W = 1200, LAB = 130, IW = 92, IH = 130, GAP = 8, PAD = 24, per = Math.floor((W - LAB - PAD * 2 - GAP) / (IW + GAP));
+  const rows = tl.tiers.map(t => Math.max(1, Math.ceil(t.ids.length / per)));
+  const H = 110 + rows.reduce((a, r) => a + r * (IH + GAP) + GAP + 10, 0) + 60;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
+  const imgs = new Map(); await Promise.all(tlAll().map(async id => imgs.set(id, await loadImg(tl.meta[id]?.img))));
+  const draw = useImgs => {
+    x.fillStyle = '#0b0b10'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#ffffff'; x.font = 'bold 44px "Dela Gothic One", "Zen Kaku Gothic New", sans-serif'; x.textBaseline = 'middle';
+    x.fillText((tl.title || 'My anime tier list').slice(0, 40), PAD, 58);
+    let y = 110;
+    tl.tiers.forEach((t, i) => {
+      const h = rows[i] * (IH + GAP) + GAP;
+      x.fillStyle = '#16161e'; x.fillRect(PAD, y, W - PAD * 2, h);
+      x.fillStyle = t.c; x.fillRect(PAD, y, LAB, h);
+      x.fillStyle = '#14110f'; x.font = 'bold 40px "Dela Gothic One", sans-serif'; x.textAlign = 'center'; x.fillText(t.l.slice(0, 6), PAD + LAB / 2, y + h / 2); x.textAlign = 'left';
+      t.ids.forEach((id, k) => {
+        const cx = PAD + LAB + GAP + (k % per) * (IW + GAP), cy = y + GAP + Math.floor(k / per) * (IH + GAP), im = useImgs && imgs.get(id), m = tl.meta[id] || {};
+        if (im) { const r = Math.max(IW / im.width, IH / im.height), sw = IW / r, sh = IH / r; x.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, cx, cy, IW, IH); }
+        else { x.fillStyle = /^#[0-9a-f]{6}$/i.test(m.c || '') ? m.c : '#2a2a36'; x.fillRect(cx, cy, IW, IH); x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(cx, cy, IW, IH);
+          x.fillStyle = '#fff'; x.font = 'bold 13px sans-serif'; const words = (m.t || '').split(' '); let line = '', ly = cy + 20;
+          words.forEach(w => { if (x.measureText(line + w).width > IW - 10) { x.fillText(line, cx + 5, ly); line = ''; ly += 16; } line += w + ' '; }); if (ly < cy + IH - 6) x.fillText(line, cx + 5, ly); }
+      });
+      y += h + 10;
+    });
+    x.fillStyle = '#a7a5b4'; x.font = '18px "Zen Kaku Gothic New", sans-serif'; x.fillText('Made with AnimeScout · storyoftmd.github.io/AnimeSugg', PAD, H - 30);
+  };
+  draw(true);
+  let blob = await new Promise(res => { try { cv.toBlob(res, 'image/png'); } catch { res(null); } });
+  let note = '';
+  if (!blob) { draw(false); blob = await new Promise(res => cv.toBlob(res, 'image/png')); note = ' Some cover pictures could not be added, so titles are shown instead.'; }
+  const name = `${slug(tl.title || 'tier-list')}.png`;
+  const file = new File([blob], name, {type: 'image/png'});
+  if (navigator.canShare?.({files: [file]}) && /Mobi|Android|iPhone|iPad/.test(navigator.userAgent)) { try { await navigator.share({files: [file], title: tl.title}); msg.textContent = 'Shared!' + note; } catch { downloadFile(name, blob, 'image/png'); msg.textContent = 'Downloaded.' + note; } }
+  else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); msg.textContent = 'Downloaded your tier list image.' + note; }
+  btn.disabled = false; btn.textContent = 'Download image';
+}
+
+/* ================= Spin the wheel ================= */
+const WCOL = ['#ff3b5c', '#ff8a3d', '#ffc93d', '#5cc97b', '#2ec4b6', '#29b6f6', '#5a6cff', '#7c5cff', '#b06bff', '#ff6f91', '#e65050', '#ffa62b'];
+const wh = {src: 'plan', items: [], rot: 0, spinning: false, exclude: new Set()};
+async function wheelItems() {
+  let arr = [];
+  if (wh.src === 'plan') arr = watchlist.filter(e => e.s === 'plan');
+  else if (wh.src === 'open') arr = watchlist.filter(e => e.s === 'plan' || e.s === 'watching');
+  else if (wh.src.startsWith('list:')) { const l = getList(wh.src.slice(5)); arr = (l?.items || []).map(id => wlGet(id) || known.get(id)).filter(m => m && wlGet(m.id)?.s !== 'completed'); }
+  else if (wh.src === 'trending') { try { arr = (await gql(Q_SPOT)).Page.media; arr.forEach(m => known.set(Number(m.id), slim(m))); } catch { arr = []; } }
+  arr = arr.filter(m => !wh.exclude.has(Number(m.id)));
+  for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+  return arr.slice(0, 12);
+}
+async function renderWheel() {
+  document.title = 'Spin the wheel — AnimeScout';
+  app.innerHTML = `<section class="wrap wheelwrap">
+    <a class="back" href="#/play" style="margin-top:24px">← Play</a>
+    <div class="bar" style="margin-top:4px"><h2>Spin the wheel</h2>
+      <select class="tsel" id="whSrc" style="width:auto" aria-label="Spin from">
+        <option value="plan">My “Plan to watch”</option><option value="open">Plan to watch + Watching</option>
+        ${lists.map(l => `<option value="list:${esc(l.id)}">List: ${esc(l.name)}</option>`).join('')}
+        <option value="trending">Trending right now</option></select></div>
+    <div class="whgrid">
+      <div class="whbox"><span class="whptr" aria-hidden="true"></span><canvas id="whCv" width="880" height="880" aria-label="Anime wheel"></canvas>
+        <button class="whspin" id="whSpin">SPIN</button></div>
+      <div id="whOut"><p class="sub" style="color:var(--mute)">Tap SPIN and let fate choose tonight's anime.</p></div>
+    </div></section>`;
+  const sel = document.getElementById('whSrc'); sel.value = wh.src;
+  if (sel.value !== wh.src) { wh.src = 'plan'; sel.value = 'plan'; }
+  sel.onchange = async () => { wh.src = sel.value; wh.exclude.clear(); await loadWheel(); };
+  document.getElementById('whSpin').onclick = spinWheel;
+  await loadWheel();
+}
+async function loadWheel() {
+  wh.items = await wheelItems(); wh.rot = 0;
+  const cv = document.getElementById('whCv'); if (!cv) return;
+  cv.style.transition = 'none'; cv.style.transform = 'rotate(0deg)';
+  drawWheel();
+  const out = document.getElementById('whOut');
+  if (wh.items.length < 2) out.innerHTML = `<p class="msg" style="text-align:left;padding:0">${wh.items.length ? 'Only one anime here — that\'s your pick!' : 'Nothing to spin yet.'} ${wh.src === 'trending' ? '' : 'Save some anime as “Plan to watch”, pick a list, or try <b>Trending right now</b>.'}</p>`;
+  else out.innerHTML = `<p class="sub" style="color:var(--mute)">${wh.items.length} anime on the wheel. Tap SPIN!</p>`;
+  document.getElementById('whSpin').disabled = !wh.items.length;
+}
+function drawWheel() {
+  const cv = document.getElementById('whCv'); if (!cv) return;
+  const x = cv.getContext('2d'), n = Math.max(wh.items.length, 1), R = 430, C = 440;
+  x.clearRect(0, 0, 880, 880);
+  wh.items.forEach((m, i) => {
+    const a0 = -Math.PI / 2 + i * 2 * Math.PI / n, a1 = a0 + 2 * Math.PI / n;
+    x.beginPath(); x.moveTo(C, C); x.arc(C, C, R, a0, a1); x.closePath(); x.fillStyle = WCOL[i % WCOL.length]; x.fill();
+    x.strokeStyle = 'rgba(0,0,0,.25)'; x.lineWidth = 3; x.stroke();
+    x.save(); x.translate(C, C); x.rotate((a0 + a1) / 2); x.textAlign = 'right'; x.textBaseline = 'middle';
+    x.fillStyle = ['#ffc93d', '#5cc97b', '#2ec4b6', '#ffa62b'].includes(WCOL[i % WCOL.length]) ? '#14110f' : '#fff';
+    x.font = `bold ${n > 8 ? 24 : 28}px "Zen Kaku Gothic New", sans-serif`;
+    let t = titleOf(m); while (x.measureText(t).width > R - 110 && t.length > 4) t = t.slice(0, -2); if (t !== titleOf(m)) t = t.trimEnd() + '…';
+    x.fillText(t, R - 24, 0); x.restore();
+  });
+  if (!wh.items.length) { x.beginPath(); x.arc(C, C, R, 0, Math.PI * 2); x.fillStyle = '#22222c'; x.fill(); }
+  x.beginPath(); x.arc(C, C, 70, 0, Math.PI * 2); x.fillStyle = '#0b0b10'; x.fill();
+}
+function spinWheel() {
+  if (wh.spinning || !wh.items.length) return;
+  const n = wh.items.length, pick = Math.floor(Math.random() * n), seg = 360 / n;
+  const target = 360 - (pick * seg + seg / 2) + (Math.random() - .5) * seg * .6;
+  const cur = ((wh.rot % 360) + 360) % 360;
+  wh.rot += 360 * 6 + ((target - cur + 360) % 360);
+  const cv = document.getElementById('whCv'), out = document.getElementById('whOut');
+  wh.spinning = true; document.getElementById('whSpin').disabled = true; out.innerHTML = '<p class="sub whdots">Spinning…</p>';
+  const finish = () => { wh.spinning = false; const b = document.getElementById('whSpin'); if (b) b.disabled = false; showPick(wh.items[pick]); };
+  if (reducedMotion()) { cv.style.transition = 'none'; cv.style.transform = `rotate(${wh.rot}deg)`; finish(); return; }
+  cv.style.transition = 'transform 4.4s cubic-bezier(.12,.75,.12,1)'; cv.style.transform = `rotate(${wh.rot}deg)`;
+  let done = false; const end = () => { if (done) return; done = true; finish(); };
+  cv.addEventListener('transitionend', end, {once: true}); setTimeout(end, 4700);
+}
+function showPick(m) {
+  const out = document.getElementById('whOut'); if (!out || !m) return;
+  known.set(Number(m.id), slim(m)); const e = wlGet(m.id);
+  out.innerHTML = `<div class="whpick" style="--c:${col(m.coverImage?.color)}">
+    <a href="#/anime/${Number(m.id)}" class="poster">${m.coverImage?.large ? `<img src="${esc(m.coverImage.large)}" alt="">` : ''}</a>
+    <div><p class="kicker" style="margin:0">The wheel has spoken</p><h3><a href="#/anime/${Number(m.id)}">${esc(titleOf(m))}</a></h3>
+      <p class="lmeta">${esc(metaLine(m))}</p>
+      <div class="linkrow"><button class="btn" id="whStart">${e?.s === 'watching' ? 'Already watching — enjoy!' : 'Start watching'}</button><a class="btn ghost" href="#/anime/${Number(m.id)}">Details</a></div>
+      <div class="linkrow"><button class="linkbtn" id="whAgain">Spin again</button><button class="linkbtn" id="whDrop">Not this one — remove from wheel</button></div></div></div>`;
+  document.getElementById('whStart').onclick = ev => { setStatus(m.id, 'watching'); ev.currentTarget.textContent = 'Marked as Watching ✓'; ev.currentTarget.disabled = true; };
+  document.getElementById('whAgain').onclick = spinWheel;
+  document.getElementById('whDrop').onclick = () => { wh.exclude.add(Number(m.id)); wh.items = wh.items.filter(x => x.id !== m.id); wh.rot = 0; const cv = document.getElementById('whCv'); cv.style.transition = 'none'; cv.style.transform = 'rotate(0deg)'; drawWheel(); out.innerHTML = `<p class="sub" style="color:var(--mute)">Removed. ${wh.items.length} left — spin again!</p>`; document.getElementById('whSpin').disabled = !wh.items.length; };
+}
+
+/* ================= Which character are you? ================= */
+const WQ = [
+  {q: 'Your friends would describe you as…', o: [['The bold one', {brave: 2}], ['The planner', {smart: 2}], ['The chill one', {calm: 2}], ['The wildcard', {chaotic: 2}]]},
+  {q: 'A big test is tomorrow. You…', o: [['Study all night', {ambitious: 1, smart: 1}], ['Wing it', {chaotic: 2}], ['Help your friends study', {kind: 2}], ['Use a secret method nobody knows', {mysterious: 2}]]},
+  {q: 'Pick a superpower.', o: [['Super strength', {brave: 2}], ['Reading minds', {smart: 1, mysterious: 1}], ['Healing others', {kind: 2}], ['Controlling time', {ambitious: 1, calm: 1}]]},
+  {q: 'Your ideal weekend?', o: [['An adventure somewhere new', {brave: 1, chaotic: 1}], ['Naps and snacks', {calm: 2}], ['Training for a big goal', {ambitious: 2}], ['Hanging out with friends', {loyal: 2}]]},
+  {q: 'Someone insults your friend. You…', o: [['Step in right away', {brave: 1, loyal: 1}], ['Hit back with a clever comeback', {smart: 2}], ['Stay calm and walk them away', {calm: 1, kind: 1}], ['Quietly plan their downfall', {mysterious: 1, ambitious: 1}]]},
+  {q: 'Pick your role on a team.', o: [['Leader', {ambitious: 2}], ['Strategist', {smart: 2}], ['Protector', {loyal: 1, brave: 1}], ['Supporter who keeps everyone going', {kind: 2}]]},
+  {q: 'What drives you most?', o: [['Freedom', {chaotic: 1, brave: 1}], ['Protecting the people I love', {loyal: 1, kind: 1}], ['Being the very best', {ambitious: 2}], ['Finding out the truth', {smart: 1, mysterious: 1}]]},
+  {q: 'Pick a vibe.', o: [['Sunny and loud', {chaotic: 1, kind: 1}], ['Cool and quiet', {calm: 1, mysterious: 1}], ['Intense and focused', {ambitious: 1, brave: 1}], ['Cozy and warm', {kind: 2}]]}
+];
+const TRAITS = {brave: 'fearless when it counts', smart: 'always three steps ahead', calm: 'unshakably cool', chaotic: 'wonderfully unpredictable', kind: 'big-hearted', ambitious: 'always aiming for the top', loyal: 'loyal to your friends no matter what', mysterious: 'a little mysterious'};
+const WCHARS = [
+  ['Naruto Uzumaki', 'Naruto', {brave: 3, loyal: 3, chaotic: 2, ambitious: 2}],
+  ['Monkey D. Luffy', 'One Piece', {brave: 3, chaotic: 3, loyal: 3}],
+  ['Trafalgar Law', 'One Piece', {smart: 3, calm: 3, mysterious: 2, loyal: 1}],
+  ['Levi Ackerman', 'Attack on Titan', {calm: 3, brave: 2, loyal: 2}],
+  ['L', 'Death Note', {smart: 3, mysterious: 3, calm: 1}],
+  ['Light Yagami', 'Death Note', {smart: 3, ambitious: 3, mysterious: 1}],
+  ['Satoru Gojo', 'Jujutsu Kaisen', {chaotic: 3, mysterious: 2, brave: 2}],
+  ['Tanjiro Kamado', 'Demon Slayer', {kind: 3, brave: 2, loyal: 3}],
+  ['Frieren', "Frieren: Beyond Journey's End", {calm: 3, mysterious: 2, smart: 2}],
+  ['Anya Forger', 'Spy x Family', {chaotic: 3, kind: 2, mysterious: 1}],
+  ['Lelouch Lamperouge', 'Code Geass', {smart: 3, ambitious: 3, mysterious: 2}],
+  ['Edward Elric', 'Fullmetal Alchemist: Brotherhood', {brave: 2, smart: 2, ambitious: 2, loyal: 2}],
+  ['Killua Zoldyck', 'Hunter x Hunter', {smart: 2, loyal: 3, mysterious: 2}],
+  ['Shikamaru Nara', 'Naruto', {smart: 3, calm: 3}],
+  ['Vegeta', 'Dragon Ball Z', {ambitious: 3, brave: 2}],
+  ['Kyojuro Rengoku', 'Demon Slayer', {brave: 3, kind: 2, loyal: 1}],
+  ['Gintoki Sakata', 'Gintama', {chaotic: 2, loyal: 2, calm: 2}],
+  ['Shouyou Hinata', 'Haikyu!!', {ambitious: 3, brave: 1, chaotic: 2, kind: 1}]
+];
+const wq = {step: 0, ans: []};
+function renderWhoami() {
+  document.title = 'Which anime character are you? — AnimeScout';
+  if (wq.step >= WQ.length) return whoResult();
+  const Q = WQ[wq.step];
+  app.innerHTML = `<section class="wrap quiz">
+    <a class="back" href="#/play" style="margin-top:24px">← Play</a>
+    <p class="kicker" style="margin:10px 0 6px">Which anime character are you? · question ${wq.step + 1} of ${WQ.length}</p>
+    <div class="dots">${WQ.map((_, i) => `<i class="${i < wq.step ? 'done' : i === wq.step ? 'now' : ''}"></i>`).join('')}</div>
+    <h1 class="qh">${esc(Q.q)}</h1>
+    <div class="opts">${Q.o.map(([l], i) => `<button class="opt" data-w="${i}">${esc(l)}</button>`).join('')}</div>
+    ${wq.step ? `<div class="linkrow" style="margin-top:22px"><button class="btn ghost" id="wBack">← Back</button></div>` : ''}</section>`;
+  app.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { wq.ans[wq.step] = Number(b.dataset.w); wq.step++; renderWhoami(); window.scrollTo(0, 0); });
+  const bk = document.getElementById('wBack'); if (bk) bk.onclick = () => { wq.step--; renderWhoami(); };
+}
+function whoResult() {
+  const me = {}; wq.ans.forEach((a, i) => Object.entries(WQ[i].o[a][1]).forEach(([k, v]) => { me[k] = (me[k] || 0) + v; }));
+  const len = o => Math.sqrt(Object.values(o).reduce((a, v) => a + v * v, 0)) || 1;
+  const ranked = WCHARS.map(([n, show, tr]) => ({n, show, tr, sc: Object.keys(TRAITS).reduce((a, k) => a + (me[k] || 0) * (tr[k] || 0), 0) / (len(me) * len(tr))})).sort((a, b) => b.sc - a.sc);
+  const top = ranked[0], why = Object.keys(top.tr).filter(k => me[k]).sort((a, b) => (me[b] * top.tr[b]) - (me[a] * top.tr[a])).slice(0, 3);
+  const pct = r => Math.round(Math.min(99, Math.max(40, r.sc * 100)));
+  app.innerHTML = `<section class="wrap quiz">
+    <p class="kicker" style="margin:34px 0 6px">Your anime match</p>
+    <div class="whome"><span class="whimg" data-who="${esc(top.n)}"></span>
+      <div><h1 class="qh" style="margin:0 0 4px">You're ${esc(top.n)}!</h1><p class="lmeta">${esc(top.show)} · ${pct(top)}% match</p>
+        <p>Like ${esc(top.n.split(' ')[0])}, you're ${esc(why.map(k => TRAITS[k]).join(', ').replace(/, ([^,]*)$/, ' and $1'))}.</p>
+        <div class="linkrow"><button class="btn" id="wShare">Share my result</button><a class="btn ghost" href="#/search/${encodeURIComponent(top.show)}">Watch ${esc(top.show)}</a><button class="btn ghost" id="wAgain">Take it again</button></div></div></div>
+    <h3 style="margin-top:28px">You're also a lot like…</h3>
+    <div class="people">${ranked.slice(1, 4).map(r => `<div class="pwho">${pav(r.n)}<small>${esc(r.show)} · ${pct(r)}% match</small></div>`).join('')}</div>
+    <div class="traitbars">${Object.keys(TRAITS).map(k => `<div class="bar1"><span class="bl">${esc(k[0].toUpperCase() + k.slice(1))}</span><span class="bt"><i style="width:${Math.round((me[k] || 0) / Math.max(1, ...Object.values(me)) * 100)}%;background:var(--grad)"></i></span><span class="bn">${me[k] || 0}</span></div>`).join('')}</div>
+  </section>`;
+  document.getElementById('wAgain').onclick = () => { wq.step = 0; wq.ans = []; renderWhoami(); };
+  document.getElementById('wShare').onclick = e => copyText(`I got ${top.n} (${top.show}) in AnimeScout's "Which anime character are you?" quiz! Find yours: https://storyoftmd.github.io/AnimeSugg/#/whoami`, e.currentTarget);
+  const paintImg = () => { const el = document.querySelector('[data-who]'), c = charCache.get(top.n); if (el && c?.image?.medium) el.innerHTML = `<a href="#/character/${Number(c.id)}"><img src="${esc(c.image.medium.replace('/medium/', '/large/'))}" alt="${esc(top.n)}"></a>`; repaintAvatars(); };
+  loadChars(ranked.slice(0, 4).map(r => r.n), paintImg);
+}
+
 /* ---------- routing ---------- */
 function route() {
   const h = location.hash.replace(/^#\/?/, '');
   const [kind, ...rest] = h.split('/');
-  const navKey = kind === 'import' ? 'lists' : ['lists', 'season', 'schedule', 'free', 'top', 'powers', 'guess', 'quiz', 'vs'].includes(kind) ? kind : kind ? '-' : '';
+  const navKey = kind === 'import' ? 'lists' : ['play', 'guess', 'quiz', 'vs', 'tiers', 'wheel', 'whoami'].includes(kind) ? 'play' : ['lists', 'season', 'schedule', 'free', 'top', 'powers'].includes(kind) ? kind : kind ? '-' : '';
   document.querySelectorAll('[data-nav]').forEach(a => a.setAttribute('aria-current', a.dataset.nav === navKey ? 'page' : 'false'));
   const arg = decodeURIComponent(rest.join('/') || '');
   if (kind === 'anime' && /^\d+$/.test(arg)) return renderDetail(Number(arg));
@@ -3319,6 +3659,10 @@ function route() {
   if (kind === 'character' && /^\d+$/.test(rest[0] || '')) { window.scrollTo(0, 0); return renderCharacter(Number(rest[0])); }
   if (kind === 'staff' && /^\d+$/.test(rest[0] || '')) { window.scrollTo(0, 0); return renderStaff(Number(rest[0])); }
   if (kind === 'studio' && /^\d+$/.test(rest[0] || '')) { window.scrollTo(0, 0); return renderStudio(Number(rest[0])); }
+  if (kind === 'play') { window.scrollTo(0, 0); return renderPlay(); }
+  if (kind === 'tiers') { window.scrollTo(0, 0); return renderTiers(); }
+  if (kind === 'wheel') { window.scrollTo(0, 0); return renderWheel(); }
+  if (kind === 'whoami') { window.scrollTo(0, 0); wq.step = 0; wq.ans = []; return renderWhoami(); }
   if (kind === 'guess') { window.scrollTo(0, 0); return renderGuess(false); }
   if (kind === 'achievements') { window.scrollTo(0, 0); return renderAchievements(); }
   if (kind === 'powers') { window.scrollTo(0, 0); return rest[0] ? renderPower(rest[0]) : renderPowersHub(); }
