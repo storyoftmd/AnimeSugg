@@ -613,7 +613,7 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
  <div><a class="logo" href="#/">Anime<b>Scout</b></a><p>Find your next favourite anime by genre, mood or season — then track every episode.</p></div>
  <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a><a href="#/stats">My stats</a><a href="#/free">Free to watch</a><a href="#/schedule">Schedule</a></nav>
  <p class="fapp"><button class="installbtn btn ghost" hidden>Install AnimeScout as an app</button> <span>On iPhone: tap Share, then “Add to Home Screen”.</span></p>
- <p class="fsmall">Anime data, artwork and character info from <a href="https://anilist.co" rel="noopener">AniList</a>. AnimeScout is a fan-made discovery tool.</p>
+ <p class="fsmall">Visits are counted anonymously with GoatCounter (no cookies, no personal data). Anime data, artwork and character info from <a href="https://anilist.co" rel="noopener">AniList</a>. AnimeScout is a fan-made discovery tool.</p>
 </div></footer>
 
 <script>
@@ -2154,7 +2154,7 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- visitor counter (GoatCounter: free, no cookies, no personal data) ---------- */
-const GOATCOUNTER = ''; // put your GoatCounter code here, e.g. 'animescout' for animescout.goatcounter.com
+const GOATCOUNTER = 'storyoftre'; // dashboard: https://storyoftre.goatcounter.com
 function trackView() {
   if (!GOATCOUNTER || !window.goatcounter?.count) return;
   const path = '/' + (location.hash.replace(/^#\/?/, '').replace(/\/L1_.*$/, '/shared') || '');
