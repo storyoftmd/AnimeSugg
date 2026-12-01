@@ -5,6 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AnimeScout — Find Anime by Genre</title>
 <meta name="description" content="Find anime suggestions by genre, with synopses, main characters, artwork, every season and related shows.">
+<meta name="theme-color" content="#0b0b10">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AnimeScout">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AnimeScout">
+<meta property="og:title" content="AnimeScout — Find your next favourite anime">
+<meta property="og:description" content="Anime suggestions by genre and mood, every season in order, trailers, where to watch, a watchlist with episode tracking, and more.">
+<meta property="og:url" content="https://storyoftmd.github.io/AnimeSugg/">
+<meta property="og:image" content="https://storyoftmd.github.io/AnimeSugg/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AnimeScout — Find your next favourite anime">
+<meta name="twitter:description" content="Anime suggestions by genre and mood, seasons in order, trailers, and episode tracking.">
+<meta name="twitter:image" content="https://storyoftmd.github.io/AnimeSugg/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -442,11 +461,73 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
 .bighead{font-size:clamp(28px,3.6vw,40px)!important}
 .rowhead h2{font-size:clamp(21px,2.3vw,26px)}
 @media(prefers-reduced-motion:reduce){#app>*{animation:none}}
+
+/* continue watching, stats, schedule, install */
+.cw .cardw{flex-basis:170px}
+.cwx{margin-top:8px}
+.cwrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:14px;font-weight:700}
+.plus1{border:0;background:var(--grad);color:#fff;font-weight:700;border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;box-shadow:0 6px 14px -6px rgba(255,59,92,.7)}
+.plus1:active{transform:scale(.95)}
+.cwnote{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.cwnote.hot{color:var(--acc);font-weight:700}
+.wrapped{position:relative;overflow:hidden;border-radius:24px;padding:clamp(24px,4vw,44px);color:#fff;margin-bottom:22px;
+  background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.25),transparent 40%),linear-gradient(135deg,color-mix(in srgb,var(--g,#7c5cff) 85%,#000) 0%,#7c5cff 55%,#ff3b5c 100%);box-shadow:0 24px 60px -24px rgba(124,92,255,.7)}
+.wrapped.sk{background:var(--surf2)}
+.wk{margin:0;font-weight:700;opacity:.85}
+.wp{font-family:var(--disp);font-weight:400;font-size:clamp(34px,6vw,64px);line-height:1.02;margin:6px 0 10px}
+.ws{margin:0 0 24px;font-size:17px;opacity:.92;max-width:60ch}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tiles div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:16px;padding:14px 16px}
+.tiles b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(26px,3.4vw,40px);line-height:1.1}
+.tiles span{font-size:14px;opacity:.9}
+.scols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.scard{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.scard h3{margin:0 0 12px;font-size:18px}
+.bar1{display:grid;grid-template-columns:110px minmax(0,1fr) 34px;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bt{height:12px;border-radius:6px;background:var(--surf2);overflow:hidden}.bt i{display:block;height:100%;border-radius:6px}
+.bn{text-align:right;font-weight:700}
+.slist{margin:0;padding-left:20px}.slist li{margin:4px 0;font-weight:700}.slist span{color:var(--mute);font-weight:400;font-size:14px}
+.daytabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.daytabs a{display:grid;justify-items:center;gap:0;padding:10px 4px;border-radius:14px;background:var(--surf);border:1px solid var(--line);text-decoration:none;position:relative;min-height:64px}
+.daytabs b{font-size:14px}.daytabs span{font-family:var(--disp);font-size:22px;line-height:1.1}
+.daytabs em{font-style:normal;font-size:11px;color:var(--mute);min-height:14px}
+.daytabs a.today{border-color:var(--acc)}
+.daytabs a[aria-selected=true]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 22px -10px rgba(255,59,92,.8)}
+.daytabs a[aria-selected=true] em{color:#fff}
+.dayh{font-size:20px;margin:22px 0 12px}
+.sched{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.srow{display:grid;grid-template-columns:92px 56px minmax(0,1fr) 44px;gap:14px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.srow.sk{height:96px;animation:shimmer 1.4s linear infinite;background:linear-gradient(100deg,var(--surf2) 30%,color-mix(in srgb,var(--surf2) 55%,var(--surf)) 50%,var(--surf2) 70%);background-size:300% 100%}
+.srow.sk .poster{display:none}
+.stime{font-family:var(--disp);font-size:19px;white-space:nowrap}
+.srow .poster{width:56px;border-radius:8px}
+.srow h3{margin:0;font-size:16px;line-height:1.3}.srow a{text-decoration:none}
+.srow p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.srow .you{color:var(--acc);font-weight:700;font-size:13px}
+.srow.mine{border-color:var(--acc);box-shadow:0 10px 24px -16px rgba(255,59,92,.8)}
+.srow.aired .stime{color:var(--mute)}
+.srow .heart{position:static;background:var(--surf2);color:var(--ink)}
+.srow .heart[aria-pressed=true]{background:var(--grad);color:#fff}
+.installbtn{flex:none;border:1px solid var(--acc);background:none;color:var(--acc);font-weight:700;border-radius:999px;padding:4px 14px;min-height:34px;cursor:pointer;margin-left:auto}
+.fapp{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;margin:4px 0 0!important;max-width:none!important}
+.fapp .installbtn{margin:0;color:var(--ink);border-color:var(--line)}
+@media(max-width:820px){.scols{grid-template-columns:minmax(0,1fr)}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .daytabs{grid-template-columns:repeat(7,minmax(46px,1fr));overflow-x:auto}
+ .daytabs span{font-size:18px}
+ .srow{grid-template-columns:62px 44px minmax(0,1fr) 40px;gap:9px;padding:10px}
+ .stime{font-size:13px;white-space:nowrap}
+ .srow .poster{width:48px}
+ .bar1{grid-template-columns:92px minmax(0,1fr) 28px}
+}
+.lmark{display:inline-block;width:30px;height:30px;vertical-align:-6px;margin-right:9px;border-radius:8px}
+.installbtn[hidden]{display:none!important}
+@media(max-width:600px){.lmark{width:26px;height:26px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <a class="logo" href="#/">Anime<b>Scout</b></a>
+ <a class="logo" href="#/"><img class="lmark" src="icon.svg" alt="">Anime<b>Scout</b></a>
  <a class="wl" href="#/watchlist" aria-label="My watchlist"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.7 1.2 4.3 2.6.6-1.4 2.2-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Watchlist <span class="n" id="wlCount">0</span></a>
  <form class="search" id="searchForm" role="search">
   <input id="q" type="search" placeholder="Search any anime title…" aria-label="Search anime" autocomplete="off">
@@ -456,9 +537,11 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
 <nav class="wrap nav" aria-label="Sections">
  <a href="#/" data-nav="">Home</a>
  <a href="#/season" data-nav="season">This season</a>
+ <a href="#/schedule" data-nav="schedule">Schedule</a>
  <a href="#/top" data-nav="top">Top 100</a>
  <a href="#/quiz" data-nav="quiz">Find my anime</a>
  <a href="#/vs/0/0" data-nav="vs">Anime vs anime</a>
+ <button class="installbtn" hidden>Install app</button>
 </nav></header>
 
 <main id="app"><p class="msg">Loading…</p></main>
@@ -469,7 +552,8 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
 
 <footer><div class="wrap fgrid">
  <div><a class="logo" href="#/">Anime<b>Scout</b></a><p>Find your next favourite anime by genre, mood or season — then track every episode.</p></div>
- <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a></nav>
+ <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a><a href="#/stats">My stats</a><a href="#/schedule">Schedule</a></nav>
+ <p class="fapp"><button class="installbtn btn ghost" hidden>Install AnimeScout as an app</button> <span>On iPhone: tap Share, then “Add to Home Screen”.</span></p>
  <p class="fsmall">Anime data, artwork and character info from <a href="https://anilist.co" rel="noopener">AniList</a>. AnimeScout is a fan-made discovery tool.</p>
 </div></footer>
 
@@ -621,6 +705,7 @@ function refreshWL(id, statusChanged) {
   const on = inWL(id);
   document.querySelectorAll(`.heart[data-id="${id}"]`).forEach(b => { b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Remove from watchlist' : 'Add to watchlist'); });
   paintDetailTrack();
+  document.querySelectorAll(`[data-cw="${id}"]`).forEach(t => { t.outerHTML = cwHTML(id); });
   if (location.hash.startsWith('#/watchlist')) {
     if (statusChanged) renderWatchlist();
     else document.querySelectorAll(`[data-track="${id}"]`).forEach(t => { t.outerHTML = trackerHTML(id); });
@@ -681,13 +766,13 @@ function renderWatchlist() {
   const eps = watchlist.reduce((a, x) => a + x.p, 0);
   app.innerHTML = `<section class="wrap">
     <div class="bar"><h2>My watchlist${watchlist.length ? ` (${watchlist.length})` : ''}</h2>
-      ${watchlist.length ? `<a class="btn ghost" href="#/">Find more anime</a>` : ''}</div>
+      ${watchlist.length ? `<div class="linkrow" style="margin:0"><a class="btn" href="#/stats">See my stats</a><a class="btn ghost" href="#/">Find more anime</a></div>` : ''}</div>
     ${watchlist.length ? `<p class="sub" style="margin:-8px 0 16px;color:var(--mute)">${count('completed')} completed · ${count('watching')} watching · ${eps.toLocaleString()} episodes watched</p>
     <div class="tabs wtabs" role="group" aria-label="Filter by status">
       <a class="tablink" href="#/watchlist" aria-pressed="${!wlTab}">All ${watchlist.length}</a>
       ${STATUSES.map(([v, l]) => `<a class="tablink" href="#/watchlist/${v}" aria-pressed="${wlTab === v}">${l} ${count(v)}</a>`).join('')}
     </div>
-    ${list.length ? `<div class="grid">${list.map(m => card(m, {track: true})).join('')}</div>` : `<p class="msg">Nothing marked “${esc(SLABEL[wlTab])}” yet.</p>`}`
+    ${list.length ? `<div class="grid">${list.map(m => card(m, {track: true, badge: newBadge(m)})).join('')}</div>` : `<p class="msg">Nothing marked “${esc(SLABEL[wlTab])}” yet.</p>`}`
       : `<p class="msg">Your watchlist is empty. Tap the heart on any anime to save it here, then mark it Watching, Completed or Dropped as you go.<br><br><a class="btn" href="#/">Browse anime</a></p>`}
 
     <section class="panel">
@@ -707,6 +792,8 @@ function renderWatchlist() {
       <p class="hint" id="restoreMsg" role="status"></p>
     </section>
   </section>`;
+  const wIds = watchlist.filter(x => x.s === 'watching' && !airing.has(x.id)).map(x => x.id);
+  if (wIds.length) loadAiring(wIds).then(() => { if (location.hash.startsWith('#/watchlist') && watchlist.some(newEps)) renderWatchlist(); });
   document.getElementById('copyCode')?.addEventListener('click', e => copyText(encodeList(watchlist), e.currentTarget));
   document.getElementById('copyShare')?.addEventListener('click', e => copyText(shareLink(), e.currentTarget));
   const restore = async replace => {
@@ -768,7 +855,7 @@ function card(m, opts = {}) {
       ${(m.genres || []).length ? `<span class="ov">${esc(m.genres.slice(0, 3).join(' · '))}</span>` : ''}
       ${opts.seq ? `<span class="badge">Has sequels</span>` : ''}${opts.badge ? `<span class="badge">${esc(opts.badge)}</span>` : ''}</div>
     <h3>${esc(titleOf(m))}</h3><p>${esc(opts.note || metaLine(m))}</p></a>
-    <button class="heart" data-id="${Number(m.id)}" aria-pressed="${on}" aria-label="${on ? 'Remove from watchlist' : 'Add to watchlist'}">${HEART}</button>${opts.track ? trackerHTML(m.id) : ''}</div>`;
+    <button class="heart" data-id="${Number(m.id)}" aria-pressed="${on}" aria-label="${on ? 'Remove from watchlist' : 'Add to watchlist'}">${HEART}</button>${opts.track ? trackerHTML(m.id) : ''}${opts.cw ? cwHTML(m.id) : ''}</div>`;
 }
 const skeletons = n => Array.from({length:n}, () => `<div class="card sk"><div class="poster"></div><h3></h3></div>`).join('');
 
@@ -1158,11 +1245,14 @@ function homeSections() {
   const moods = Object.entries(MOODS).map(([k, m]) => `<section class="wrap sec" id="moodSec-${k}">
       <div class="rowhead"><h2>${esc(m.t)}</h2><a class="seeall" href="#/mood/${k}">See all →</a></div>
       <p class="sub">${esc(m.d)}</p><div class="rail" id="mood-${k}" data-mood="${k}">${skeletons(6)}</div></section>`).join('');
-  return (picks.length ? `<div class="foryou"><div class="wrap"><p class="kicker">For you</p></div>${fy}</div>`
+  const cw = watchlist.some(x => x.s === 'watching') ? `<section class="wrap sec" id="cwSec"><div class="rowhead"><h2>Continue watching</h2><a class="seeall" href="#/watchlist/watching">All watching →</a></div><p class="sub">Tap +1 after each episode. New episodes are flagged automatically.</p><div class="rail cw" id="cwRail"></div></section>` : '';
+  return cw + (picks.length ? `<div class="foryou"><div class="wrap"><p class="kicker">For you</p></div>${fy}</div>`
       : `<div class="wrap"><p class="hint" style="margin:6px 0 0">Tip: tap the heart on shows you like, and we'll suggest picks just for you here.</p></div>`)
     + `<div class="wrap"><h2 class="bighead" style="margin-top:34px">Pick a mood</h2></div>${moods}`;
 }
 async function loadHome() {
+  const watching = watchlist.filter(x => x.s === 'watching');
+  if (watching.length) { paintCW(); loadAiring(watching.map(x => x.id)).then(paintCW); }
   // For you: fan recommendations for your latest saved shows, minus what you already saved
   const saved = new Set(watchlist.map(m => m.id)), shown = new Set();
   watchlist.filter(x => x.s !== 'dropped').slice(0, 3).forEach(async (m, i) => {
@@ -1547,15 +1637,179 @@ async function loadSpotlight() {
   restart();
 }
 
+/* ---------- airing info: new-episode detection ---------- */
+const Q_AIR = `query($ids:[Int]){Page(perPage:50){media(id_in:$ids,type:ANIME){id status episodes nextAiringEpisode{episode airingAt}}}}`;
+const airing = new Map();
+async function loadAiring(ids) {
+  const need = ids.filter(id => !airing.has(id));
+  for (let i = 0; i < need.length; i += 50) {
+    try { const d = await gql(Q_AIR, {ids: need.slice(i, i + 50)}); d.Page.media.forEach(m => airing.set(m.id, m)); } catch {}
+  }
+}
+function availableEps(id) {
+  const a = airing.get(Number(id)); if (!a) return null;
+  if (a.status === 'RELEASING') return a.nextAiringEpisode ? a.nextAiringEpisode.episode - 1 : a.episodes;
+  if (a.status === 'FINISHED') return a.episodes;
+  return 0;
+}
+function newEps(e) { const av = availableEps(e.id); return av && e.s === 'watching' && av > e.p ? av - e.p : 0; }
+const newBadge = e => { const n = newEps(e); return n ? (n === 1 ? 'New episode' : `${n} new episodes`) : ''; };
+function cwHTML(id) {
+  const e = wlGet(id); if (!e) return '';
+  const eps = e.episodes, next = airing.get(Number(id))?.nextAiringEpisode;
+  const status = e.s === 'completed' ? 'Completed — nice!' : newEps(e) ? `Ep ${e.p + 1} is out` : next ? countdown(next) : '';
+  return `<div class="cwx" data-cw="${e.id}">
+    ${eps ? `<div class="pbar"><i style="width:${Math.round(e.p / eps * 100)}%"></i></div>` : ''}
+    <div class="cwrow"><span>Ep ${e.p}${eps ? ` / ${eps}` : ''}</span>${e.s === 'watching' ? `<button class="plus1" data-step="1" data-id="${e.id}" aria-label="Watched one more episode">+1 ep</button>` : ''}</div>
+    ${status ? `<p class="cwnote ${newEps(e) ? 'hot' : ''}">${esc(status)}</p>` : ''}
+  </div>`;
+}
+function paintCW() {
+  const rail = document.getElementById('cwRail'); if (!rail) return;
+  const list = watchlist.filter(x => x.s === 'watching').sort((a, b) => (newEps(b) > 0) - (newEps(a) > 0) || b.t - a.t);
+  if (!list.length) { document.getElementById('cwSec').hidden = true; return; }
+  rail.innerHTML = list.map(e => card(e, {badge: newBadge(e), cw: true})).join('');
+}
+
+/* ---------- your anime stats ---------- */
+const Q_STATS = `query($ids:[Int]){Page(perPage:50){media(id_in:$ids,type:ANIME){${CARD} duration studios(isMain:true){nodes{name}}}}}`;
+const PERSONA = {Action: 'Hype Hunter', Adventure: 'Explorer', Comedy: 'Comedy Connoisseur', Drama: 'Feelings Collector', Fantasy: 'World Hopper',
+  Mystery: 'Clue Chaser', 'Slice of Life': 'Cozy Watcher', 'Sci-Fi': 'Future Gazer', Psychological: 'Mind Explorer', Sports: 'Team Captain',
+  Thriller: 'Edge-of-Seat Watcher', Supernatural: 'Spirit Seeker', Horror: 'Fearless One', Mecha: 'Ace Pilot', Music: 'Idol Fan',
+  Romance: 'Hopeless Romantic', 'Mahou Shoujo': 'Magical Guardian'};
+const bars = (rows, colour) => { const max = Math.max(1, ...rows.map(r => r[1])); return rows.map(([l, n]) => `<div class="bar1"><span class="bl">${esc(l)}</span><span class="bt"><i style="width:${Math.max(4, Math.round(n / max * 100))}%;background:${colour(l)}"></i></span><span class="bn">${n}</span></div>`).join(''); };
+const tally = arr => [...arr.reduce((m, k) => m.set(k, (m.get(k) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1]);
+async function renderStats() {
+  document.title = 'My anime stats — AnimeScout';
+  if (!watchlist.length) { app.innerHTML = `<section class="wrap"><div class="bar" style="margin-top:34px"><h2>My anime stats</h2></div><p class="msg">Save some anime and track what you watch — your stats will show up here.<br><br><a class="btn" href="#/">Find anime</a></p></section>`; return; }
+  app.innerHTML = `<section class="wrap"><div class="bar" style="margin-top:34px"><h2>My anime stats</h2></div><div class="wrapped sk" style="min-height:300px"></div></section>`;
+  let info;
+  try {
+    info = new Map();
+    const ids = watchlist.map(x => x.id);
+    for (let i = 0; i < ids.length; i += 50) (await gql(Q_STATS, {ids: ids.slice(i, i + 50)})).Page.media.forEach(m => info.set(m.id, m));
+  } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load your stats (${esc(e.message)}).</p></div>`; return; }
+  const rows = watchlist.filter(e => info.has(e.id)).map(e => ({e, m: info.get(e.id)}));
+  const watched = rows.filter(r => r.e.p > 0 || r.e.s === 'completed');
+  const basis = watched.length ? watched : rows;
+  const eps = rows.reduce((a, r) => a + r.e.p, 0);
+  const mins = rows.reduce((a, r) => a + r.e.p * (r.m.duration || 24), 0);
+  const hrs = Math.round(mins / 60);
+  const cnt = s => rows.filter(r => r.e.s === s).length;
+  const genres = tally(basis.flatMap(r => r.m.genres || [])).slice(0, 8);
+  const decades = tally(basis.filter(r => r.m.seasonYear).map(r => Math.floor(r.m.seasonYear / 10) * 10 + 's')).sort((a, b) => a[0].localeCompare(b[0]));
+  const studios = tally(basis.flatMap(r => (r.m.studios?.nodes || []).map(s => s.name))).slice(0, 3);
+  const formats = tally(basis.map(r => FMT[r.m.format] || 'Other'));
+  const top = genres[0]?.[0];
+  const persona = PERSONA[top] || 'Anime Explorer';
+  const most = [...rows].sort((a, b) => b.e.p - a.e.p).filter(r => r.e.p > 0).slice(0, 5);
+  const days = (mins / 1440).toFixed(1);
+  const summary = `My AnimeScout stats: ${eps} episodes watched (~${hrs} hours), ${cnt('completed')} completed. I'm a "${persona}"${top ? ` — mostly ${genres.slice(0, 3).map(g => g[0]).join(', ')}` : ''}.`;
+  app.innerHTML = `<section class="wrap">
+    <div class="bar" style="margin-top:34px"><h2>My anime stats</h2><div class="linkrow" style="margin:0"><button class="btn ghost" id="copyStats">Copy my stats</button><a class="btn ghost" href="#/watchlist">My watchlist</a></div></div>
+    <div class="wrapped" style="${top ? gstyle(top) : ''}">
+      <p class="wk">${watched.length ? 'Your anime personality' : 'Based on your saved shows'}</p>
+      <h1 class="wp">${esc(persona)}</h1>
+      <p class="ws">${top ? `You love ${esc(genres.slice(0, 3).map(g => g[0]).join(', '))}.` : 'Start tracking episodes to build your profile.'}${studios[0] ? ` Your go-to studio is ${esc(studios[0][0])}.` : ''}</p>
+      <div class="tiles">
+        <div><b>${eps.toLocaleString()}</b><span>episodes watched</span></div>
+        <div><b>${hrs.toLocaleString()}</b><span>hours${mins >= 1440 ? ` (${days} days)` : ''}</span></div>
+        <div><b>${cnt('completed')}</b><span>shows completed</span></div>
+        <div><b>${cnt('watching')}</b><span>watching now</span></div>
+      </div>
+    </div>
+    <div class="scols">
+      <section class="scard"><h3>Favourite genres</h3>${genres.length ? bars(genres, g => GCOL[g] || 'var(--acc)') : '<p class="hint">No genres yet.</p>'}</section>
+      <section class="scard"><h3>Favourite decades</h3>${decades.length ? bars(decades, () => 'var(--grad)') : '<p class="hint">No data yet.</p>'}
+        <h3 style="margin-top:22px">Formats</h3>${bars(formats, () => '#7c5cff')}
+        ${studios.length ? `<h3 style="margin-top:22px">Top studios</h3><ol class="slist">${studios.map(s => `<li>${esc(s[0])} <span>${s[1]} show${s[1] > 1 ? 's' : ''}</span></li>`).join('')}</ol>` : ''}</section>
+    </div>
+    ${most.length ? `<section class="sec"><h2>Most watched</h2><div class="grid" style="margin-top:14px">${most.map(r => card(r.m, {note: `${r.e.p} episode${r.e.p > 1 ? 's' : ''} watched`})).join('')}</div></section>` : ''}
+    <p class="hint">Counts: ${rows.length} saved · ${cnt('plan')} planned · ${cnt('dropped')} dropped. Hours use each show's episode length.</p>
+  </section>`;
+  document.getElementById('copyStats').onclick = e => copyText(summary, e.currentTarget);
+}
+
+/* ---------- weekly schedule ---------- */
+const Q_SCHED = `query($from:Int,$to:Int,$page:Int){Page(page:$page,perPage:50){pageInfo{hasNextPage}
+  airingSchedules(airingAt_greater:$from,airingAt_lesser:$to,sort:[TIME]){episode airingAt media{${CARD} isAdult popularity}}}}`;
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const sch = {key: '', items: [], popular: true, mine: false};
+function weekStart() { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; }
+const fmtTime = t => new Date(t * 1000).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'});
+async function renderSchedule(dayArg) {
+  document.title = 'Weekly schedule — AnimeScout';
+  const ws = weekStart(), today = (new Date().getDay() + 6) % 7;
+  const day = /^[0-6]$/.test(dayArg || '') ? Number(dayArg) : today;
+  const dateOf = i => { const d = new Date(ws); d.setDate(d.getDate() + i); return d; };
+  app.innerHTML = `<section class="wrap">
+    <div class="bar" style="margin-top:34px"><h2>This week's schedule</h2>
+      <div class="filters" style="margin:0"><label class="toggle"><input type="checkbox" id="sPop" ${sch.popular ? 'checked' : ''}> Popular shows only</label>
+      <label class="toggle"><input type="checkbox" id="sMine" ${sch.mine ? 'checked' : ''}> Only shows I'm watching</label></div></div>
+    <p class="sub" style="margin:-6px 0 16px;color:var(--mute)">Release times are in your local time. Shows you're watching are highlighted.</p>
+    <div class="daytabs" role="tablist">${DAYS.map((d, i) => `<a role="tab" href="#/schedule/${i}" aria-selected="${i === day}" class="${i === today ? 'today' : ''}"><b>${d.slice(0, 3)}</b><span>${dateOf(i).getDate()}</span><em id="dc${i}"></em></a>`).join('')}</div>
+    <h3 class="dayh">${DAYS[day]}${day === today ? ' · today' : ''}</h3>
+    <ol class="sched" id="sched">${Array.from({length: 6}, () => '<li class="srow sk"><span class="poster"></span></li>').join('')}</ol>
+  </section>`;
+  document.getElementById('sPop').onchange = e => { sch.popular = e.target.checked; paintSchedule(day); };
+  document.getElementById('sMine').onchange = e => { sch.mine = e.target.checked; paintSchedule(day); };
+  const from = Math.floor(ws / 1000) - 1, to = from + 7 * 86400 + 1, key = String(from);
+  if (sch.key !== key) {
+    sch.items = []; sch.key = key;
+    try {
+      for (let p = 1; p <= 8; p++) {
+        const d = await gql(Q_SCHED, {from, to, page: p});
+        sch.items.push(...d.Page.airingSchedules.filter(a => a.media && !a.media.isAdult));
+        if (!d.Page.pageInfo.hasNextPage) break;
+      }
+    } catch (e) { const el = document.getElementById('sched'); if (el) el.innerHTML = `<p class="msg">Couldn't load the schedule (${esc(e.message)}).</p>`; sch.key = ''; return; }
+  }
+  paintSchedule(day);
+}
+function schedFiltered() {
+  return sch.items.filter(a => (!sch.popular || (a.media.popularity || 0) >= 3000 || inWL(a.media.id)) && (!sch.mine || wlGet(a.media.id)?.s === 'watching'));
+}
+function paintSchedule(day) {
+  const el = document.getElementById('sched'); if (!el) return;
+  const ws = weekStart() / 1000;
+  const list = schedFiltered();
+  const dayOf = a => Math.min(6, Math.floor((a.airingAt - ws) / 86400));
+  for (let i = 0; i < 7; i++) { const c = document.getElementById('dc' + i); if (c) c.textContent = list.filter(a => dayOf(a) === i).length || ''; }
+  const rows = list.filter(a => dayOf(a) === day);
+  const now = Date.now() / 1000;
+  el.innerHTML = rows.length ? rows.map(a => {
+    const m = a.media; known.set(Number(m.id), slim(m)); const on = inWL(m.id), mine = wlGet(m.id)?.s === 'watching';
+    return `<li class="srow ${mine ? 'mine' : ''} ${a.airingAt < now ? 'aired' : ''}">
+      <span class="stime">${esc(fmtTime(a.airingAt))}</span>
+      <a href="#/anime/${Number(m.id)}" class="poster" style="--c:${col(m.coverImage?.color)}">${m.coverImage?.large ? `<img loading="lazy" src="${esc(m.coverImage.large)}" alt="">` : ''}</a>
+      <div class="rinfo"><a href="#/anime/${Number(m.id)}"><h3>${esc(titleOf(m))}</h3></a>
+        <p>Episode ${Number(a.episode)}${m.episodes ? ` of ${Number(m.episodes)}` : ''} · ${a.airingAt < now ? 'Out now' : esc(countdown({episode: a.episode, airingAt: a.airingAt}).replace(/^Ep \d+ /, ''))}</p>
+        ${mine ? `<p class="you">You're watching · on Ep ${wlGet(m.id).p}</p>` : ''}</div>
+      <button class="heart" data-id="${Number(m.id)}" aria-pressed="${on}" aria-label="${on ? 'Remove from watchlist' : 'Add to watchlist'}">${HEART}</button></li>`;
+  }).join('') : `<p class="msg">${sch.mine ? "None of your Watching shows air this day." : 'Nothing airing this day.'}</p>`;
+}
+
+/* ---------- install as an app ---------- */
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; document.querySelectorAll('.installbtn').forEach(b => b.hidden = false); });
+document.addEventListener('click', async e => {
+  if (!e.target.closest('.installbtn') || !installEvt) return;
+  installEvt.prompt(); try { await installEvt.userChoice; } catch {}
+  installEvt = null; document.querySelectorAll('.installbtn').forEach(b => b.hidden = true);
+});
+if (location.protocol === 'https:' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
 /* ---------- routing ---------- */
 function route() {
   const h = location.hash.replace(/^#\/?/, '');
   const [kind, ...rest] = h.split('/');
-  document.querySelectorAll('[data-nav]').forEach(a => a.setAttribute('aria-current', a.dataset.nav === (['season', 'top', 'quiz', 'vs'].includes(kind) ? kind : kind ? '-' : '') ? 'page' : 'false'));
+  document.querySelectorAll('[data-nav]').forEach(a => a.setAttribute('aria-current', a.dataset.nav === (['season', 'schedule', 'top', 'quiz', 'vs'].includes(kind) ? kind : kind ? '-' : '') ? 'page' : 'false'));
   const arg = decodeURIComponent(rest.join('/') || '');
   if (kind === 'anime' && /^\d+$/.test(arg)) return renderDetail(Number(arg));
   if (kind === 'watchlist') { window.scrollTo(0, 0); return renderWatchlist(); }
   if (kind === 'list') { window.scrollTo(0, 0); return renderSharedList(arg); }
+  if (kind === 'stats') { window.scrollTo(0, 0); return renderStats(); }
+  if (kind === 'schedule') { window.scrollTo(0, 0); return renderSchedule(rest[0]); }
   if (kind === 'quiz') { window.scrollTo(0, 0); Object.assign(qz, {step: 0, answers: []}); return renderQuiz(); }
   if (kind === 'vs') { window.scrollTo(0, 0); return renderVs(Number(rest[0]) || 0, Number(rest[1]) || 0); }
   if (kind === 'top') { window.scrollTo(0, 0); return rest[0] === 'year' ? renderTop('year', rest[1]) : renderTop(rest[0] || 'all'); }
