@@ -1,0 +1,506 @@
+/* AnimeScout power-system breakdowns.
+   Written in our own words. Character pictures are looked up on AniList by name.
+   Item format: {n: name, d: description, u: [character names], s: true if it's a spoiler} */
+window.POWERS = [
+{
+  key: 'stands', name: 'Stands', franchise: "JoJo's Bizarre Adventure", color: '#b06bff',
+  match: /jojo/i, search: "JoJo's Bizarre Adventure", wiki: 'https://jojo.fandom.com/wiki/Stand',
+  intro: "A Stand is a person's fighting spirit given a body: a ghostly figure (or object) that stands beside its user and has one unique ability. Stands first appear in Part 3, Stardust Crusaders. Before that, Parts 1–2 use the Ripple, a breathing technique that channels sunlight-like energy.",
+  rules: [
+    'Usually only Stand users can see or touch Stands.',
+    "Hurt the Stand and you hurt the user — damage is shared.",
+    'Close-range Stands hit hard but stay near their user; long-range Stands travel far but are weaker.',
+    'Each Stand is graded A to E on Power, Speed, Range, Durability, Precision and Potential.',
+    '"Stand users attract other Stand users" — they keep running into each other.'
+  ],
+  groups: [
+    {title: 'Iconic Stands', items: [
+      {n: 'Star Platinum', d: 'Incredible speed, strength and precision. Later learns to stop time for a few seconds.', u: ['Jotaro Kujo']},
+      {n: 'The World', d: 'A powerful close-range Stand that can stop time.', u: ['Dio Brando']},
+      {n: 'Crazy Diamond', d: "Repairs and restores anything it touches — except its own user's wounds.", u: ['Josuke Higashikata']},
+      {n: 'Killer Queen', d: 'Turns anything it touches into a bomb.', u: ['Yoshikage Kira']},
+      {n: 'Gold Experience', d: 'Gives life to objects, turning them into plants and animals.', u: ['Giorno Giovanna']},
+      {n: 'King Crimson', d: 'Erases a slice of time so only its user remembers what happened.', u: ['Diavolo']},
+      {n: 'Hermit Purple', d: 'Thorny vines used for spirit photography and tracking.', u: ['Joseph Joestar']},
+      {n: 'Stone Free', d: 'Unravels its user\'s body into string that can be woven into anything.', u: ['Jolyne Cujoh']}
+    ]},
+    {title: 'Kinds of Stands', items: [
+      {n: 'Close-range power', d: 'Humanoid fighters with huge power and speed.', u: ['Jotaro Kujo', 'Josuke Higashikata']},
+      {n: 'Long-range', d: 'Can travel far from the user, usually with less power.', u: ['Noriaki Kakyoin']},
+      {n: 'Act Stands', d: 'Grow into new forms ("Acts") as the user grows.', u: ['Koichi Hirose']},
+      {n: 'Requiem', d: 'A rare evolution unlocked by the Stand Arrow — far beyond normal limits.', u: ['Giorno Giovanna', 'Jean Pierre Polnareff'], s: true}
+    ]}
+  ],
+  ladder: {title: 'Notable power heights', note: 'JoJo has no official ranks; these are the big leaps the story shows.', tiers: [
+    {n: 'Ripple (Hamon) users', d: 'Breathing technique from Parts 1–2.', u: ['Jonathan Joestar', 'Joseph Joestar']},
+    {n: 'Stand users', d: 'Every main character from Part 3 on.', u: ['Jotaro Kujo']},
+    {n: 'Time manipulators', d: 'Stopping, erasing or rewinding time.', u: ['Dio Brando', 'Diavolo']},
+    {n: 'Requiem Stands', d: 'Abilities that rewrite the rules themselves.', u: ['Giorno Giovanna'], s: true}
+  ]}
+},
+{
+  key: 'chakra', name: 'Chakra', franchise: 'Naruto & Boruto', color: '#ff8a3d',
+  match: /naruto|boruto/i, search: 'Naruto', wiki: 'https://naruto.fandom.com/wiki/Chakra',
+  intro: "Chakra is the mix of a ninja's physical energy and spiritual energy. Ninja mold it with hand signs to perform jutsu — from simple clones to giant fireballs — and it flows through a network of channels inside the body.",
+  rules: [
+    'Three main skill sets: Ninjutsu (chakra techniques), Genjutsu (illusions) and Taijutsu (hand-to-hand).',
+    'Five basic chakra natures: Fire, Wind, Lightning, Earth and Water.',
+    'Kekkei Genkai are bloodline abilities that mix natures — like Wood Style (Earth + Water).',
+    'Sage Mode borrows natural energy from the world around you.',
+    'Tailed Beasts are huge chakra creatures sealed inside people called Jinchūriki.'
+  ],
+  groups: [
+    {title: 'Chakra natures', items: [
+      {n: 'Fire Style', d: 'Fireballs and flames — an Uchiha specialty.', u: ['Sasuke Uchiha', 'Madara Uchiha']},
+      {n: 'Wind Style', d: 'Cutting blades of air. Wind beats Lightning.', u: ['Naruto Uzumaki', 'Temari']},
+      {n: 'Lightning Style', d: 'Fast, piercing attacks like Chidori.', u: ['Kakashi Hatake', 'Killer Bee']},
+      {n: 'Water Style', d: 'Water dragons, prisons and walls.', u: ['Kisame Hoshigaki', 'Tobirama Senju']},
+      {n: 'Earth Style', d: 'Walls, golems and moving the ground itself.', u: ['Kakuzu']},
+      {n: 'Wood Style', d: 'A rare Kekkei Genkai that grows forests at will.', u: ['Hashirama Senju', 'Yamato']}
+    ]},
+    {title: 'Special powers', items: [
+      {n: 'Sage Mode', d: 'Absorbs natural energy for huge boosts in strength and senses.', u: ['Jiraiya', 'Naruto Uzumaki']},
+      {n: 'Jinchūriki', d: 'Hosts of the Tailed Beasts, with enormous chakra.', u: ['Naruto Uzumaki', 'Gaara', 'Killer Bee']},
+      {n: 'Eight Gates', d: 'Forcing open chakra limiters for massive power — at a heavy cost.', u: ['Might Guy', 'Rock Lee']}
+    ]}
+  ],
+  eyes: [
+    {n: 'Sharingan', d: 'Red eyes of the Uchiha clan. Read movement, see chakra, copy techniques and cast illusions.', u: ['Sasuke Uchiha', 'Itachi Uchiha', 'Kakashi Hatake']},
+    {n: 'Mangekyō Sharingan', d: 'An awakened Sharingan with unique powers like Amaterasu, Tsukuyomi and the giant Susanoo.', u: ['Itachi Uchiha', 'Obito Uchiha', 'Madara Uchiha']},
+    {n: 'Rinnegan', d: 'Ripple-patterned eyes with control over every chakra nature and the Six Paths techniques.', u: ['Nagato', 'Madara Uchiha', 'Sasuke Uchiha']},
+    {n: 'Byakugan', d: 'White eyes of the Hyūga clan with near 360° vision that sees chakra points.', u: ['Hinata Hyuga', 'Neji Hyuga']},
+    {n: 'Jōgan', d: 'A mysterious eye that sees chakra flow and hidden things.', u: ['Boruto Uzumaki'], s: true}
+  ],
+  ladder: {title: 'Ninja ranks', tiers: [
+    {n: 'Academy student', d: 'Learning the basics.'},
+    {n: 'Genin', d: 'New ninja on three-person teams.', u: ['Naruto Uzumaki', 'Sakura Haruno']},
+    {n: 'Chūnin', d: 'Squad leaders, promoted by exam.', u: ['Shikamaru Nara']},
+    {n: 'Jōnin', d: 'Elite ninja and team captains.', u: ['Kakashi Hatake', 'Might Guy']},
+    {n: 'Kage', d: 'The leader and strongest ninja of a village.', u: ['Hiruzen Sarutobi', 'Tsunade', 'Gaara']},
+    {n: 'Beyond Kage', d: 'Legendary power: Six Paths chakra and the Ōtsutsuki.', u: ['Naruto Uzumaki', 'Kaguya Otsutsuki'], s: true}
+  ]}
+},
+{
+  key: 'quirks', name: 'Quirks', franchise: 'My Hero Academia', color: '#2ec4b6',
+  match: /my hero academia|boku no hero|vigilante.*hero/i, search: 'My Hero Academia', wiki: 'https://myheroacademia.fandom.com/wiki/Quirk',
+  intro: "About 80% of people are born with a Quirk — one unique superpower that usually shows up by age four. Pro heroes use them to save people; villains use them for crime. People without one are called Quirkless.",
+  rules: [
+    'Most Quirks are inherited, often mixing both parents\' powers.',
+    'Quirks have limits — overusing them hurts the body.',
+    'Using a Quirk in public without a Hero License is illegal.',
+    'Quirks get stronger with training, and can "awaken" into something new.'
+  ],
+  groups: [
+    {title: 'The three Quirk types', items: [
+      {n: 'Emitter', d: 'Release energy or effects from the body — fire, ice, explosions, gravity.', u: ['Shoto Todoroki', 'Katsuki Bakugo', 'Ochaco Uraraka']},
+      {n: 'Transformation', d: 'Change the body temporarily, like hardening skin.', u: ['Eijiro Kirishima', 'Itsuka Kendo']},
+      {n: 'Mutant', d: 'Always-on changes to the body, like frog or animal traits.', u: ['Tsuyu Asui', 'Mezo Shoji']}
+    ]},
+    {title: 'Legendary Quirks', items: [
+      {n: 'One For All', d: 'A stockpiling power passed from holder to holder, growing with each one.', u: ['Izuku Midoriya', 'All Might']},
+      {n: 'All For One', d: 'Steals Quirks and gives them to others.', u: ['All For One']},
+      {n: 'Half-Cold Half-Hot', d: 'Ice from the right side, fire from the left.', u: ['Shoto Todoroki']},
+      {n: 'Hellflame', d: 'Creates and controls blazing-hot flames.', u: ['Endeavor']}
+    ]}
+  ],
+  ladder: {title: 'Hero ranks', tiers: [
+    {n: 'Hero course students', d: 'Training at schools like U.A. High.', u: ['Izuku Midoriya']},
+    {n: 'Provisional license', d: 'Students allowed to use Quirks in emergencies.'},
+    {n: 'Pro heroes', d: 'Licensed heroes with agencies.', u: ['Shota Aizawa']},
+    {n: 'Top 10 heroes', d: 'Ranked on the Hero Billboard Chart.', u: ['Hawks', 'Best Jeanist']},
+    {n: 'No. 1 hero', d: 'The Symbol of Peace.', u: ['All Might', 'Endeavor']}
+  ]}
+},
+{
+  key: 'nen', name: 'Nen', franchise: 'Hunter x Hunter', color: '#5cc97b',
+  match: /hunter\s*x\s*hunter/i, search: 'Hunter x Hunter', wiki: 'https://hunterxhunter.fandom.com/wiki/Nen',
+  intro: "Nen is the skill of controlling your aura — the life energy everyone gives off. Everyone has aura, but only trained users can wield it to boost their bodies or create unique abilities.",
+  rules: [
+    'Four basics: Ten (keep aura in), Zetsu (hide it), Ren (power it up) and Hatsu (your personal ability).',
+    'Advanced moves include Gyo (aura in the eyes), En (sensing area) and Ko (all aura in one spot).',
+    'Your Nen type is found with the water divination test.',
+    'Vows and limits: setting rules on your ability makes it much stronger.'
+  ],
+  groups: [
+    {title: 'The six Nen types', items: [
+      {n: 'Enhancer', d: 'Strengthens the body and objects — simple and powerful.', u: ['Gon Freecss', 'Uvogin']},
+      {n: 'Transmuter', d: 'Changes aura\'s properties, like electricity or rubbery gum.', u: ['Killua Zoldyck', 'Hisoka Morow']},
+      {n: 'Emitter', d: 'Separates aura from the body and fires it.', u: ['Razor', 'Franklin Bordeau']},
+      {n: 'Conjurer', d: 'Creates objects out of aura.', u: ['Kurapika', 'Kortopi']},
+      {n: 'Manipulator', d: 'Controls people, animals or objects.', u: ['Illumi Zoldyck', 'Shalnark']},
+      {n: 'Specialist', d: 'Rare abilities that fit no other type.', u: ['Chrollo Lucilfer', 'Neferpitou']}
+    ]}
+  ],
+  eyes: [
+    {n: 'Scarlet Eyes', d: 'The Kurta clan\'s eyes turn red with strong emotion, unlocking Emperor Time — every Nen type at full strength, at a huge cost to life span.', u: ['Kurapika']}
+  ],
+  ladder: {title: 'Hunter ranks', note: 'Nen strength itself has no official scale.', tiers: [
+    {n: 'Licensed Hunter', d: 'Passed the Hunter Exam.', u: ['Gon Freecss', 'Leorio Paradinight']},
+    {n: 'Single-star Hunter', d: 'Made a notable achievement in their field.'},
+    {n: 'Double-star Hunter', d: 'Single-star Hunters who mentored another star.', u: ['Ging Freecss']},
+    {n: 'Triple-star Hunter', d: 'Multiple great achievements.'},
+    {n: 'Chairman', d: 'Leader of the Hunter Association.', u: ['Isaac Netero']}
+  ]}
+},
+{
+  key: 'cursed-energy', name: 'Cursed Energy', franchise: 'Jujutsu Kaisen', color: '#6a7dff',
+  match: /jujutsu kaisen/i, search: 'Jujutsu Kaisen', wiki: 'https://jujutsu-kaisen.fandom.com/wiki/Cursed_Energy',
+  intro: "Cursed energy is born from negative emotions like fear and hatred. Leaked energy becomes Curses — monsters invisible to most people. Jujutsu sorcerers learn to channel their own cursed energy to fight them.",
+  rules: [
+    'Most sorcerers are born with one Cursed Technique — their personal ability.',
+    'Reverse Cursed Technique turns negative energy positive to heal.',
+    'Domain Expansion traps the enemy in a barrier where your technique always hits.',
+    'Binding Vows trade a restriction for more power.',
+    'Black Flash: a perfectly timed strike that hits with distorted, boosted force.'
+  ],
+  groups: [
+    {title: 'Famous techniques', items: [
+      {n: 'Limitless', d: 'Controls space at the atomic level: an untouchable barrier, blue and red forces, and Hollow Purple.', u: ['Satoru Gojo']},
+      {n: 'Ten Shadows', d: 'Summons ten kinds of shikigami from shadows.', u: ['Megumi Fushiguro']},
+      {n: 'Straw Doll', d: 'Hammer and nails that link damage to the target.', u: ['Nobara Kugisaki']},
+      {n: 'Cursed Speech', d: 'Words become commands.', u: ['Toge Inumaki']},
+      {n: 'Ratio', d: 'Creates a weak point on anything at a 7:3 ratio.', u: ['Kento Nanami']},
+      {n: 'Boogie Woogie', d: 'Swaps places with a clap.', u: ['Aoi Todo']},
+      {n: 'Idle Transfiguration', d: 'Reshapes souls — and the bodies attached to them.', u: ['Mahito']}
+    ]},
+    {title: 'Domain Expansions', items: [
+      {n: 'Unlimited Void', d: 'Floods the target with infinite information.', u: ['Satoru Gojo']},
+      {n: 'Malevolent Shrine', d: 'Endless slashing attacks across a huge area.', u: ['Ryomen Sukuna']},
+      {n: 'Coffin of the Iron Mountain', d: 'Traps enemies inside a volcano.', u: ['Jogo']},
+      {n: 'Chimera Shadow Garden', d: 'Floods the area with shadows for endless shikigami.', u: ['Megumi Fushiguro']}
+    ]}
+  ],
+  eyes: [
+    {n: 'Six Eyes', d: 'Perceives cursed energy in perfect detail, which makes it possible to use Limitless with almost no waste.', u: ['Satoru Gojo']}
+  ],
+  ladder: {title: 'Sorcerer & curse grades', tiers: [
+    {n: 'Grade 4', d: 'The weakest level — basic sorcerers and curses.'},
+    {n: 'Grade 3', d: 'Students early in their training.'},
+    {n: 'Grade 2', d: 'Capable fighters.', u: ['Panda']},
+    {n: 'Grade 1', d: 'Elite sorcerers.', u: ['Kento Nanami', 'Aoi Todo']},
+    {n: 'Special Grade', d: 'Beyond the scale — a class of their own.', u: ['Satoru Gojo', 'Yuta Okkotsu', 'Ryomen Sukuna']}
+  ]}
+},
+{
+  key: 'devil-fruits', name: 'Devil Fruits & Haki', franchise: 'One Piece', color: '#ff3b5c',
+  match: /one piece/i, search: 'One Piece', wiki: 'https://onepiece.fandom.com/wiki/Devil_Fruit',
+  intro: "Devil Fruits are rare fruits that grant one power each — at the cost of never being able to swim again. Haki is the other great power: a hidden strength of will that anyone can train.",
+  rules: [
+    'Each Devil Fruit gives one power, and a person can only eat one.',
+    'Fruit users sink in the sea, and Seastone weakens them.',
+    'Fruits can "awaken" to affect the world around the user.',
+    'Haki lets fighters hit fruit users who would otherwise be untouchable.'
+  ],
+  groups: [
+    {title: 'Devil Fruit types', items: [
+      {n: 'Paramecia', d: 'All kinds of superhuman powers — the most common type.', u: ['Trafalgar Law', 'Boa Hancock']},
+      {n: 'Zoan', d: 'Transform into an animal or a hybrid. Mythical Zoans are the rarest.', u: ['Rob Lucci', 'Tony Tony Chopper', 'Marco']},
+      {n: 'Logia', d: 'Become an element like fire, smoke or sand.', u: ['Portgas D. Ace', 'Smoker', 'Crocodile']},
+      {n: "Luffy's fruit", d: 'Known as the Gomu Gomu no Mi — later revealed to be the Mythical Zoan Hito Hito no Mi, Model: Nika.', u: ['Monkey D. Luffy'], s: true}
+    ]},
+    {title: 'The three kinds of Haki', items: [
+      {n: 'Observation Haki', d: 'Senses people and predicts attacks — even glimpses of the future.', u: ['Charlotte Katakuri', 'Monkey D. Luffy']},
+      {n: 'Armament Haki', d: 'Invisible armor that can also hit fruit users.', u: ['Roronoa Zoro', 'Monkey D. Luffy']},
+      {n: "Conqueror's Haki", d: 'A rare power of will that knocks out the weak — the mark of a king.', u: ['Shanks', 'Monkey D. Luffy', 'Boa Hancock']}
+    ]}
+  ],
+  ladder: {title: 'Top of the world', note: 'Bounties are the most common way fans compare pirates.', tiers: [
+    {n: 'Rookie pirates', d: 'New crews on the Grand Line.'},
+    {n: 'Supernovas', d: 'Rookies with bounties over 100 million berries.', u: ['Trafalgar Law', 'Eustass Kid']},
+    {n: 'Navy Admirals', d: 'The strongest Marine officers.', u: ['Kuzan', 'Borsalino', 'Sakazuki']},
+    {n: 'Four Emperors', d: 'The pirates ruling the New World.', u: ['Shanks', 'Kaido', 'Charlotte Linlin']}
+  ]}
+},
+{
+  key: 'breathing', name: 'Breathing Styles', franchise: 'Demon Slayer', color: '#29b6f6',
+  match: /demon slayer|kimetsu no yaiba/i, search: 'Demon Slayer', wiki: 'https://kimetsu-no-yaiba.fandom.com/wiki/Breathing_Styles',
+  intro: "Demon Slayers can't match demons on raw power, so they use Total Concentration Breathing: special breathing that floods the body with oxygen, giving superhuman strength and speed. Each style has its own forms, shown with elemental effects.",
+  rules: [
+    'All styles come from the original Sun Breathing.',
+    'Nichirin swords change color to match the user\'s style.',
+    'Total Concentration: Constant keeps the breathing going even in sleep.',
+    'The Demon Slayer Mark appears when a user pushes past their limits.'
+  ],
+  groups: [
+    {title: 'Breathing styles', items: [
+      {n: 'Sun / Hinokami Kagura', d: 'The original and strongest style.', u: ['Tanjiro Kamado', 'Yoriichi Tsugikuni']},
+      {n: 'Water', d: 'Flowing, adaptable forms.', u: ['Giyu Tomioka', 'Tanjiro Kamado']},
+      {n: 'Flame', d: 'Powerful, fiery strikes.', u: ['Kyojuro Rengoku']},
+      {n: 'Thunder', d: 'Lightning-fast draw attacks.', u: ['Zenitsu Agatsuma']},
+      {n: 'Beast', d: 'Self-taught, wild dual-sword style.', u: ['Inosuke Hashibira']},
+      {n: 'Insect', d: 'Quick stabs filled with poison.', u: ['Shinobu Kocho']},
+      {n: 'Mist', d: 'Confusing, hard-to-follow movement.', u: ['Muichiro Tokito']},
+      {n: 'Love', d: 'Flexible whip-like blade strikes.', u: ['Mitsuri Kanroji']},
+      {n: 'Sound', d: 'Explosive dual cleavers.', u: ['Tengen Uzui']},
+      {n: 'Serpent', d: 'Winding, curving slashes.', u: ['Obanai Iguro']},
+      {n: 'Stone', d: 'Heavy axe and flail.', u: ['Gyomei Himejima']},
+      {n: 'Wind', d: 'Violent whirlwind slashes.', u: ['Sanemi Shinazugawa']},
+      {n: 'Moon', d: 'Crescent blades — used by a demon.', u: ['Kokushibo']}
+    ]},
+    {title: 'Demon powers', items: [
+      {n: 'Blood Demon Art', d: 'Each strong demon\'s unique ability.', u: ['Rui', 'Daki']},
+      {n: 'Twelve Kizuki', d: 'The six Lower Moons and six Upper Moons — the strongest demons.', u: ['Akaza', 'Doma']},
+      {n: 'Demon King', d: 'The first demon, who creates all others.', u: ['Muzan Kibutsuji']}
+    ]}
+  ],
+  ladder: {title: 'Demon Slayer Corps ranks', tiers: [
+    {n: 'Mizunoto (lowest)', d: 'New swordsmen after Final Selection.', u: ['Tanjiro Kamado']},
+    {n: 'Middle ranks', d: 'Ten ranks in total, climbing with demon kills.'},
+    {n: 'Kinoe (highest rank)', d: 'The top regular rank.'},
+    {n: 'Hashira', d: 'The nine strongest swordsmen.', u: ['Kyojuro Rengoku', 'Giyu Tomioka', 'Shinobu Kocho']}
+  ]}
+},
+{
+  key: 'zanpakuto', name: 'Zanpakutō & Spiritual Power', franchise: 'Bleach', color: '#ffa62b',
+  match: /bleach/i, search: 'Bleach', wiki: 'https://bleach.fandom.com/wiki/Zanpakut%C5%8D',
+  intro: "Soul Reapers fight with Zanpakutō — swords with a living spirit and name. Power comes from Reiatsu (spiritual pressure). Hollows, Arrancar and Quincy each have their own versions of power.",
+  rules: [
+    'Shikai: say your sword\'s name to release its first form.',
+    'Bankai: the final release — usually 5 to 10 times stronger.',
+    'Captains are expected to have Bankai.',
+    'Hollows evolve by consuming others; Arrancar break their masks for Soul Reaper-like power.'
+  ],
+  groups: [
+    {title: 'Famous Zanpakutō', items: [
+      {n: 'Zangetsu', d: 'A giant cleaver; its Bankai is a sleek, ultra-fast black blade.', u: ['Ichigo Kurosaki']},
+      {n: 'Senbonzakura', d: 'Scatters into a thousand tiny blades like cherry blossoms.', u: ['Byakuya Kuchiki']},
+      {n: 'Hyōrinmaru', d: 'The strongest ice-type sword.', u: ['Toshiro Hitsugaya']},
+      {n: 'Ryūjin Jakka', d: 'The oldest and strongest fire-type sword.', u: ['Shigekuni Genryuusai Yamamoto']},
+      {n: 'Kyōka Suigetsu', d: 'Complete hypnosis of all five senses.', u: ['Sousuke Aizen']},
+      {n: 'Sode no Shirayuki', d: 'A beautiful ice sword.', u: ['Rukia Kuchiki']}
+    ]},
+    {title: 'Other powers', items: [
+      {n: 'Hollow masks', d: 'Hollow power unlocked by a Soul Reaper.', u: ['Ichigo Kurosaki', 'Shinji Hirako']},
+      {n: 'Espada', d: 'The ten strongest Arrancar.', u: ['Ulquiorra Cifer', 'Grimmjow Jaegerjaquez']},
+      {n: 'Quincy', d: 'Spirit-energy archers.', u: ['Uryu Ishida', 'Yhwach']},
+      {n: 'Fullbring', d: 'Drawing out the soul of objects.', u: ['Kugo Ginjo']}
+    ]}
+  ],
+  ladder: {title: 'Soul Reaper & Hollow ranks', tiers: [
+    {n: 'Unseated officer', d: 'Regular members of the 13 Court Guard Squads.'},
+    {n: 'Seated officer', d: 'Numbered ranks inside a squad.'},
+    {n: 'Lieutenant', d: 'Second-in-command, usually with Shikai.', u: ['Renji Abarai']},
+    {n: 'Captain', d: 'Squad leaders, usually with Bankai.', u: ['Byakuya Kuchiki', 'Kenpachi Zaraki']},
+    {n: 'Head Captain', d: 'Commander of all squads.', u: ['Shigekuni Genryuusai Yamamoto']}
+  ]}
+},
+{
+  key: 'grimoires', name: 'Magic & Grimoires', franchise: 'Black Clover', color: '#ff6f91',
+  match: /black clover/i, search: 'Black Clover', wiki: 'https://blackclover.fandom.com/wiki/Grimoire',
+  intro: "In the Clover Kingdom almost everyone has magic, and at 15 they receive a grimoire — a spellbook that fits their magic attribute. Magic Knights protect the kingdom in squads.",
+  rules: [
+    'Most grimoires have three leaves; four-leaf grimoires bring good fortune.',
+    'Five-leaf grimoires hold a devil.',
+    'Mana is everyone\'s magic power; Mana Zone and Mana Skin are advanced uses.',
+    'Each person has one main magic attribute.'
+  ],
+  groups: [
+    {title: 'Magic attributes', items: [
+      {n: 'Anti-Magic', d: 'Cancels magic itself — from a five-leaf grimoire, with no mana at all.', u: ['Asta']},
+      {n: 'Wind', d: 'Fast, sharp gusts and a wind spirit.', u: ['Yuno']},
+      {n: 'Water', d: 'Shields and the water spirit Undine.', u: ['Noelle Silva']},
+      {n: 'Fire', d: 'Powerful flames and a fire spirit.', u: ['Fuegoleon Vermillion']},
+      {n: 'Spatial', d: 'Portals that move people across distance.', u: ['Finral Roulacase']},
+      {n: 'Lightning', d: 'Super-speed and electric attacks.', u: ['Luck Voltia']},
+      {n: 'Time', d: 'Stores and controls time.', u: ['Julius Novachrono']}
+    ]}
+  ],
+  ladder: {title: 'Magic Knight ranks', tiers: [
+    {n: 'Junior Magic Knight', d: 'New recruits, from 5th class up.', u: ['Asta']},
+    {n: 'Intermediate & Senior', d: 'Rising ranks earned with stars.'},
+    {n: 'Vice Captain', d: 'Second-in-command of a squad.'},
+    {n: 'Squad Captain', d: 'Leaders of the nine squads.', u: ['Yami Sukehiro']},
+    {n: 'Wizard King', d: 'The strongest mage and protector of the kingdom.', u: ['Julius Novachrono']}
+  ]}
+},
+{
+  key: 'ki', name: 'Ki & Transformations', franchise: 'Dragon Ball', color: '#ffc93d',
+  match: /dragon ball/i, search: 'Dragon Ball', wiki: 'https://dragonball.fandom.com/wiki/Ki',
+  intro: "Ki is life energy that fighters use to fly, sense others and fire energy blasts. Saiyans can also transform, multiplying their power in leaps that fans love to compare.",
+  rules: [
+    'Ki can be sensed — hiding it lets fighters sneak up on enemies.',
+    'Saiyans grow stronger after recovering from near-death.',
+    'Fusion (dance or Potara earrings) combines two fighters into one.',
+    'Gods use a divine ki that mortals can\'t sense at first.'
+  ],
+  groups: [
+    {title: 'Famous techniques', items: [
+      {n: 'Kamehameha', d: 'The classic energy wave.', u: ['Son Goku', 'Son Gohan']},
+      {n: 'Kaio-ken', d: 'Multiplies power at the cost of strain on the body.', u: ['Son Goku']},
+      {n: 'Spirit Bomb', d: 'Gathers energy from all living things.', u: ['Son Goku']},
+      {n: 'Final Flash', d: 'Vegeta\'s signature beam.', u: ['Vegeta']},
+      {n: 'Fusion', d: 'Two fighters become one far stronger fighter.', u: ['Gogeta', 'Vegetto']}
+    ]}
+  ],
+  ladder: {title: 'Saiyan transformation ladder', tiers: [
+    {n: 'Great Ape', d: 'Giant ape form under a full moon.'},
+    {n: 'Super Saiyan', d: 'Golden hair, a huge power multiplier.', u: ['Son Goku', 'Vegeta']},
+    {n: 'Super Saiyan 2 & 3', d: 'Further boosts with more strain.', u: ['Son Gohan', 'Son Goku']},
+    {n: 'Super Saiyan God & Blue', d: 'Divine ki.', u: ['Son Goku', 'Vegeta']},
+    {n: 'Ultra Instinct & Ultra Ego', d: 'Angel-like instinct and destroyer-like power.', u: ['Son Goku', 'Vegeta']}
+  ]}
+},
+{
+  key: 'alchemy', name: 'Alchemy', franchise: 'Fullmetal Alchemist', color: '#e65050',
+  match: /fullmetal alchemist|hagane no renkinjutsushi/i, search: 'Fullmetal Alchemist', wiki: 'https://fma.fandom.com/wiki/Alchemy',
+  intro: "Alchemy is the science of understanding matter, breaking it down and rebuilding it into something new. It follows one law above all: Equivalent Exchange — to gain something, something of equal value must be lost.",
+  rules: [
+    'Three steps: understand the material, break it down, rebuild it.',
+    'A transmutation circle is normally needed to focus the energy.',
+    'Human transmutation is forbidden — and it always costs dearly.',
+    'Those who have seen the Gate of Truth can transmute just by clapping.'
+  ],
+  groups: [
+    {title: 'Famous alchemists', items: [
+      {n: 'Fullmetal Alchemist', d: 'Transmutes without a circle, often turning his automail arm into a blade.', u: ['Edward Elric']},
+      {n: 'Flame Alchemist', d: 'Snaps sparks into precise explosions of fire.', u: ['Roy Mustang']},
+      {n: 'Strong Arm Alchemist', d: 'Punches alchemy through stone.', u: ['Alex Louis Armstrong']},
+      {n: 'Soul bonding', d: 'A soul attached to a suit of armor.', u: ['Alphonse Elric']},
+      {n: 'Alkahestry', d: 'An eastern art that uses the earth\'s flow — good for healing.', u: ['May Chang']}
+    ]},
+    {title: 'Homunculi', items: [
+      {n: 'The seven sins', d: 'Artificial humans powered by Philosopher\'s Stones, each named after a sin.', u: ['Lust', 'Greed', 'Envy', 'King Bradley']}
+    ]}
+  ],
+  ladder: {title: 'Military rank', note: 'State Alchemists hold the rank of Major or higher.', tiers: [
+    {n: 'Alchemist', d: 'Anyone trained in the science.', u: ['Izumi Curtis']},
+    {n: 'State Alchemist', d: 'Passed the national exam and given a title.', u: ['Edward Elric']},
+    {n: 'Gate of Truth', d: 'Seen the Truth — transmutes without a circle.', u: ['Edward Elric', 'Izumi Curtis']}
+  ]}
+},
+{
+  key: 'titans', name: 'The Nine Titans', franchise: 'Attack on Titan', color: '#c2394b',
+  match: /attack on titan|shingeki no kyojin/i, search: 'Attack on Titan', wiki: 'https://attackontitan.fandom.com/wiki/Nine_Titans',
+  intro: "Titans are giant man-eating humanoids. Nine special Titan powers are passed from person to person — each with its own ability — and whoever holds one can turn into a Titan at will. Big story spoilers are hidden below.",
+  rules: [
+    'A Titan Shifter turns into a Titan by injuring themselves with a clear goal in mind.',
+    'Holders live only 13 years after inheriting the power (the Curse of Ymir).',
+    'The power passes to the next person who eats the holder.',
+    'Soldiers fight Titans with ODM gear, aiming for the nape of the neck.'
+  ],
+  groups: [
+    {title: 'The Nine Titans', items: [
+      {n: 'Attack Titan', d: 'Fights for freedom and can see memories across time.', u: ['Eren Yeager'], s: true},
+      {n: 'Colossal Titan', d: 'Enormous and gives off huge blasts of steam.', u: ['Bertholdt Hoover', 'Armin Arlert'], s: true},
+      {n: 'Armored Titan', d: 'Covered in hardened plates.', u: ['Reiner Braun'], s: true},
+      {n: 'Female Titan', d: 'Agile, can harden parts of its body and call other Titans.', u: ['Annie Leonhart'], s: true},
+      {n: 'Beast Titan', d: 'Ape-like, throws objects with deadly aim.', u: ['Zeke Yeager'], s: true},
+      {n: 'Jaw Titan', d: 'Small, fast, with crushing jaws.', u: ['Ymir', 'Porco Galliard'], s: true},
+      {n: 'Cart Titan', d: 'Four-legged with huge stamina.', u: ['Pieck Finger'], s: true},
+      {n: 'War Hammer Titan', d: 'Builds weapons out of hardened Titan material.', u: ['Lara Tybur'], s: true},
+      {n: 'Founding Titan', d: 'Can control other Titans — the most important of all.', u: ['Eren Yeager'], s: true}
+    ]},
+    {title: 'Humans', items: [
+      {n: 'Ackerman power', d: 'A bloodline with superhuman fighting ability.', u: ['Levi Ackerman', 'Mikasa Ackerman']}
+    ]}
+  ]
+},
+{
+  key: 'kagune', name: 'Kagune', franchise: 'Tokyo Ghoul', color: '#9d6bff',
+  match: /tokyo ghoul/i, search: 'Tokyo Ghoul', wiki: 'https://tokyoghoul.fandom.com/wiki/Kagune',
+  intro: "Ghouls look human but can only survive by eating humans. Their weapon is the kagune: a predatory organ that bursts out of the body. Ghoul investigators fight back with quinque — weapons made from defeated ghouls' kagune.",
+  rules: [
+    'Kagune come out of different spots on the back, depending on type.',
+    'Ghouls who eat other ghouls can grow a monstrous kakuja.',
+    'Ghouls\' eyes turn black and red (kakugan) when they are hungry or fighting.',
+    'Ghouls are rated by danger, from C up to SSS.'
+  ],
+  groups: [
+    {title: 'Kagune types', items: [
+      {n: 'Ukaku', d: 'Shoulder-blade wings that fire crystal shards — fast but tires quickly.', u: ['Touka Kirishima']},
+      {n: 'Koukaku', d: 'Heavy, armor-like shield and blade.', u: ['Shu Tsukiyama']},
+      {n: 'Rinkaku', d: 'Scale-like tentacles that regenerate fast.', u: ['Ken Kaneki', 'Rize Kamishiro']},
+      {n: 'Bikaku', d: 'A tail — balanced in attack and defense.', u: ['Nishiki Nishio']}
+    ]}
+  ],
+  eyes: [
+    {n: 'Kakugan', d: 'A ghoul\'s eyes turn black with red pupils when hungry or fighting. Half-ghouls may have just one.', u: ['Ken Kaneki']}
+  ]
+},
+{
+  key: 'devils', name: 'Devils & Contracts', franchise: 'Chainsaw Man', color: '#ff7a3d',
+  match: /chainsaw man/i, search: 'Chainsaw Man', wiki: 'https://chainsaw-man.fandom.com/wiki/Devils',
+  intro: "Devils are born from human fears, and the more people fear something, the stronger its devil is. Humans can make contracts with devils, trading something precious for their power.",
+  rules: [
+    'A devil\'s power grows with how much people fear its name.',
+    'Contracts trade body parts, life span or other costs for power.',
+    'Fiends are devils who take over human corpses.',
+    'Hybrids are humans who can turn into a devil form.'
+  ],
+  groups: [
+    {title: 'Notable devil powers', items: [
+      {n: 'Chainsaw Devil', d: 'A hybrid who sprouts chainsaws from his head and arms.', u: ['Denji', 'Pochita']},
+      {n: 'Blood Fiend', d: 'Shapes her own blood into weapons.', u: ['Power']},
+      {n: 'Fox, Curse and Future contracts', d: 'A devil hunter who makes several contracts.', u: ['Aki Hayakawa']},
+      {n: 'Control Devil', d: 'Controls those she sees as beneath her.', u: ['Makima'], s: true}
+    ]}
+  ]
+},
+{
+  key: 'psychic', name: 'Psychic Powers', franchise: 'Mob Psycho 100', color: '#29b6f6',
+  match: /mob psycho/i, search: 'Mob Psycho 100', wiki: 'https://mob-psycho-100.fandom.com/wiki/Psychic_Powers',
+  intro: "Espers have psychic powers like telekinesis and spirit exorcism. Mob is one of the strongest ever — so he keeps his emotions bottled up, because when they reach 100%, his power explodes.",
+  rules: [
+    "Mob's emotion meter fills as he gets stressed; at 100% something happens, depending on the emotion.",
+    'Psychic power doesn\'t make you a better person — the show\'s big theme.',
+    'Evil spirits can possess people and feed on belief.'
+  ],
+  groups: [
+    {title: 'Key characters', items: [
+      {n: 'Mob\'s power', d: 'Enormous telekinesis and exorcism, tied to his emotions.', u: ['Shigeo Kageyama']},
+      {n: 'Self-proclaimed psychic', d: 'No powers at all — just quick wit and people skills.', u: ['Arataka Reigen']},
+      {n: 'Rival esper', d: 'A confident psychic who learns humility.', u: ['Teruki Hanazawa']},
+      {n: 'Evil spirit', d: 'A spirit who sticks around Mob.', u: ['Ekubo']},
+      {n: 'Claw', d: 'An organization of espers who want to rule the world.', u: ['Touichirou Suzuki']}
+    ]}
+  ]
+},
+{
+  key: 'hunter-ranks', name: 'Hunters & Gates', franchise: 'Solo Leveling', color: '#5a6cff',
+  match: /solo leveling|ore dake level up/i, search: 'Solo Leveling', wiki: 'https://solo-leveling.fandom.com/wiki/Hunter',
+  intro: "Gates to monster dungeons appeared around the world, and some people awakened powers to fight inside them. They're called Hunters and ranked by strength. One weak Hunter gets a mysterious System that lets him level up like a game.",
+  rules: [
+    'Gates are ranked E to S by danger.',
+    'If a Gate isn\'t cleared in time, monsters break out into the city.',
+    'Most Hunters\' rank never changes after awakening.',
+    'Hunters have classes: Fighter, Mage, Assassin, Tanker, Healer and Ranger.'
+  ],
+  groups: [
+    {title: 'Key powers', items: [
+      {n: 'The System', d: 'Quests, levels and stats — letting one Hunter grow without limit.', u: ['Sung Jinwoo']},
+      {n: 'Shadow extraction', d: '"Arise" — turning defeated enemies into a loyal shadow army.', u: ['Sung Jinwoo', 'Igris'], s: true},
+      {n: 'S-rank Hunters', d: 'The top fighters of each country.', u: ['Cha Hae-In', 'Baek Yoonho']}
+    ]}
+  ],
+  ladder: {title: 'Hunter ranks', tiers: [
+    {n: 'E-rank', d: 'The weakest Hunters.', u: ['Sung Jinwoo']},
+    {n: 'D to B-rank', d: 'Most working Hunters.'},
+    {n: 'A-rank', d: 'Elite guild members.'},
+    {n: 'S-rank', d: 'The strongest — rare and famous.', u: ['Cha Hae-In']},
+    {n: 'National Level', d: 'Hunters strong enough to be a country\'s greatest asset.', u: ['Thomas Andre']}
+  ]}
+},
+{
+  key: 'geass', name: 'Geass', franchise: 'Code Geass', color: '#e65050',
+  match: /code geass/i, search: 'Code Geass', wiki: 'https://codegeass.fandom.com/wiki/Geass',
+  intro: "Geass is a supernatural power given by immortal Code bearers. It appears as a glowing red bird-shaped sigil, usually in the eye, and grants each person a different ability — at a heavy price.",
+  rules: [
+    'Each person\'s Geass is different and reflects their wishes.',
+    'Many eye Geass can only be used with eye contact.',
+    'Geass grows stronger with use and may lose its off switch.',
+    'Code bearers are immortal and can grant Geass to others.'
+  ],
+  groups: [
+    {title: 'Known Geass', items: [
+      {n: 'Absolute Obedience', d: 'One command, through eye contact, that must be obeyed.', u: ['Lelouch Lamperouge']},
+      {n: 'Mind reading', d: 'Hears the thoughts of everyone nearby.', u: ['Mao']},
+      {n: 'Time freeze', d: 'Stops people\'s perception of time in an area.', u: ['Rolo Lamperouge']},
+      {n: 'Memory rewriting', d: 'Changes people\'s memories.', u: ['Charles zi Britannia'], s: true},
+      {n: 'Code bearer', d: 'Immortal, and the one who grants Geass.', u: ['C.C.']}
+    ]}
+  ],
+  eyes: [
+    {n: 'Geass sigil', d: 'A red, bird-shaped mark that glows in the eye when the power is used.', u: ['Lelouch Lamperouge', 'Rolo Lamperouge']}
+  ]
+}
+];

@@ -691,6 +691,50 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
 .bimg img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg)}
 .bday b{font-size:14px;margin-top:8px;line-height:1.25}.bday small{color:var(--mute);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:600px){.aotd{grid-template-columns:100px minmax(0,1fr);gap:16px}.aotd .ssyn{display:none}.ord{grid-template-columns:28px 46px minmax(0,1fr);}.ord .poster{width:46px}.ocheck{grid-column:3}.eprail .ep{flex-basis:210px}}
+/* power systems */
+.phero{padding:34px 0 26px;background:radial-gradient(900px 380px at 0% 0%,color-mix(in srgb,var(--pc) 30%,transparent),transparent 70%),radial-gradient(700px 360px at 100% 10%,color-mix(in srgb,var(--pc) 16%,transparent),transparent 70%)}
+.pintro{font-size:18px;max-width:68ch;margin:10px 0 18px;color:var(--ink)}
+.pjump{display:flex;gap:8px;margin-top:22px;padding-bottom:4px}
+.pjump a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;background:var(--surf);border:1px solid var(--line)}
+.pjump a:hover{border-color:var(--pc)}
+.rules{counter-reset:r;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.rules li{counter-increment:r;position:relative;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 56px;font-size:16px}
+.rules li::before{content:counter(r);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-size:15px;color:#fff;background:var(--grad)}
+.pgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.pcard{position:relative;overflow:hidden;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:16px 18px 14px;transition:transform .2s,box-shadow .2s}
+.pcard:hover{transform:translateY(-2px);box-shadow:0 14px 28px -16px rgba(0,0,0,.5)}
+.pcard h3{margin:0 0 6px;font-size:18px;display:flex;align-items:center;gap:8px}
+.pcard p{margin:0 0 10px;font-size:15px;color:var(--mute)}
+.pfr{font-size:12px;font-weight:700;color:var(--acc)!important;margin:0 0 4px!important}
+.pcard.eye{background:radial-gradient(circle at 100% 0%,rgba(255,59,92,.16),transparent 55%),var(--surf);border-color:color-mix(in srgb,#ff3b5c 35%,var(--line))}
+.pcard.eye h3 svg{width:24px;height:24px;fill:#ff3b5c;flex:none}
+.pavs{display:flex;flex-wrap:wrap;gap:8px}
+.pav{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px;background:var(--surf2);text-decoration:none;font-size:13px;font-weight:700;min-height:44px}
+a.pav:hover{outline:2px solid var(--acc)}
+.pav img,.pav .ini{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:top;background:var(--bg);flex:none}
+.pav .ini{display:grid;place-items:center;font-size:12px;color:var(--mute)}
+.spoil>*:not(.spoilcover){filter:blur(9px);user-select:none}
+.spoil.shown>*{filter:none;user-select:auto}
+.spoilcover{position:absolute;inset:0;border:0;background:color-mix(in srgb,var(--surf) 35%,transparent);font:inherit;font-weight:800;color:var(--ink);cursor:pointer;z-index:2}
+.spoil.shown .spoilcover{display:none}
+.ladder{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ladder li{position:relative;overflow:hidden;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.lbar{display:flex;align-items:center;gap:12px;width:var(--w);min-width:min(100%,260px);max-width:100%;padding:8px 14px;border-radius:12px;color:#fff;background:linear-gradient(90deg,#7c5cff,#ff3b5c 70%,#ff7a3d)}
+.lvl{font-family:var(--disp);font-size:18px;opacity:.9}
+.ladder p{margin:8px 0;color:var(--mute);font-size:15px}
+.pwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:6px}
+.pwcard{display:grid;gap:4px;padding:20px;border-radius:20px;text-decoration:none;color:#fff;min-height:150px;align-content:end;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.25),transparent 50%),linear-gradient(140deg,color-mix(in srgb,var(--pc) 92%,#000),color-mix(in srgb,var(--pc) 55%,#0b0b10));box-shadow:0 16px 34px -18px var(--pc);transition:transform .2s}
+.pwcard:hover{transform:translateY(-3px) rotate(-.4deg)}
+.pwcard b{font-family:var(--disp);font-weight:400;font-size:clamp(20px,1.9vw,25px);line-height:1.08;overflow-wrap:anywhere;hyphens:auto}
+.pwfr{font-size:13px;font-weight:700;opacity:.9}.pwmeta{font-size:13px;opacity:.85}
+.pwbtn{background:linear-gradient(135deg,var(--pc),color-mix(in srgb,var(--pc) 60%,#000));box-shadow:0 8px 22px -8px var(--pc)}
+.pbanner{display:grid;gap:2px;margin:30px 0 0;padding:20px 24px;border-radius:20px;text-decoration:none;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 95% 10%,rgba(255,255,255,.22),transparent 40%),linear-gradient(120deg,color-mix(in srgb,var(--pc) 90%,#000),color-mix(in srgb,var(--pc) 45%,#0b0b10));box-shadow:0 18px 40px -20px var(--pc);transition:transform .2s}
+.pbanner:hover{transform:translateY(-2px)}
+.pbk{font-size:13px;font-weight:700;opacity:.85}.pbanner b{font-family:var(--disp);font-weight:400;font-size:clamp(24px,3vw,32px);line-height:1.1}
+.pbanner span:not(.pbk){opacity:.92;max-width:62ch}.pbanner em{font-style:normal;font-weight:700;margin-top:6px}
+.pwico{display:grid!important;place-items:center;height:40px!important;border-radius:10px!important;background:var(--pc)!important;color:#fff;font-size:18px}
 </style>
 </head>
 <body>
@@ -709,6 +753,7 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
  <a href="#/schedule" data-nav="schedule">Schedule</a>
  <a href="#/free" data-nav="free">Free to watch</a>
  <a href="#/top" data-nav="top">Top 100</a>
+ <a href="#/powers" data-nav="powers">Power systems</a>
  <a href="#/quiz" data-nav="quiz">Find my anime</a>
  <a href="#/vs/0/0" data-nav="vs">Anime vs anime</a>
  <button class="installbtn" hidden>Install app</button>
@@ -722,11 +767,12 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
 
 <footer><div class="wrap fgrid">
  <div><a class="logo" href="#/">Anime<b>Scout</b></a><p>Find your next favourite anime by genre, mood or season — then track every episode.</p></div>
- <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a><a href="#/stats">My stats</a><a href="#/lists">My lists</a><a href="#/import">Import a list</a><a href="#/free">Free to watch</a><a href="#/schedule">Schedule</a></nav>
+ <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a><a href="#/stats">My stats</a><a href="#/lists">My lists</a><a href="#/import">Import a list</a><a href="#/free">Free to watch</a><a href="#/powers">Power systems</a><a href="#/schedule">Schedule</a></nav>
  <p class="fapp"><button class="installbtn btn ghost" hidden>Install AnimeScout as an app</button> <span>On iPhone: tap Share, then “Add to Home Screen”.</span></p>
  <p class="fsmall">Visits are counted anonymously with GoatCounter (no cookies, no personal data). Anime data, artwork and character info from <a href="https://anilist.co" rel="noopener">AniList</a>. AnimeScout is a fan-made discovery tool.</p>
 </div></footer>
 
+<script src="powers-data.js"></script>
 <script>
 {
 const API = 'https://graphql.anilist.co';
@@ -1276,6 +1322,7 @@ async function renderDetail(id) {
         <div class="linkrow" style="margin-top:16px">
           ${freeEmbed(m) ? `<button class="btn freebtn" data-play="${esc(freeEmbed(m))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch free</button>` : ''}
           ${trailerUrl(m.trailer) ? `<button class="btn ${freeEmbed(m) ? 'ghost' : ''}" id="trailerBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch trailer</button>` : ''}
+          ${pwFor(m) ? `<a class="btn pwbtn" href="#/powers/${esc(pwFor(m).key)}" style="--pc:${esc(pwFor(m).color)}">⚡ ${esc(pwFor(m).name)} explained</a>` : ''}
           ${listMenu(m)}
           <a class="btn ghost" href="#/vs/${Number(m.id)}/0">Compare with…</a>
           ${['RELEASING', 'NOT_YET_RELEASED'].includes(m.status) ? calMenu(m) : ''}
@@ -1304,6 +1351,7 @@ async function renderDetail(id) {
       </div>
     </div>
 
+    ${pwFor(m) ? `<a class="pbanner" href="#/powers/${esc(pwFor(m).key)}" style="--pc:${esc(pwFor(m).color)}"><span class="pbk">Power system</span><b>${esc(pwFor(m).name)}</b><span>How it works, every type${pwFor(m).eyes?.length ? ', eye powers' : ''}${pwFor(m).ladder ? ' and the power ladder' : ''} — with the characters who use them.</span><em>Open the breakdown →</em></a>` : ''}
     <section class="sec">
       <h2>Main characters</h2>
       <p class="sub">${chars.length ? 'The leads of this story. Tap a character or voice actor to learn more.' : 'No character info available yet.'}</p>
@@ -2079,7 +2127,8 @@ const Q_SUGG = `query($q:String){a:Page(perPage:6){media(search:$q,type:ANIME,is
         const d = await gql(Q_SUGG, {q});
         if (my !== token || input.value.trim() !== q) return;
         const an = d.a.media, ch = d.c.characters;
-        box.innerHTML = (an.length ? `<p class="sgh">Anime</p>` + an.map(m => `<a class="sgi" role="option" href="#/anime/${Number(m.id)}">
+        const pws = pwSearch(q);
+        box.innerHTML = (pws.length ? `<p class="sgh">Power systems</p>` + pws.map(p => `<a class="sgi" role="option" href="#/powers/${esc(p.key)}"><span class="ph pwico" style="--pc:${esc(p.color)}">⚡</span><span><b>${esc(p.name)}</b><small>${esc(p.franchise)} · power breakdown</small></span></a>`).join('') : '') + (an.length ? `<p class="sgh">Anime</p>` + an.map(m => `<a class="sgi" role="option" href="#/anime/${Number(m.id)}">
             ${m.coverImage?.medium ? `<img src="${esc(m.coverImage.medium)}" alt="">` : '<span class="ph"></span>'}
             <span><b>${esc(titleOf(m))}</b><small>${esc([m.seasonYear, FMT[m.format], m.averageScore ? '★ ' + m.averageScore + '%' : ''].filter(Boolean).join(' · '))}</small></span></a>`).join('') : '')
           + (ch.length ? `<p class="sgh">Characters</p>` + ch.map(c => `<a class="sgi" role="option" href="#/character/${Number(c.id)}">
@@ -2872,11 +2921,102 @@ async function loadBirthdays() {
   } catch { el.closest('section').hidden = true; }
 }
 
+/* ================= Power systems ================= */
+const PW = () => window.POWERS || [];
+const pwFor = m => { const names = [m.title?.english, m.title?.romaji, ...(m.synonyms || [])].filter(Boolean); return PW().find(p => names.some(t => p.match.test(t))); };
+const pwHay = new Map();
+function pwSearch(q) {
+  q = q.toLowerCase(); if (q.length < 3) return [];
+  return PW().filter(p => {
+    if (!pwHay.has(p.key)) pwHay.set(p.key, [p.name, p.franchise, p.key, ...p.groups.flatMap(g => g.items.map(i => i.n)), ...(p.eyes || []).map(e => e.n)].join(' | ').toLowerCase());
+    return pwHay.get(p.key).includes(q) || q.split(/\s+/).every(w => w.length > 2 && pwHay.get(p.key).includes(w));
+  }).slice(0, 2);
+}
+/* character pictures, looked up on AniList by name (12 per request) */
+const charCache = new Map();
+function qChars(n) {
+  const v = Array.from({length: n}, (_, i) => `$c${i}:String`).join(',');
+  return `query(${v}){${Array.from({length: n}, (_, i) => `c${i}:Page(perPage:1){characters(search:$c${i},sort:[SEARCH_MATCH,FAVOURITES_DESC]){id name{full} image{medium}}}`).join(' ')}}`;
+}
+async function loadChars(names, onBatch) {
+  const need = [...new Set(names)].filter(n => !charCache.has(n));
+  for (let i = 0; i < need.length; i += 12) {
+    const chunk = need.slice(i, i + 12);
+    try {
+      const d = await gql(qChars(chunk.length), Object.fromEntries(chunk.map((n, j) => [`c${j}`, n])));
+      chunk.forEach((n, j) => charCache.set(n, d[`c${j}`]?.characters?.[0] || null));
+    } catch { chunk.forEach(n => charCache.set(n, null)); }
+    onBatch();
+  }
+}
+const initials = n => n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+function pav(name) {
+  const c = charCache.get(name);
+  const inner = c?.image?.medium ? `<img src="${esc(c.image.medium)}" alt="" loading="lazy">` : `<span class="ini">${esc(initials(name))}</span>`;
+  return c ? `<a class="pav" data-pav="${esc(name)}" href="#/character/${Number(c.id)}">${inner}<span>${esc(name)}</span></a>`
+    : `<span class="pav" data-pav="${esc(name)}">${inner}<span>${esc(name)}</span></span>`;
+}
+function repaintAvatars() { document.querySelectorAll('[data-pav]').forEach(el => { const n = el.dataset.pav; if (charCache.has(n)) el.outerHTML = pav(n); }); }
+const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.4 8.6 1 12c1.4 3.4 5.5 7 11 7s9.6-3.6 11-7c-1.4-3.4-5.5-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-2.3a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/></svg>';
+function pcard(i, extraClass = '', label = '') {
+  return `<article class="pcard ${extraClass} ${i.s ? 'spoil' : ''}">
+    ${label ? `<p class="pfr">${esc(label)}</p>` : ''}<h3>${extraClass.includes('eye') ? EYE : ''}${esc(i.n)}</h3><p>${esc(i.d)}</p>
+    ${i.u?.length ? `<div class="pavs">${i.u.map(pav).join('')}</div>` : ''}
+    ${i.s ? '<button type="button" class="spoilcover">Spoiler — tap to reveal</button>' : ''}</article>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('.spoilcover'); if (b) b.closest('.spoil').classList.add('shown'); });
+
+function renderPowersHub() {
+  document.title = 'Power systems — AnimeScout';
+  const eyes = PW().flatMap(p => (p.eyes || []).map(e => ({...e, fr: p.franchise})));
+  app.innerHTML = `<section class="phero" style="--pc:#7c5cff"><div class="wrap">
+      <p class="kicker" style="margin:0">Power systems</p>
+      <h1 class="pname">How anime powers work</h1>
+      <p class="pintro">Stands, chakra, Quirks, Nen, cursed energy and more — the rules, the types, the eye powers and the power ladders, with the characters who use them. Big reveals stay hidden until you tap.</p>
+    </div></section>
+    <div class="wrap">
+      <div class="pwgrid">${PW().map(p => `<a class="pwcard" href="#/powers/${esc(p.key)}" style="--pc:${esc(p.color)}">
+        <span class="pwfr">${esc(p.franchise)}</span><b>${esc(p.name)}</b>
+        <span class="pwmeta">${p.groups.reduce((a, g) => a + g.items.length, 0)} powers${p.eyes?.length ? ` · ${p.eyes.length} eye power${p.eyes.length > 1 ? 's' : ''}` : ''}${p.ladder ? ' · power ladder' : ''}</span></a>`).join('')}</div>
+      <section class="sec" id="eyes"><h2>Eye powers</h2><p class="sub">Special eyes from across anime.</p>
+        <div class="pgrid2">${eyes.map(e => pcard(e, 'eye', e.fr)).join('')}</div></section>
+      <p class="hint" style="margin-top:24px">Want another anime's power system added? These breakdowns are written by hand, so more are on the way.</p>
+    </div>`;
+  loadChars(eyes.flatMap(e => e.u || []), repaintAvatars);
+}
+function renderPower(key) {
+  const p = PW().find(x => x.key === key);
+  if (!p) { app.innerHTML = `<div class="wrap"><p class="msg">Power system not found. <a href="#/powers">See all power systems</a></p></div>`; return; }
+  document.title = `${p.name} (${p.franchise}) — AnimeScout`;
+  const secs = [['how', 'How it works'], ...p.groups.map((g, i) => ['g' + i, g.title]), ...(p.eyes?.length ? [['eyes', 'Eye powers']] : []), ...(p.ladder ? [['ladder', p.ladder.title]] : [])];
+  app.innerHTML = `<section class="phero" style="--pc:${esc(p.color)}"><div class="wrap">
+      <a class="back" href="#/powers">← All power systems</a>
+      <p class="kicker" style="margin:0">${esc(p.franchise)}</p>
+      <h1 class="pname">${esc(p.name)}</h1>
+      <p class="pintro">${esc(p.intro)}</p>
+      <div class="linkrow"><a class="btn" href="#/search/${encodeURIComponent(p.search)}">Anime in this universe</a><a class="btn ghost" href="${esc(p.wiki)}" target="_blank" rel="noopener">Fan wiki ↗</a></div>
+      <nav class="pjump scroll" aria-label="Sections">${secs.map(([id, t]) => `<a href="javascript:void(0)" data-jump="${id}">${esc(t)}</a>`).join('')}</nav>
+    </div></section>
+    <div class="wrap">
+      <section class="sec" id="how"><h2>How it works</h2><ol class="rules">${p.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol></section>
+      ${p.groups.map((g, i) => `<section class="sec" id="g${i}"><h2>${esc(g.title)}</h2><div class="pgrid2">${g.items.map(it => pcard(it)).join('')}</div></section>`).join('')}
+      ${p.eyes?.length ? `<section class="sec" id="eyes"><h2>Eye powers</h2><div class="pgrid2">${p.eyes.map(e => pcard(e, 'eye')).join('')}</div></section>` : ''}
+      ${p.ladder ? `<section class="sec" id="ladder"><h2>${esc(p.ladder.title)}</h2>${p.ladder.note ? `<p class="sub">${esc(p.ladder.note)}</p>` : '<p class="sub">From the bottom of the ladder to the top.</p>'}
+        <ol class="ladder">${p.ladder.tiers.map((t, i, a) => `<li class="${t.s ? 'spoil' : ''}" style="--w:${Math.round(40 + 60 * (i + 1) / a.length)}%">
+          <div class="lbar"><span class="lvl">${i + 1}</span><b>${esc(t.n)}</b></div><p>${esc(t.d)}</p>
+          ${t.u?.length ? `<div class="pavs">${t.u.map(pav).join('')}</div>` : ''}${t.s ? '<button type="button" class="spoilcover">Spoiler — tap to reveal</button>' : ''}</li>`).join('')}</ol></section>` : ''}
+      <p class="hint" style="margin-top:26px">Written by AnimeScout in our own words. Character pictures come from AniList.</p>
+    </div>`;
+  app.querySelectorAll('[data-jump]').forEach(a => a.onclick = () => document.getElementById(a.dataset.jump)?.scrollIntoView({behavior: reducedMotion() ? 'auto' : 'smooth'}));
+  const names = [...p.groups.flatMap(g => g.items), ...(p.eyes || []), ...(p.ladder?.tiers || [])].flatMap(i => i.u || []);
+  loadChars(names, repaintAvatars);
+}
+
 /* ---------- routing ---------- */
 function route() {
   const h = location.hash.replace(/^#\/?/, '');
   const [kind, ...rest] = h.split('/');
-  const navKey = kind === 'import' ? 'lists' : ['lists', 'season', 'schedule', 'free', 'top', 'quiz', 'vs'].includes(kind) ? kind : kind ? '-' : '';
+  const navKey = kind === 'import' ? 'lists' : ['lists', 'season', 'schedule', 'free', 'top', 'powers', 'quiz', 'vs'].includes(kind) ? kind : kind ? '-' : '';
   document.querySelectorAll('[data-nav]').forEach(a => a.setAttribute('aria-current', a.dataset.nav === navKey ? 'page' : 'false'));
   const arg = decodeURIComponent(rest.join('/') || '');
   if (kind === 'anime' && /^\d+$/.test(arg)) return renderDetail(Number(arg));
@@ -2885,6 +3025,7 @@ function route() {
   if (kind === 'character' && /^\d+$/.test(rest[0] || '')) { window.scrollTo(0, 0); return renderCharacter(Number(rest[0])); }
   if (kind === 'staff' && /^\d+$/.test(rest[0] || '')) { window.scrollTo(0, 0); return renderStaff(Number(rest[0])); }
   if (kind === 'studio' && /^\d+$/.test(rest[0] || '')) { window.scrollTo(0, 0); return renderStudio(Number(rest[0])); }
+  if (kind === 'powers') { window.scrollTo(0, 0); return rest[0] ? renderPower(rest[0]) : renderPowersHub(); }
   if (kind === 'order' && /^\d+$/.test(rest[0] || '')) { window.scrollTo(0, 0); return renderOrder(Number(rest[0])); }
   if (kind === 'lists') { window.scrollTo(0, 0); return rest[0] ? renderListPage(rest[0]) : renderLists(); }
   if (kind === 'import') { window.scrollTo(0, 0); return renderImport(rest[0]); }
