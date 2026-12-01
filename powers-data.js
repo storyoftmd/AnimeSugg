@@ -503,4 +503,218 @@ window.POWERS = [
     {n: 'Geass sigil', d: 'A red, bird-shaped mark that glows in the eye when the power is used.', u: ['Lelouch Lamperouge', 'Rolo Lamperouge']}
   ]
 }
+,{
+  key: 'pyrokinesis', name: 'Pyrokinesis', franchise: 'Fire Force', color: '#ff7a3d',
+  match: /fire force|enen no shouboutai/i, search: 'Fire Force', wiki: 'https://fireforce.fandom.com/wiki/Pyrokinesis',
+  intro: "People are suddenly bursting into flames and turning into fiery monsters called Infernals. Special Fire Force companies fight them — many members are pyrokinetics who can control or create fire.",
+  rules: [
+    'Spontaneous human combustion turns people into Infernals — "First Generation" cases.',
+    'Second Generation pyrokinetics control fire that already exists but cannot create it.',
+    'Third Generation pyrokinetics create flames from their own bodies.',
+    'A rare, mysterious Adolla Burst flame lies behind it all.'
+  ],
+  groups: [
+    {title: 'Company 8 and friends', items: [
+      {n: 'Devil\'s Footprints', d: 'Third Generation flames from the feet for super-speed and flight.', u: ['Shinra Kusakabe']},
+      {n: 'Plasma knight', d: 'A Third Generation plasma "sword" powered by believing he\'s a knight.', u: ['Arthur Boyle']},
+      {n: 'Flame shaping', d: 'Second Generation control of fire, plus a fierce fighting style.', u: ['Maki Oze']},
+      {n: 'Cat Tails', d: 'Third Generation flame tails.', u: ['Tamaki Kotatsu']},
+      {n: 'No powers at all', d: 'Company 8\'s captain trains his body to keep up with pyrokinetics.', u: ['Akitaru Obi']},
+      {n: 'Both generations', d: 'Can both create and control flames — one of the strongest fighters.', u: ['Benimaru Shinmon']}
+    ]}
+  ],
+  ladder: {title: 'The generations', tiers: [
+    {n: 'First Generation', d: 'Humans who spontaneously combust and become Infernals.'},
+    {n: 'Second Generation', d: 'Control existing fire.', u: ['Maki Oze']},
+    {n: 'Third Generation', d: 'Create fire from the body.', u: ['Shinra Kusakabe', 'Arthur Boyle']},
+    {n: 'Adolla Burst', d: 'A pure, special flame held by very few.', u: ['Shinra Kusakabe', 'Sho Kusakabe'], s: true}
+  ]}
+},
+{
+  key: 'sins', name: 'Sacred Treasures & Magic', franchise: 'The Seven Deadly Sins', color: '#c56bff',
+  match: /seven deadly sins|nanatsu no taizai|four knights of the apocalypse/i, search: 'The Seven Deadly Sins', wiki: 'https://nanatsu-no-taizai.fandom.com/wiki/Magic',
+  intro: "In Britannia, almost every powerful being has one special magic. The Seven Deadly Sins are a band of knights, each named after a sin and an animal sign, each with a unique magic and a Sacred Treasure weapon.",
+  rules: [
+    'Each person has one magic, often tied to who they are.',
+    'Power Level is shown as one number made of magic, strength and spirit.',
+    'Five races: humans, giants, fairies, goddesses and demons.',
+    'Sacred Treasures are weapons made just for each Sin.'
+  ],
+  groups: [
+    {title: 'The Seven Deadly Sins', items: [
+      {n: 'Dragon\'s Sin of Wrath', d: 'Full Counter — sends magic attacks back twice as strong.', u: ['Meliodas']},
+      {n: 'Serpent\'s Sin of Envy', d: 'Creation — controls the earth, a giant of great strength.', u: ['Diane']},
+      {n: 'Fox\'s Sin of Greed', d: 'Snatch — steals objects and even strength. Also immortal.', u: ['Ban']},
+      {n: 'Grizzly\'s Sin of Sloth', d: 'Disaster — the Fairy King\'s spear takes many forms.', u: ['King']},
+      {n: 'Goat\'s Sin of Lust', d: 'Invasion — reads and rewrites minds.', u: ['Gowther']},
+      {n: 'Boar\'s Sin of Gluttony', d: 'Infinity — makes spells last forever.', u: ['Merlin']},
+      {n: 'Lion\'s Sin of Pride', d: 'Sunshine — grows stronger as the sun rises, peaking at noon.', u: ['Escanor']}
+    ]}
+  ],
+  ladder: {title: 'Power level', note: 'Power level adds up magic, strength and spirit. These are the big leaps.', tiers: [
+    {n: 'Knights', d: 'Regular soldiers of the kingdom.'},
+    {n: 'Holy Knights', d: 'Elite magic knights.', u: ['Gilthunder']},
+    {n: 'Deadly Sins', d: 'The legendary order.', u: ['Meliodas', 'Escanor']},
+    {n: 'The Ten Commandments', d: 'The Demon King\'s elite warriors.', u: ['Zeldris', 'Estarossa'], s: true}
+  ]}
+},
+{
+  key: 'servants', name: 'Servants & the Holy Grail War', franchise: 'Fate series', color: '#5a6cff',
+  match: /^fate|fate\/|today'?s menu for the emiya/i, search: 'Fate', wiki: 'https://typemoon.fandom.com/wiki/Servant',
+  intro: "In a Holy Grail War, seven mages called Masters summon Servants — legendary heroes from history and myth — and fight until one pair remains to claim the wish-granting Grail.",
+  rules: [
+    'Each Servant fits one of seven classes.',
+    'A Noble Phantasm is a Servant\'s ultimate weapon or legend made real.',
+    'Masters get three Command Seals: absolute orders a Servant must obey.',
+    'Servants are graded from E up to A, with EX beyond measure.'
+  ],
+  groups: [
+    {title: 'The seven classes', items: [
+      {n: 'Saber', d: 'Sword fighters — often the strongest class.', u: ['Saber']},
+      {n: 'Archer', d: 'Ranged fighters with strong independent action.', u: ['Archer', 'Gilgamesh']},
+      {n: 'Lancer', d: 'Fast spear fighters.', u: ['Lancer']},
+      {n: 'Rider', d: 'Heroes with legendary mounts and vehicles.', u: ['Rider']},
+      {n: 'Caster', d: 'Magic users.', u: ['Caster']},
+      {n: 'Assassin', d: 'Stealthy killers.', u: ['Assassin']},
+      {n: 'Berserker', d: 'Maddened warriors with huge raw power.', u: ['Berserker']}
+    ]},
+    {title: 'Famous Noble Phantasms', items: [
+      {n: 'Excalibur', d: 'The sword of King Arthur, unleashed as a beam of light.', u: ['Saber']},
+      {n: 'Gate of Babylon', d: 'A vault of every legendary treasure, fired like a barrage.', u: ['Gilgamesh']},
+      {n: 'Unlimited Blade Works', d: 'A world filled with copied swords.', u: ['Archer', 'Shirou Emiya']},
+      {n: 'Gáe Bolg', d: 'A cursed spear that always pierces the heart.', u: ['Lancer']}
+    ]},
+    {title: 'Masters', items: [
+      {n: 'Command Seals', d: 'Three marks on the hand, each an order a Servant can\'t refuse.', u: ['Shirou Emiya', 'Rin Tohsaka', 'Kiritsugu Emiya']}
+    ]}
+  ]
+},
+{
+  key: 'mages', name: 'Magic & Mages', franchise: "Frieren: Beyond Journey's End", color: '#5cc97b',
+  match: /frieren|sousou no frieren/i, search: 'Frieren', wiki: 'https://frieren.fandom.com/wiki/Magic',
+  intro: "In Frieren's world, magic is a lifelong craft. Mages measure each other by mana, study spells for decades, and the best can hide their true strength.",
+  rules: [
+    'Mages sense each other\'s mana — and skilled mages can suppress theirs to look weaker.',
+    'Demons tend to be proud of their mana and rarely hide it.',
+    'Once a spell is widely studied, defenses against it follow.',
+    'Magic is imagination: what you can picture clearly, you can cast.'
+  ],
+  groups: [
+    {title: 'Key magic', items: [
+      {n: 'Zoltraak', d: 'Once the deadliest killing spell, it became basic offensive magic once everyone learned it.', u: ['Fern', 'Frieren']},
+      {n: 'Defensive magic', d: 'Barriers that block offensive magic — but use lots of mana.', u: ['Fern']},
+      {n: 'Mana suppression', d: 'Hiding your true mana level for years — Frieren\'s secret weapon.', u: ['Frieren']},
+      {n: 'Scales of Obedience', d: 'A demon spell that enslaves those with less mana.', u: ['Aura']},
+      {n: 'Cutting magic', d: 'Cuts anything the caster imagines can be cut.', u: ['Ubel']}
+    ]},
+    {title: 'The party', items: [
+      {n: 'Elf mage', d: 'A thousand-year-old mage who loves collecting spells.', u: ['Frieren']},
+      {n: 'Apprentice', d: 'Fast, precise and a prodigy at offensive magic.', u: ['Fern']},
+      {n: 'Warrior', d: 'No magic — just enormous strength and courage.', u: ['Stark']},
+      {n: 'The Hero', d: 'Leader of the original hero party.', u: ['Himmel']}
+    ]}
+  ],
+  ladder: {title: 'Mage ranks', tiers: [
+    {n: 'Fifth to second class', d: 'Licensed mages of rising skill.'},
+    {n: 'First-Class Mage', d: 'The elite rank earned in the First-Class Mage Exam.', u: ['Denken', 'Fern']},
+    {n: 'Great Mage', d: 'Legendary mages who shaped magic itself.', u: ['Serie', 'Flamme']}
+  ]}
+},
+{
+  key: 'sword-skills', name: 'Sword Skills & Game Systems', franchise: 'Sword Art Online', color: '#29b6f6',
+  match: /sword art online/i, search: 'Sword Art Online', wiki: 'https://swordartonline.fandom.com/wiki/Sword_Skills',
+  intro: "In Sword Art Online, players are trapped in virtual worlds with real stakes. Power comes from game systems — levels, stats and Sword Skills — plus rare Unique Skills given to just one player.",
+  rules: [
+    'In the original Aincrad death game, dying in the game meant dying for real.',
+    'Sword Skills are preset moves the system helps you perform.',
+    'Unique Skills are given to only one player each.',
+    'Each new world has new rules: flight and magic, guns, then a whole simulated world.'
+  ],
+  groups: [
+    {title: 'Key skills', items: [
+      {n: 'Dual Blades', d: 'A Unique Skill for fighting with two swords at once.', u: ['Kirito']},
+      {n: 'Holy Sword', d: 'A Unique Skill with near-perfect defense.', u: ['Heathcliff']},
+      {n: 'Lightning-fast rapier', d: 'Famous for incredible speed — "the Flash".', u: ['Asuna Yuuki']},
+      {n: 'Sniper', d: 'Long-range rifle skill in the gun world.', u: ['Sinon']},
+      {n: 'Incarnation', d: 'In the Underworld, willpower itself can change reality.', u: ['Kirito', 'Alice Zuberg']}
+    ]}
+  ]
+},
+{
+  key: 'fairy-magic', name: 'Magic & Guilds', franchise: 'Fairy Tail', color: '#ff3b5c',
+  match: /fairy tail/i, search: 'Fairy Tail', wiki: 'https://fairytail.fandom.com/wiki/Magic',
+  intro: "In Fiore, wizards join guilds and take on jobs. Each wizard specializes in a kind of magic, and the guild Fairy Tail is famous for its powerful — and destructive — members.",
+  rules: [
+    'Magic comes from a wizard\'s inner magic power and spirit.',
+    'Dragon Slayers learned dragon magic and can eat their element to recover.',
+    'Celestial wizards summon spirits with keys.',
+    'Guilds rank their strongest members as S-Class.'
+  ],
+  groups: [
+    {title: 'Famous magic', items: [
+      {n: 'Fire Dragon Slayer', d: 'Raised by a dragon; eats fire to power up.', u: ['Natsu Dragneel']},
+      {n: 'Iron, Sky & Lightning Dragon Slayers', d: 'Other Dragon Slayers with their own elements.', u: ['Gajeel Redfox', 'Wendy Marvell', 'Laxus Dreyar']},
+      {n: 'Celestial Spirit Magic', d: 'Summons zodiac spirits with golden keys.', u: ['Lucy Heartfilia']},
+      {n: 'Requip', d: 'Swaps armor and weapons instantly.', u: ['Erza Scarlet']},
+      {n: 'Ice-Make', d: 'Shapes ice into weapons and tools.', u: ['Gray Fullbuster']},
+      {n: 'Take Over', d: 'Takes on the form of demons.', u: ['Mirajane Strauss']}
+    ]}
+  ],
+  ladder: {title: 'Wizard ranks', tiers: [
+    {n: 'Guild wizards', d: 'Regular members taking jobs.', u: ['Lucy Heartfilia']},
+    {n: 'S-Class wizards', d: 'Allowed to take the most dangerous jobs.', u: ['Erza Scarlet', 'Mirajane Strauss', 'Laxus Dreyar']},
+    {n: 'Wizard Saints', d: 'The ten strongest wizards in the land.', u: ['Jura Neekis']},
+    {n: 'Guild Master', d: 'Leader of a guild.', u: ['Makarov Dreyar']}
+  ]}
+},
+{
+  key: 'exorcists', name: 'Exorcists & Meisters', franchise: 'Blue Exorcist', color: '#6a7dff',
+  match: /blue exorcist|ao no exorcist/i, search: 'Blue Exorcist', wiki: 'https://aonoexorcist.fandom.com/wiki/Exorcist',
+  intro: "Demons from the world of Gehenna possess things in our world. Exorcists train at True Cross Academy and earn \"Meisters\" — qualifications in different ways of fighting demons.",
+  rules: [
+    'Students need a demon wound (a "Mashō") to see demons.',
+    'Each exorcist can earn one or more of five Meister qualifications.',
+    'Rin Okumura is a son of Satan; his blue flames are sealed in his sword.'
+  ],
+  groups: [
+    {title: 'The five Meisters', items: [
+      {n: 'Knight', d: 'Fights with swords and blades.', u: ['Rin Okumura']},
+      {n: 'Dragoon', d: 'Fights with guns.', u: ['Yukio Okumura']},
+      {n: 'Aria', d: 'Defeats demons by reciting their "fatal verse" from scripture.', u: ['Ryuuji Suguro']},
+      {n: 'Tamer', d: 'Summons and commands familiars.', u: ['Izumo Kamiki', 'Shiemi Moriyama']},
+      {n: 'Doctor', d: 'Heals demon wounds and injuries.', u: ['Yukio Okumura']}
+    ]}
+  ],
+  ladder: {title: 'Exorcist ranks', tiers: [
+    {n: 'Page', d: 'Cram school students.', u: ['Rin Okumura']},
+    {n: 'Exwire', d: 'Students who passed the first exam.'},
+    {n: 'Lower, Middle & Upper class', d: 'Working exorcists, each split into ranks.'},
+    {n: 'Arc Knight', d: 'Elite top-class exorcists.'},
+    {n: 'Paladin', d: 'The single strongest exorcist.', u: ['Shirou Fujimoto']}
+  ]}
+},
+{
+  key: 'abilities', name: 'Abilities', franchise: 'Bungo Stray Dogs', color: '#ffb020',
+  match: /bungo stray dogs|bungou stray dogs/i, search: 'Bungo Stray Dogs', wiki: 'https://bungostraydogs.fandom.com/wiki/Ability',
+  intro: "Some people are born with special Abilities, each named after a famous work of literature by the author the character is named after. The Armed Detective Agency and the Port Mafia both rely on them.",
+  rules: [
+    'Each ability is named after a book or story by the character\'s real-life namesake.',
+    'Some abilities can cancel or block others.',
+    'Most users have just one ability.'
+  ],
+  groups: [
+    {title: 'Armed Detective Agency', items: [
+      {n: 'Beast Beneath the Moonlight', d: 'Turns into a powerful white tiger that heals fast.', u: ['Atsushi Nakajima']},
+      {n: 'No Longer Human', d: 'Cancels any ability by touch.', u: ['Osamu Dazai']},
+      {n: 'The Matter of the Lone Wanderer', d: 'Turns things written in his notebook into real objects.', u: ['Doppo Kunikida']},
+      {n: 'Thou Shalt Not Die', d: 'Heals people — but only when they are near death.', u: ['Akiko Yosano']},
+      {n: 'Super Deduction', d: 'Solves any case in an instant… or so he says.', u: ['Ranpo Edogawa'], s: true}
+    ]},
+    {title: 'Port Mafia', items: [
+      {n: 'Rashōmon', d: 'Turns his coat into a devouring black beast.', u: ['Ryuunosuke Akutagawa']},
+      {n: 'For the Tainted Sorrow', d: 'Controls gravity of anything he touches.', u: ['Chuuya Nakahara']},
+      {n: 'Demon Snow', d: 'A sword-wielding spirit that obeys a phone call.', u: ['Kyouka Izumi']}
+    ]}
+  ]
+}
 ];

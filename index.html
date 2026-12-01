@@ -735,6 +735,63 @@ a.pav:hover{outline:2px solid var(--acc)}
 .pbk{font-size:13px;font-weight:700;opacity:.85}.pbanner b{font-family:var(--disp);font-weight:400;font-size:clamp(24px,3vw,32px);line-height:1.1}
 .pbanner span:not(.pbk){opacity:.92;max-width:62ch}.pbanner em{font-style:normal;font-weight:700;margin-top:6px}
 .pwico{display:grid!important;place-items:center;height:40px!important;border-radius:10px!important;background:var(--pc)!important;color:#fff;font-size:18px}
+/* game, manga, achievements */
+.gno{font-weight:700;color:var(--mute)}
+.ggrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:30px;align-items:start}
+.gimg{position:relative;aspect-ratio:2/3;border-radius:20px;overflow:hidden;background:var(--c,var(--surf2));box-shadow:0 24px 50px -20px rgba(0,0,0,.6)}
+.gimg img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:filter .6s ease}
+.gimg.open img{transform:none}
+.gblur{position:absolute;left:12px;right:12px;bottom:12px;text-align:center;background:rgba(10,10,14,.7);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:6px 10px;backdrop-filter:blur(6px)}
+.gtries{display:flex;gap:8px;margin-bottom:16px}
+.gtries i{flex:1;height:12px;border-radius:6px;background:var(--surf2)}
+.gtries i.no{background:#e65050}.gtries i.close{background:#ffb020}.gtries i.ok{background:#2fbf71}
+.gin{position:relative}
+.gin .sugg{position:absolute;left:0;right:0;z-index:20;background:var(--surf);border-radius:14px;box-shadow:0 20px 40px -14px rgba(0,0,0,.5)}
+.gin .sg{width:100%;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;grid-template-columns:0 minmax(0,1fr)}
+.gin .sg .ph{display:none}
+.ghints{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.ghints li{display:flex;justify-content:space-between;gap:12px;background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.ghints b{font-size:14px}.ghints span{font-weight:700;text-align:right}
+.ghints li.locked{opacity:.55}.ghints li.locked span{font-weight:400;font-size:13px;color:var(--mute)}
+.gprev{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.gprev li{padding:8px 12px;border-radius:10px;background:var(--surf2);font-weight:700}
+.gprev li.no{color:#e65050}.gprev li.ok{color:#2fbf71}.gprev li.close{color:#e0a000}
+.gprev small{font-weight:500;color:var(--mute)}
+.gresult{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.gresult.win{border-color:#2fbf71;box-shadow:0 14px 30px -18px #2fbf71}
+.gresult h3{font-family:var(--disp);font-weight:400;font-size:clamp(24px,3vw,34px);line-height:1.1;margin:6px 0 4px}
+.gresult h3 a{text-decoration:none}.gresult p{margin:0 0 10px;color:var(--mute)}
+.gresult .heart{position:static;background:var(--surf2);color:var(--ink)}
+.gresult .heart[aria-pressed=true]{background:var(--grad);color:#fff}
+.gstats{margin-top:30px;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.gstats h3{margin:0 0 12px}
+.tiles.gt div{background:var(--surf2);border-color:var(--line);backdrop-filter:none}
+.tiles.gt span{color:var(--mute)}
+.gdist{margin-top:14px;max-width:520px}.gdist .bar1{grid-template-columns:24px minmax(0,1fr) 34px}
+.gcard{display:grid;gap:2px;padding:20px 24px;border-radius:20px;text-decoration:none;color:#fff;background:radial-gradient(circle at 90% 20%,rgba(255,255,255,.25),transparent 40%),linear-gradient(120deg,#1fae62,#29b6f6 55%,#7c5cff);box-shadow:0 18px 40px -22px #29b6f6;transition:transform .2s}
+.gcard:hover{transform:translateY(-2px)}
+.gk{font-size:13px;font-weight:700;opacity:.9}.gcard b{font-family:var(--disp);font-weight:400;font-size:clamp(24px,3vw,32px)}.gcard em{font-style:normal;font-weight:700;margin-top:4px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.mcard{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:12px}
+.mcard .poster{width:90px;border-radius:10px}
+.mcard h3{margin:6px 0 2px;font-size:17px}.mcard p{margin:0 0 8px;color:var(--mute);font-size:14px}
+.mcard .okind{background:var(--grad);color:#fff}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.ach{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.ach.ok{border-color:color-mix(in srgb,#ffc93d 45%,var(--line));box-shadow:0 12px 26px -18px #ffc93d}
+.ach h3{margin:2px 0;font-size:17px}.ach p{margin:0 0 8px;color:var(--mute);font-size:14px}
+.ach .adone{color:#2fbf71;font-weight:700;margin:0}.ach .aprog{font-size:13px;margin:4px 0 0}
+.atier{font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;color:#14110f}
+.atier.t1{background:#e0a36a}.atier.t2{background:#cfd6e0}.atier.t3{background:#ffd23f}
+.medal{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 8px 18px -8px rgba(0,0,0,.5)}
+.medal svg{width:28px;height:28px;fill:#fff}
+.medal.t1{background:linear-gradient(135deg,#f0b27a,#b8733b)}.medal.t2{background:linear-gradient(135deg,#e8edf3,#9aa6b5)}.medal.t3{background:linear-gradient(135deg,#ffe27a,#e0a000)}
+.medal.off{background:var(--surf2);box-shadow:none}.medal.off svg{fill:var(--mute);opacity:.5}
+.toast{position:fixed;left:50%;bottom:22px;z-index:80;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:999px;background:var(--surf);border:1px solid var(--line);box-shadow:0 20px 40px -12px rgba(0,0,0,.6);text-decoration:none;transform:translate(-50%,140%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.toast.in{transform:translate(-50%,0)}
+.toast .medal{width:42px;height:42px}.toast .medal svg{width:22px;height:22px}
+.toast small{display:block;color:var(--mute);font-size:12px}.toast b{font-size:16px}
+@media(max-width:720px){.ggrid{grid-template-columns:minmax(0,1fr)}.gimg{max-width:300px;margin:0 auto;width:100%}.mcard{grid-template-columns:70px minmax(0,1fr)}.mcard .poster{width:70px}}
 </style>
 </head>
 <body>
@@ -754,6 +811,7 @@ a.pav:hover{outline:2px solid var(--acc)}
  <a href="#/free" data-nav="free">Free to watch</a>
  <a href="#/top" data-nav="top">Top 100</a>
  <a href="#/powers" data-nav="powers">Power systems</a>
+ <a href="#/guess" data-nav="guess">Daily game</a>
  <a href="#/quiz" data-nav="quiz">Find my anime</a>
  <a href="#/vs/0/0" data-nav="vs">Anime vs anime</a>
  <button class="installbtn" hidden>Install app</button>
@@ -767,7 +825,7 @@ a.pav:hover{outline:2px solid var(--acc)}
 
 <footer><div class="wrap fgrid">
  <div><a class="logo" href="#/">Anime<b>Scout</b></a><p>Find your next favourite anime by genre, mood or season — then track every episode.</p></div>
- <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a><a href="#/stats">My stats</a><a href="#/lists">My lists</a><a href="#/import">Import a list</a><a href="#/free">Free to watch</a><a href="#/powers">Power systems</a><a href="#/schedule">Schedule</a></nav>
+ <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a><a href="#/stats">My stats</a><a href="#/achievements">Achievements</a><a href="#/guess">Daily game</a><a href="#/lists">My lists</a><a href="#/import">Import a list</a><a href="#/free">Free to watch</a><a href="#/powers">Power systems</a><a href="#/schedule">Schedule</a></nav>
  <p class="fapp"><button class="installbtn btn ghost" hidden>Install AnimeScout as an app</button> <span>On iPhone: tap Share, then “Add to Home Screen”.</span></p>
  <p class="fsmall">Visits are counted anonymously with GoatCounter (no cookies, no personal data). Anime data, artwork and character info from <a href="https://anilist.co" rel="noopener">AniList</a>. AnimeScout is a fan-made discovery tool.</p>
 </div></footer>
@@ -830,7 +888,7 @@ const Q_DETAIL = `query($id:Int){Media(id:$id,type:ANIME){
   characters(role:MAIN,sort:[ROLE,RELEVANCE,ID],perPage:12){edges{role
     voiceActors(language:JAPANESE,sort:[RELEVANCE,ID]){id name{full}}
     node{id name{full native} image{large} description}}}
-  relations{edges{relationType(version:2) node{id type format status seasonYear episodes title{romaji english} coverImage{large color}}}}
+  relations{edges{relationType(version:2) node{id type format status seasonYear episodes chapters volumes siteUrl title{romaji english} coverImage{large color}}}}
   recommendations(sort:RATING_DESC,perPage:18){nodes{mediaRecommendation{${CARD}}}}
 }}`;
 const Q_LINK = `query($id:Int){Media(id:$id,type:ANIME){id title{romaji english} coverImage{large color} format season seasonYear episodes averageScore
@@ -876,12 +934,13 @@ try { watchlist = JSON.parse(localStorage.getItem(WL_KEY)) || []; if (!Array.isA
 watchlist = watchlist.filter(x => x && Number(x.id) > 0)
   .map(x => ({...x, id: Number(x.id), s: SCODE[x.s] ? x.s : 'plan', p: Math.max(0, Math.floor(Number(x.p)) || 0), t: Number(x.t) || 0}));
 const known = new Map();   // id -> small card data, so any heart can save its show
-const slim = m => ({id: Number(m.id), title: {english: m.title?.english || null, romaji: m.title?.romaji || null}, coverImage: {large: m.coverImage?.large || '', color: m.coverImage?.color || null}, averageScore: m.averageScore || null, seasonYear: m.seasonYear || null, format: m.format || null, episodes: m.episodes || null});
+const slim = m => ({id: Number(m.id), title: {english: m.title?.english || null, romaji: m.title?.romaji || null}, coverImage: {large: m.coverImage?.large || '', color: m.coverImage?.color || null}, averageScore: m.averageScore || null, seasonYear: m.seasonYear || null, format: m.format || null, episodes: m.episodes || null, genres: m.genres || undefined});
 const wlGet = id => watchlist.find(x => x.id === Number(id));
 const inWL = id => !!wlGet(id);
 function saveWL() {
   try { localStorage.setItem(WL_KEY, JSON.stringify(watchlist)); } catch {}
   document.getElementById('wlCount').textContent = watchlist.length;
+  queueAch();
 }
 function setStatus(id, s) {
   id = Number(id);
@@ -898,6 +957,7 @@ function stepEp(id, d) {
   e.p = Math.min(max, Math.max(0, e.p + d)); e.t = Date.now();
   if (e.p > 0 && e.s === 'plan') e.s = 'watching';
   if (e.episodes && e.p >= e.episodes && e.s !== 'completed') e.s = 'completed';
+  if (d > 0 && new Date().getHours() < 4 && !flags.owl) { flags.owl = true; saveFlags(); }
   saveWL(); refreshWL(id, false);
 }
 const toggleWL = id => setStatus(id, inWL(id) ? null : 'plan');
@@ -1378,6 +1438,7 @@ async function renderDetail(id) {
       <div class="rail" id="rel"></div>
     </section>
 
+    ${mangaHTML(m)}
     <section class="sec">
       <h2>More like this</h2>
       <p class="sub" id="recSub">${recs.length ? 'Recommended by fans who watched this.' : ''}</p>
@@ -1390,7 +1451,7 @@ async function renderDetail(id) {
   if (saved && m.episodes && saved.episodes !== m.episodes) { saved.episodes = m.episodes; saveWL(); }
   paintDetailTrack();
   app.querySelectorAll('[data-play]').forEach(b => b.onclick = () => openVideo(b.dataset.play, `${titleOf(m)} — official free stream`));
-  epMedia = m; paintEpisodes(m);
+  epMedia = m; paintEpisodes(m); loadMangaLinks();
   const tb = document.getElementById('trailerBtn');
   if (tb) tb.onclick = () => openTrailer(m.trailer, titleOf(m));
   const sm = document.getElementById('synMore');
@@ -1541,7 +1602,7 @@ function homeSections() {
   const cw = watchlist.some(x => x.s === 'watching') ? `<section class="wrap sec" id="cwSec"><div class="rowhead"><h2>Continue watching</h2><a class="seeall" href="#/watchlist/watching">All watching →</a></div><p class="sub">Tap +1 after each episode. New episodes are flagged automatically.</p><div class="rail cw" id="cwRail"></div></section>` : '';
   const aotd = `<section class="wrap sec"><div id="aotd"><div class="aotd sk" style="min-height:260px"></div></div></section>`;
   const bd = `<section class="wrap sec" id="bdSec"><div class="rowhead"><h2>Birthdays today</h2>${railNav('bdays')}</div><p class="sub">Characters celebrating today. Tap one to meet them.</p><div class="rail bdays" id="bdays"></div></section>`;
-  return cw + aotd + (picks.length ? `<div class="foryou"><div class="wrap"><p class="kicker">For you</p></div>${fy}</div>`
+  return cw + aotd + guessCard() + (picks.length ? `<div class="foryou"><div class="wrap"><p class="kicker">For you</p></div>${fy}</div>`
       : `<div class="wrap"><p class="hint" style="margin:6px 0 0">Tip: tap the heart on shows you like, and we'll suggest picks just for you here.</p></div>`)
     + bd + `<section class="wrap sec" id="freeSec"><div class="rowhead"><h2>Free to watch</h2><a class="seeall" href="#/free">See all →</a></div>
         <p class="sub">Official, legal free streams — some only work in certain countries.</p><div class="rail" id="freeRail" data-free="1">${skeletons(6)}</div></section>`
@@ -2010,7 +2071,7 @@ async function renderStats() {
   const days = (mins / 1440).toFixed(1);
   const summary = `My AnimeScout stats: ${eps} episodes watched (~${hrs} hours), ${cnt('completed')} completed. I'm a "${persona}"${top ? ` — mostly ${genres.slice(0, 3).map(g => g[0]).join(', ')}` : ''}.`;
   app.innerHTML = `<section class="wrap">
-    <div class="bar" style="margin-top:34px"><h2>My anime stats</h2><div class="linkrow" style="margin:0"><button class="btn ghost" id="copyStats">Copy my stats</button><a class="btn ghost" href="#/watchlist">My watchlist</a></div></div>
+    <div class="bar" style="margin-top:34px"><h2>My anime stats</h2><div class="linkrow" style="margin:0"><a class="btn" href="#/achievements">Achievements</a><button class="btn ghost" id="copyStats">Copy my stats</button><a class="btn ghost" href="#/watchlist">My watchlist</a></div></div>
     <div class="wrapped" style="${top ? gstyle(top) : ''}">
       <p class="wk">${watched.length ? 'Your anime personality' : 'Based on your saved shows'}</p>
       <h1 class="wp">${esc(persona)}</h1>
@@ -2343,7 +2404,7 @@ const LS_KEY = 'animescout.lists.v1';
 let lists = [];
 try { lists = JSON.parse(localStorage.getItem(LS_KEY)) || []; if (!Array.isArray(lists)) lists = []; } catch { lists = []; }
 lists = lists.filter(l => l && typeof l.id === 'string').map(l => ({id: l.id.replace(/[^\w-]/g, ''), name: String(l.name || 'My list').slice(0, 60), items: (l.items || []).map(Number).filter(n => n > 0), created: l.created || Date.now()}));
-const saveLists = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(lists)); } catch {} };
+const saveLists = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(lists)); } catch {} queueAch(); };
 const getList = id => lists.find(l => l.id === id);
 const newListId = () => 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function createList(name) { const l = {id: newListId(), name: (name || '').trim().slice(0, 60) || 'My list', items: [], created: Date.now()}; lists.unshift(l); saveLists(); return l; }
@@ -2805,6 +2866,7 @@ function saveImport() {
     if (l) addToList(l, m, r.status, r.p);
     else { const e = wlGet(m.id); if (!e) watchlist.unshift({...slim(m), s: r.status, p: r.status === 'completed' && m.episodes ? m.episodes : r.p, t: Date.now()}); }
   });
+  flags.imported = true; saveFlags();
   saveWL(); saveLists();
   location.hash = l ? `#/lists/${l.id}` : '#/watchlist';
 }
@@ -2988,6 +3050,7 @@ function renderPower(key) {
   const p = PW().find(x => x.key === key);
   if (!p) { app.innerHTML = `<div class="wrap"><p class="msg">Power system not found. <a href="#/powers">See all power systems</a></p></div>`; return; }
   document.title = `${p.name} (${p.franchise}) — AnimeScout`;
+  if (!flags.pw.includes(p.key)) { flags.pw.push(p.key); saveFlags(); }
   const secs = [['how', 'How it works'], ...p.groups.map((g, i) => ['g' + i, g.title]), ...(p.eyes?.length ? [['eyes', 'Eye powers']] : []), ...(p.ladder ? [['ladder', p.ladder.title]] : [])];
   app.innerHTML = `<section class="phero" style="--pc:${esc(p.color)}"><div class="wrap">
       <a class="back" href="#/powers">← All power systems</a>
@@ -3012,11 +3075,242 @@ function renderPower(key) {
   loadChars(names, repaintAvatars);
 }
 
+/* ================= Flags (for achievements) ================= */
+const FL_KEY = 'animescout.flags.v1';
+let flags = {pw: [], imported: false, owl: false};
+try { flags = {...flags, ...(JSON.parse(localStorage.getItem(FL_KEY)) || {})}; if (!Array.isArray(flags.pw)) flags.pw = []; } catch {}
+const saveFlags = () => { try { localStorage.setItem(FL_KEY, JSON.stringify(flags)); } catch {} queueAch(); };
+
+/* ================= Guess the anime (daily) ================= */
+const G_KEY = 'animescout.guess.v1';
+let gs = {stats: {played: 0, wins: 0, streak: 0, max: 0, dist: [0, 0, 0, 0, 0, 0], last: -1, lastWin: -1}, today: null};
+try { const g = JSON.parse(localStorage.getItem(G_KEY)); if (g?.stats) gs = {stats: {...gs.stats, ...g.stats}, today: g.today || null}; } catch {}
+const saveGs = () => { try { localStorage.setItem(G_KEY, JSON.stringify(gs)); } catch {} queueAch(); };
+const dayNum = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+const G_DAY1 = 20788; // 2026-12-01 = puzzle #1
+const puzzleNo = d => Math.max(1, d - G_DAY1 + 1);
+const Q_GPOOL = `query($page:Int){Page(page:$page,perPage:50){media(type:ANIME,isAdult:false,sort:[POPULARITY_DESC],format_in:[TV,MOVIE]){
+  id title{romaji english native} synonyms coverImage{extraLarge large color} seasonYear format episodes genres studios(isMain:true){nodes{name}}
+  relations{edges{relationType(version:2) node{id type}}}}}}`;
+const BLUR = [34, 24, 16, 10, 5, 0];
+const g = {day: 0, practice: false, ans: null, guesses: [], done: false, won: false};
+async function pickAnswer(seed) {
+  const d = await gql(Q_GPOOL, {page: (seed % 4) + 1});
+  const pool = d.Page.media.filter(m => !hasRel(m, 'PREQUEL') && m.coverImage?.extraLarge);
+  return pool[(seed * 37 + 11) % pool.length];
+}
+async function renderGuess(practice) {
+  document.title = 'Guess the anime — AnimeScout';
+  app.innerHTML = `<section class="wrap guess"><p class="msg">Loading today's puzzle…</p></section>`;
+  g.practice = !!practice; g.day = dayNum();
+  const seed = practice ? Math.floor(Math.random() * 100000) : g.day;
+  try { g.ans = await pickAnswer(seed); } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load the puzzle (${esc(e.message)}).</p></div>`; return; }
+  if (!g.ans) { app.innerHTML = `<div class="wrap"><p class="msg">No puzzle today — try again later.</p></div>`; return; }
+  const t = gs.today;
+  if (!practice && t && t.day === g.day && t.id === g.ans.id) { g.guesses = t.guesses || []; g.done = !!t.done; g.won = !!t.won; }
+  else { g.guesses = []; g.done = false; g.won = false; }
+  paintGuess();
+}
+function gHints() {
+  const a = g.ans, n = g.guesses.length + (g.done ? 6 : 0);
+  const title = titleOf(a);
+  const list = [
+    ['Year', a.seasonYear || '—'],
+    ['Format', [FMT[a.format], a.episodes ? `${a.episodes} episodes` : ''].filter(Boolean).join(' · ')],
+    ['Genres', (a.genres || []).slice(0, 3).join(', ') || '—'],
+    ['Studio', a.studios?.nodes?.[0]?.name || '—'],
+    ['Title starts with', `“${title[0]}” · ${title.split(/\s+/).length} word${title.split(/\s+/).length > 1 ? 's' : ''}`]
+  ];
+  return list.map(([k, v], i) => i < n ? `<li><b>${k}</b><span>${esc(String(v))}</span></li>` : `<li class="locked"><b>${k}</b><span>Unlocks after ${i + 1} guess${i ? 'es' : ''}</span></li>`).join('');
+}
+function paintGuess() {
+  const a = g.ans, tries = g.guesses.length;
+  const blur = g.done ? 0 : BLUR[Math.min(tries, 5)];
+  const no = puzzleNo(g.day);
+  const st = gs.stats;
+  const sq = g.guesses.map(x => x.ok ? '🟩' : x.close ? '🟨' : '🟥').join('');
+  app.innerHTML = `<section class="wrap guess">
+    <div class="bar" style="margin-top:30px"><h2>Guess the anime</h2><span class="gno">${g.practice ? 'Practice round' : `Daily puzzle #${no}`}</span></div>
+    <div class="ggrid">
+      <div class="gimg ${g.done ? 'open' : ''}" style="--c:${col(a.coverImage?.color)}"><img src="${esc(a.coverImage.extraLarge)}" alt="${g.done ? esc(titleOf(a)) + ' cover' : 'Blurred anime cover'}" style="filter:blur(${blur}px)">
+        ${g.done ? '' : `<span class="gblur">${tries ? `Clearer after each guess · ${6 - tries} left` : 'Blurred cover — guess the anime!'}</span>`}</div>
+      <div>
+        <div class="gtries">${Array.from({length: 6}, (_, i) => { const x = g.guesses[i]; return `<i class="${x ? (x.ok ? 'ok' : x.close ? 'close' : 'no') : ''}"></i>`; }).join('')}</div>
+        ${g.done ? `<div class="gresult ${g.won ? 'win' : 'lose'}">
+            <p class="kicker" style="margin:0">${g.won ? `You got it in ${tries}!` : 'Out of guesses'}</p>
+            <h3><a href="#/anime/${Number(a.id)}">${esc(titleOf(a))}</a></h3>
+            <p>${esc([a.seasonYear, FMT[a.format], a.studios?.nodes?.[0]?.name].filter(Boolean).join(' · '))}</p>
+            <div class="linkrow">${g.practice ? '' : `<button class="btn" id="gShare">Share result</button>`}<button class="btn ghost" id="gPractice">Play a practice round</button>
+              <button class="heart" data-id="${Number(a.id)}" aria-pressed="${inWL(a.id)}" aria-label="Add to watchlist">${HEART}</button></div>
+            ${g.practice ? '' : `<p class="hint" id="gNext"></p>`}
+          </div>` : `
+          <form class="gform" id="gForm" autocomplete="off"><label class="label" for="gIn">Your guess</label>
+            <div class="gin"><input class="pickq" id="gIn" type="search" placeholder="Start typing an anime title…"><div class="sugg" id="gSugg" role="listbox"></div></div>
+            <div class="linkrow"><button type="button" class="btn ghost" id="gSkip">Skip (reveal more)</button></div></form>`}
+        <ul class="ghints">${gHints()}</ul>
+        ${g.guesses.length ? `<ol class="gprev">${g.guesses.map(x => `<li class="${x.ok ? 'ok' : x.close ? 'close' : 'no'}">${x.ok ? '✓' : x.close ? '≈' : '✗'} ${esc(x.t)}${x.close && !x.ok ? ' <small>right franchise!</small>' : ''}</li>`).join('')}</ol>` : ''}
+      </div>
+    </div>
+    ${g.practice ? '' : `<section class="gstats"><h3>Your stats</h3>
+      <div class="tiles gt"><div><b>${st.played}</b><span>played</span></div><div><b>${st.played ? Math.round(st.wins / st.played * 100) : 0}%</b><span>won</span></div><div><b>${st.streak}</b><span>current streak</span></div><div><b>${st.max}</b><span>best streak</span></div></div>
+      <div class="gdist">${st.dist.map((n, i) => `<div class="bar1"><span class="bl">${i + 1}</span><span class="bt"><i style="width:${Math.max(4, Math.round(n / Math.max(1, ...st.dist) * 100))}%;background:var(--grad)"></i></span><span class="bn">${n}</span></div>`).join('')}</div></section>`}
+  </section>`;
+  if (g.done) {
+    document.getElementById('gPractice').onclick = () => renderGuess(true);
+    const sh = document.getElementById('gShare');
+    if (sh) sh.onclick = e => copyText(`AnimeScout Guess the anime #${no} ${g.won ? tries : 'X'}/6\n${sq}\nhttps://storyoftmd.github.io/AnimeSugg/#/guess`, e.currentTarget);
+    const nx = document.getElementById('gNext');
+    if (nx) { const tick = () => { if (!nx.isConnected) return clearInterval(tm); const now = new Date(), next = new Date(now); next.setHours(24, 0, 0, 0); const s = Math.floor((next - now) / 1000); nx.textContent = `Next puzzle in ${Math.floor(s / 3600)}h ${Math.floor(s % 3600 / 60)}m.`; }; const tm = setInterval(tick, 30000); tick(); }
+    return;
+  }
+  // input + suggestions
+  const inp = document.getElementById('gIn'), box = document.getElementById('gSugg');
+  let timer, tok = 0;
+  inp.oninput = () => {
+    clearTimeout(timer); const q = inp.value.trim();
+    if (q.length < 2) { box.innerHTML = ''; return; }
+    timer = setTimeout(async () => {
+      const my = ++tok;
+      try { const d = await gql(Q_FIND, {q}); if (my !== tok) return;
+        box.innerHTML = d.Page.media.map(m => `<button type="button" class="sg" data-gpick="${Number(m.id)}" data-gt="${esc(titleOf(m))}"><span class="ph"></span><span><b>${esc(titleOf(m))}</b><small>${esc(metaLine(m))}</small></span></button>`).join('') || '<p class="hint" style="padding:8px">No matches.</p>';
+      } catch { box.innerHTML = ''; }
+    }, 300);
+  };
+  box.onclick = e => { const b = e.target.closest('[data-gpick]'); if (b) submitGuess(Number(b.dataset.gpick), b.dataset.gt); };
+  document.getElementById('gForm').onsubmit = e => { e.preventDefault(); const b = box.querySelector('[data-gpick]'); if (b) submitGuess(Number(b.dataset.gpick), b.dataset.gt); };
+  document.getElementById('gSkip').onclick = () => submitGuess(0, 'Skipped');
+  inp.focus({preventScroll: true});
+}
+function submitGuess(id, t) {
+  const a = g.ans;
+  const fam = new Set((a.relations?.edges || []).filter(e => e.node.type === 'ANIME' && ['SEQUEL', 'PREQUEL', 'PARENT', 'SIDE_STORY', 'ALTERNATIVE', 'SPIN_OFF'].includes(e.relationType)).map(e => e.node.id));
+  const ok = id === a.id || (id && norm(t) === norm(titleOf(a)));
+  const close = !ok && fam.has(id);
+  g.guesses.push({id, t, ok: ok || close, close});
+  const won = ok || close;
+  if (won || g.guesses.length >= 6) {
+    g.done = true; g.won = won;
+    if (!g.practice) {
+      const s = gs.stats;
+      if (s.last !== g.day) {
+        s.played++; s.last = g.day;
+        if (won) { s.wins++; s.dist[g.guesses.length - 1]++; s.streak = s.lastWin === g.day - 1 ? s.streak + 1 : 1; s.lastWin = g.day; s.max = Math.max(s.max, s.streak); }
+        else s.streak = 0;
+      }
+    }
+  }
+  if (!g.practice) { gs.today = {day: g.day, id: a.id, guesses: g.guesses, done: g.done, won: g.won}; saveGs(); }
+  paintGuess();
+}
+function guessCard() {
+  const t = gs.today, today = t && t.day === dayNum();
+  const status = today && t.done ? (t.won ? `Solved in ${t.guesses.length}/6 — come back tomorrow` : 'Better luck tomorrow!') : today && t.guesses?.length ? `${6 - t.guesses.length} guesses left` : 'A new blurry cover every day';
+  return `<section class="wrap sec"><a class="gcard" href="#/guess"><span class="gk">Daily game · puzzle #${puzzleNo(dayNum())}</span><b>Guess the anime</b><span>${esc(status)}${gs.stats.streak > 1 ? ` · ${gs.stats.streak}-day streak` : ''}</span><em>${today && t.done ? 'See results →' : 'Play now →'}</em></a></section>`;
+}
+
+/* ================= Read the manga ================= */
+const MFMT = {MANGA: 'Manga', NOVEL: 'Light novel', ONE_SHOT: 'One-shot'};
+const Q_MLINKS = `query($id:Int){Media(id:$id){id externalLinks{site url type}}}`;
+function mangaHTML(m) {
+  const src = (m.relations?.edges || []).filter(e => e.node.type === 'MANGA').sort((a, b) => (b.relationType === 'SOURCE') - (a.relationType === 'SOURCE')).slice(0, 3);
+  if (!src.length) return '';
+  return `<section class="sec" id="mangaSec"><h2>Read the story</h2><p class="sub">This anime is based on ${src[0].relationType === 'SOURCE' ? 'the' : 'a related'} ${esc((MFMT[src[0].node.format] || 'book').toLowerCase())}. Keep going after the anime — or start from the beginning.</p>
+    <div class="mgrid">${src.map(e => { const n = e.node; return `<article class="mcard">
+      <span class="poster" style="--c:${col(n.coverImage?.color)}">${n.coverImage?.large ? `<img loading="lazy" src="${esc(n.coverImage.large)}" alt="">` : ''}</span>
+      <div><span class="okind">${esc(MFMT[n.format] || 'Book')}${e.relationType === 'SOURCE' ? ' · original story' : ''}</span>
+        <h3>${esc(titleOf(n))}</h3>
+        <p>${esc([{RELEASING: 'Ongoing', FINISHED: 'Finished', HIATUS: 'On hiatus', NOT_YET_RELEASED: 'Upcoming', CANCELLED: 'Cancelled'}[n.status], n.volumes ? `${n.volumes} volumes` : '', n.chapters ? `${n.chapters} chapters` : ''].filter(Boolean).join(' · '))}</p>
+        <div class="wlinks" data-mlinks="${Number(n.id)}"><span class="hint">Finding official places to read…</span></div>
+        ${n.siteUrl ? `<a class="linkbtn" href="${esc(n.siteUrl)}" target="_blank" rel="noopener">More on AniList ↗</a>` : ''}</div></article>`; }).join('')}</div></section>`;
+}
+async function loadMangaLinks() {
+  for (const el of document.querySelectorAll('[data-mlinks]')) {
+    try {
+      const d = await gql(Q_MLINKS, {id: Number(el.dataset.mlinks)});
+      if (!el.isConnected) return;
+      const seen = new Set();
+      const links = (d.Media?.externalLinks || []).filter(l => l.type !== 'SOCIAL' && /^https:\/\//.test(l.url || '') && !seen.has(l.site) && seen.add(l.site)).slice(0, 6);
+      el.innerHTML = links.length ? links.map(l => `<a class="wlink" href="${esc(l.url)}" target="_blank" rel="noopener" style="--lc:var(--acc)">${esc(l.site)} ↗</a>`).join('') : '<span class="hint">No official reading links listed yet — check your local bookstore or library.</span>';
+    } catch { el.innerHTML = ''; }
+  }
+}
+
+/* ================= Achievements ================= */
+const A_KEY = 'animescout.ach.v1';
+const ACH = [
+  {id: 'save1', t: 'First steps', d: 'Save your first anime', tier: 1, f: c => [c.wl.length, 1]},
+  {id: 'save25', t: 'Collector', d: 'Save 25 anime', tier: 2, f: c => [c.wl.length, 25]},
+  {id: 'save100', t: 'Treasure hoard', d: 'Save 100 anime', tier: 3, f: c => [c.wl.length, 100]},
+  {id: 'done1', t: 'Finisher', d: 'Complete your first anime', tier: 1, f: c => [c.done.length, 1]},
+  {id: 'done10', t: 'Completionist', d: 'Complete 10 anime', tier: 2, f: c => [c.done.length, 10]},
+  {id: 'done50', t: 'Living legend', d: 'Complete 50 anime', tier: 3, f: c => [c.done.length, 50]},
+  {id: 'ep100', t: 'Century', d: 'Watch 100 episodes', tier: 1, f: c => [c.eps, 100]},
+  {id: 'ep500', t: 'Binge master', d: 'Watch 500 episodes', tier: 2, f: c => [c.eps, 500]},
+  {id: 'ep1000', t: 'Thousand club', d: 'Watch 1,000 episodes', tier: 3, f: c => [c.eps, 1000]},
+  {id: 'day1', t: 'Full day', d: 'Watch about 24 hours of anime', tier: 2, f: c => [Math.floor(c.mins / 60), 24]},
+  {id: 'movies5', t: 'Movie night', d: 'Complete 5 anime movies', tier: 1, f: c => [c.done.filter(e => c.fmt(e) === 'MOVIE').length, 5]},
+  {id: 'long', t: 'The long haul', d: 'Complete a series with 100+ episodes', tier: 3, f: c => [c.done.some(e => Math.max(e.episodes || 0, e.p || 0) >= 100) ? 1 : 0, 1]},
+  {id: 'genres8', t: 'Genre explorer', d: 'Watch anime from 8 different genres', tier: 2, f: c => [c.genres.size, 8]},
+  {id: 'decades4', t: 'Time traveler', d: 'Watch anime from 4 different decades', tier: 2, f: c => [c.decades.size, 4]},
+  {id: 'drop', t: 'Know when to fold', d: 'Drop a show', tier: 1, f: c => [c.wl.filter(e => e.s === 'dropped').length, 1]},
+  {id: 'lists3', t: 'Curator', d: 'Create 3 lists', tier: 1, f: c => [lists.length, 3]},
+  {id: 'import', t: 'Moving in', d: 'Import a list', tier: 1, f: () => [flags.imported ? 1 : 0, 1]},
+  {id: 'powers5', t: 'Power scholar', d: 'Read 5 power-system breakdowns', tier: 2, f: () => [flags.pw.length, 5]},
+  {id: 'guess1', t: 'Sharp eye', d: 'Win the daily Guess the anime', tier: 1, f: () => [gs.stats.wins, 1]},
+  {id: 'guessFirst', t: 'First try', d: 'Guess the daily anime on the first try', tier: 2, f: () => [gs.stats.dist[0] ? 1 : 0, 1]},
+  {id: 'guess7', t: 'On a roll', d: 'Win the daily game 7 days in a row', tier: 3, f: () => [gs.stats.max, 7]},
+  {id: 'owl', t: 'Night owl', d: 'Log an episode between midnight and 4 a.m.', tier: 1, f: () => [flags.owl ? 1 : 0, 1]}
+];
+const TIER = ['', 'Bronze', 'Silver', 'Gold'];
+function achCtx(info) {
+  const wl = watchlist, done = wl.filter(e => e.s === 'completed'), seen = wl.filter(e => e.p > 0 || e.s === 'completed');
+  const get = e => (info && info.get(e.id)) || e;
+  return {wl, done, eps: wl.reduce((a, e) => a + (e.p || 0), 0), mins: wl.reduce((a, e) => a + (e.p || 0) * (get(e).duration || 24), 0),
+    fmt: e => get(e).format, genres: new Set(seen.flatMap(e => get(e).genres || [])), decades: new Set(seen.map(e => get(e).seasonYear).filter(Boolean).map(y => Math.floor(y / 10)))};
+}
+const achState = c => ACH.map(a => { const [cur, tgt] = a.f(c); return {...a, cur: Math.min(cur, tgt), tgt, ok: cur >= tgt}; });
+let achSeen = null, achTimer = null;
+try { achSeen = JSON.parse(localStorage.getItem(A_KEY)); } catch {}
+function queueAch() { clearTimeout(achTimer); achTimer = setTimeout(checkAch, 400); }
+function checkAch(info) {
+  const st = achState(achCtx(info)), unlocked = st.filter(a => a.ok).map(a => a.id);
+  if (!Array.isArray(achSeen)) { achSeen = unlocked; try { localStorage.setItem(A_KEY, JSON.stringify(achSeen)); } catch {} return st; }
+  const fresh = st.filter(a => a.ok && !achSeen.includes(a.id));
+  if (fresh.length) { achSeen = [...new Set([...achSeen, ...unlocked])]; try { localStorage.setItem(A_KEY, JSON.stringify(achSeen)); } catch {} fresh.slice(0, 3).forEach((a, i) => setTimeout(() => toast(a), i * 1600)); }
+  return st;
+}
+function medal(a) { return `<span class="medal t${a.tier} ${a.ok ? '' : 'off'}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 16.9 6.1 20.1l1.3-6.6L2.5 8.9l6.6-.8z"/></svg></span>`; }
+function toast(a) {
+  const t = document.createElement('a');
+  t.className = 'toast'; t.href = '#/achievements'; t.setAttribute('role', 'status');
+  t.innerHTML = `${medal({...a, ok: true})}<span><small>Achievement unlocked · ${TIER[a.tier]}</small><b>${esc(a.t)}</b></span>`;
+  document.body.appendChild(t);
+  requestAnimationFrame(() => t.classList.add('in'));
+  setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.remove(), 400); }, 4200);
+}
+async function renderAchievements() {
+  document.title = 'Achievements — AnimeScout';
+  const paint = info => {
+    const st = checkAch(info), n = st.filter(a => a.ok).length;
+    app.innerHTML = `<section class="wrap">
+      <div class="bar" style="margin-top:34px"><h2>Achievements</h2><div class="linkrow" style="margin:0"><a class="btn ghost" href="#/stats">My stats</a><a class="btn ghost" href="#/guess">Daily game</a></div></div>
+      <div class="lsum"><b>${n} of ${st.length}</b> unlocked<div class="pbar big"><i style="width:${Math.round(n / st.length * 100)}%"></i></div></div>
+      <div class="agrid">${st.sort((x, y) => (y.ok - x.ok) || (x.tier - y.tier)).map(a => `<article class="ach ${a.ok ? 'ok' : ''}">${medal(a)}
+        <div><span class="atier t${a.tier}">${TIER[a.tier]}</span><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p>
+        ${a.ok ? '<p class="adone">Unlocked</p>' : `<div class="pbar"><i style="width:${Math.round(a.cur / a.tgt * 100)}%"></i></div><p class="aprog">${a.cur.toLocaleString()} / ${a.tgt.toLocaleString()}</p>`}</div></article>`).join('')}</div>
+      <p class="hint">Achievements are saved in this browser. Episodes and hours come from your watchlist tracking.</p></section>`;
+  };
+  paint(null);
+  if (watchlist.length) {
+    try { const info = new Map(); const ids = watchlist.map(x => x.id); for (let i = 0; i < ids.length; i += 50) (await gql(Q_STATS, {ids: ids.slice(i, i + 50)})).Page.media.forEach(m => info.set(m.id, m)); if (location.hash === '#/achievements') paint(info); } catch {}
+  }
+}
+
 /* ---------- routing ---------- */
 function route() {
   const h = location.hash.replace(/^#\/?/, '');
   const [kind, ...rest] = h.split('/');
-  const navKey = kind === 'import' ? 'lists' : ['lists', 'season', 'schedule', 'free', 'top', 'powers', 'quiz', 'vs'].includes(kind) ? kind : kind ? '-' : '';
+  const navKey = kind === 'import' ? 'lists' : ['lists', 'season', 'schedule', 'free', 'top', 'powers', 'guess', 'quiz', 'vs'].includes(kind) ? kind : kind ? '-' : '';
   document.querySelectorAll('[data-nav]').forEach(a => a.setAttribute('aria-current', a.dataset.nav === navKey ? 'page' : 'false'));
   const arg = decodeURIComponent(rest.join('/') || '');
   if (kind === 'anime' && /^\d+$/.test(arg)) return renderDetail(Number(arg));
@@ -3025,6 +3319,8 @@ function route() {
   if (kind === 'character' && /^\d+$/.test(rest[0] || '')) { window.scrollTo(0, 0); return renderCharacter(Number(rest[0])); }
   if (kind === 'staff' && /^\d+$/.test(rest[0] || '')) { window.scrollTo(0, 0); return renderStaff(Number(rest[0])); }
   if (kind === 'studio' && /^\d+$/.test(rest[0] || '')) { window.scrollTo(0, 0); return renderStudio(Number(rest[0])); }
+  if (kind === 'guess') { window.scrollTo(0, 0); return renderGuess(false); }
+  if (kind === 'achievements') { window.scrollTo(0, 0); return renderAchievements(); }
   if (kind === 'powers') { window.scrollTo(0, 0); return rest[0] ? renderPower(rest[0]) : renderPowersHub(); }
   if (kind === 'order' && /^\d+$/.test(rest[0] || '')) { window.scrollTo(0, 0); return renderOrder(Number(rest[0])); }
   if (kind === 'lists') { window.scrollTo(0, 0); return rest[0] ? renderListPage(rest[0]) : renderLists(); }
