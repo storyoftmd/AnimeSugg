@@ -523,6 +523,14 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
 .lmark{display:inline-block;width:30px;height:30px;vertical-align:-6px;margin-right:9px;border-radius:8px}
 .installbtn[hidden]{display:none!important}
 @media(max-width:600px){.lmark{width:26px;height:26px}}
+/* free streams */
+.wlink.free{border-left-color:#2fbf71}
+.ftag{background:#2fbf71;color:#05210f;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;margin-right:4px}
+.wlink.play{cursor:pointer;font:inherit;font-weight:700;color:#fff;background:linear-gradient(135deg,#1fae62,#2fd17f);border:0;border-left:0;gap:6px;box-shadow:0 8px 18px -8px rgba(47,191,113,.8)}
+.wlink.play svg{width:16px;height:16px;fill:currentColor}
+.wlink.play small{color:rgba(255,255,255,.85);font-weight:500;margin-left:4px}
+.btn.freebtn{background:linear-gradient(135deg,#1fae62,#2fd17f);box-shadow:0 8px 22px -8px rgba(47,191,113,.8)}
+.badge.gb{background:linear-gradient(135deg,#1fae62,#2fd17f)}
 </style>
 </head>
 <body>
@@ -538,6 +546,7 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
  <a href="#/" data-nav="">Home</a>
  <a href="#/season" data-nav="season">This season</a>
  <a href="#/schedule" data-nav="schedule">Schedule</a>
+ <a href="#/free" data-nav="free">Free to watch</a>
  <a href="#/top" data-nav="top">Top 100</a>
  <a href="#/quiz" data-nav="quiz">Find my anime</a>
  <a href="#/vs/0/0" data-nav="vs">Anime vs anime</a>
@@ -552,7 +561,7 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
 
 <footer><div class="wrap fgrid">
  <div><a class="logo" href="#/">Anime<b>Scout</b></a><p>Find your next favourite anime by genre, mood or season — then track every episode.</p></div>
- <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a><a href="#/stats">My stats</a><a href="#/schedule">Schedule</a></nav>
+ <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a><a href="#/stats">My stats</a><a href="#/free">Free to watch</a><a href="#/schedule">Schedule</a></nav>
  <p class="fapp"><button class="installbtn btn ghost" hidden>Install AnimeScout as an app</button> <span>On iPhone: tap Share, then “Add to Home Screen”.</span></p>
  <p class="fsmall">Anime data, artwork and character info from <a href="https://anilist.co" rel="noopener">AniList</a>. AnimeScout is a fan-made discovery tool.</p>
 </div></footer>
@@ -853,7 +862,7 @@ function card(m, opts = {}) {
     <div class="poster">${img ? `<img loading="lazy" src="${esc(img)}" alt="">` : ''}
       ${m.averageScore ? `<span class="score">★ ${Number(m.averageScore)}%</span>` : ''}
       ${(m.genres || []).length ? `<span class="ov">${esc(m.genres.slice(0, 3).join(' · '))}</span>` : ''}
-      ${opts.seq ? `<span class="badge">Has sequels</span>` : ''}${opts.badge ? `<span class="badge">${esc(opts.badge)}</span>` : ''}</div>
+      ${opts.seq ? `<span class="badge">Has sequels</span>` : ''}${opts.badge ? `<span class="badge ${opts.free ? 'gb' : ''}">${esc(opts.badge)}</span>` : ''}</div>
     <h3>${esc(titleOf(m))}</h3><p>${esc(opts.note || metaLine(m))}</p></a>
     <button class="heart" data-id="${Number(m.id)}" aria-pressed="${on}" aria-label="${on ? 'Remove from watchlist' : 'Add to watchlist'}">${HEART}</button>${opts.track ? trackerHTML(m.id) : ''}${opts.cw ? cwHTML(m.id) : ''}</div>`;
 }
@@ -1102,7 +1111,8 @@ async function renderDetail(id) {
         </ul>
         <div class="chips">${(m.genres || []).map(g => `<a class="chip" href="#/genre/${encodeURIComponent(g)}" style="${gstyle(g)}"><i></i>${esc(g)}</a>`).join('')}</div>
         <div class="linkrow" style="margin-top:16px">
-          ${trailerUrl(m.trailer) ? `<button class="btn" id="trailerBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch trailer</button>` : ''}
+          ${freeEmbed(m) ? `<button class="btn freebtn" data-play="${esc(freeEmbed(m))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch free</button>` : ''}
+          ${trailerUrl(m.trailer) ? `<button class="btn ${freeEmbed(m) ? 'ghost' : ''}" id="trailerBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch trailer</button>` : ''}
           <a class="btn ghost" href="#/vs/${Number(m.id)}/0">Compare with…</a>
         </div>
         <div id="dTrack" class="dtrack" data-id="${Number(m.id)}">
@@ -1163,6 +1173,7 @@ async function renderDetail(id) {
   const saved = wlGet(m.id);
   if (saved && m.episodes && saved.episodes !== m.episodes) { saved.episodes = m.episodes; saveWL(); }
   paintDetailTrack();
+  app.querySelectorAll('[data-play]').forEach(b => b.onclick = () => openVideo(b.dataset.play, `${titleOf(m)} — official free stream`));
   const tb = document.getElementById('trailerBtn');
   if (tb) tb.onclick = () => openTrailer(m.trailer, titleOf(m));
   const sm = document.getElementById('synMore');
@@ -1201,13 +1212,77 @@ async function renderDetail(id) {
 }
 
 /* ---------- where to watch ---------- */
-function watchLinks(m) {
+/* free, legal streaming services (ad-supported or posted by the official licensor) */
+const FREE_SITES = new Set(['YouTube', 'Tubi TV', 'Tubi', 'Pluto TV', 'RetroCrush', 'Bilibili TV', 'Bilibili', 'iQ', 'iQIYI', 'Crackle', 'Plex', 'The Roku Channel', 'Roku Channel', 'Muse Asia', 'Ani-One Asia', 'Ani-One']);
+const isFree = l => FREE_SITES.has(l.site);
+function ytEmbed(url) {
+  let u; try { u = new URL(url); } catch { return ''; }
+  if (!/(^|\.)youtube\.com$|(^|\.)youtu\.be$/.test(u.hostname)) return '';
+  const list = u.searchParams.get('list'), v = u.searchParams.get('v') || (u.hostname.endsWith('youtu.be') ? u.pathname.slice(1) : '');
+  if (list && /^[\w-]{10,64}$/.test(list)) return `https://www.youtube-nocookie.com/embed/videoseries?list=${list}&rel=0`;
+  if (v && /^[\w-]{11}$/.test(v)) return `https://www.youtube-nocookie.com/embed/${v}?rel=0`;
+  return '';
+}
+function streamLinks(m) {
   const seen = new Set();
-  const links = (m.externalLinks || []).filter(l => l.type === 'STREAMING' && /^https:\/\//i.test(l.url || '') && !seen.has(l.site) && seen.add(l.site));
+  return (m.externalLinks || []).filter(l => l.type === 'STREAMING' && /^https:\/\//i.test(l.url || '') && !seen.has(l.url) && seen.add(l.url))
+    .sort((a, b) => isFree(b) - isFree(a));
+}
+const freeEmbed = m => streamLinks(m).filter(isFree).map(l => ytEmbed(l.url)).find(Boolean) || '';
+const regionTag = l => l.language && !['English', 'Japanese'].includes(l.language) ? ` <small>(${esc(l.language)} region)</small>` : '';
+function watchLinks(m) {
+  const links = streamLinks(m), free = links.filter(isFree), paid = links.filter(l => !isFree(l));
+  const linkHTML = l => {
+    const emb = isFree(l) ? ytEmbed(l.url) : '';
+    return `${emb ? `<button class="wlink free play" data-play="${esc(emb)}" style="--lc:#2fbf71"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play free here<small>${esc(l.site)}</small></button>` : ''}
+      <a class="wlink ${isFree(l) ? 'free' : ''}" href="${esc(l.url)}" target="_blank" rel="noopener" style="--lc:${isFree(l) ? '#2fbf71' : col(l.color) || 'var(--acc)'}">${isFree(l) ? '<span class="ftag">Free</span>' : ''}${esc(l.site)}${regionTag(l)} ↗</a>`;
+  };
   return `<div class="watch"><h2 class="label" style="font-size:15px">Where to watch</h2>
-    ${links.length ? `<div class="wlinks">${links.map(l => `<a class="wlink" href="${esc(l.url)}" target="_blank" rel="noopener" style="--lc:${col(l.color) || 'var(--acc)'}">${esc(l.site)}${l.language && l.language !== 'English' && l.language !== 'Japanese' ? ` <small>(${esc(l.language)})</small>` : ''} ↗</a>`).join('')}</div>`
+    ${links.length ? `<div class="wlinks">${free.map(linkHTML).join('')}${paid.map(linkHTML).join('')}</div>
+      <p class="hint" style="margin:8px 0 0;max-width:70ch">${free.length ? 'Free = official and legal, usually with ads. ' : ''}On a phone, links open the service's app if you have it. Some services and free streams only work in certain countries.</p>`
       : `<p class="hint" style="margin:0">No official streaming links listed yet. Availability also depends on your country.</p>`}
   </div>`;
+}
+
+/* ---------- "Free to watch" collection: scans popular anime for official free streams ---------- */
+const Q_FREE = `query($page:Int){Page(page:$page,perPage:50){pageInfo{hasNextPage}
+  media(type:ANIME,isAdult:false,sort:[POPULARITY_DESC],status_in:[FINISHED,RELEASING],format_in:[TV,TV_SHORT,MOVIE,ONA]){
+    ${CARD} relations{edges{relationType(version:2) node{type format}}} externalLinks{site url type language}}}}`;
+const fr = {page: 1, items: [], hasNext: true, site: '', busy: false};
+async function scanFree(minCount, maxPages = 4) {
+  if (fr.busy) return; fr.busy = true;
+  try {
+    for (let i = 0; i < maxPages && fr.hasNext && fr.items.length < minCount; i++) {
+      const d = await gql(Q_FREE, {page: fr.page});
+      fr.page++; fr.hasNext = d.Page.pageInfo.hasNextPage && fr.page <= 40;
+      d.Page.media.forEach(m => { if (streamLinks(m).some(isFree) && !fr.items.some(x => x.id === m.id)) fr.items.push(m); });
+    }
+  } finally { fr.busy = false; }
+}
+const freeSitesOf = m => [...new Set(streamLinks(m).filter(isFree).map(l => l.site))];
+const freeBadge = m => freeEmbed(m) ? 'Watch here free' : 'Free on ' + freeSitesOf(m)[0];
+async function renderFree() {
+  document.title = 'Free to watch — AnimeScout';
+  app.innerHTML = `<section class="wrap">
+    <div class="bar" style="margin-top:34px"><h2>Free to watch</h2></div>
+    <p class="sub" style="margin:-6px 0 16px;color:var(--mute);max-width:70ch">Popular anime you can watch for free, legally: official streams posted by the licensor or ad-supported services. Free streams often depend on your country, so a few may not play where you are.</p>
+    <div class="chips" id="freeSites" style="margin-bottom:22px"></div>
+    <div class="grid" id="freeGrid">${skeletons(12)}</div><div class="more" id="freeMore"></div></section>`;
+  await scanFree(24);
+  paintFree();
+}
+function paintFree() {
+  const grid = document.getElementById('freeGrid'); if (!grid) return;
+  const sites = [...new Set(fr.items.flatMap(freeSitesOf))];
+  if (fr.site && !sites.includes(fr.site)) fr.site = '';
+  document.getElementById('freeSites').innerHTML = sites.length > 1 ? [['', 'All services'], ...sites.map(x => [x, x])].map(([v, l]) => `<button class="chip" data-fsite="${esc(v)}" aria-pressed="${fr.site === v}">${esc(l)}</button>`).join('') : '';
+  document.querySelectorAll('[data-fsite]').forEach(b => b.onclick = () => { fr.site = b.dataset.fsite; paintFree(); });
+  const list = fr.items.filter(m => !fr.site || freeSitesOf(m).includes(fr.site));
+  grid.innerHTML = list.length ? list.map(m => card(m, {badge: freeBadge(m), free: true})).join('') : `<p class="msg" style="grid-column:1/-1">No free streams found yet — try loading more.</p>`;
+  const more = document.getElementById('freeMore');
+  more.innerHTML = fr.hasNext ? `<button class="btn" id="freeLoad">Find more free anime</button>` : '';
+  const b = document.getElementById('freeLoad');
+  if (b) b.onclick = async () => { b.disabled = true; b.textContent = 'Searching…'; await scanFree(fr.items.length + 12); paintFree(); };
 }
 
 /* ---------- trailer player ---------- */
@@ -1219,10 +1294,11 @@ function trailerUrl(t) {
 }
 const modal = document.getElementById('modal');
 let lastFocus = null;
-function openTrailer(t, name) {
+function openTrailer(t, name) { openVideo(trailerUrl(t), name + ' — trailer'); }
+function openVideo(url, label) {
   lastFocus = document.activeElement;
-  document.getElementById('mTitle').textContent = name + ' — trailer';
-  document.getElementById('mVid').innerHTML = `<iframe src="${esc(trailerUrl(t))}" title="${esc(name)} trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  document.getElementById('mTitle').textContent = label;
+  document.getElementById('mVid').innerHTML = `<iframe src="${esc(url)}" title="${esc(label)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   modal.hidden = false;
   document.getElementById('mClose').focus();
 }
@@ -1248,6 +1324,8 @@ function homeSections() {
   const cw = watchlist.some(x => x.s === 'watching') ? `<section class="wrap sec" id="cwSec"><div class="rowhead"><h2>Continue watching</h2><a class="seeall" href="#/watchlist/watching">All watching →</a></div><p class="sub">Tap +1 after each episode. New episodes are flagged automatically.</p><div class="rail cw" id="cwRail"></div></section>` : '';
   return cw + (picks.length ? `<div class="foryou"><div class="wrap"><p class="kicker">For you</p></div>${fy}</div>`
       : `<div class="wrap"><p class="hint" style="margin:6px 0 0">Tip: tap the heart on shows you like, and we'll suggest picks just for you here.</p></div>`)
+    + `<section class="wrap sec" id="freeSec"><div class="rowhead"><h2>Free to watch</h2><a class="seeall" href="#/free">See all →</a></div>
+        <p class="sub">Official, legal free streams — some only work in certain countries.</p><div class="rail" id="freeRail" data-free="1">${skeletons(6)}</div></section>`
     + `<div class="wrap"><h2 class="bighead" style="margin-top:34px">Pick a mood</h2></div>${moods}`;
 }
 async function loadHome() {
@@ -1276,11 +1354,17 @@ async function loadHome() {
       else document.getElementById('moodSec-' + k).hidden = true;
     } catch { const sec = document.getElementById('moodSec-' + k); if (sec) sec.hidden = true; }
   };
-  const rails = [...document.querySelectorAll('[data-mood]')];
+  const fillFree = async el => {
+    try { await scanFree(10, 2); } catch {}
+    if (!el.isConnected) return;
+    if (fr.items.length) el.innerHTML = fr.items.slice(0, 14).map(m => card(m, {badge: freeBadge(m), free: true})).join('');
+    else document.getElementById('freeSec').hidden = true;
+  };
+  const rails = [...document.querySelectorAll('[data-mood],[data-free]')];
   if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); fill(e.target); } }), {rootMargin: '400px 0px'});
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); (e.target.dataset.free ? fillFree : fill)(e.target); } }), {rootMargin: '400px 0px'});
     rails.forEach(r => io.observe(r));
-  } else rails.forEach(fill);
+  } else rails.forEach(r => (r.dataset.free ? fillFree : fill)(r));
 }
 
 /* ---------- this season ---------- */
@@ -1803,11 +1887,12 @@ if (location.protocol === 'https:' && 'serviceWorker' in navigator) navigator.se
 function route() {
   const h = location.hash.replace(/^#\/?/, '');
   const [kind, ...rest] = h.split('/');
-  document.querySelectorAll('[data-nav]').forEach(a => a.setAttribute('aria-current', a.dataset.nav === (['season', 'schedule', 'top', 'quiz', 'vs'].includes(kind) ? kind : kind ? '-' : '') ? 'page' : 'false'));
+  document.querySelectorAll('[data-nav]').forEach(a => a.setAttribute('aria-current', a.dataset.nav === (['season', 'schedule', 'free', 'top', 'quiz', 'vs'].includes(kind) ? kind : kind ? '-' : '') ? 'page' : 'false'));
   const arg = decodeURIComponent(rest.join('/') || '');
   if (kind === 'anime' && /^\d+$/.test(arg)) return renderDetail(Number(arg));
   if (kind === 'watchlist') { window.scrollTo(0, 0); return renderWatchlist(); }
   if (kind === 'list') { window.scrollTo(0, 0); return renderSharedList(arg); }
+  if (kind === 'free') { window.scrollTo(0, 0); return renderFree(); }
   if (kind === 'stats') { window.scrollTo(0, 0); return renderStats(); }
   if (kind === 'schedule') { window.scrollTo(0, 0); return renderSchedule(rest[0]); }
   if (kind === 'quiz') { window.scrollTo(0, 0); Object.assign(qz, {step: 0, answers: []}); return renderQuiz(); }
