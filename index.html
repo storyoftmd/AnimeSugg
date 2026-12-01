@@ -3285,7 +3285,7 @@ function toast(a) {
   t.className = 'toast'; t.href = '#/achievements'; t.setAttribute('role', 'status');
   t.innerHTML = `${medal({...a, ok: true})}<span><small>Achievement unlocked · ${TIER[a.tier]}</small><b>${esc(a.t)}</b></span>`;
   document.body.appendChild(t);
-  requestAnimationFrame(() => t.classList.add('in'));
+  (window.requestAnimationFrame || (f => setTimeout(f, 16)))(() => t.classList.add('in'));
   setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.remove(), 400); }, 4200);
 }
 async function renderAchievements() {
