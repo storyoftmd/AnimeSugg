@@ -15,7 +15,7 @@
   var HOSTS = ['sot-animescout.com', 'www.sot-animescout.com'], FLAG = 'animescout.moved.v1',
       BRIDGE = 'https://storyoftmd.github.io/animescout-move/';
   try {
-    if (HOSTS.indexOf(location.hostname) < 0) return;
+    if (HOSTS.indexOf(location.hostname) < 0 || location.protocol !== 'https:') return; // http and https keep separate data; only move on https
     var ls = localStorage, flag = ls.getItem(FLAG), m = location.hash.match(/^#\/moved\/([^\/]+)\/?(.*)$/);
     if (m) {
       var ret = ''; try { ret = decodeURIComponent(m[2] || ''); } catch (e) {}
