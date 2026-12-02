@@ -7,7 +7,7 @@
 <meta name="description" content="Find anime suggestions by genre, with synopses, main characters, artwork, every season and related shows.">
 <meta name="theme-color" content="#0b0b10">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://storyoftmd.github.io/AnimeSugg/">
+<link rel="canonical" href="https://sot-animescout.com/">
 <script>try{var t=localStorage.getItem('animescout.theme.v1');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -19,14 +19,14 @@
 <meta property="og:site_name" content="AnimeScout">
 <meta property="og:title" content="AnimeScout — Find your next favourite anime">
 <meta property="og:description" content="Anime suggestions by genre and mood, every season in order, trailers, where to watch, a watchlist with episode tracking, and more.">
-<meta property="og:url" content="https://storyoftmd.github.io/AnimeSugg/">
-<meta property="og:image" content="https://storyoftmd.github.io/AnimeSugg/og.png">
+<meta property="og:url" content="https://sot-animescout.com/">
+<meta property="og:image" content="https://sot-animescout.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AnimeScout — Find your next favourite anime">
 <meta name="twitter:description" content="Anime suggestions by genre and mood, seasons in order, trailers, and episode tracking.">
-<meta name="twitter:image" content="https://storyoftmd.github.io/AnimeSugg/og.png">
+<meta name="twitter:image" content="https://sot-animescout.com/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -947,7 +947,7 @@ p .seeall{white-space:normal}
  <button class="installbtn" hidden>Install app</button>
 </nav></header>
 
-<div class="betabar" id="betaBar" role="note"><a href="https://storyoftmd.github.io/AnimeSugg/" title="Open the live site">Beta preview — changes waiting for your OK<span class="bl">&nbsp;· Open live site</span></a><button type="button" id="betaHide" aria-label="Hide beta banner">×</button></div>
+<div class="betabar" id="betaBar" role="note"><a href="https://sot-animescout.com/" title="Open the live site">Beta preview — changes waiting for your OK<span class="bl">&nbsp;· Open live site</span></a><button type="button" id="betaHide" aria-label="Hide beta banner">×</button></div>
 
 <main id="app"><p class="msg">Loading…</p></main>
 
@@ -2506,7 +2506,7 @@ function buildICS(shows) {
   shows.forEach(m => (m.airingSchedule?.nodes || []).forEach(n => {
     const title = titleOf(m);
     L.push('BEGIN:VEVENT', `UID:anime-${m.id}-ep${n.episode}@animescout`, `DTSTAMP:${now}`, `DTSTART:${icsDate(n.airingAt)}`, `DTEND:${icsDate(n.airingAt + (m.duration || 24) * 60)}`,
-      `SUMMARY:${icsText(`${title} — Episode ${n.episode}`)}`, `DESCRIPTION:${icsText(`New episode of ${title}. Details: https://storyoftmd.github.io/AnimeSugg/#/anime/${m.id}`)}`,
+      `SUMMARY:${icsText(`${title} — Episode ${n.episode}`)}`, `DESCRIPTION:${icsText(`New episode of ${title}. Details: https://sot-animescout.com/#/anime/${m.id}`)}`,
       'BEGIN:VALARM', 'TRIGGER:-PT10M', 'ACTION:DISPLAY', `DESCRIPTION:${icsText(title + ' starts in 10 minutes')}`, 'END:VALARM', 'END:VEVENT');
   }));
   L.push('END:VCALENDAR');
@@ -2521,7 +2521,7 @@ function downloadFile(name, text, type) {
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'anime';
 function calMenu(m) {
   const n = m.nextAiringEpisode;
-  const g = n ? `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${titleOf(m)} — Episode ${n.episode}`)}&dates=${icsDate(n.airingAt)}/${icsDate(n.airingAt + (m.duration || 24) * 60)}&details=${encodeURIComponent(`New episode of ${titleOf(m)}. https://storyoftmd.github.io/AnimeSugg/#/anime/${m.id}`)}` : '';
+  const g = n ? `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(`${titleOf(m)} — Episode ${n.episode}`)}&dates=${icsDate(n.airingAt)}/${icsDate(n.airingAt + (m.duration || 24) * 60)}&details=${encodeURIComponent(`New episode of ${titleOf(m)}. https://sot-animescout.com/#/anime/${m.id}`)}` : '';
   return `<details class="calmenu"><summary class="btn ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v2H4a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3V2h-2v2H9V2zM5 9h14v10H5z"/></svg>Add to calendar</summary>
     <div class="calpop">
       <button type="button" class="calics" data-id="${Number(m.id)}"><b>All upcoming episodes</b><small>Phone, Apple, Outlook or Google calendar (.ics file)</small></button>
@@ -3385,7 +3385,7 @@ function paintGuess() {
   if (g.done) {
     document.getElementById('gPractice').onclick = () => renderGuess(true);
     const sh = document.getElementById('gShare');
-    if (sh) sh.onclick = e => copyText(`AnimeScout Guess the anime #${no} ${g.won ? tries : 'X'}/6\n${sq}\nhttps://storyoftmd.github.io/AnimeSugg/#/guess`, e.currentTarget);
+    if (sh) sh.onclick = e => copyText(`AnimeScout Guess the anime #${no} ${g.won ? tries : 'X'}/6\n${sq}\nhttps://sot-animescout.com/#/guess`, e.currentTarget);
     const nx = document.getElementById('gNext');
     if (nx) { const tick = () => { if (!nx.isConnected) return clearInterval(tm); const now = new Date(), next = new Date(now); next.setHours(24, 0, 0, 0); const s = Math.floor((next - now) / 1000); nx.textContent = `Next puzzle in ${Math.floor(s / 3600)}h ${Math.floor(s % 3600 / 60)}m.`; }; const tm = setInterval(tick, 30000); tick(); }
     return;
@@ -3666,7 +3666,7 @@ async function tlDownload() {
       });
       y += h + 10;
     });
-    x.fillStyle = '#a7a5b4'; x.font = '18px "Zen Kaku Gothic New", sans-serif'; x.fillText('Made with AnimeScout · storyoftmd.github.io/AnimeSugg', PAD, H - 30);
+    x.fillStyle = '#a7a5b4'; x.font = '18px "Zen Kaku Gothic New", sans-serif'; x.fillText('Made with AnimeScout · sot-animescout.com', PAD, H - 30);
   };
   draw(true);
   let blob = await new Promise(res => { try { cv.toBlob(res, 'image/png'); } catch { res(null); } });
@@ -3831,7 +3831,7 @@ function whoResult() {
     <div class="traitbars">${Object.keys(TRAITS).map(k => `<div class="bar1"><span class="bl">${esc(k[0].toUpperCase() + k.slice(1))}</span><span class="bt"><i style="width:${Math.round((me[k] || 0) / Math.max(1, ...Object.values(me)) * 100)}%;background:var(--grad)"></i></span><span class="bn">${me[k] || 0}</span></div>`).join('')}</div>
   </section>`;
   document.getElementById('wAgain').onclick = () => { wq.step = 0; wq.ans = []; renderWhoami(); };
-  document.getElementById('wShare').onclick = e => copyText(`I got ${top.n} (${top.show}) in AnimeScout's "Which anime character are you?" quiz! Find yours: https://storyoftmd.github.io/AnimeSugg/#/whoami`, e.currentTarget);
+  document.getElementById('wShare').onclick = e => copyText(`I got ${top.n} (${top.show}) in AnimeScout's "Which anime character are you?" quiz! Find yours: https://sot-animescout.com/#/whoami`, e.currentTarget);
   const paintImg = () => { const el = document.querySelector('[data-who]'), c = charCache.get(top.n); if (el && c?.image?.medium) el.innerHTML = `<a href="#/character/${Number(c.id)}"><img src="${esc(c.image.medium.replace('/medium/', '/large/'))}" alt="${esc(top.n)}"></a>`; repaintAvatars(); };
   loadChars(ranked.slice(0, 4).map(r => r.n), paintImg);
 }
@@ -4196,7 +4196,7 @@ async function wrapDownload(btn) {
         x.fillStyle = '#fff'; x.font = '700 20px "Zen Kaku Gothic New", sans-serif'; lines(titleOf(r.m), cx + 12, cy + 34, cw - 24, 24, 6); }
       x.restore();
     });
-    x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '600 26px "Zen Kaku Gothic New", sans-serif'; x.fillText('Made with AnimeScout · storyoftmd.github.io/AnimeSugg', 70, 1290);
+    x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '600 26px "Zen Kaku Gothic New", sans-serif'; x.fillText('Made with AnimeScout · sot-animescout.com', 70, 1290);
   };
   const toBlob = () => new Promise(res => { try { cv.toBlob(res, 'image/png'); } catch { res(null); } });
   draw(true);
