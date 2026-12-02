@@ -886,3 +886,785 @@ window.POWERS = [
   ]}
 }
 ];
+
+/* ---------- More power systems (Dec 2026) ---------- */
+window.POWERS.push({
+  key: 'tao',
+  name: 'Tao & the Five Elements',
+  franchise: 'Hell\'s Paradise: Jigokuraku',
+  color: '#e0518a',
+  match: /jigokuraku|hell'?s paradise/i,
+  search: 'Jigokuraku',
+  wiki: 'https://jigokuraku.fandom.com/',
+  intro: 'Death-row criminals are sent to a mysterious island to find the elixir of life, each watched by a Yamada Asaemon executioner. Whoever brings it back gets a pardon. But the island is ruled by the Tensen, and surviving them means learning Tao — the life force that flows through everything.',
+  rules: ['Tao is life energy found in every living thing. Trained fighters can sense it and push it into attacks.', 'Every person has an affinity for one of five elements: Wood, Fire, Earth, Metal or Water.', 'Elements feed each other in one cycle and overpower each other in another.', 'Tao has two sides, yin and yang. Attacks that blend both are far stronger than either alone.', 'Tensen regenerate from almost any wound unless their core is struck with the right element.', 'Calm and balance strengthen Tao; panic and exhaustion weaken it.'],
+  groups: [
+    {
+      title: 'How Tao works',
+      items: [
+        {n: 'Sensing Tao', d: 'Feeling the flow of life around you — enemies, plants, and hidden attacks.', u: ['Gabimaru', 'Sagiri Yamada Asaemon']},
+        {n: 'Generating cycle', d: 'Wood feeds Fire, Fire makes Earth, Earth yields Metal, Metal gathers Water, Water nourishes Wood.', u: []},
+        {n: 'Overcoming cycle', d: 'Wood breaks Earth, Earth dams Water, Water puts out Fire, Fire melts Metal, Metal cuts Wood.', u: []},
+        {n: 'Yin & yang', d: 'Two opposite sides of Tao. Partners who combine them can hurt a Tensen for real.', u: ['Gabimaru', 'Sagiri Yamada Asaemon']},
+        {n: 'Element affinity', d: 'Knowing your own element tells you which enemies you counter and which counter you.', u: ['Gabimaru']},
+        {n: 'Balance', d: 'Too much power without control burns you out; Tao rewards steadiness.', u: ['Sagiri Yamada Asaemon']}
+      ]
+    },
+    {
+      title: 'The island & the Tensen',
+      items: [
+        {n: 'The island', d: 'A beautiful, nightmarish paradise southwest of Japan, rumoured to hold the elixir of immortality.', u: []},
+        {n: 'Flower bodies', d: 'Earlier explorers came back with flowers growing out of their bodies — then died.', u: []},
+        {n: 'Island creatures', d: 'Monsters that mix human faces, insect bodies and temple statues.', u: []},
+        {n: 'Tensen', d: 'Seven immortal rulers of the island. Each has both a male and female form and heals from nearly anything.', u: ['Rien', 'Zhu Jin', 'Mu Dan']},
+        {n: 'Core weakness', d: 'Hitting a Tensen\'s core with an element that overcomes theirs, using yin and yang together, can finally kill it.', u: ['Gabimaru'], s: true},
+        {n: 'The elixir', d: 'The Tensen\'s search for immortality uses human beings as ingredients.', u: ['Rien'], s: true},
+        {n: 'Mei', d: 'A silent girl who helps Gabimaru, tied to the Tensen in ways that come out later.', u: ['Mei'], s: true},
+        {n: 'Hōko', d: 'A huge creature of the island who becomes an unexpected ally.', u: ['Hōko'], s: true}
+      ]
+    },
+    {
+      title: 'Criminals & ninjutsu',
+      items: [
+        {n: 'Gabimaru the Hollow', d: 'The strongest ninja of Iwagakure, so tough that every execution attempt fails. He just wants to get home to his wife.', u: ['Gabimaru']},
+        {n: 'Fire ninjutsu', d: 'Gabimaru ignites oil from his own body through friction, wrapping his strikes in flame.', u: ['Gabimaru']},
+        {n: 'Ninja body', d: 'Years of brutal training let him dislocate joints, endure poison and move faster than the eye.', u: ['Gabimaru']},
+        {n: 'Kunoichi tricks', d: 'A cheerful, cunning ninja who survives by trickery and hidden techniques.', u: ['Yuzuriha']},
+        {n: 'Bandit brothers', d: 'A ruthless bandit chief who will do anything to keep his little brother alive.', u: ['Chōbe Aza', 'Tōma Yamada Asaemon']},
+        {n: 'Sword master', d: 'A brawny swordsman obsessed with being the best, who fights on even after losing his partner.', u: ['Gantetsusai Tamiya']},
+        {n: 'Mountain hunter', d: 'A young woman from a persecuted mountain clan, quick and hard to catch.', u: ['Nurugai']}
+      ]
+    },
+    {
+      title: 'The Yamada Asaemon',
+      items: [
+        {n: 'Executioner clan', d: 'Sword-testers and executioners. Each one on the island guards — and may behead — one criminal.', u: ['Sagiri Yamada Asaemon', 'Shion Yamada Asaemon', 'Tenza Yamada Asaemon']},
+        {n: 'Sagiri', d: 'The clan\'s only woman, doubting her right to kill. She learns Tao alongside Gabimaru.', u: ['Sagiri Yamada Asaemon']},
+        {n: 'Shion', d: 'A laid-back swordsman and teacher, far more dangerous than he looks.', u: ['Shion Yamada Asaemon']},
+        {n: 'Tenza', d: 'A strict, powerful swordsman who ends up protecting the criminal he was meant to watch.', u: ['Tenza Yamada Asaemon', 'Nurugai']},
+        {n: 'Senta', d: 'A thoughtful executioner who partners with Yuzuriha.', u: ['Senta Yamada Asaemon', 'Yuzuriha']}
+      ]
+    }
+  ],
+  ladder: {
+    title: 'Yamada Asaemon ranks',
+    note: 'Members are numbered by skill — the lower the number, the stronger the sword.',
+    tiers: [
+      {n: 'Trainees', d: 'Students of the clan without a rank yet.'},
+      {n: 'Lower ranks', d: 'Fully trained executioners still proving themselves.', u: ['Sagiri Yamada Asaemon']},
+      {n: 'Upper ranks', d: 'The clan\'s finest swordsmen, trusted with the hardest jobs.', u: ['Shion Yamada Asaemon', 'Tenza Yamada Asaemon']},
+      {n: 'Head of the clan', d: 'The leader who carries the Yamada Asaemon name.'}
+    ]
+  }
+}, {
+  key: 'weapons',
+  name: 'Egoist Weapons & the Blue Lock Project',
+  franchise: 'Blue Lock',
+  color: '#1e90ff',
+  match: /blue ?lock/i,
+  search: 'Blue Lock',
+  wiki: 'https://bluelock.fandom.com/',
+  intro: 'Blue Lock is a sports story, so its "powers" are footballing skills — but the series treats them like a power system. After Japan crashes out of the World Cup, coach Jinpachi Ego locks 300 young strikers in a facility to forge the world\'s most selfish, goal-hungry forward. To survive, each player has to find his own weapon and devour everyone else\'s.',
+  rules: ['Every striker needs a "weapon" — one skill he can score with better than anyone else.', 'Ego comes first: you play to score, even if that means using your teammates.', 'Players are ranked from 1 to 300. Lose a selection and you\'re out of Blue Lock.', 'Anyone eliminated is barred from ever playing for Japan\'s national team.', 'Weapons can be copied, combined and evolved — standing still means getting eaten.', 'Results are what count: goals decide who stays.'],
+  groups: [
+    {
+      title: 'Signature weapons',
+      items: [
+        {n: 'Spatial awareness', d: 'Reading where everyone is and where the ball will be, then appearing in exactly the right spot.', u: ['Yoichi Isagi']},
+        {n: 'Direct shot', d: 'Shooting first-time, the moment the ball arrives, before defenders can react.', u: ['Yoichi Isagi']},
+        {n: 'Monster dribbling', d: 'Free, instinctive dribbling guided by the "monster" inside him.', u: ['Meguru Bachira']},
+        {n: 'Left-foot cannon', d: 'Raw power and a thunderous long-range shot.', u: ['Rensuke Kunigami']},
+        {n: 'Top speed', d: 'Explosive sprinting that leaves defenders behind — once he stops fearing for his knee.', u: ['Hyoma Chigiri']},
+        {n: 'Trapping', d: 'Effortless first touch that kills any ball dead, plus a genius feel for the game.', u: ['Seishiro Nagi']},
+        {n: 'Chameleon', d: 'An all-rounder who copies others\' strengths and fits any role.', u: ['Reo Mikage']},
+        {n: 'The King\'s shot', d: 'A powerful, arrogant dribble-and-shoot style. He sees himself as the hero of every match.', u: ['Shoei Barou']},
+        {n: 'Acrobatic volleys', d: 'Wild, explosive strikes from impossible angles, fuelled by instinct.', u: ['Ryusei Shidou']},
+        {n: 'Aerial power', d: 'Long legs and timing that win almost every header.', u: ['Jyubei Aryu']},
+        {n: 'Physical monster', d: 'A shy, anxious player who becomes an unstoppable force with the ball.', u: ['Aoshi Tokimitsu']},
+        {n: 'Analysis', d: 'Breaking down opponents\' patterns to shut them down or exploit them.', u: ['Tabito Karasu']},
+        {n: 'Passing vision', d: 'A playmaker who threads passes others don\'t even see.', u: ['Yo Hiori']},
+        {n: 'Flexible body', d: 'Bending into strange shapes to reach balls nobody else could.', u: ['Gin Gagamaru']},
+        {n: 'Defensive grit', d: 'Relentless, never-tiring marking and harassment.', u: ['Jingo Raichi']},
+        {n: 'Complete striker', d: 'Precision, power and composure — the number one in Blue Lock from day one.', u: ['Rin Itoshi']}
+      ]
+    },
+    {
+      title: 'Advanced states',
+      items: [
+        {n: 'Flow', d: 'Total immersion, where a player stops thinking and plays at his absolute peak.', u: ['Yoichi Isagi', 'Rin Itoshi', 'Meguru Bachira']},
+        {n: 'Metavision', d: 'Seeing the whole pitch as if from above and predicting every move.', u: ['Yoichi Isagi', 'Michael Kaiser', 'Ikki Niko']},
+        {n: 'Devouring', d: 'Taking a rival\'s weapon and making it part of your own game.', u: ['Yoichi Isagi']},
+        {n: 'Chemical reactions', d: 'Players whose styles click in the moment, creating goals neither could score alone.', u: ['Yoichi Isagi', 'Meguru Bachira']},
+        {n: 'Destructive play', d: 'Breaking down a match to bend it entirely to his own will.', u: ['Rin Itoshi'], s: true}
+      ]
+    },
+    {
+      title: 'The project & beyond',
+      items: [
+        {n: 'Jinpachi Ego', d: 'The strange, blunt coach behind Blue Lock, who preaches pure egoism.', u: ['Jinpachi Ego']},
+        {n: 'Anri Teieri', d: 'The Football Union staffer who brings Ego in and believes in the project.', u: ['Anri Teieri']},
+        {n: 'Team Z', d: 'Isagi\'s first team — the bottom of the building, forced to win to survive.', u: ['Yoichi Isagi', 'Meguru Bachira', 'Rensuke Kunigami', 'Hyoma Chigiri']},
+        {n: 'Selections', d: 'Stage after stage of matches, each one cutting the number of players down.', u: []},
+        {n: 'U-20 Japan match', d: 'Blue Lock\'s best face the national U-20 team with the project\'s future on the line.', u: ['Sae Itoshi', 'Oliver Aiku']},
+        {n: 'Sae Itoshi', d: 'Rin\'s older brother — a world-class midfielder whose rivalry with Rin drives the story.', u: ['Sae Itoshi']},
+        {n: 'Neo Egoist League', d: 'Players join top European clubs and are valued by bids from real teams around the world.', u: ['Michael Kaiser', 'Noel Noa']},
+        {n: 'Noel Noa', d: 'Seen as the best striker in the world, he coaches Isagi\'s team in the league.', u: ['Noel Noa']},
+        {n: 'Michael Kaiser', d: 'A star striker with a blistering shot who becomes Isagi\'s rival.', u: ['Michael Kaiser', 'Alexis Ness']}
+      ]
+    }
+  ],
+  ladder: {
+    title: 'Blue Lock rankings',
+    note: 'Every player has a number; it moves with every win and goal.',
+    tiers: [
+      {n: 'Bottom of the ranking', d: 'Isagi starts at 299th out of 300.', u: ['Yoichi Isagi']},
+      {n: 'Survivors', d: 'Players who make it through each selection stage.'},
+      {n: 'Top of Blue Lock', d: 'The highest-ranked strikers in the building.', u: ['Rin Itoshi', 'Ryusei Shidou']},
+      {n: 'Blue Lock Eleven', d: 'The team picked to face the U-20 national side.'},
+      {n: 'World-class value', d: 'In the Neo Egoist League, rank is measured by how much clubs bid for you.', u: ['Michael Kaiser']}
+    ]
+  }
+}, {
+  key: 'hitmen',
+  name: 'Hitmen, the Order & the JCC',
+  franchise: 'Sakamoto Days',
+  color: '#f2b134',
+  match: /sakamoto days/i,
+  search: 'Sakamoto Days',
+  wiki: 'https://sakamotodays.fandom.com/',
+  intro: 'Taro Sakamoto was the greatest hitman of all — until he fell in love, retired, got married and gained a lot of weight running a corner shop. Now old enemies and bounty hunters keep turning up, and he has to protect his family without breaking his promise never to kill again.',
+  rules: ['Japan\'s hitmen work under an organised association with its own rules and licences.', 'The Order is the association\'s elite squad — the strongest killers in Japan, sent after those who break the rules.', 'Most professional killers train at the JCC, a school for assassins.', 'Sakamoto has promised his wife he will never kill, so he must win without taking a life.', 'In this world, almost anything — chopsticks, a pen, a lollipop — can become a deadly weapon.'],
+  groups: [
+    {
+      title: 'Sakamoto Shop',
+      items: [
+        {n: 'Retired legend', d: 'Even out of shape, Sakamoto is impossibly fast, strong and precise.', u: ['Taro Sakamoto']},
+        {n: 'Improvised weapons', d: 'He turns whatever is to hand — shop goods, cutlery, stationery — into weapons.', u: ['Taro Sakamoto']},
+        {n: 'Burn-off form', d: 'In a long, hard fight he sweats off the weight and returns to his slim, killer-era self for a while.', u: ['Taro Sakamoto']},
+        {n: 'No-kill rule', d: 'His hardest limit: beat assassins without killing them, for his family\'s sake.', u: ['Taro Sakamoto', 'Aoi Sakamoto']},
+        {n: 'Mind reading', d: 'Shin hears the thoughts of people nearby, so he can dodge attacks before they land.', u: ['Shin Asakura']},
+        {n: 'Thought prediction', d: 'With training, Shin learns to read thoughts deeper and react a step ahead.', u: ['Shin Asakura']},
+        {n: 'Drunken fist', d: 'A kung fu style that gets stronger and stranger when she has been drinking.', u: ['Lu Xiaotang']},
+        {n: 'Sniper', d: 'A clumsy but deadly-accurate sniper who teams up with his bird partner.', u: ['Heisuke Mashimo']},
+        {n: 'Aoi Sakamoto', d: 'Sakamoto\'s wife — not a fighter, but the one person whose rules he never breaks.', u: ['Aoi Sakamoto']}
+      ]
+    },
+    {
+      title: 'The Order',
+      items: [
+        {n: 'The Order', d: 'An elite group of hitmen who keep the association in line, each a one-person army.', u: ['Nagumo', 'Shishiba', 'Osaragi', 'Takamura']},
+        {n: 'Nagumo', d: 'Sakamoto\'s old JCC classmate — a smiling prankster, master of disguise and lethal with a huge multi-tool blade.', u: ['Nagumo']},
+        {n: 'Shishiba', d: 'A calm, heavy-hitting Order member who fights up close.', u: ['Shishiba']},
+        {n: 'Takamura', d: 'The oldest member of the Order, a swordsman of terrifying skill.', u: ['Takamura']},
+        {n: 'Osaragi', d: 'A blunt, unpredictable Order member who fights with an oversized weapon.', u: ['Osaragi']}
+      ]
+    },
+    {
+      title: 'JCC & the hitman world',
+      items: [
+        {n: 'The JCC', d: 'The academy where Japan\'s assassins are trained, tested and licensed.', u: ['Taro Sakamoto', 'Nagumo']},
+        {n: 'JCC exam', d: 'A deadly entrance test the shop crew joins to dig up information.', u: ['Shin Asakura', 'Lu Xiaotang', 'Akira Akao']},
+        {n: 'Bounties', d: 'A huge price on Sakamoto\'s head brings wave after wave of killers to his shop.', u: ['Taro Sakamoto']},
+        {n: 'Akira Akao', d: 'A JCC student looking for the truth about her family.', u: ['Akira Akao']},
+        {n: 'Rion Akao', d: 'Sakamoto and Nagumo\'s old classmate, whose fate ties the story together.', u: ['Rion Akao'], s: true}
+      ]
+    },
+    {
+      title: 'Enemies',
+      items: [
+        {n: 'Slur', d: 'The mysterious leader of a group trying to overturn the hitman world.', u: ['Slur']},
+        {n: 'Escaped prisoners', d: 'Slur frees dangerous killers from a special prison to fight for him.', u: ['Slur'], s: true},
+        {n: 'Slur\'s true nature', d: 'Who Slur really is — and what he has done — is one of the series\' big reveals.', u: ['Slur'], s: true}
+      ]
+    }
+  ]
+});
+
+/* ---------- Extra entries for existing systems (Dec 2026) ----------
+   Each key lists groups. If a group title matches an existing one, its items are added to it; otherwise it's a new group.
+   Pages show the first few items of each group, with "Show all" and a search box. */
+(function (more, ladders) {
+  for (const [key, groups] of Object.entries(more)) {
+    const p = window.POWERS.find(x => x.key === key); if (!p) continue;
+    for (const g of groups) { const ex = p.groups.find(x => x.title === g.title); if (ex) ex.items.push(...g.items); else p.groups.push(g); }
+  }
+  for (const [key, l] of Object.entries(ladders)) { const p = window.POWERS.find(x => x.key === key); if (p) p.ladder = l; }
+})({
+  stands: [
+    {
+      title: 'Part 3: Stardust Crusaders',
+      items: [
+        {n: 'Magician\'s Red', d: 'A bird-headed fighter that creates and shapes fire hot enough to melt steel, including flame "ankhs" and heat-sensing detectors.', u: ['Muhammad Avdol']},
+        {n: 'Hierophant Green', d: 'A long-range Stand that can stretch into thin tendrils, slip inside people to control them, and fire a spray of Emerald Splash.', u: ['Noriaki Kakyoin']},
+        {n: 'Silver Chariot', d: 'A knight with a lightning-fast rapier. It can shed its armor to move so fast it seems to split into copies.', u: ['Jean Pierre Polnareff']},
+        {n: 'The Fool', d: 'A Stand made of sand that can take almost any shape, from gliders to decoys.', u: ['Iggy']},
+        {n: 'Emperor', d: 'A revolver whose bullets are part of the Stand, so their path can bend in mid-air toward the target.', u: ['Hol Horse']},
+        {n: 'Geb', d: 'A water Stand that strikes from a huge distance, guided by its blind user\'s sharp hearing.', u: ['N\'Doul']},
+        {n: 'Death Thirteen', d: 'A reaper that attacks people inside their dreams — and they forget it all when they wake up.', u: ['Mannish Boy']},
+        {n: 'Cream', d: 'Swallows its user and turns into a void that erases anything it passes through.', u: ['Vanilla Ice']}
+      ]
+    },
+    {
+      title: 'Part 4: Diamond is Unbreakable',
+      items: [
+        {n: 'The Hand', d: 'Its right hand scrapes away whatever it swipes — even the space between two things, pulling them together.', u: ['Okuyasu Nijimura']},
+        {n: 'Echoes', d: 'An Act Stand that grows from sticking sound effects onto things (Act 1) to making objects heavy (Act 3).', u: ['Koichi Hirose']},
+        {n: 'Heaven\'s Door', d: 'Opens people up like books so their memories can be read — and new orders written in.', u: ['Rohan Kishibe']},
+        {n: 'Bad Company', d: 'A tiny army of soldiers, tanks and helicopters that fire real (if miniature) weapons.', u: ['Keicho Nijimura']},
+        {n: 'Red Hot Chili Pepper', d: 'Lives inside electricity and travels through power lines, getting stronger the more power it drains.', u: ['Akira Otoishi']},
+        {n: 'Pearl Jam', d: 'Hides in food and cures whatever ails the person who eats it, in very gross ways.', u: ['Tonio Trussardi']},
+        {n: 'Harvest', d: 'Hundreds of tiny Stands that swarm out to collect things or attack together.', u: ['Shigekiyo Yangu']},
+        {n: 'Love Deluxe', d: 'Lets its user control her own hair, growing and moving it like extra limbs.', u: ['Yukako Yamagishi']},
+        {n: 'Bites the Dust', d: 'A third bomb that loops time back an hour whenever someone tries to reveal its user\'s secret.', u: ['Yoshikage Kira'], s: true}
+      ]
+    },
+    {
+      title: 'Part 5: Golden Wind',
+      items: [
+        {n: 'Sticky Fingers', d: 'Puts zippers on anything it hits — walls, floors, even its own body — to open hidden spaces.', u: ['Bruno Bucciarati']},
+        {n: 'Moody Blues', d: 'Replays what happened in a spot by taking the form of anyone who was there.', u: ['Leone Abbacchio']},
+        {n: 'Sex Pistols', d: 'Six tiny Stands that ride on bullets and kick them in new directions.', u: ['Guido Mista']},
+        {n: 'Aerosmith', d: 'A small fighter plane armed with machine guns and a bomb, which tracks targets by their breath.', u: ['Narancia Ghirga']},
+        {n: 'Purple Haze', d: 'Releases a deadly virus from capsules on its fists — so dangerous its user rarely dares to use it.', u: ['Pannacotta Fugo']},
+        {n: 'Spice Girl', d: 'Makes anything it touches soft and rubbery, so solid things bounce instead of breaking.', u: ['Trish Una']},
+        {n: 'The Grateful Dead', d: 'Releases a gas that rapidly ages everyone nearby; cold slows it down.', u: ['Prosciutto']},
+        {n: 'White Album', d: 'A suit of ice armor that freezes the air around it to near absolute zero.', u: ['Ghiaccio']},
+        {n: 'Metallica', d: 'Controls iron, including the iron in a victim\'s blood, turning it into razors and needles inside them.', u: ['Risotto Nero']},
+        {n: 'Gold Experience Requiem', d: 'An evolved Gold Experience that returns any action against it to zero.', u: ['Giorno Giovanna'], s: true}
+      ]
+    },
+    {
+      title: 'Part 6: Stone Ocean',
+      items: [
+        {n: 'Whitesnake', d: 'Pulls memories and Stands out of people as discs, which can be stored or put into someone else.', u: ['Enrico Pucci']},
+        {n: 'Weather Report', d: 'Controls the weather around its user, from wind and rain to sudden lightning.', u: ['Weather Report']},
+        {n: 'Foo Fighters', d: 'A colony of plankton that gained a mind and takes a human form, but needs water to survive.', u: ['Foo Fighters']},
+        {n: 'Diver Down', d: 'Dives into objects and people, storing energy inside them or rearranging them from within.', u: ['Narciso Anasui']},
+        {n: 'Burning Down the House', d: 'Lets its user enter the "ghosts" of objects and rooms that have been destroyed.', u: ['Emporio Alniño']},
+        {n: 'C-Moon', d: 'Turns gravity around its user inside out, so things fall away from it and turn inside out when struck.', u: ['Enrico Pucci'], s: true},
+        {n: 'Made in Heaven', d: 'Speeds up time itself for everything except living beings, toward a reset of the universe.', u: ['Enrico Pucci'], s: true}
+      ]
+    },
+    {
+      title: 'Part 7–8: Steel Ball Run & JoJolion',
+      items: [
+        {n: 'Tusk', d: 'Fires spinning fingernails like bullets. An Act Stand that grows stronger as its user masters the Spin.', u: ['Johnny Joestar']},
+        {n: 'Scary Monsters', d: 'Turns its user — and others — into dinosaurs with sharp senses for movement.', u: ['Diego Brando']},
+        {n: 'D4C', d: 'Lets its user slip between parallel worlds and bring people or things back from them.', u: ['Funny Valentine']},
+        {n: 'In a Silent Way', d: 'Turns sounds into solid objects that release their effect when touched.', u: ['Sandman']},
+        {n: 'Cream Starter', d: 'A spray can of flesh that can seal wounds, patch bodies or smother an enemy.', u: ['Hot Pants']},
+        {n: 'Tusk Act 4', d: 'The final Act, using perfect Spin to send an endless rotation that keeps pulling the target in.', u: ['Johnny Joestar'], s: true},
+        {n: 'Soft & Wet', d: 'Releases bubbles that "steal" a property from whatever they pop on, such as sight or friction.', u: ['Josuke Higashikata']},
+        {n: 'Paisley Park', d: 'Guides people toward their goal through phones, maps and machines.', u: ['Yasuho Hirose']}
+      ]
+    }
+  ],
+  'cursed-energy': [
+    {
+      title: 'More cursed techniques',
+      items: [
+        {n: 'Hollow Purple', d: 'Limitless at its peak: pushing and pulling forces collide into a blast that erases everything in its path.', u: ['Satoru Gojo']},
+        {n: 'Shrine (Dismantle & Cleave)', d: 'Invisible slashes. Dismantle cuts at range, while Cleave adjusts itself to slice through a target in one hit.', u: ['Ryomen Sukuna']},
+        {n: 'Blood Manipulation', d: 'A Kamo clan technique that hardens, shapes and fires its user\'s own blood.', u: ['Choso', 'Noritoshi Kamo']},
+        {n: 'Projection Sorcery', d: 'Splits each second into 24 frames; its user moves at extreme speed by following pre-planned movements.', u: ['Naoya Zenin', 'Naobito Zenin']},
+        {n: 'Construction', d: 'Creates real objects, like bullets, from cursed energy at a heavy cost to the user.', u: ['Mai Zenin']},
+        {n: 'Copy', d: 'Lets its user copy other sorcerers\' cursed techniques.', u: ['Yuta Okkotsu']},
+        {n: 'Cursed Spirit Manipulation', d: 'Absorbs defeated curses and calls them out to fight as an army.', u: ['Suguru Geto']},
+        {n: 'Puppet Manipulation', d: 'Controls puppets with cursed energy from far away.', u: ['Kokichi Muta']},
+        {n: 'Black Flash', d: 'Cursed energy hits within a millionth of a second of a punch, making it far stronger and putting the user "in the zone".', u: ['Yuji Itadori', 'Kento Nanami']},
+        {n: 'Reverse Cursed Technique', d: 'Turns cursed energy positive to heal wounds — a rare skill only a few can manage.', u: ['Shoko Ieiri', 'Satoru Gojo', 'Yuta Okkotsu']},
+        {n: 'Heavenly Restriction', d: 'An unchosen trade-off at birth: giving up cursed energy (or a healthy body) for something else in return.', u: ['Toji Fushiguro', 'Maki Zenin', 'Kokichi Muta']}
+      ]
+    },
+    {
+      title: 'Domain Expansions',
+      items: [
+        {n: 'Self-Embodiment of Perfection', d: 'Lets its user touch the souls of everyone inside and reshape them at will.', u: ['Mahito']},
+        {n: 'Horizon of the Captivating Skandha', d: 'A tropical beach where endless shikigami fish swarm the target.', u: ['Dagon']},
+        {n: 'Idle Death Gamble', d: 'A pachinko-style game: hit the jackpot and its user gets near-endless cursed energy and automatic healing for a while.', u: ['Kinji Hakari']},
+        {n: 'Deadly Sentencing', d: 'A courtroom where the target is put on trial. A guilty verdict can take away their technique.', u: ['Hiromi Higuruma']},
+        {n: 'Authentic Mutual Love', d: 'A domain filled with swords, each holding one of its user\'s copied techniques.', u: ['Yuta Okkotsu'], s: true}
+      ]
+    },
+    {
+      title: 'Cursed tools',
+      items: [
+        {n: 'Inverted Spear of Heaven', d: 'A short blade that cancels any cursed technique it touches.', u: ['Toji Fushiguro']},
+        {n: 'Playful Cloud', d: 'A three-part staff with no technique of its own; its power depends on the strength of whoever swings it.', u: ['Toji Fushiguro', 'Maki Zenin']},
+        {n: 'Split Soul Katana', d: 'A sword that cuts the soul directly, ignoring how tough the body is.', u: ['Toji Fushiguro', 'Maki Zenin']},
+        {n: 'Slaughter Demon', d: 'A cursed knife given to Yuji to use against curses.', u: ['Yuji Itadori']},
+        {n: 'Sukuna\'s fingers', d: 'Twenty special grade cursed objects, each holding part of the King of Curses\' power.', u: ['Ryomen Sukuna', 'Yuji Itadori']}
+      ]
+    },
+    {
+      title: 'Special grade curses',
+      items: [
+        {n: 'Rika', d: 'A huge cursed spirit bound to Yuta after a childhood promise, with almost limitless cursed energy.', u: ['Rika Orimoto', 'Yuta Okkotsu']},
+        {n: 'Jogo', d: 'A volcano-headed curse born from the fear of the earth, with crushing fire attacks.', u: ['Jogo']},
+        {n: 'Hanami', d: 'A curse born from the fear of forests and nature, fighting with roots, flowers and wood.', u: ['Hanami']},
+        {n: 'Dagon', d: 'A curse born from the fear of the sea, controlling water and sea creatures.', u: ['Dagon']},
+        {n: 'Mahito', d: 'A curse born from humans\' hatred of each other, able to reshape souls with a touch.', u: ['Mahito']}
+      ]
+    }
+  ],
+  nen: [
+    {
+      title: 'Famous Hatsu',
+      items: [
+        {n: 'Jajanken', d: 'Rock-paper-scissors as attacks: Rock is a huge punch, Paper fires aura, and Scissors makes an aura blade.', u: ['Gon Freecss']},
+        {n: 'Godspeed', d: 'Turns electric aura into reflexes and speed — either auto-dodging or moving at lightning speed.', u: ['Killua Zoldyck']},
+        {n: 'Chain Jail', d: 'A chain that binds and blocks Nen — but its user swore to use it only on the Phantom Troupe, or die.', u: ['Kurapika']},
+        {n: 'Holy Chain', d: 'A chain on the thumb that heals wounds.', u: ['Kurapika']},
+        {n: 'Judgment Chain', d: 'Wraps around the heart and kills the target if they break a rule its user sets.', u: ['Kurapika']},
+        {n: 'Bungee Gum', d: 'Aura with the traits of both rubber and gum: it sticks to anything and stretches back.', u: ['Hisoka Morow']},
+        {n: 'Texture Surprise', d: 'Copies the look and texture of anything onto a flat surface — great for disguises and tricks.', u: ['Hisoka Morow']},
+        {n: 'Skill Hunter', d: 'Steals other users\' abilities into a book and uses them, under strict conditions.', u: ['Chrollo Lucilfer']},
+        {n: 'Doctor Blythe', d: 'A surgeon puppet that can repair almost any injury, while its user stays tied to it.', u: ['Neferpitou']},
+        {n: 'Terpsichora', d: 'A puppet that controls its own user\'s body like a marionette for explosive bursts of speed and power.', u: ['Neferpitou']},
+        {n: '100-Type Guanyin Bodhisattva', d: 'A giant goddess of aura whose hands strike faster than the eye can follow.', u: ['Isaac Netero']},
+        {n: 'Zero Hand', d: 'The goddess\'s final move: every bit of aura its user has, released as one blast of light.', u: ['Isaac Netero'], s: true},
+        {n: 'Big Bang Impact', d: 'A single punch packed with so much aura it leaves a crater like a small missile.', u: ['Uvogin']},
+        {n: 'Double Machine Gun', d: 'Fires aura bullets from all ten fingertips, which its user cut off to make the attack stronger.', u: ['Franklin Bordeau']},
+        {n: 'Black Voice', d: 'Stabs an antenna into someone and controls them through a phone.', u: ['Shalnark']},
+        {n: 'Gallery Fake', d: 'Makes perfect copies of objects, which vanish after a set time.', u: ['Kortopi']},
+        {n: 'Memory Bomb', d: 'Loads memories into aura bullets and fires them into others\' heads.', u: ['Pakunoda'], s: true},
+        {n: 'Crazy Slots', d: 'A slot machine that picks a random weapon, and he must use whatever it gives him.', u: ['Kite']},
+        {n: 'Magical Esthetician', d: 'A helper made of aura that gives massages and helps the body recover from fatigue.', u: ['Biscuit Krueger']},
+        {n: 'Deep Purple', d: 'Turns pipe smoke into soldiers that fight or trap enemies.', u: ['Morel Mackernasey']},
+        {n: 'Hide and Seek', d: 'Opens portals into a private room so its user can move people and things quickly.', u: ['Knov']},
+        {n: 'A Hundred-Day Loan (Hakoware)', d: 'Turns hits into a debt with interest; if the target can\'t pay, their Nen is cut off.', u: ['Knuckle Bine']}
+      ]
+    },
+    {
+      title: 'Advanced Nen techniques',
+      items: [
+        {n: 'Gyo', d: 'Moves aura into the eyes to see hidden aura and tricks.', u: ['Gon Freecss', 'Killua Zoldyck']},
+        {n: 'Shu', d: 'Extends aura into an object to make it stronger.'},
+        {n: 'En', d: 'Spreads aura in a circle to sense everything inside it.', u: ['Neferpitou']},
+        {n: 'In', d: 'Hides aura so even other Nen users can\'t see an ability coming.'},
+        {n: 'Ken', d: 'Keeps a strong layer of aura all around the body for defense.'},
+        {n: 'Ko', d: 'Puts all aura into one spot — devastating, but leaves the rest of the body bare.', u: ['Gon Freecss']},
+        {n: 'Ryu', d: 'Shifts aura between body parts mid-fight to attack or defend where it matters.'}
+      ]
+    }
+  ],
+  'devil-fruits': [
+    {
+      title: 'Famous Paramecia',
+      items: [
+        {n: 'Gomu Gomu no Mi (Gum-Gum Fruit)', d: 'Turns the body into rubber that stretches, bounces and shrugs off blunt hits.', u: ['Monkey D. Luffy']},
+        {n: 'Bara Bara no Mi (Chop-Chop Fruit)', d: 'Splits the body into floating pieces, so blades can\'t cut it.', u: ['Buggy']},
+        {n: 'Ope Ope no Mi (Op-Op Fruit)', d: 'Creates a "Room" where its user can cut, swap and rearrange anything like a surgeon.', u: ['Trafalgar Law']},
+        {n: 'Hana Hana no Mi (Flower-Flower Fruit)', d: 'Sprouts copies of body parts, like arms, on any surface nearby.', u: ['Nico Robin']},
+        {n: 'Mero Mero no Mi (Love-Love Fruit)', d: 'Turns anyone who feels lust for its user into stone.', u: ['Boa Hancock']},
+        {n: 'Gura Gura no Mi (Tremor-Tremor Fruit)', d: 'Makes quakes in the air and the ground — said to be able to destroy the world.', u: ['Edward Newgate']},
+        {n: 'Ito Ito no Mi (String-String Fruit)', d: 'Makes strong strings for cutting, puppeting people and even making a giant cage.', u: ['Donquixote Doflamingo']},
+        {n: 'Soru Soru no Mi (Soul-Soul Fruit)', d: 'Takes life span from people and puts souls into objects to make them come alive.', u: ['Charlotte Linlin']},
+        {n: 'Mochi Mochi no Mi (Mochi-Mochi Fruit)', d: 'Makes and becomes sticky mochi — a special Paramecia that works almost like a Logia.', u: ['Charlotte Katakuri']},
+        {n: 'Nikyu Nikyu no Mi (Paw-Paw Fruit)', d: 'Paw pads that push away anything, even pain or a person across the world.', u: ['Bartholomew Kuma']},
+        {n: 'Yomi Yomi no Mi (Revive-Revive Fruit)', d: 'Brought its user back to life once after death.', u: ['Brook']},
+        {n: 'Hobi Hobi no Mi (Hobby-Hobby Fruit)', d: 'Turns people into toys, and everyone forgets they existed.', u: ['Sugar']},
+        {n: 'Kage Kage no Mi (Shadow-Shadow Fruit)', d: 'Steals shadows and puts them into corpses to make zombies.', u: ['Gecko Moria']},
+        {n: 'Doru Doru no Mi (Wax-Wax Fruit)', d: 'Makes wax hard as steel for weapons and traps.', u: ['Galdino']},
+        {n: 'Jiki Jiki no Mi (Magnet-Magnet Fruit)', d: 'Uses magnetism to pull metal into a giant body or weapons.', u: ['Eustass Kid']},
+        {n: 'Bari Bari no Mi (Barrier-Barrier Fruit)', d: 'Makes barriers that block almost anything.', u: ['Bartolomeo']}
+      ]
+    },
+    {
+      title: 'Famous Zoan',
+      items: [
+        {n: 'Hito Hito no Mi (Human-Human Fruit)', d: 'Turned a reindeer into a human-reindeer hybrid with the ability to switch forms.', u: ['Tony Tony Chopper']},
+        {n: 'Neko Neko no Mi, Model: Leopard', d: 'Turns its user into a leopard or a deadly leopard-human hybrid.', u: ['Rob Lucci']},
+        {n: 'Tori Tori no Mi, Model: Phoenix', d: 'A Mythical Zoan: a blue-flamed phoenix with flames that heal.', u: ['Marco']},
+        {n: 'Uo Uo no Mi, Model: Seiryu', d: 'A Mythical Zoan that turns its user into a huge Eastern dragon that breathes fire.', u: ['Kaido']},
+        {n: 'Hito Hito no Mi, Model: Daibutsu', d: 'A Mythical Zoan that turns its user into a giant golden Buddha that fires shockwaves.', u: ['Sengoku']},
+        {n: 'Hebi Hebi no Mi, Model: Yamata no Orochi', d: 'A Mythical Zoan that turns its user into an eight-headed serpent.', u: ['Kurozumi Orochi']},
+        {n: 'Ryu Ryu no Mi, Model: Allosaurus', d: 'An Ancient Zoan that turns its user into a powerful dinosaur.', u: ['X Drake']},
+        {n: 'Ryu Ryu no Mi, Model: Pteranodon', d: 'An Ancient Zoan that gives its user the wings of a pteranodon.', u: ['King']}
+      ]
+    },
+    {
+      title: 'Famous Logia',
+      items: [
+        {n: 'Mera Mera no Mi (Flame-Flame Fruit)', d: 'Turns the body into fire, capable of huge blasts.', u: ['Portgas D. Ace']},
+        {n: 'Hie Hie no Mi (Ice-Ice Fruit)', d: 'Turns the body into ice that can freeze the sea itself.', u: ['Kuzan']},
+        {n: 'Magu Magu no Mi (Magma-Magma Fruit)', d: 'Turns the body into magma, one of the most destructive Logia.', u: ['Sakazuki']},
+        {n: 'Pika Pika no Mi (Glint-Glint Fruit)', d: 'Turns the body into light, moving at its speed and firing laser beams.', u: ['Borsalino']},
+        {n: 'Goro Goro no Mi (Rumble-Rumble Fruit)', d: 'Turns the body into lightning, with huge electrical attacks.', u: ['Enel']},
+        {n: 'Suna Suna no Mi (Sand-Sand Fruit)', d: 'Turns the body into sand and dries up anything its user touches.', u: ['Crocodile']},
+        {n: 'Moku Moku no Mi (Smoke-Smoke Fruit)', d: 'Turns the body into smoke that can capture enemies.', u: ['Smoker']},
+        {n: 'Yami Yami no Mi (Dark-Dark Fruit)', d: 'Controls darkness that pulls in everything, and its user can cancel other fruit powers by touch.', u: ['Marshall D. Teach']},
+        {n: 'Gasu Gasu no Mi (Gas-Gas Fruit)', d: 'Turns the body into gas, which can be toxic or remove oxygen from the air.', u: ['Caesar Clown']},
+        {n: 'Yuki Yuki no Mi (Snow-Snow Fruit)', d: 'Turns the body into snow for blizzards and freezing attacks.', u: ['Monet']}
+      ]
+    }
+  ],
+  quirks: [
+    {
+      title: 'Class 1-A Quirks',
+      items: [
+        {n: 'Explosion', d: 'Sweats a nitroglycerin-like liquid from the palms and sets it off at will. The hotter and sweatier he gets, the bigger the blasts.', u: ['Katsuki Bakugou']},
+        {n: 'Zero Gravity', d: 'Anything touched with all five fingertip pads stops being affected by gravity. Lifting too much makes her sick.', u: ['Ochako Uraraka']},
+        {n: 'Hardening', d: 'Turns his skin rock-hard and jagged, both for blocking hits and for sharper punches.', u: ['Eijirou Kirishima']},
+        {n: 'Frog', d: 'Can do anything a frog can: huge jumps, sticking to walls, and a long, strong tongue.', u: ['Tsuyu Asui']},
+        {n: 'Engine', d: 'Engines in his calves give him explosive running speed.', u: ['Tenya Iida']},
+        {n: 'Creation', d: 'Makes any non-living object out of her body fat — as long as she knows its molecular makeup.', u: ['Momo Yaoyorozu']},
+        {n: 'Electrification', d: 'Wraps his body in electricity and lets it out. Using too much short-circuits his brain for a while.', u: ['Denki Kaminari']},
+        {n: 'Dark Shadow', d: 'A living shadow creature that fights for him. It grows stronger, and harder to control, in the dark.', u: ['Fumikage Tokoyami']},
+        {n: 'Tape', d: 'Shoots strong sticky tape from his elbows for swinging and tying people up.', u: ['Hanta Sero']},
+        {n: 'Invisibility', d: 'Her body is permanently invisible — handy for sneaking, awkward for everything else.', u: ['Tooru Hagakure']},
+        {n: 'Acid', d: 'Produces acid from her skin and can control how strong and sticky it is.', u: ['Mina Ashido']},
+        {n: 'Navel Laser', d: 'Fires a sparkling laser from his belly button. Holding it too long gives him a stomachache.', u: ['Yuuga Aoyama']},
+        {n: 'Earphone Jack', d: 'Plugs from her earlobes pick up faint sounds or blast her heartbeat as shockwaves.', u: ['Kyouka Jirou']},
+        {n: 'Tail', d: 'A thick, strong tail used as a third limb in martial arts.', u: ['Mashirao Ojiro']},
+        {n: 'Pop Off', d: 'Sticky balls pulled from his head; they stick to everything except him.', u: ['Minoru Mineta']},
+        {n: 'Dupli-Arms', d: 'Grows copies of body parts — eyes, ears, mouths — from the webbing on his extra arms.', u: ['Mezou Shouji']},
+        {n: 'Anivoice', d: 'Can talk to animals and ask them for help.', u: ['Kouji Kouda']},
+        {n: 'Sugar Rush', d: 'Eating sugar boosts his strength for a few minutes, but dulls his thinking afterward.', u: ['Rikidou Satou']}
+      ]
+    },
+    {
+      title: 'Other Students & Allies',
+      items: [
+        {n: 'Rewind', d: 'Turns a living body back in time, undoing injuries or more. Very hard to control.', u: ['Eri']},
+        {n: 'Permeation', d: 'Lets him pass through anything, including the ground. Takes huge skill, since he can\'t see or hear while phasing.', u: ['Mirio Togata']},
+        {n: 'Manifest', d: 'Takes on traits of whatever he has recently eaten — clam shells, octopus tentacles, chicken claws.', u: ['Tamaki Amajiki']},
+        {n: 'Wave Motion', d: 'Turns her stamina into powerful spiraling shockwaves.', u: ['Nejire Hadou']},
+        {n: 'Brainwashing', d: 'Anyone who answers him out loud falls under his control.', u: ['Hitoshi Shinsou']},
+        {n: 'Big Fist', d: 'Makes her hands giant for heavy punches and grabs.', u: ['Itsuka Kendou']},
+        {n: 'Copy', d: 'Touching someone lets him borrow their Quirk for a short time.', u: ['Neito Monoma']}
+      ]
+    },
+    {
+      title: 'Pro Hero Quirks',
+      items: [
+        {n: 'Erasure', d: 'Shuts off the Quirk of anyone he looks at. It ends the moment he blinks.', u: ['Shouta Aizawa']},
+        {n: 'Fierce Wings', d: 'Big red wings whose feathers he can move one by one, as blades or to carry people.', u: ['Keigo Takami']},
+        {n: 'Rabbit', d: 'Everything a rabbit can do, scaled up — huge leaps and devastating kicks.', u: ['Rumi Usagiyama']},
+        {n: 'Fiber Master', d: 'Controls fibers like cloth, snaring and restraining many people at once.', u: ['Tsunagu Hakamata']},
+        {n: 'Jet', d: 'Blasts air from holes in his feet to zip around at high speed.', u: ['Sorahiko Torino']},
+        {n: 'Voice', d: 'An extremely loud voice that works as a sonic weapon.', u: ['Hizashi Yamada']},
+        {n: 'Somnambulist', d: 'A scent from her skin puts people to sleep.', u: ['Nemuri Kayama']},
+        {n: 'Cement', d: 'Shapes concrete by touch, raising walls and pillars in seconds.', u: ['Ken Ishiyama']},
+        {n: 'Heal', d: 'Speeds up healing with a kiss — but uses the patient\'s own stamina.', u: ['Chiyo Shuzenji']},
+        {n: 'Foresight', d: 'After touching someone, he can see their future for a set time.', u: ['Mirai Sasaki']},
+        {n: 'Gigantification', d: 'Grows to giant size.', u: ['Yuu Takeyama']},
+        {n: 'Fat Absorption', d: 'His soft body sinks and traps attacks, then can turn the stored fat into strength.', u: ['Taishirou Toyomitsu']},
+        {n: 'Dragon', d: 'Transforms into a large, tough dragon.', u: ['Ryuuko Tatsuma']},
+        {n: 'New Order', d: 'Sets new rules for anything she touches. The most powerful hero in America.', u: ['Cathleen Bate'], s: true}
+      ]
+    },
+    {
+      title: 'Villain Quirks',
+      items: [
+        {n: 'Decay', d: 'Anything he touches with all five fingers crumbles to dust.', u: ['Tomura Shigaraki']},
+        {n: 'Cremation', d: 'Shoots intensely hot blue flames — so hot they burn his own body.', u: ['Dabi']},
+        {n: 'Transform', d: 'Drinking someone\'s blood lets her take on their appearance.', u: ['Himiko Toga']},
+        {n: 'Warp Gate', d: 'A body of dark mist that opens portals.', u: ['Kurogiri']},
+        {n: 'Bloodcurdle', d: 'Licking someone\'s blood paralyzes them for a time.', u: ['Chizome Akaguro']},
+        {n: 'Double', d: 'Creates copies of people (or himself) that act on their own but break after enough damage.', u: ['Jin Bubaigawara']},
+        {n: 'Compress', d: 'Shrinks people and objects into small marbles and releases them with a snap.', u: ['Atsuhiro Sako']},
+        {n: 'Overhaul', d: 'Takes apart and rebuilds anything he touches — people included.', u: ['Kai Chisaki']},
+        {n: 'Stress', d: 'The more stress he feels, the bigger and stronger he gets.', u: ['Rikiya Yotsubashi']}
+      ]
+    }
+  ],
+  chakra: [
+    {
+      title: 'Famous jutsu',
+      items: [
+        {n: 'Rasengan', d: 'A spinning ball of pure chakra held in the palm. Needs no hand signs, just perfect chakra control.', u: ['Naruto Uzumaki', 'Minato Namikaze', 'Jiraiya']},
+        {n: 'Rasenshuriken', d: 'A Rasengan mixed with Wind chakra that shreds at the cellular level — dangerous for its user too.', u: ['Naruto Uzumaki']},
+        {n: 'Chidori', d: 'Lightning chakra gathered in one hand for a piercing thrust. Sounds like a thousand chirping birds.', u: ['Kakashi Hatake', 'Sasuke Uchiha']},
+        {n: 'Lightning Blade', d: 'Kakashi\'s refined Chidori, said to have once cut a lightning bolt.', u: ['Kakashi Hatake']},
+        {n: 'Kirin', d: 'Guides a real lightning strike, shaped like a dragon, from a storm cloud.', u: ['Sasuke Uchiha']},
+        {n: 'Shadow Clone Jutsu', d: 'Makes solid copies of yourself. Whatever a clone learns comes back to you when it vanishes.', u: ['Naruto Uzumaki']},
+        {n: 'Sexy Jutsu', d: 'A joke transformation that stuns opponents. Somehow works on the Third Hokage.', u: ['Naruto Uzumaki']},
+        {n: 'Fireball Jutsu', d: 'A huge ball of fire breathed from the mouth — a rite of passage for the Uchiha.', u: ['Sasuke Uchiha', 'Itachi Uchiha']},
+        {n: 'Shadow Possession Jutsu', d: 'Stretches his shadow to link with an enemy\'s, forcing them to copy his moves.', u: ['Shikamaru Nara']},
+        {n: 'Mind Transfer Jutsu', d: 'Sends her mind into someone else\'s body, leaving her own body helpless.', u: ['Ino Yamanaka']},
+        {n: 'Gentle Fist', d: 'The Hyūga fighting style: palm strikes that hit chakra points to shut down the body from inside.', u: ['Hinata Hyuuga', 'Neji Hyuuga']},
+        {n: 'Eight Trigrams Palm Rotation', d: 'Releases chakra from every point while spinning, creating a near-perfect defensive dome.', u: ['Neji Hyuuga']},
+        {n: 'Sand Coffin', d: 'Wraps an enemy in sand, then crushes it shut.', u: ['Gaara']},
+        {n: 'Summoning Jutsu', d: 'Calls animals bound by contract — toads, slugs, snakes and more.', u: ['Jiraiya', 'Tsunade', 'Orochimaru', 'Naruto Uzumaki']},
+        {n: 'Flying Thunder God', d: 'Teleports instantly to a special marking. The secret behind the "Yellow Flash".', u: ['Minato Namikaze', 'Tobirama Senju']},
+        {n: 'Reanimation Jutsu', d: 'Brings the dead back as controllable fighters by binding their souls to a sacrifice. A forbidden technique.', u: ['Orochimaru', 'Tobirama Senju']},
+        {n: 'Reaper Death Seal', d: 'Summons the Death God to seal away a soul — at the cost of the user\'s life.', u: ['Minato Namikaze', 'Hiruzen Sarutobi'], s: true},
+        {n: 'Primary Lotus', d: 'Kick a foe into the air, wrap them up and drive them headfirst into the ground. Needs an opened gate.', u: ['Rock Lee', 'Might Guy']},
+        {n: 'Thousand Years of Death', d: 'A "secret" Leaf finger jab to the backside. Exactly as dignified as it sounds.', u: ['Kakashi Hatake']},
+        {n: 'Water Prison Jutsu', d: 'Traps someone in a sphere of water as long as the user keeps a hand in it.', u: ['Zabuza Momochi']},
+        {n: 'Hidden Mist Jutsu', d: 'Covers the area in thick fog for silent killing.', u: ['Zabuza Momochi']},
+        {n: 'Demonic Ice Mirrors', d: 'Surrounds a target with ice mirrors and moves between them at blinding speed.', u: ['Haku']},
+        {n: 'Explosive Clay', d: 'Molds clay through mouths in his hands into creatures that explode. "Art is an explosion!"', u: ['Deidara']},
+        {n: 'Puppet Technique', d: 'Controls combat puppets with chakra threads, often loaded with hidden blades and poison.', u: ['Sasori', 'Kankurou']},
+        {n: 'Amaterasu', d: 'Black flames that burn whatever the user looks at and won\'t go out on their own.', u: ['Itachi Uchiha', 'Sasuke Uchiha']},
+        {n: 'Tsukuyomi', d: 'An illusion where days of torment pass in a single instant outside.', u: ['Itachi Uchiha']},
+        {n: 'Susanoo', d: 'A giant chakra warrior that surrounds the user as armor and weapon.', u: ['Itachi Uchiha', 'Sasuke Uchiha', 'Madara Uchiha']},
+        {n: 'Kamui', d: 'Warps things into a separate dimension, or lets the user phase through attacks.', u: ['Kakashi Hatake', 'Obito Uchiha'], s: true},
+        {n: 'Almighty Push', d: 'Pushes everything away with enormous force. Needs a short pause before it can be used again.', u: ['Nagato']},
+        {n: 'Planetary Devastation', d: 'Creates a core that pulls in the ground around it, forming a giant sphere of rock.', u: ['Nagato', 'Madara Uchiha'], s: true},
+        {n: 'Strength of a Hundred Seal', d: 'Stores chakra for years, then releases it for huge strength and instant healing.', u: ['Tsunade', 'Sakura Haruno'], s: true},
+        {n: 'Tailed Beast Bomb', d: 'A ball of compressed chakra fired from a Tailed Beast\'s mouth — enough to level mountains.', u: ['Killer Bee', 'Naruto Uzumaki']},
+        {n: 'Infinite Tsukuyomi', d: 'A world-wide illusion that would trap everyone in a dream.', u: ['Madara Uchiha', 'Obito Uchiha'], s: true}
+      ]
+    },
+    {
+      title: 'Tailed Beasts',
+      items: [
+        {n: 'Shukaku (One-Tail)', d: 'A sand tanuki with a wild personality. Its host barely slept for fear of losing control.', u: ['Gaara']},
+        {n: 'Matatabi (Two-Tails)', d: 'A giant cat made of blue flames.', u: ['Yugito Nii']},
+        {n: 'Isobu (Three-Tails)', d: 'A huge armored turtle that lives in the water.', u: ['Yagura']},
+        {n: 'Son Gokū (Four-Tails)', d: 'A proud ape who uses lava.', u: ['Roushi']},
+        {n: 'Kokuō (Five-Tails)', d: 'A horse-like beast with a dolphin head that uses boiling steam.', u: ['Han']},
+        {n: 'Saiken (Six-Tails)', d: 'A giant slug that spits corrosive bubbles and acid.', u: ['Utakata']},
+        {n: 'Chōmei (Seven-Tails)', d: 'A beetle-like beast with wings that can fly.', u: ['Fuu']},
+        {n: 'Gyūki (Eight-Tails)', d: 'A bull with octopus tentacles. Gets along famously with its rapping host.', u: ['Killer Bee']},
+        {n: 'Kurama (Nine-Tails)', d: 'The strongest Tailed Beast, a giant fox that attacked the Leaf the night Naruto was born.', u: ['Naruto Uzumaki']},
+        {n: 'Ten-Tails', d: 'The original beast that all nine came from.', u: ['Obito Uchiha', 'Madara Uchiha'], s: true}
+      ]
+    }
+  ],
+  zanpakuto: [
+    {
+      title: 'More Zanpakutō',
+      items: [
+        {n: 'Zabimaru', d: 'A segmented blade that stretches like a whip. Its Bankai is a giant snake made of bone.', u: ['Renji Abarai']},
+        {n: 'Haineko', d: 'The blade turns to ash that slices whatever it touches.', u: ['Rangiku Matsumoto']},
+        {n: 'Suzumebachi', d: 'A stinger on the finger: hit the same spot twice and the target dies. Its Bankai is a huge missile launcher.', u: ['Suì-Fēng']},
+        {n: 'Wabisuke', d: 'Each hit doubles the weight of whatever it strikes until the enemy is pinned to the ground.', u: ['Izuru Kira']},
+        {n: 'Shinsō', d: 'Extends to great lengths in an instant.', u: ['Gin Ichimaru']},
+        {n: 'Tobiume', d: 'Fires balls of exploding fire.', u: ['Momo Hinamori']},
+        {n: 'Katen Kyōkotsu', d: 'Twin swords that make children\'s games real: whoever loses the game gets hurt.', u: ['Shunsui Kyouraku']},
+        {n: 'Sōgyo no Kotowari', d: 'Twin blades joined by a cord that absorb an enemy\'s attack and send it back.', u: ['Juushirou Ukitake']},
+        {n: 'Minazuki', d: 'Becomes a large flying creature that swallows the wounded to heal them.', u: ['Retsu Unohana']},
+        {n: 'Ashisogi Jizō', d: 'Paralyzes whatever it cuts. Its Bankai is a giant creature that breathes poison.', u: ['Mayuri Kurotsuchi']},
+        {n: 'Suzumushi', d: 'Its Bankai traps the enemy in a dome with no sight, sound, smell or spiritual sense.', u: ['Kaname Tousen']},
+        {n: 'Tenken', d: 'Summons giant armored body parts that copy the swing of the sword. Its Bankai is a towering armored warrior.', u: ['Sajin Komamura']},
+        {n: 'Kazeshini', d: 'Two scythes linked by a chain that spin through the air. Its owner admits he fears it.', u: ['Shuuhei Hisagi']},
+        {n: 'Hōzukimaru', d: 'A spear that splits into a three-section staff.', u: ['Ikkaku Madarame']},
+        {n: 'Fuji Kujaku', d: 'A four-bladed sword. Its true form uses vines that drain an enemy\'s spirit energy.', u: ['Yumichika Ayasegawa']},
+        {n: 'Benihime', d: 'Fires crimson energy blasts and creates shields.', u: ['Kisuke Urahara']},
+        {n: 'Sakanade', d: 'Turns the senses upside down — left becomes right, up becomes down.', u: ['Shinji Hirako']},
+        {n: 'Nejibana', d: 'A trident that spins and strikes with the force of water.', u: ['Kaien Shiba']},
+        {n: 'Gegetsuburi', d: 'Becomes a spiked ball on a chain.', u: ['Marechiyo Oomaeda']},
+        {n: 'Engetsu', d: 'A fire sword wielded by a former captain who gave up his powers.', u: ['Isshin Kurosaki'], s: true},
+        {n: 'Nozarashi', d: 'A giant cleaver whose owner never even knew its name for most of the story.', u: ['Kenpachi Zaraki'], s: true}
+      ]
+    },
+    {
+      title: 'Arrancar Resurrección',
+      items: [
+        {n: 'Los Lobos', d: 'The No. 1 Espada fuses with his other half, gaining spirit-energy pistols and a pack of wolves.', u: ['Coyote Starrk', 'Lilynette Gingerbuck']},
+        {n: 'Arrogante', d: 'The No. 2 Espada controls aging itself — anything his power touches rots away with time.', u: ['Barragan Louisenbairn']},
+        {n: 'Tiburón', d: 'The No. 3 Espada takes a shark-themed form and commands water.', u: ['Tier Harribel']},
+        {n: 'Murciélago', d: 'The No. 4 Espada grows black bat wings and throws spears of green spirit energy.', u: ['Ulquiorra Cifer'], s: true},
+        {n: 'Santa Teresa', d: 'The No. 5 Espada grows six arms, each holding a scythe.', u: ['Nnoitra Gilga']},
+        {n: 'Pantera', d: 'The No. 6 Espada becomes a panther-like warrior with claws he can fire.', u: ['Grimmjow Jaegerjaquez']},
+        {n: 'Brujería', d: 'The No. 7 Espada covers his body in eyes that take control of whatever they mark.', u: ['Zommari Rureaux']},
+        {n: 'Fornicarás', d: 'The No. 8 Espada makes voodoo dolls of his enemies and damages their organs from afar.', u: ['Szayelaporro Granz']},
+        {n: 'Glotonería', d: 'The No. 9 Espada eats Hollows and takes their powers.', u: ['Aaroniero Arruruerie'], s: true},
+        {n: 'Ira', d: 'The No. 10 Espada grows bigger the angrier he gets.', u: ['Yammy Llargo'], s: true},
+        {n: 'Gamuza', d: 'Becomes a centaur-like warrior with a huge lance.', u: ['Nelliel Tu Odelschwanck'], s: true}
+      ]
+    },
+    {
+      title: 'Combat arts',
+      items: [
+        {n: 'Getsuga Tenshō', d: 'A crescent wave of spiritual energy launched from the blade.', u: ['Ichigo Kurosaki']},
+        {n: 'Kidō', d: 'Soul Reaper spells: numbered Hadō for attacks and Bakudō for binding and defense.', u: ['Rukia Kuchiki', 'Sousuke Aizen']},
+        {n: 'Shunpo (Flash Step)', d: 'A high-speed step that looks like teleporting.', u: ['Yoruichi Shihouin', 'Byakuya Kuchiki']},
+        {n: 'Cero', d: 'A beam of concentrated spiritual energy fired by Hollows and Arrancar.', u: ['Grimmjow Jaegerjaquez', 'Ulquiorra Cifer']},
+        {n: 'Sonído', d: 'The Arrancar version of Flash Step.', u: ['Grimmjow Jaegerjaquez']},
+        {n: 'Hierro', d: 'Arrancar skin hardened by spiritual pressure, tough enough to stop blades.', u: ['Nnoitra Gilga']}
+      ]
+    }
+  ],
+  breathing: [
+    {
+      title: 'Blood Demon Arts',
+      items: [
+        {n: 'Temari Balls', d: 'Throws heavy kemari balls with deadly force. Paired with a partner who can steer them.', u: ['Susamaru']},
+        {n: 'Vector Arrows', d: 'Eyes on his palms let him fire arrows that push anything they touch in a set direction.', u: ['Yahaba']},
+        {n: 'Tsuzumi Drums', d: 'Each drum on his body spins or shifts the room when he strikes it.', u: ['Kyougai']},
+        {n: 'Spider Threads', d: 'Razor-sharp, steel-strong threads that cut and trap. Lower Five of the Twelve Kizuki.', u: ['Rui']},
+        {n: 'Sleep and Dreams', d: 'Puts victims to sleep and lets him enter their dreams. Lower One of the Twelve Kizuki.', u: ['Enmu']},
+        {n: 'Destructive Death', d: 'Martial-arts shockwaves guided by a snowflake-like compass that senses fighting spirit. Upper Three.', u: ['Akaza']},
+        {n: 'Obi Sashes', d: 'Living silk sashes that slice and can store people inside them. Upper Six.', u: ['Daki']},
+        {n: 'Blood Sickles', d: 'Poisonous blood shaped into spinning sickles. The other half of Upper Six.', u: ['Gyuutarou'], s: true},
+        {n: 'Vase Demon Arts', d: 'Moves between vases and summons fish monsters from them. Upper Five.', u: ['Gyokko']},
+        {n: 'Emotion Clones', d: 'Splits into demons that each embody one emotion — anger, joy, sorrow and more. Upper Four.', u: ['Hantengu']},
+        {n: 'Cryokinesis', d: 'Freezing blood mist that damages the lungs, plus ice lotuses and ice statues. Upper Two.', u: ['Douma']},
+        {n: 'Infinity Castle', d: 'Plays a biwa to rearrange a huge maze-like fortress and move people in and out of it.', u: ['Nakime'], s: true},
+        {n: 'Exploding Blood', d: 'Her blood bursts into pink flames that burn demons but not humans.', u: ['Nezuko Kamado']},
+        {n: 'Visual Hypnosis & Scents', d: 'Illusions and effects spread through the scent of her blood.', u: ['Tamayo']},
+        {n: 'Paper Charms', d: 'Talismans that hide things from sight, or let someone see what\'s hidden.', u: ['Yushirou']},
+        {n: 'Demon Thunder', d: 'A thunder-style slash carrying a cracking curse that spreads through the body.', u: ['Kaigaku'], s: true}
+      ]
+    }
+  ],
+  grimoires: [
+    {
+      title: 'Famous magic',
+      items: [
+        {n: 'Dark Magic', d: 'Darkness that swallows spells. His Dimension Slash cuts through space itself.', u: ['Yami Sukehiro']},
+        {n: 'Mirror Magic', d: 'Mirrors that copy himself and bounce beams around — usually to protect his sister.', u: ['Gauche Adlai']},
+        {n: 'Plant Magic', d: 'Grows magic plants for healing, shields and finding the way.', u: ['Mimosa Vermillion']},
+        {n: 'Transformation Magic', d: 'Changes how people and things look, herself included.', u: ['Grey']},
+        {n: 'Mercury Magic', d: 'Silver liquid metal that can fall like rain or harden into spears.', u: ['Nozel Silva']},
+        {n: 'Briar Magic', d: 'A thorny mass of vines that grabs and binds enemies.', u: ['Charlotte Roselei']},
+        {n: 'Thread Magic', d: 'Threads for clothes, cages and healing. Her Red Thread of Fate rewrites outcomes.', u: ['Vanessa Enoteca']},
+        {n: 'Ash Magic', d: 'Lays sneaky traps made of ash.', u: ['Zora Ideale']},
+        {n: 'Cotton Magic', d: 'Fluffy cotton for clouds, sheep cooks and soft (but strong) defense.', u: ['Charmy Pappitson']},
+        {n: 'Steel Magic', d: 'Creates steel walls, spikes and armor.', u: ['Klaus Lunettes']},
+        {n: 'Rending Magic', d: 'Blades on his body that cut through mana itself.', u: ['Jack the Ripper']},
+        {n: 'Dream Magic', d: 'Pulls enemies into a dream world where she makes all the rules.', u: ['Dorothy Unsworth']},
+        {n: 'Painting Magic', d: 'Paints creatures and attacks into being with a giant brush.', u: ['Rill Boismortier']},
+        {n: 'Poison Magic', d: 'Creates and controls poison.', u: ['Gordon Agrippa']},
+        {n: 'Recombination Magic', d: 'Rebuilds and moves the rooms of the Black Bulls hideout.', u: ['Henry Legolant']},
+        {n: 'Sealing Magic', d: 'Seals wounds, objects and spells — and can unseal them too.', u: ['Secre Swallowtail'], s: true},
+        {n: 'Star Magic', d: 'A rare magic tied to his true heritage.', u: ['Yuno'], s: true},
+        {n: 'Body Magic', d: 'Total control over his own flesh, regenerating from almost anything.', u: ['Dante Zogratis'], s: true}
+      ]
+    }
+  ],
+  'fairy-magic': [
+    {
+      title: 'Famous magic',
+      items: [
+        {n: 'White & Shadow Dragon Slayers', d: 'The twin dragons of Sabertooth: light and shadow.', u: ['Sting Eucliffe', 'Rogue Cheney']},
+        {n: 'Poison Dragon Slayer', d: 'Poison Dragon Slayer magic, plus he can hear people\'s thoughts.', u: ['Cobra']},
+        {n: 'Dragon Force', d: 'The peak state of a Dragon Slayer, close to becoming a dragon.', u: ['Natsu Dragneel', 'Sting Eucliffe']},
+        {n: 'Sky God Slayer', d: 'Black wind magic meant to slay gods, with healing too.', u: ['Chelia Blendy']},
+        {n: 'Water Magic', d: 'Her whole body can turn into water, so physical attacks pass right through.', u: ['Juvia Lockser']},
+        {n: 'Dynamic Ice-Make', d: 'Ice-Make that shapes living creatures instead of objects.', u: ['Lyon Vastia']},
+        {n: 'Solid Script', d: 'Writes words in the air that become the thing they spell — "FIRE" makes fire.', u: ['Levy McGarden']},
+        {n: 'Card Magic', d: 'Fortune-telling cards used for attacks and tricks.', u: ['Cana Alberona']},
+        {n: 'Rune Magic', d: 'Writes magic rules into an area that anyone inside must obey.', u: ['Freed Justine']},
+        {n: 'Stone Eyes', d: 'Turns anyone who looks into her eyes to stone.', u: ['Evergreen']},
+        {n: 'Seith Magic', d: 'Controls souls and puts them in little wooden dolls.', u: ['Bickslow']},
+        {n: 'Beast Soul', d: 'A Take Over that gives him the body of powerful beasts.', u: ['Elfman Strauss']},
+        {n: 'Crash', d: 'Breaks anything he touches into pieces — even magic.', u: ['Gildarts Clive']},
+        {n: 'Heavenly Body Magic', d: 'Star-powered spells, including meteors that make him super fast.', u: ['Jellal Fernandes']},
+        {n: 'Earth Magic', d: 'Controls rock, hardening it into giant pillars and fists.', u: ['Jura Neekis']},
+        {n: 'Titan', d: 'Grows his body to enormous size.', u: ['Makarov Dreyar']},
+        {n: 'Fairy Law', d: 'A blinding light that only harms people the caster sees as enemies.', u: ['Makarov Dreyar']},
+        {n: 'Aera', d: 'Wings that let Exceeds fly and carry others.', u: ['Happy', 'Carla']},
+        {n: 'Arc of Time', d: 'Speeds up or rewinds time for objects.', u: ['Ultear Milkovich'], s: true},
+        {n: 'Ice Devil Slayer', d: 'Black ice made to destroy demons.', u: ['Gray Fullbuster'], s: true}
+      ]
+    }
+  ],
+  'hunter-ranks': [
+    {
+      title: 'The System',
+      items: [
+        {n: 'Player', d: 'After the Double Dungeon, Jinwoo becomes the System\'s "Player" and sees game-style windows nobody else can.', u: ['Sung Jinwoo']},
+        {n: 'Daily quest', d: 'Push-ups, sit-ups, squats and a long run every single day. Skipping it is not an option.', u: ['Sung Jinwoo']},
+        {n: 'Penalty zone', d: 'Fail a quest and you\'re dropped into a desert to survive giant monsters for hours.', u: ['Sung Jinwoo']},
+        {n: 'Levels & stats', d: 'Killing monsters gives experience. Stat points go into Strength, Agility, Sense, Vitality and Intelligence.', u: ['Sung Jinwoo']},
+        {n: 'Inventory & Shop', d: 'A pocket storage space plus a store selling potions and gear for gold.', u: ['Sung Jinwoo']},
+        {n: 'Instant dungeons', d: 'Private dungeons opened with System keys, where Jinwoo can farm experience alone.', u: ['Sung Jinwoo']},
+        {n: 'Demon\'s Castle', d: 'A towering instant dungeon of demons whose rewards include potions that could heal his mother.', u: ['Sung Jinwoo']},
+        {n: 'Job Change', d: 'A brutal trial that turns Jinwoo from a class-less Player into a Necromancer.', u: ['Sung Jinwoo', 'Igris'], s: true},
+        {n: 'Reawakening', d: 'Jinwoo is re-tested and comes out S-rank — something that almost never happens.', u: ['Sung Jinwoo']}
+      ]
+    },
+    {
+      title: 'Shadow army & Monarch skills',
+      items: [
+        {n: 'Shadow Exchange', d: 'Instantly swaps places with any of his shadows, wherever they are.', u: ['Sung Jinwoo']},
+        {n: 'Shadow storage', d: 'Shadows sink into his own shadow and travel with him, ready to be summoned.', u: ['Sung Jinwoo']},
+        {n: 'Ruler\'s Authority', d: 'An invisible force that grabs, crushes and throws things from a distance.', u: ['Sung Jinwoo']},
+        {n: 'Stealth & Bloodlust', d: 'Vanish from sight, or flood the area with killing intent that freezes enemies in fear.', u: ['Sung Jinwoo']},
+        {n: 'Igris', d: 'The Blood-Red Commander: a knight Jinwoo had to beat in his Job Change, now his elite swordsman.', u: ['Igris']},
+        {n: 'Tank', d: 'A giant ice bear from a Red Gate that serves as a heavy brawler.', u: ['Tank']},
+        {n: 'Iron', d: 'A loud, shield-carrying shadow made from an A-rank Hunter.', u: ['Iron'], s: true},
+        {n: 'Tusk', d: 'A high orc shaman who becomes a shadow mage with powerful spells.', u: ['Tusk']},
+        {n: 'Beru', d: 'The Ant King from Jeju Island — terrifyingly fast, and fanatically loyal once extracted.', u: ['Beru'], s: true},
+        {n: 'Kaisel', d: 'A flying wyvern shadow Jinwoo rides into battle.', u: ['Kaisel']},
+        {n: 'Bellion', d: 'The Grand Marshal, strongest of the shadows, who served the previous Shadow Monarch.', u: ['Bellion'], s: true}
+      ]
+    },
+    {
+      title: 'Gates & dungeons',
+      items: [
+        {n: 'Gates', d: 'Glowing portals ranked E to S. Kill the boss inside and the Gate closes.', u: []},
+        {n: 'Dungeon break', d: 'When a Gate is left uncleared too long, its monsters escape into the real world.', u: []},
+        {n: 'Red Gates', d: 'Gates that seal shut once you enter. Nobody can leave until the boss is dead, and time runs differently inside.', u: ['Sung Jinwoo']},
+        {n: 'Double Dungeon', d: 'A hidden second dungeon inside an easy D-rank Gate, with a temple of killer statues.', u: ['Sung Jinwoo']},
+        {n: 'Jeju Island', d: 'An S-rank dungeon break years ago left the island overrun by giant ants that eat Hunters.', u: ['Beru', 'Cha Hae-In']},
+        {n: 'Guilds', d: 'Hunter companies that hire Hunters and buy the rights to raid Gates.', u: ['Baek Yoonho', 'Choi Jong-In', 'Yoo Jinho']}
+      ]
+    },
+    {
+      title: 'Monarchs & Rulers',
+      items: [
+        {n: 'Rulers', d: 'Beings of light who serve the Absolute Being and fight the Monarchs.', u: [], s: true},
+        {n: 'Monarchs', d: 'Kings of chaos, each leading an army of monsters. The Gates are part of their war.', u: [], s: true},
+        {n: 'Shadow Monarch', d: 'Ashborn, ruler of death, chose Jinwoo as the successor to his power.', u: ['Ashborn', 'Sung Jinwoo'], s: true},
+        {n: 'Monarch of White Flames', d: 'The demon king waiting at the top of the Demon\'s Castle.', u: ['Baran'], s: true},
+        {n: 'Monarch of Plagues', d: 'The queen of insects behind the ants on Jeju Island.', u: ['Querehsha'], s: true},
+        {n: 'Monarch of Destruction', d: 'The King of Dragons and the strongest Monarch.', u: ['Antares'], s: true},
+        {n: 'The Architect', d: 'The creator of the System, which was built to make Jinwoo a vessel.', u: ['Architect'], s: true}
+      ]
+    }
+  ],
+  mages: [
+    {
+      title: 'Core techniques',
+      items: [
+        {n: 'Mana concealment', d: 'Frieren has kept her mana suppressed for over a thousand years, so enemies misjudge her every time.', u: ['Frieren', 'Fern']},
+        {n: 'Mana sensing', d: 'Reading an opponent\'s mana to guess their strength — useful, but easy to fool.', u: ['Frieren', 'Fern']},
+        {n: 'Fast casting', d: 'Fern\'s true weapon: firing ordinary spells faster and more precisely than opponents can react.', u: ['Fern']},
+        {n: 'Flying magic', d: 'Once a demon spell, now used by human mages to fly.', u: ['Frieren', 'Fern']},
+        {n: 'Goddess magic', d: 'Priest magic drawn from holy scripture — healing, curse removal and more.', u: ['Heiter', 'Sein']}
+      ]
+    },
+    {
+      title: 'Famous & favourite spells',
+      items: [
+        {n: 'Flower-field spell', d: 'A spell that makes flowers bloom. Flamme loved it, and Frieren keeps it close.', u: ['Flamme', 'Frieren']},
+        {n: 'Odd everyday spells', d: 'Frieren collects tiny spells — cleaning rust off statues, finding lost things, making sweets — as eagerly as battle magic.', u: ['Frieren']},
+        {n: 'Clone magic', d: 'Creates copies of the caster so convincing that rivals fight a decoy.', u: ['Land']},
+        {n: 'Water & ice magic', d: 'A pair of friends who control water and ice, working best together.', u: ['Kanne', 'Lawine']},
+        {n: 'Restraint magic', d: 'Binding spells that pin an enemy in place.', u: ['Methode']},
+        {n: 'Brute-force spellcasting', d: 'A veteran court mage who wins by stubbornness and, when the mana runs out, his fists.', u: ['Denken']},
+        {n: 'Mimic detection', d: 'Frieren\'s spell for spotting mimic chests is 99% reliable — she still opens them.', u: ['Frieren']}
+      ]
+    },
+    {
+      title: 'Demons',
+      items: [
+        {n: 'How demons think', d: 'Demons mimic human speech to trick people, but feel no real empathy.', u: []},
+        {n: 'Aura the Guillotine', d: 'One of the Seven Sages of Destruction, leading an army of headless soldiers.', u: ['Aura']},
+        {n: 'Blood magic', d: 'A demon who shapes his own blood into blades and spears.', u: ['Lügner']},
+        {n: 'Copying magic', d: 'A demon who copies the fighting styles of warriors from their remembered mana.', u: ['Linie']},
+        {n: 'Mana threads', d: 'Near-invisible threads that slice through anything.', u: ['Draht']},
+        {n: 'Qual the Corruption', d: 'The demon who invented Zoltraak, sealed for 80 years — only to find his spell is now common.', u: ['Qual']},
+        {n: 'Macht of the Golden Land', d: 'A Sage of Destruction whose curse turned a whole city to gold.', u: ['Macht'], s: true}
+      ]
+    },
+    {
+      title: 'Great mages',
+      items: [
+        {n: 'Serie', d: 'An ancient elf who knows almost every spell and oversees the Continental Magic Association.', u: ['Serie']},
+        {n: 'Flamme', d: 'Frieren\'s teacher, remembered as the founder of human magic. She taught Frieren to hide her mana.', u: ['Flamme']},
+        {n: 'Frieren the Slayer', d: 'Demons call her this because she has killed more of them than any other mage.', u: ['Frieren']}
+      ]
+    }
+  ]
+}, {
+  'hunter-ranks': {
+    title: 'Hunter ranks',
+    note: 'Gates use the same E to S scale.',
+    tiers: [
+      {n: 'E-rank', d: 'Barely stronger than a normal person. Jinwoo was called the weakest of them all.', u: ['Sung Jinwoo']},
+      {n: 'D-rank', d: 'Low-level raid members.', u: ['Yoo Jinho']},
+      {n: 'C-rank & B-rank', d: 'Solid professionals who fill out most raid teams.'},
+      {n: 'A-rank', d: 'Elite guild Hunters and Association agents.', u: ['Woo Jinchul']},
+      {n: 'S-rank', d: 'A handful per country — celebrities and guild leaders.', u: ['Cha Hae-In', 'Choi Jong-In', 'Baek Yoonho']},
+      {n: 'National Level', d: 'Hunters so strong they count as a country\'s strategic weapon.', u: ['Thomas Andre', 'Liu Zhigang']},
+      {n: 'Shadow Monarch', d: 'Beyond any human ranking.', u: ['Sung Jinwoo'], s: true}
+    ]
+  }
+});
