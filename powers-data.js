@@ -716,5 +716,173 @@ window.POWERS = [
       {n: 'Demon Snow', d: 'A sword-wielding spirit that obeys a phone call.', u: ['Kyouka Izumi']}
     ]}
   ]
+},
+{
+  key: 'combat-power', name: 'Combat Power & Kaiju Fortitude', franchise: 'Kaiju No. 8', color: '#3ddc97',
+  match: /kaiju no\.? ?8|kaijuu 8/i, search: 'Kaiju No. 8', wiki: 'https://kaiju-no-8.fandom.com/wiki/Kaiju',
+  intro: "Japan is attacked by kaiju so often that fighting them is a job. The Defense Force wears suits built from kaiju parts and measures every officer by how much of the suit's power they can unlock. Kaiju get measured too — on a fortitude scale of how dangerous they are.",
+  rules: [
+    'Combat power is shown as a percentage: how much of the suit\'s strength an officer can safely draw out.',
+    'Push the suit past your limit and your own body pays the price.',
+    'Fortitude rates how tough and dangerous a kaiju is — the higher the number, the bigger the disaster.',
+    'Large kaiju (the "honju", or main body) often spawn smaller ones called "yoju".',
+    'The most dangerous kaiju are given numbers, and the remains of defeated ones can be turned into special weapons.'
+  ],
+  groups: [
+    {title: 'Defense Force officers', items: [
+      {n: 'Released combat power', d: 'A huge share of the suit\'s strength — the reason she is famous across Japan.', u: ['Mina Ashiro']},
+      {n: 'Blades in a world of guns', d: 'A sword specialist who fights up close while everyone else shoots.', u: ['Soshiro Hoshina']},
+      {n: 'Top recruit', d: 'A prodigy who stood out from the very first exam, fighting with a giant axe.', u: ['Kikoru Shinomiya']},
+      {n: 'Steady support', d: 'A calm recruit who keeps a cool head and covers his partner.', u: ['Reno Ichikawa']},
+      {n: 'Numbers weapons', d: 'Gear made from defeated numbered kaiju. One lets its wielder read an opponent\'s next move.', u: ['Gen Narumi'], s: true}
+    ]},
+    {title: 'Kaiju', items: [
+      {n: 'Kaiju No. 8', d: 'A man who can turn into a kaiju. In kaiju form he has enormous strength and regenerates fast — and he hides it from the Defense Force he joined.', u: ['Kafka Hibino']},
+      {n: 'Fortitude 9.8', d: 'Kaiju No. 8\'s fortitude reading — one of the highest ever recorded.', u: ['Kafka Hibino']},
+      {n: 'Kaiju No. 9', d: 'An unusually smart kaiju that can disguise itself as a human and plans its attacks.', u: []}
+    ]}
+  ],
+  ladder: {title: 'Defense Force ranks', tiers: [
+    {n: 'New recruits', d: 'Officers who just passed the entrance exam.', u: ['Kafka Hibino', 'Reno Ichikawa', 'Kikoru Shinomiya']},
+    {n: 'Platoon leaders', d: 'Experienced officers who lead squads in the field.'},
+    {n: 'Vice-captain', d: 'Second-in-command of a division.', u: ['Soshiro Hoshina']},
+    {n: 'Division captain', d: 'Leads a whole division — the strongest fighters in the Force.', u: ['Mina Ashiro', 'Gen Narumi']},
+    {n: 'Director-General', d: 'Head of the entire Defense Force.', u: ['Isao Shinomiya']}
+  ]}
+},
+{
+  key: 'skills', name: 'Skills & Demon Lords', franchise: 'That Time I Got Reincarnated as a Slime', color: '#4fc3f7',
+  match: /reincarnated as a slime|tensei shitara slime|tensura/i, search: 'That Time I Got Reincarnated as a Slime', wiki: 'https://tensura.fandom.com/wiki/Tensei_Shitara_Slime_Datta_Ken_Wiki:Terminology_Guide',
+  intro: "Reborn as a slime in a fantasy world, Rimuru grows strong through skills — abilities that the world's 'Voice of the World' announces when they are gained. Skills come in grades, and the rarest can bend the rules of reality.",
+  rules: [
+    'Skills are graded: common skills, extra skills, unique skills and — rarest of all — ultimate skills.',
+    'Unique skills often reflect a person\'s deepest wish or personality.',
+    'Giving a monster a name gives it power: named monsters can evolve into stronger forms, but naming drains the namer\'s magic.',
+    'Demon lords are the most feared rulers in the world, and a few of them can trigger an evolution called the Harvest Festival.',
+    'True Dragons are ancient beings of almost limitless power.'
+  ],
+  groups: [
+    {title: 'Rimuru\'s skills', items: [
+      {n: 'Predator', d: 'Swallows things — objects, magic, even monsters — to store them, analyse them and copy their abilities.', u: ['Rimuru Tempest']},
+      {n: 'Great Sage', d: 'A unique skill that thinks at incredible speed, answers questions and analyses everything Rimuru eats.', u: ['Rimuru Tempest']},
+      {n: 'Raphael', d: 'Great Sage evolves into an ultimate skill with a mind of its own.', u: ['Rimuru Tempest'], s: true},
+      {n: 'Beelzebub', d: 'Predator grows into an ultimate skill of gluttony.', u: ['Rimuru Tempest'], s: true}
+    ]},
+    {title: 'Named monsters of Tempest', items: [
+      {n: 'Kijin (ogres)', d: 'Ogres who became powerful kijin after Rimuru named them.', u: ['Benimaru', 'Shion', 'Shuna', 'Souei']},
+      {n: 'Tempest Star Wolf', d: 'A wolf who evolved after being named and lives in Rimuru\'s shadow.', u: ['Ranga']},
+      {n: 'Hobgoblins', d: 'Goblins who evolved into stronger hobgoblins once named.', u: ['Gobta']}
+    ]},
+    {title: 'The strongest beings', items: [
+      {n: 'True Dragon', d: 'The Storm Dragon, sealed for centuries until he befriends Rimuru.', u: ['Veldora Tempest']},
+      {n: 'Demon lord', d: 'One of the oldest and strongest demon lords — and a cheerful friend.', u: ['Milim Nava']},
+      {n: 'True demon lord', d: 'Rimuru goes through the Harvest Festival and becomes a demon lord himself.', u: ['Rimuru Tempest'], s: true}
+    ]}
+  ],
+  ladder: {title: 'Power ladder', note: 'A rough guide — the story itself uses monster ranks and threat levels rather than one fixed scale.', tiers: [
+    {n: 'Ordinary monsters', d: 'Goblins, wolves and other unnamed monsters.'},
+    {n: 'Named monsters', d: 'Monsters who evolved after receiving a name.', u: ['Gobta', 'Ranga']},
+    {n: 'Monster leaders', d: 'Powerful evolved monsters who lead armies.', u: ['Benimaru', 'Shion']},
+    {n: 'Demon lords', d: 'Rulers feared by entire nations.', u: ['Milim Nava']},
+    {n: 'True Dragons', d: 'Beings that exist almost like forces of nature.', u: ['Veldora Tempest']}
+  ]}
+},
+{
+  key: 'magic-ranks', name: 'Magic & Sword Styles', franchise: 'Mushoku Tensei: Jobless Reincarnation', color: '#7fa8ff',
+  match: /mushoku tensei/i, search: 'Mushoku Tensei', wiki: 'https://mushokutensei.fandom.com/wiki/Magic',
+  intro: "In Mushoku Tensei, magic and swordsmanship are crafts with clear ranks. Rudeus, reborn with his old memories, starts training as a baby — and his huge mana and silent casting soon make him a prodigy.",
+  rules: [
+    'Magic and sword skills share the same seven ranks: Beginner, Intermediate, Advanced, Saint, King, Emperor and God.',
+    'Most spells use a spoken chant. Casting without one is extremely rare.',
+    'Training from a very young age greatly increases how much mana a person has.',
+    'Swordsmen use battle aura to strengthen their bodies far beyond normal limits.',
+    'There are three main sword schools: Sword God, Water God and North God style.'
+  ],
+  groups: [
+    {title: 'Magic', items: [
+      {n: 'Silent casting', d: 'Casting spells with no chant, so enemies get no warning.', u: ['Rudeus Greyrat']},
+      {n: 'Water magic', d: 'A Saint-rank water mage and Rudeus\'s first teacher.', u: ['Roxy Migurdia']},
+      {n: 'Attack magic', d: 'Fire, water, wind and earth spells — from small bolts to storms.', u: ['Rudeus Greyrat', 'Roxy Migurdia']},
+      {n: 'Healing & detox magic', d: 'Spells that close wounds and cure poison.', u: ['Sylphiette']}
+    ]},
+    {title: 'Sword styles', items: [
+      {n: 'Sword God style', d: 'All-out offence: strike first and strike fast.', u: ['Ghislaine Dedoldia', 'Eris Boreas Greyrat']},
+      {n: 'Water God style', d: 'Defence and counters — turning the attacker\'s strength back on them.', u: ['Paul Greyrat']},
+      {n: 'North God style', d: 'Flexible, unusual tricks that adapt to any fight.', u: ['Paul Greyrat']}
+    ]}
+  ],
+  eyes: [
+    {n: 'Demon Eye of Foresight', d: 'Lets its user see a moment into the future — a gift from the Demon Emperor.', u: ['Rudeus Greyrat', 'Kishirika Kishirisu']}
+  ],
+  ladder: {title: 'The seven ranks', note: 'Used for both magic and swordsmanship.', tiers: [
+    {n: 'Beginner', d: 'Basic spells and stances.'},
+    {n: 'Intermediate', d: 'Solid skill — enough for adventuring.'},
+    {n: 'Advanced', d: 'Experts of their school.', u: ['Paul Greyrat']},
+    {n: 'Saint', d: 'Masters recognised by their school.', u: ['Roxy Migurdia', 'Rudeus Greyrat']},
+    {n: 'King', d: 'Among the best in the world.', u: ['Ghislaine Dedoldia']},
+    {n: 'Emperor', d: 'Legendary skill that very few ever reach.'},
+    {n: 'God', d: 'The pinnacle — the founder or head of a style.'}
+  ]}
+},
+{
+  key: 'yokai-psychics', name: 'Yokai, Aliens & Psychic Powers', franchise: 'Dandadan', color: '#ff6fb5',
+  match: /dan ?da ?dan/i, search: 'Dandadan', wiki: 'https://dandadan.fandom.com/wiki/Spiritual_Power',
+  intro: "Momo believes in ghosts but not aliens; Okarun believes in aliens but not ghosts. Both turn out to be real. Their powers come from psychic gifts, curses and the yokai they meet.",
+  rules: [
+    'Yokai, ghosts and aliens all exist — and many of them are dangerous.',
+    'Psychic power can appear when someone is pushed to their limit, and can run in families.',
+    'A yokai\'s curse or power can stick to a person, giving them that yokai\'s abilities.',
+    'Spirit mediums can sense spirits and put up barriers against them.'
+  ],
+  groups: [
+    {title: 'Psychics & mediums', items: [
+      {n: 'Psychokinesis', d: 'Moves things — and people — with invisible force that appears as giant aura hands.', u: ['Momo Ayase']},
+      {n: 'Spirit medium', d: 'A powerful medium who can sense spirits and set up protective barriers.', u: ['Seiko Ayase']}
+    ]},
+    {title: 'Borrowed yokai powers', items: [
+      {n: 'Turbo Granny\'s curse', d: 'Gives incredible speed and a fierce transformed form.', u: ['Ken Takakura']},
+      {n: 'Acrobatic Silky\'s power', d: 'Gains the yokai\'s strength and its long, powerful hair.', u: ['Aira Shiratori']},
+      {n: 'The Evil Eye', d: 'A vengeful yokai that ends up living inside a boy.', u: ['Jin Enjoji'], s: true}
+    ]},
+    {title: 'Yokai & aliens', items: [
+      {n: 'Turbo Granny', d: 'A speed-demon yokai haunting a tunnel.', u: ['Turbo Granny']},
+      {n: 'Serpoians', d: 'Aliens who kidnap people and use advanced technology.', u: []}
+    ]}
+  ]
+},
+{
+  key: 'tier-magic', name: 'Tier Magic', franchise: 'Overlord', color: '#9e7bff',
+  match: /^overlord/i, search: 'Overlord', wiki: 'https://overlordmaruyama.fandom.com/wiki/Tier_Spells',
+  intro: "Overlord's magic comes from the game YGGDRASIL. When the game shuts down, Momonga — now Ainz Ooal Gown — is pulled into a new world with his skeleton body, his guild's servants and every spell he knew, in a world where most mages can barely reach the third tier.",
+  rules: [
+    'Spells are ranked in tiers from 1st (weakest) to 10th (strongest).',
+    'Above the tiers is Super-Tier magic, which takes time to cast and can only be used a few times a day.',
+    'In YGGDRASIL, characters could reach level 100 and learn hundreds of spells.',
+    'In the new world, most people never get past the 3rd tier, so higher tiers are legendary.',
+    'Warriors there use martial arts — special combat techniques — instead of spells.'
+  ],
+  groups: [
+    {title: 'Nazarick', items: [
+      {n: 'Overlord', d: 'A skeletal undead magic caster who knows an enormous number of spells, up to the 10th tier and Super-Tier.', u: ['Ainz Ooal Gown']},
+      {n: 'Overseer', d: 'Supervisor of the Floor Guardians and a superb defensive fighter.', u: ['Albedo']},
+      {n: 'True vampire', d: 'A Floor Guardian built for battle, with magic and great strength.', u: ['Shalltear Bloodfallen']},
+      {n: 'Archdevil', d: 'A brilliant strategist whose words can force weaker minds to obey.', u: ['Demiurge']},
+      {n: 'Druid', d: 'A shy Floor Guardian with devastating nature and earth magic.', u: ['Mare Bello Fiore']},
+      {n: 'Beast tamer', d: 'Commands powerful magical beasts.', u: ['Aura Bella Fiora']},
+      {n: 'Warrior', d: 'An insect warrior who wields many weapons at once.', u: ['Cocytus']}
+    ]},
+    {title: 'The new world', items: [
+      {n: 'Martial arts', d: 'Combat techniques that warriors use to boost speed, strength and focus.', u: ['Gazef Stronoff', 'Brain Unglaus']},
+      {n: 'Talents', d: 'Rare inborn gifts — like being able to use any magic item.', u: ['Nfirea Bareare']},
+      {n: '6th-tier mage', d: 'The Empire\'s greatest wizard, who spent his life chasing higher tiers.', u: ['Fluder Paradyne']}
+    ]}
+  ],
+  ladder: {title: 'Magic tiers', tiers: [
+    {n: '1st–2nd tier', d: 'What ordinary adventurer mages can cast.'},
+    {n: '3rd tier', d: 'The usual limit for talented human mages in the new world.'},
+    {n: '4th–6th tier', d: 'Heroic or legendary in the new world.', u: ['Fluder Paradyne']},
+    {n: '7th–10th tier', d: 'Spells of YGGDRASIL\'s high-level players.', u: ['Ainz Ooal Gown']},
+    {n: 'Super-Tier', d: 'Spells beyond the tiers that can change the course of a war.', u: ['Ainz Ooal Gown']}
+  ]}
 }
 ];
