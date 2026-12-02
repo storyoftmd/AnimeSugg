@@ -836,6 +836,56 @@ a.pav:hover{outline:2px solid var(--acc)}
 .pwho{display:grid;gap:4px}.pwho small{color:var(--mute);padding-left:8px}
 @media(max-width:760px){.whgrid{grid-template-columns:minmax(0,1fr)}.whbox{margin:0 auto}.whome{grid-template-columns:120px minmax(0,1fr)}.whpick{grid-template-columns:100px minmax(0,1fr)}.tlrow{grid-template-columns:60px minmax(0,1fr)}.tllab{font-size:22px}.tli{width:56px;height:80px}}
 
+
+/* ================= Dec 2026: shareable searches, power search, AniList import, Wrapped ================= */
+.sharebtn{padding:8px 16px;min-height:40px;font-size:15px}
+.psearch{margin:22px 0 0;max-width:620px}
+.psearch input{width:100%;min-height:48px;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:10px 20px;font-size:16px}
+.psearch input:focus-visible{outline:2px solid var(--pc,var(--acc));outline-offset:2px}
+.psearch .hint:empty{display:none}
+.psec:not(.open) .pextra:not(.force){display:none}
+.pcard[hidden],.sec[hidden],.pmore[hidden]{display:none}
+.pcount{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--mute);vertical-align:middle;margin-left:4px}
+.pmore{margin-top:14px}
+.pcard.hl{outline:3px solid var(--pc,#ff3b5c);outline-offset:3px;animation:hlpulse 1.4s ease 2}
+@keyframes hlpulse{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--pc,#ff3b5c) 28%,transparent)}}
+@media (prefers-reduced-motion:reduce){.pcard.hl{animation:none}}
+.presults{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:22px}
+.presults:empty{display:none}
+.pres{display:grid;gap:2px;padding:12px 16px;min-height:56px;border-radius:14px;background:var(--surf);border:1px solid var(--line);border-left:5px solid var(--pc);text-decoration:none;color:var(--ink)}
+.pres:hover{border-color:var(--pc)}
+.pres small{color:var(--mute);font-size:14px}
+.sp{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#7c5cff;border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:middle}
+.pwhits{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 -8px}
+.pwhit{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--pc);text-decoration:none;font-weight:700;font-size:14px;max-width:100%}
+.pwhit small{color:var(--mute);font-weight:500}
+.alimp{background:var(--surf);border:1px solid var(--line);border-left:5px solid #02a9ff;border-radius:18px;padding:18px 20px;margin:0 0 26px}
+.alimp h3{margin:0 0 6px;font-size:18px}
+.alrow{display:flex;flex-wrap:wrap;gap:10px}
+.alrow .code{flex:1 1 220px;min-width:0}
+.alprev{margin-top:14px;display:grid;gap:12px}
+.alcounts{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--mute)}
+.alcounts b{color:var(--ink)}
+.alcovers{display:flex;gap:8px;overflow:hidden}
+.alcovers img{width:56px;height:80px;object-fit:cover;border-radius:8px;flex:none;background:var(--surf2)}
+.alopt{border:1px solid var(--line);border-radius:12px;padding:8px 14px 10px;margin:0;display:grid;gap:2px}
+.alopt legend{font-weight:700;padding:0 4px}
+.alopt label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.wrapcard{display:grid;gap:4px;padding:22px 26px;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#ff3b5c,#ff7a3d 45%,#7c5cff);box-shadow:0 18px 40px -22px rgba(124,92,255,.8);transition:transform .15s}
+.wrapcard:hover{transform:translateY(-2px)}
+.wrapcard .wck{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.wrapcard b{font-family:var(--disp);font-weight:400;font-size:clamp(24px,3vw,34px);line-height:1.1}
+.wrapcard em{font-style:normal;font-weight:700;margin-top:6px}
+.wyears{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.wmonths{display:flex;gap:6px;overflow-x:auto;margin:0 0 22px;padding:4px 2px 8px;scrollbar-width:thin}
+.wmonths a,.wmonths span{flex:1 0 46px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-height:112px;padding:8px 0;border-radius:12px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:700;border:1px solid transparent}
+.wmonths a:hover{background:var(--surf)}
+.wmonths i{display:block;width:60%;max-width:30px;min-height:4px;border-radius:6px 6px 2px 2px;background:var(--grad)}
+.wmonths span{opacity:.4}
+.wmonths [aria-current=page]{background:var(--surf);border-color:var(--acc)}
+.whl{margin:0;display:grid;gap:12px}
+.whl dt{font-size:14px;color:var(--mute)}
+.whl dd{margin:2px 0 0;font-weight:700}
 /* ================= beta additions ================= */
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -907,7 +957,7 @@ p .seeall{white-space:normal}
 
 <footer><div class="wrap fgrid">
  <div><a class="logo" href="#/">Anime<b>Scout</b></a><p>Find your next favourite anime by genre, mood or season — then track every episode.</p></div>
- <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a><a href="#/stats">My stats</a><a href="#/achievements">Achievements</a><a href="#/play">Play</a><a href="#/guess">Daily game</a><a href="#/wheel">Spin the wheel</a><a href="#/tiers">Tier list</a><a href="#/lists">My lists</a><a href="#/import">Import a list</a><a href="#/free">Free to watch</a><a href="#/powers">Power systems</a><a href="#/schedule">Schedule</a><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> ↗</a></nav>
+ <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a><a href="#/stats">My stats</a><a href="#/wrapped">Wrapped</a><a href="#/achievements">Achievements</a><a href="#/play">Play</a><a href="#/guess">Daily game</a><a href="#/wheel">Spin the wheel</a><a href="#/tiers">Tier list</a><a href="#/lists">My lists</a><a href="#/import">Import a list</a><a href="#/free">Free to watch</a><a href="#/powers">Power systems</a><a href="#/schedule">Schedule</a><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> ↗</a></nav>
  <p class="fapp"><button class="installbtn btn ghost" hidden>Install AnimeScout as an app</button> <span>On iPhone: tap Share, then “Add to Home Screen”.</span></p>
  <p class="fsmall">Beta preview: visits here are not counted. On the live site, visits are counted anonymously with GoatCounter (no cookies, no personal data). Anime data, artwork and character info from <a href="https://anilist.co" rel="noopener">AniList</a>. AnimeScout is a fan-made discovery tool.</p>
 </div></footer>
@@ -1027,19 +1077,23 @@ function saveWL() {
 function setStatus(id, s) {
   id = Number(id);
   let e = wlGet(id);
+  const before = e ? {s: e.s, p: e.p} : null;
   if (!s) watchlist = watchlist.filter(x => x.id !== id);
   else if (!e) { if (!known.has(id)) return; e = {...known.get(id), s, p: 0, t: Date.now()}; watchlist.unshift(e); }
   else { e.s = s; e.t = Date.now(); }
   if (e && s === 'completed' && e.episodes) e.p = e.episodes;
+  if (s && e) logChange(id, before, e);
   saveWL(); refreshWL(id, true);
 }
 function stepEp(id, d) {
   const e = wlGet(id); if (!e) return;
+  const before = {s: e.s, p: e.p};
   const max = e.episodes || 9999;
   e.p = Math.min(max, Math.max(0, e.p + d)); e.t = Date.now();
   if (e.p > 0 && e.s === 'plan') e.s = 'watching';
   if (e.episodes && e.p >= e.episodes && e.s !== 'completed') e.s = 'completed';
   if (d > 0 && new Date().getHours() < 4 && !flags.owl) { flags.owl = true; saveFlags(); }
+  logChange(Number(id), before, e);
   saveWL(); refreshWL(id, false);
 }
 const toggleWL = id => setStatus(id, inWL(id) ? null : 'plan');
@@ -1221,7 +1275,7 @@ const skeletons = n => Array.from({length:n}, () => `<div class="card sk"><div c
 
 /* ---------- browse state ---------- */
 const st = {genres:[], sort:'POPULARITY_DESC', search:'', page:1, hasNext:false, firstOnly:true, items:[], loading:false, req:0,
-  decade:'', length:'', airing:false, mood:null};
+  decade:'', length:'', airing:false, mood:null, minScore:'', fromLink:false};
 const DECADES = [['', 'Any year'], ['2020', '2020s'], ['2010', '2010s'], ['2000', '2000s'], ['1990', '1990s'], ['old', 'Before 1990']];
 const LENGTHS = [['', 'Any length'], ['short', 'Short (13 episodes or less)'], ['medium', 'Medium (14–26 episodes)'], ['long', 'Long (27+ episodes)'], ['movie', 'Movies only']];
 const SERIES = ['TV', 'TV_SHORT', 'ONA'];
@@ -1233,6 +1287,7 @@ function filterVars() {
   if (st.length === 'medium') { v.formats = SERIES; v.epMin = 13; v.epMax = 27; }
   if (st.length === 'long') { v.formats = SERIES; v.epMin = 26; }
   if (st.length === 'movie') v.formats = ['MOVIE'];
+  if (st.minScore) v.minScore = Number(st.minScore) - 1;
   return v;
 }
 const MOODS = {
@@ -1253,7 +1308,7 @@ function moodVars(k) {
   if (m.formats) v.formats = m.formats;
   return v;
 }
-const filtersOn = () => !!(st.decade || st.length || st.airing);
+const filtersOn = () => !!(st.decade || st.length || st.airing || st.minScore);
 let genres = null;
 const GENRE_KEY = 'animescout.genres.v1'; // sessionStorage only (this tab), saves one request per page load
 /* run fn once when el scrolls near the screen (saves API calls for things further down the page) */
@@ -1265,7 +1320,7 @@ function whenNear(el, fn, margin = '400px 0px') {
 }
 
 async function renderBrowse() {
-  const isHome = !st.search && !st.genres.length && !st.mood;
+  const isHome = !st.search && !st.genres.length && !st.mood && !st.fromLink;
   const heading = st.search ? `Results for “${esc(st.search)}”` : st.mood ? esc(MOODS[st.mood].t) : st.genres.length ? `${esc(st.genres.join(' + '))} anime` : 'Browse all anime';
   app.innerHTML = `
   ${isHome ? spotlightShell() : ''}
@@ -1280,17 +1335,20 @@ async function renderBrowse() {
   </section>
   ${isHome ? homeSections() : ''}
   <section class="wrap" id="browseTop">
+    ${st.search ? pwHitsHTML(st.search) : ''}
     ${st.mood ? `<p class="sub" style="margin:24px 0 -14px">${esc(MOODS[st.mood].d)} <a href="#/">All moods</a></p>` : ''}
     <div class="bar">
       <h2>${heading}</h2>
       <div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center">
         ${st.search ? '' : `<label class="toggle"><input type="checkbox" id="firstOnly" ${st.firstOnly ? 'checked' : ''}> First seasons only</label>`}
         ${st.search ? '' : `<div class="tabs" role="group" aria-label="Sort">${SORTS.map(([v, l]) => `<button data-sort="${v}" aria-pressed="${st.sort === v}">${l}</button>`).join('')}</div>`}
+        <button class="btn ghost sharebtn" id="shareSearch" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z"/></svg>Share this search</button>
       </div>
     </div>
     ${st.search ? '' : `<div class="filters">
       <label><span class="sr">Decade</span><select id="fDecade">${DECADES.map(([v, l]) => `<option value="${v}" ${st.decade === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <label><span class="sr">Length</span><select id="fLength">${LENGTHS.map(([v, l]) => `<option value="${v}" ${st.length === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label><span class="sr">Minimum score</span><select id="fScore">${SCORES.map(([v, l]) => `<option value="${v}" ${st.minScore === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       <label class="toggle"><input type="checkbox" id="fAiring" ${st.airing ? 'checked' : ''}> Airing now</label>
       <button class="linkbtn" id="fReset" ${filtersOn() ? '' : 'hidden'}>Reset filters</button>
       <button class="btn surprise" id="surprise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm8 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-4-3.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" fill-rule="evenodd"/></svg>Surprise me</button>
@@ -1298,16 +1356,19 @@ async function renderBrowse() {
     <div class="grid" id="grid">${skeletons(12)}</div>
     <div class="more" id="more"></div>
   </section>`;
-  app.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { st.sort = b.dataset.sort; loadBrowse(true); app.querySelectorAll('[data-sort]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+  app.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { st.sort = b.dataset.sort; syncURL(); loadBrowse(true); app.querySelectorAll('[data-sort]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
   const fo = document.getElementById('firstOnly');
-  if (fo) fo.onchange = () => { st.firstOnly = fo.checked; paintGrid(); };
+  if (fo) fo.onchange = () => { st.firstOnly = fo.checked; syncURL(); paintGrid(); };
+  document.getElementById('shareSearch').onclick = e => shareSearch(e.currentTarget);
   const fd = document.getElementById('fDecade'), fl = document.getElementById('fLength'), fa = document.getElementById('fAiring'), fr = document.getElementById('fReset');
-  const refilter = () => { fr.hidden = !filtersOn(); loadBrowse(true); };
+  const fsc = document.getElementById('fScore');
+  const refilter = () => { fr.hidden = !filtersOn(); syncURL(); loadBrowse(true); };
   if (fd) {
     fd.onchange = () => { st.decade = fd.value; refilter(); };
     fl.onchange = () => { st.length = fl.value; refilter(); };
     fa.onchange = () => { st.airing = fa.checked; refilter(); };
-    fr.onclick = () => { st.decade = st.length = ''; st.airing = false; fd.value = fl.value = ''; fa.checked = false; refilter(); };
+    fsc.onchange = () => { st.minScore = fsc.value; refilter(); };
+    fr.onclick = () => { st.decade = st.length = st.minScore = ''; st.airing = false; fd.value = fl.value = fsc.value = ''; fa.checked = false; refilter(); };
     document.getElementById('surprise').onclick = surprise;
   }
   if (!genres) { try { const g = JSON.parse(sessionStorage.getItem(GENRE_KEY)); if (Array.isArray(g) && g.length) { genres = g; document.getElementById('chips').innerHTML = genreChips(); } } catch {} }
@@ -1321,7 +1382,7 @@ async function renderBrowse() {
   } else loadBrowse(true);
 }
 function genreChips() {
-  const href = list => list.length ? '#/genre/' + list.map(encodeURIComponent).join('+') : '#/';
+  const href = list => (list.length ? '#/genre/' + list.map(encodeURIComponent).join('+') : '#/') + searchQS();
   return `<a class="chip" href="#/" aria-pressed="${!st.genres.length && !st.search && !st.mood}">${st.genres.length ? 'Clear all' : 'All'}</a>` +
     genres.map(g => {
       const on = st.genres.includes(g);
@@ -1700,7 +1761,7 @@ function homeSections() {
   const cw = watchlist.some(x => x.s === 'watching') ? `<section class="wrap sec" id="cwSec"><div class="rowhead"><h2>Continue watching</h2><a class="seeall" href="#/watchlist/watching">All watching →</a></div><p class="sub">Tap +1 after each episode. New episodes are flagged automatically.</p><div class="rail cw" id="cwRail"></div></section>` : '';
   const aotd = `<section class="wrap sec"><div id="aotd"><div class="aotd sk" style="min-height:260px"></div></div></section>`;
   const bd = `<section class="wrap sec" id="bdSec"><div class="rowhead"><h2>Birthdays today</h2>${railNav('bdays')}</div><p class="sub">Characters celebrating today. Tap one to meet them.</p><div class="rail bdays" id="bdays"></div></section>`;
-  return cw + aotd + guessCard() + (picks.length ? `<div class="foryou"><div class="wrap"><p class="kicker">For you</p></div>${fy}</div>`
+  return cw + wrapCardHTML() + aotd + guessCard() + (picks.length ? `<div class="foryou"><div class="wrap"><p class="kicker">For you</p></div>${fy}</div>`
       : `<div class="wrap"><p class="hint" style="margin:6px 0 0">Tip: tap the heart on shows you like, and we'll suggest picks just for you here.</p></div>`)
     + bd + `<section class="wrap sec" id="freeSec"><div class="rowhead"><h2>Free to watch</h2><a class="seeall" href="#/free">See all →</a></div>
         <p class="sub">Official, legal free streams — some only work in certain countries.</p><div class="rail" id="freeRail" data-free="1">${skeletons(6)}</div></section>`
@@ -2172,7 +2233,7 @@ async function renderStats() {
   const days = (mins / 1440).toFixed(1);
   const summary = `My AnimeScout stats: ${eps} episodes watched (~${hrs} hours), ${cnt('completed')} completed. I'm a "${persona}"${top ? ` — mostly ${genres.slice(0, 3).map(g => g[0]).join(', ')}` : ''}.`;
   app.innerHTML = `<section class="wrap">
-    <div class="bar" style="margin-top:34px"><h2>My anime stats</h2><div class="linkrow" style="margin:0"><a class="btn" href="#/achievements">Achievements</a><button class="btn ghost" id="copyStats">Copy my stats</button><a class="btn ghost" href="#/watchlist">My watchlist</a></div></div>
+    <div class="bar" style="margin-top:34px"><h2>My anime stats</h2><div class="linkrow" style="margin:0"><a class="btn" href="#/wrapped">Wrapped</a><a class="btn ghost" href="#/achievements">Achievements</a><button class="btn ghost" id="copyStats">Copy my stats</button><a class="btn ghost" href="#/watchlist">My watchlist</a></div></div>
     <div class="wrapped" style="${top ? gstyle(top) : ''}">
       <p class="wk">${watched.length ? 'Your anime personality' : 'Based on your saved shows'}</p>
       <h1 class="wp">${esc(persona)}</h1>
@@ -2286,16 +2347,20 @@ const Q_SUGG = `query($q:String){a:Page(perPage:6){media(search:$q,type:ANIME,is
     timer = setTimeout(async () => {
       const my = ++token;
       try {
-        const d = await gql(Q_SUGG, {q});
+        const pws = pwSearch(q), pit = pwFind(q, {limit: 4, nameOnly: true}).filter(x => x.score <= 3);
+        const local = (pit.length ? `<p class="sgh">Powers &amp; abilities</p>` + pit.map(x => `<a class="sgi" role="option" href="${pwHref(x)}"><span class="ph pwico" style="--pc:${esc(x.p.color)}">⚡</span><span><b>${esc(x.it.n)}</b><small>${esc(x.p.franchise)} · ${esc(x.g)}</small></span></a>`).join('') : '')
+          + (pws.length ? `<p class="sgh">Power systems</p>` + pws.map(p => `<a class="sgi" role="option" href="#/powers/${esc(p.key)}"><span class="ph pwico" style="--pc:${esc(p.color)}">⚡</span><span><b>${esc(p.name)}</b><small>${esc(p.franchise)} · power breakdown</small></span></a>`).join('') : '');
+        const allLink = `<a class="sgi all" role="option" href="#/search/${encodeURIComponent(q)}">See all results for “${esc(q)}” →</a>`;
+        let d;
+        try { d = await gql(Q_SUGG, {q}); } catch { if (my === token && local) { box.innerHTML = local + allLink; box.hidden = false; active = -1; input.setAttribute('aria-expanded', 'true'); } else if (my === token) hide(); return; }
         if (my !== token || input.value.trim() !== q) return;
         const an = d.a.media, ch = d.c.characters;
-        const pws = pwSearch(q);
-        box.innerHTML = (pws.length ? `<p class="sgh">Power systems</p>` + pws.map(p => `<a class="sgi" role="option" href="#/powers/${esc(p.key)}"><span class="ph pwico" style="--pc:${esc(p.color)}">⚡</span><span><b>${esc(p.name)}</b><small>${esc(p.franchise)} · power breakdown</small></span></a>`).join('') : '') + (an.length ? `<p class="sgh">Anime</p>` + an.map(m => `<a class="sgi" role="option" href="#/anime/${Number(m.id)}">
+        box.innerHTML = local + (an.length ? `<p class="sgh">Anime</p>` + an.map(m => `<a class="sgi" role="option" href="#/anime/${Number(m.id)}">
             ${m.coverImage?.medium ? `<img src="${esc(m.coverImage.medium)}" alt="">` : '<span class="ph"></span>'}
             <span><b>${esc(titleOf(m))}</b><small>${esc([m.seasonYear, FMT[m.format], m.averageScore ? '★ ' + m.averageScore + '%' : ''].filter(Boolean).join(' · '))}</small></span></a>`).join('') : '')
           + (ch.length ? `<p class="sgh">Characters</p>` + ch.map(c => `<a class="sgi" role="option" href="#/character/${Number(c.id)}">
             ${c.image?.medium ? `<img class="round" src="${esc(c.image.medium)}" alt="">` : '<span class="ph"></span>'}<span><b>${esc(c.name?.full)}</b><small>Character</small></span></a>`).join('') : '')
-          + `<a class="sgi all" role="option" href="#/search/${encodeURIComponent(q)}">See all results for “${esc(q)}” →</a>`;
+          + allLink;
         box.hidden = false; active = -1; input.setAttribute('aria-expanded', 'true');
       } catch { hide(); }
     }, 280);
@@ -2857,6 +2922,8 @@ function renderImport(target) {
   app.innerHTML = `<section class="wrap imp">
     <div class="bar" style="margin-top:34px"><h2>Import a list</h2></div>
     <p class="sub" style="margin:-6px 0 18px;color:var(--mute);max-width:72ch">Bring in the anime list you already keep somewhere else. We'll find each anime, then you check the matches before anything is saved.</p>
+    ${alSectionHTML()}
+    <h3 style="margin:8px 0 12px;font-size:18px">Or import from a file or a note</h3>
     <div class="impgrid">
       <div>
         <label class="drop" id="drop" for="impFile">
@@ -2904,6 +2971,7 @@ function renderImport(target) {
   drop.addEventListener('drop', e => takeFile(e.dataTransfer.files[0]));
   document.getElementById('impText').oninput = () => { im.strikes = new Set(); };
   document.getElementById('impGo').onclick = startImport;
+  document.getElementById('alForm').onsubmit = e => { e.preventDefault(); alStart(); };
 }
 async function startImport() {
   const msg = document.getElementById('impMsg'), text = document.getElementById('impText').value;
@@ -2966,7 +3034,9 @@ function saveImport() {
     const m = r.cands.find(c => c.id === r.pick); if (!m) return;
     if (l) addToList(l, m, r.status, r.p);
     else { const e = wlGet(m.id); if (!e) watchlist.unshift({...slim(m), s: r.status, p: r.status === 'completed' && m.episodes ? m.episodes : r.p, t: Date.now()}); }
+    if (r.status === 'completed') logNoDate(Number(m.id)); // finished some time in the past: keep it out of this month's Wrapped
   });
+  saveLog();
   flags.imported = true; saveFlags();
   saveWL(); saveLists();
   location.hash = l ? `#/lists/${l.id}` : '#/watchlist';
@@ -3121,8 +3191,8 @@ function pav(name) {
 }
 function repaintAvatars() { document.querySelectorAll('[data-pav]').forEach(el => { const n = el.dataset.pav; if (charCache.has(n)) el.outerHTML = pav(n); }); }
 const EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.4 8.6 1 12c1.4 3.4 5.5 7 11 7s9.6-3.6 11-7c-1.4-3.4-5.5-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-2.3a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/></svg>';
-function pcard(i, extraClass = '', label = '') {
-  return `<article class="pcard ${extraClass} ${i.s ? 'spoil' : ''}">
+function pcard(i, extraClass = '', label = '', attrs = '') {
+  return `<article class="pcard ${extraClass} ${i.s ? 'spoil' : ''}" ${attrs}>
     ${label ? `<p class="pfr">${esc(label)}</p>` : ''}<h3>${extraClass.includes('eye') ? EYE : ''}${esc(i.n)}</h3><p>${esc(i.d)}</p>
     ${i.u?.length ? `<div class="pavs">${i.u.map(pav).join('')}</div>` : ''}
     ${i.s ? '<button type="button" class="spoilcover">Spoiler — tap to reveal</button>' : ''}</article>`;
@@ -3136,8 +3206,12 @@ function renderPowersHub() {
       <p class="kicker" style="margin:0">Power systems</p>
       <h1 class="pname">How anime powers work</h1>
       <p class="pintro">Stands, chakra, Quirks, Nen, cursed energy and more — the rules, the types, the eye powers and the power ladders, with the characters who use them. Big reveals stay hidden until you tap.</p>
+      <div class="psearch" role="search"><label class="sr" for="pwq">Search every power</label>
+        <input id="pwq" type="search" autocomplete="off" placeholder="Search ${pwTotal()} powers: try Star Platinum, Gojo or Rasengan">
+        <p class="hint" id="pwqMsg" role="status"></p></div>
     </div></section>
     <div class="wrap">
+      <div class="presults" id="pwRes"></div>
       <div class="pwgrid">${PW().map(p => `<a class="pwcard" href="#/powers/${esc(p.key)}" style="--pc:${esc(p.color)}">
         <span class="pwfr">${esc(p.franchise)}</span><b>${esc(p.name)}</b>
         <span class="pwmeta">${p.groups.reduce((a, g) => a + g.items.length, 0)} powers${p.eyes?.length ? ` · ${p.eyes.length} eye power${p.eyes.length > 1 ? 's' : ''}` : ''}${p.ladder ? ' · power ladder' : ''}</span></a>`).join('')}</div>
@@ -3146,34 +3220,86 @@ function renderPowersHub() {
       <p class="hint" style="margin-top:24px">Want another anime's power system added? These breakdowns are written by hand, so more are on the way.</p>
     </div>`;
   loadChars(eyes.flatMap(e => e.u || []), repaintAvatars);
+  const q = document.getElementById('pwq'), res = document.getElementById('pwRes'), qm = document.getElementById('pwqMsg');
+  let t;
+  const run = () => {
+    const v = q.value.trim(), hits = v.length >= 2 ? pwFind(v, {limit: 40}) : [];
+    res.innerHTML = hits.map(x => `<a class="pres" href="${pwHref(x)}" style="--pc:${esc(x.p.color)}"><b>${esc(x.it.n)}${x.it.s ? '<em class="sp">Spoiler</em>' : ''}</b>
+      <small>${esc(x.p.franchise)} · ${esc(x.p.name)} · ${esc(x.g)}${x.it.u?.length && !x.it.s ? ' · ' + esc(x.it.u.slice(0, 2).join(', ')) : ''}</small></a>`).join('');
+    qm.textContent = v.length < 2 ? '' : hits.length ? `${hits.length === 40 ? '40+' : hits.length} match${hits.length === 1 ? '' : 'es'}` : 'No powers match that yet. Try a character name or another word.';
+  };
+  q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 120); });
+  q.addEventListener('keydown', e => { if (e.key === 'Escape' && q.value) { q.value = ''; run(); } });
 }
-function renderPower(key) {
+function renderPower(key, itemSlug) {
   const p = PW().find(x => x.key === key);
   if (!p) { app.innerHTML = `<div class="wrap"><p class="msg">Power system not found. <a href="#/powers">See all power systems</a></p></div>`; return; }
   document.title = `${p.name} (${p.franchise}) — AnimeScout`;
   if (!flags.pw.includes(p.key)) { flags.pw.push(p.key); saveFlags(); }
-  const secs = [['how', 'How it works'], ...p.groups.map((g, i) => ['g' + i, g.title]), ...(p.eyes?.length ? [['eyes', 'Eye powers']] : []), ...(p.ladder ? [['ladder', p.ladder.title]] : [])];
+  const idx = pwAll().filter(x => x.p === p), total = idx.length;
+  const target = itemSlug ? idx.find(x => x.slug === itemSlug) : null;
+  const secs = [['how', 'How it works'], ...p.groups.map((g, i) => ['g' + i, g.title]), ...(p.eyes?.length ? [['ge', 'Eye powers']] : []), ...(p.ladder ? [['ladder', p.ladder.title]] : [])];
+  const group = (title, items, gi, eye) => {
+    const many = items.length > PW_PREVIEW, open = !!target && String(target.gi) === String(gi);
+    return `<section class="sec psec ${open ? 'open' : ''}" id="g${gi}"><h2>${esc(title)}${many ? ` <span class="pcount">${items.length}</span>` : ''}</h2>
+      <div class="pgrid2">${items.map((it, ii) => pcard(it, (eye ? 'eye ' : '') + (ii >= PW_PREVIEW ? 'pextra' : ''), '', `id="pi-${gi}-${ii}"`)).join('')}</div>
+      ${many ? `<button type="button" class="btn ghost pmore" data-n="${items.length}" aria-expanded="${open}">${open ? 'Show fewer' : `Show all ${items.length}`}</button>` : ''}</section>`;
+  };
   app.innerHTML = `<section class="phero" style="--pc:${esc(p.color)}"><div class="wrap">
       <a class="back" href="#/powers">← All power systems</a>
       <p class="kicker" style="margin:0">${esc(p.franchise)}</p>
       <h1 class="pname">${esc(p.name)}</h1>
       <p class="pintro">${esc(p.intro)}</p>
       <div class="linkrow"><a class="btn" href="#/search/${encodeURIComponent(p.search)}">Anime in this universe</a><a class="btn ghost" href="${esc(p.wiki)}" target="_blank" rel="noopener">Fan wiki ↗</a></div>
+      <div class="psearch" role="search"><label class="sr" for="pq">Search ${esc(p.name)}</label>
+        <input id="pq" type="search" autocomplete="off" placeholder="Search all ${total}: a power, a character, an ability">
+        <p class="hint" id="pqMsg" role="status"></p></div>
       <nav class="pjump scroll" aria-label="Sections">${secs.map(([id, t]) => `<a href="javascript:void(0)" data-jump="${id}">${esc(t)}</a>`).join('')}</nav>
     </div></section>
-    <div class="wrap">
+    <div class="wrap" id="pbody" style="--pc:${esc(p.color)}">
       <section class="sec" id="how"><h2>How it works</h2><ol class="rules">${p.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol></section>
-      ${p.groups.map((g, i) => `<section class="sec" id="g${i}"><h2>${esc(g.title)}</h2><div class="pgrid2">${g.items.map(it => pcard(it)).join('')}</div></section>`).join('')}
-      ${p.eyes?.length ? `<section class="sec" id="eyes"><h2>Eye powers</h2><div class="pgrid2">${p.eyes.map(e => pcard(e, 'eye')).join('')}</div></section>` : ''}
+      ${p.groups.map((g, i) => group(g.title, g.items, i, false)).join('')}
+      ${p.eyes?.length ? group('Eye powers', p.eyes, 'e', true) : ''}
       ${p.ladder ? `<section class="sec" id="ladder"><h2>${esc(p.ladder.title)}</h2>${p.ladder.note ? `<p class="sub">${esc(p.ladder.note)}</p>` : '<p class="sub">From the bottom of the ladder to the top.</p>'}
         <ol class="ladder">${p.ladder.tiers.map((t, i, a) => `<li class="${t.s ? 'spoil' : ''}" style="--w:${Math.round(40 + 60 * (i + 1) / a.length)}%">
           <div class="lbar"><span class="lvl">${i + 1}</span><b>${esc(t.n)}</b></div><p>${esc(t.d)}</p>
           ${t.u?.length ? `<div class="pavs">${t.u.map(pav).join('')}</div>` : ''}${t.s ? '<button type="button" class="spoilcover">Spoiler — tap to reveal</button>' : ''}</li>`).join('')}</ol></section>` : ''}
-      <p class="hint" style="margin-top:26px">Written by AnimeScout in our own words. Character pictures come from AniList.</p>
+      <p class="hint" style="margin-top:26px">Written by AnimeScout in our own words. Character pictures come from AniList. Want a power added? Use “Report a problem / suggest a feature” at the bottom of the page.</p>
     </div>`;
   app.querySelectorAll('[data-jump]').forEach(a => a.onclick = () => document.getElementById(a.dataset.jump)?.scrollIntoView({behavior: reducedMotion() ? 'auto' : 'smooth'}));
-  const names = [...p.groups.flatMap(g => g.items), ...(p.eyes || []), ...(p.ladder?.tiers || [])].flatMap(i => i.u || []);
-  loadChars(names, repaintAvatars);
+  const namesOf = list => list.flatMap(x => x.it.u || []);
+  // only look up pictures for what's on screen: saves AniList requests on the bigger systems
+  loadChars([...namesOf(idx.filter(x => x.ii < PW_PREVIEW || (target && x.gi === target.gi))), ...(p.ladder?.tiers || []).flatMap(t => t.u || [])], repaintAvatars);
+  app.querySelectorAll('.pmore').forEach(b => b.onclick = () => {
+    const sec = b.closest('.psec'), open = sec.classList.toggle('open');
+    b.setAttribute('aria-expanded', open); b.textContent = open ? 'Show fewer' : `Show all ${b.dataset.n}`;
+    if (open) loadChars(namesOf(idx.filter(x => 'g' + x.gi === sec.id)), repaintAvatars);
+    else if (sec.getBoundingClientRect().top < 0) sec.scrollIntoView({block: 'start'});
+  });
+  const pq = document.getElementById('pq'), pqMsg = document.getElementById('pqMsg'), body = document.getElementById('pbody');
+  let timer;
+  const run = () => {
+    const q = pq.value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
+    let n = 0; const show = [];
+    idx.forEach(x => {
+      const el = document.getElementById(`pi-${x.gi}-${x.ii}`); if (!el) return;
+      const hit = !q || words.every(w => x.hay.includes(w));
+      el.hidden = !hit; el.classList.toggle('force', !!q && hit);
+      if (q && hit) { n++; show.push(x); }
+    });
+    body.querySelectorAll('.psec').forEach(sec => { sec.hidden = !!q && !sec.querySelector('.pcard:not([hidden])'); });
+    ['how', 'ladder'].forEach(id => { const el = document.getElementById(id); if (el) el.hidden = !!q; });
+    body.querySelectorAll('.pmore').forEach(b => { b.hidden = !!q; });
+    pqMsg.textContent = q ? (n ? `${n} match${n === 1 ? '' : 'es'}` : "No matches. Try a character's name or another word.") : '';
+    if (show.length) loadChars(namesOf(show), repaintAvatars);
+  };
+  pq.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 120); });
+  pq.addEventListener('keydown', e => { if (e.key === 'Escape' && pq.value) { pq.value = ''; run(); } });
+  if (target) {
+    document.title = `${target.it.n} — ${p.name} — AnimeScout`;
+    const el = document.getElementById(`pi-${target.gi}-${target.ii}`);
+    if (el) requestAnimationFrame(() => { el.classList.add('hl'); el.scrollIntoView({block: 'center'}); });
+  }
 }
 
 /* ================= Flags (for achievements) ================= */
@@ -3711,8 +3837,397 @@ function whoResult() {
 }
 
 /* ---------- routing ---------- */
+/* ================= Shareable searches: sort + filters are kept in the link ================= */
+const SCORES = [['', 'Any score'], ['70', 'Score 70%+'], ['75', 'Score 75%+'], ['80', 'Score 80%+'], ['85', 'Score 85%+']];
+const SORT_SLUG = {popular: 'POPULARITY_DESC', top: 'SCORE_DESC', trending: 'TRENDING_DESC', new: 'START_DATE_DESC'};
+const SLUG_SORT = Object.fromEntries(Object.entries(SORT_SLUG).map(([k, v]) => [v, k]));
+const BROWSE_KINDS = ['', 'genre', 'search', 'mood'];
+function searchQS() {
+  const p = new URLSearchParams();
+  if (!st.search) {
+    if (st.sort !== 'POPULARITY_DESC' && SLUG_SORT[st.sort]) p.set('sort', SLUG_SORT[st.sort]);
+    if (st.decade) p.set('decade', st.decade);
+    if (st.length) p.set('length', st.length);
+    if (st.minScore) p.set('score', st.minScore);
+    if (st.airing) p.set('airing', '1');
+    if (!st.firstOnly) p.set('seasons', 'all');
+  }
+  const s = p.toString(); return s ? '?' + s : '';
+}
+function readQS(qs) {
+  const p = new URLSearchParams(qs || ''), ok = (list, v) => list.some(x => x[0] === v) ? v : '';
+  st.sort = SORT_SLUG[p.get('sort')] || 'POPULARITY_DESC';
+  st.decade = ok(DECADES, p.get('decade') || '');
+  st.length = ok(LENGTHS, p.get('length') || '');
+  st.minScore = ok(SCORES, p.get('score') || '');
+  st.airing = p.get('airing') === '1';
+  st.firstOnly = p.get('seasons') !== 'all';
+}
+/* update the address bar without reloading the page, so the link always matches what's on screen */
+function syncURL() {
+  let base = location.hash.split('?')[0];
+  if (!base || base === '#') base = '#/';
+  const next = base + searchQS();
+  if (next !== location.hash) { try { history.replaceState(history.state, '', next); } catch {} }
+}
+async function shareSearch(btn) {
+  syncURL();
+  const url = location.href, title = (document.querySelector('#browseTop h2')?.textContent || 'Anime') + ' — AnimeScout';
+  if (navigator.share && /Mobi|Android|iPhone|iPad/.test(navigator.userAgent)) {
+    try { await navigator.share({title, url}); return; } catch (e) { if (e?.name === 'AbortError') return; }
+  }
+  copyText(url, btn);
+}
+
+/* ================= Power systems: look up any single power ================= */
+const PW_PREVIEW = 4;
+const pwSlug = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'power';
+let pwIndex = null;
+function pwAll() {
+  if (pwIndex) return pwIndex;
+  pwIndex = [];
+  PW().forEach(p => {
+    const used = new Set();
+    const add = (it, g, gi, ii) => {
+      let s = pwSlug(it.n), k = 2; while (used.has(s)) s = pwSlug(it.n) + '-' + k++; used.add(s);
+      pwIndex.push({p, g, gi, ii, it, slug: s, nm: it.n.toLowerCase(), us: (it.u || []).join(' | ').toLowerCase(),
+        hay: [it.n, it.d, g, ...(it.u || [])].join(' | ').toLowerCase()});
+    };
+    p.groups.forEach((g, gi) => g.items.forEach((it, ii) => add(it, g.title, gi, ii)));
+    (p.eyes || []).forEach((it, ii) => add(it, 'Eye powers', 'e', ii));
+  });
+  return pwIndex;
+}
+/* score: 0 exact name, 1 name starts with, 2 name contains, 3 a user's name, 4 anywhere in the text */
+function pwFind(q, {limit = 8, nameOnly = false, key = null} = {}) {
+  q = q.toLowerCase().trim(); if (q.length < 2) return [];
+  const words = q.split(/\s+/).filter(Boolean), res = [];
+  for (const x of pwAll()) {
+    if (key && x.p.key !== key) continue;
+    const hay = nameOnly ? x.nm + ' | ' + x.us : x.hay;
+    if (!words.every(w => hay.includes(w))) continue;
+    const score = x.nm === q ? 0 : x.nm.startsWith(q) ? 1 : x.nm.includes(q) ? 2 : words.every(w => x.us.includes(w)) ? 3 : 4;
+    if (x.it.s && (score > 2 || x.nm.length - q.length > 3)) continue; // spoilers only show up when you type (nearly) their whole name
+    res.push({...x, score});
+  }
+  return res.sort((a, b) => a.score - b.score).slice(0, limit);
+}
+const pwHref = x => `#/powers/${encodeURIComponent(x.p.key)}/${x.slug}`;
+const pwTotal = () => pwAll().length;
+function pwHitsHTML(q) {
+  const hits = pwFind(q, {limit: 6, nameOnly: true}).filter(x => x.score <= 3);
+  return hits.length ? `<div class="pwhits" aria-label="Matching powers">${hits.map(x => `<a class="pwhit" href="${pwHref(x)}" style="--pc:${esc(x.p.color)}">⚡ ${esc(x.it.n)} <small>${esc(x.p.franchise)}</small></a>`).join('')}</div>` : '';
+}
+
+/* ================= Activity log, used by Wrapped =================
+   New key animescout.log.v1 (the live site simply ignores it). Each row: [time ms, anime id, kind, number, source?]
+   kinds: e = episodes watched (+/-), c = completed, w = started watching, a = added to plan, d = dropped. time 0 = "no date known". */
+const LOG_KEY = 'animescout.log.v1';
+let actLog = [];
+try { actLog = JSON.parse(localStorage.getItem(LOG_KEY)) || []; if (!Array.isArray(actLog)) actLog = []; } catch { actLog = []; }
+actLog = actLog.filter(r => Array.isArray(r) && typeof r[0] === 'number' && Number(r[1]) > 0 && typeof r[2] === 'string');
+function saveLog() { if (actLog.length > 12000) actLog = actLog.slice(-12000); try { localStorage.setItem(LOG_KEY, JSON.stringify(actLog)); } catch {} }
+const dayKey = ts => { const d = new Date(ts); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+function logEv(id, k, n = 0) {
+  const now = Date.now(), last = actLog[actLog.length - 1];
+  if (k === 'e' && last && last[1] === id && last[2] === 'e' && !last[4] && dayKey(last[0]) === dayKey(now)) {
+    last[3] += n; last[0] = now; if (!last[3]) actLog.pop();   // quick +1 / −1 taps on the same day are merged
+  } else actLog.push([now, Number(id), k, n]);
+}
+const SKIND = {plan: 'a', watching: 'w', completed: 'c', dropped: 'd'};
+function logChange(id, before, e) {
+  if (!e) return;
+  const dp = (e.p || 0) - (before ? before.p || 0 : 0);
+  if (dp) logEv(id, 'e', dp);
+  if (!before || before.s !== e.s) logEv(id, SKIND[e.s] || 'a', e.s === 'completed' ? e.p || 0 : 0);
+  saveLog();
+}
+/* shows imported without a date shouldn't land in this month's Wrapped */
+function logNoDate(id) { if (!actLog.some(r => r[1] === id && r[0] === 0)) actLog.push([0, Number(id), 'c', 0, 'i']); }
+
+/* ================= Import from AniList by username ================= */
+const Q_ALIST = `query($u:String,$chunk:Int){MediaListCollection(userName:$u,type:ANIME,chunk:$chunk,perChunk:500,forceSingleCompletedList:true){hasNextChunk user{name avatar{medium}}
+  lists{isCustomList entries{status progress updatedAt completedAt{year month day} media{${CARD}}}}}}`;
+const AL_STATUS = {CURRENT: 'watching', REPEATING: 'watching', PAUSED: 'watching', PLANNING: 'plan', COMPLETED: 'completed', DROPPED: 'dropped'};
+const al = {user: '', rows: []};
+function alSectionHTML() {
+  return `<section class="alimp" aria-labelledby="alh"><h3 id="alh">Import from AniList</h3>
+    <p class="hint" style="margin:0 0 12px">Type your AniList username to bring in your whole anime list: watching, completed, planned and dropped, with your episode progress. Your AniList list needs to be public.</p>
+    <form id="alForm" class="alrow"><label class="sr" for="alUser">AniList username</label>
+      <input id="alUser" class="code" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your AniList username" maxlength="80">
+      <button class="btn" id="alGo">Find my list</button></form>
+    <p class="hint" id="alMsg" role="status"></p><div id="alPrev"></div></section>`;
+}
+async function alFetch(user) {
+  const rows = new Map(); let chunk = 1, who = null;
+  for (;;) {
+    const c = (await gql(Q_ALIST, {u: user, chunk})).MediaListCollection; if (!c) break;
+    who = c.user || who;
+    (c.lists || []).filter(l => !l.isCustomList).forEach(l => (l.entries || []).forEach(e => { if (e?.media?.id && AL_STATUS[e.status]) rows.set(e.media.id, e); }));
+    if (!c.hasNextChunk || chunk >= 20) break; chunk++;
+  }
+  return {who, rows: [...rows.values()]};
+}
+async function alStart() {
+  const raw = document.getElementById('alUser').value.trim();
+  const u = (raw.match(/anilist\.co\/user\/([^/?#\s]+)/i)?.[1] || raw).replace(/^@/, '');
+  const msg = document.getElementById('alMsg'), prev = document.getElementById('alPrev'), btn = document.getElementById('alGo');
+  if (!/^[A-Za-z0-9_-]{2,40}$/.test(u)) { msg.textContent = 'Type your AniList username: the name in your profile link (anilist.co/user/NAME).'; return; }
+  btn.disabled = true; msg.textContent = `Looking up ${u}…`; prev.innerHTML = '';
+  try { const r = await alFetch(u); al.user = r.who?.name || u; al.rows = r.rows; }
+  catch (e) {
+    msg.textContent = /private/i.test(e.message) ? `${u}'s list is private. On AniList, open Settings → Lists, untick “Private”, then try again.`
+      : /not found|invalid|no user/i.test(e.message) ? `We couldn't find an AniList user called “${u}”. Check the spelling.`
+      : `Couldn't reach AniList (${e.message}). Try again in a minute.`;
+    btn.disabled = false; return;
+  }
+  btn.disabled = false;
+  if (!al.rows.length) { msg.textContent = `${al.user}'s anime list is empty.`; return; }
+  msg.textContent = ''; alPaint();
+}
+function alPaint() {
+  const prev = document.getElementById('alPrev'); if (!prev) return;
+  const by = s => al.rows.filter(e => AL_STATUS[e.status] === s).length;
+  const fresh = al.rows.filter(e => !inWL(e.media.id)).length, have = al.rows.length - fresh;
+  const covers = al.rows.filter(e => e.media.coverImage?.large).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).slice(0, 10);
+  prev.innerHTML = `<div class="alprev">
+      <p style="margin:0"><b>${esc(al.user)}</b> · ${al.rows.length} anime found</p>
+      <div class="alcounts">${STATUSES.map(([s, l]) => `<span><b>${by(s)}</b> ${esc(l.toLowerCase())}</span>`).join('')}</div>
+      <div class="alcovers" aria-hidden="true">${covers.map(e => `<img src="${esc(e.media.coverImage.large)}" alt="" loading="lazy" decoding="async" width="56" height="80">`).join('')}</div>
+      ${have ? `<fieldset class="alopt"><legend>${have} of these are already in your watchlist</legend>
+        <label><input type="radio" name="alMode" value="keep" checked> Keep my AnimeScout status for those</label>
+        <label><input type="radio" name="alMode" value="update"> Update them from AniList</label></fieldset>` : ''}
+      <div class="linkrow" style="margin:0"><button class="btn" id="alSave"></button><button class="btn ghost" id="alCancel">Cancel</button></div>
+      <p class="hint" style="margin:0">On AniList, “Paused” and “Rewatching” shows come in as Watching.</p></div>`;
+  const label = () => {
+    const upd = document.querySelector('input[name=alMode]:checked')?.value === 'update', n = fresh + (upd ? have : 0);
+    const b = document.getElementById('alSave'); b.disabled = !n;
+    b.textContent = n ? `${upd ? 'Import' : 'Add'} ${n} anime to my watchlist` : 'Already in your watchlist';
+  };
+  label();
+  prev.querySelectorAll('input[name=alMode]').forEach(r => r.onchange = label);
+  document.getElementById('alSave').onclick = alSave;
+  document.getElementById('alCancel').onclick = () => { prev.innerHTML = ''; };
+}
+function alSave() {
+  const update = document.querySelector('input[name=alMode]:checked')?.value === 'update';
+  const rows = [...al.rows].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)), fresh = [];
+  rows.forEach(e => {
+    const m = e.media, id = Number(m.id), s = AL_STATUS[e.status] || 'plan', t = (e.updatedAt || 0) * 1000 || Date.now();
+    let p = Math.max(0, Math.floor(e.progress || 0));
+    if (m.episodes) p = Math.min(p, m.episodes);
+    if (s === 'completed' && m.episodes) p = m.episodes;
+    known.set(id, slim(m));
+    const cur = wlGet(id);
+    if (!cur) fresh.push({...slim(m), s, p, t});
+    else if (update) { cur.s = s; cur.p = p; cur.t = Math.max(cur.t || 0, t); }
+    else return;
+    // history for Wrapped: completed shows count on the date AniList says you finished them
+    actLog = actLog.filter(r => !(r[1] === id && r[4] === 'i'));
+    const ca = e.completedAt;
+    if (s === 'completed') {
+      if (ca?.year && ca.month) { const ts = new Date(ca.year, ca.month - 1, ca.day || 1, 12).getTime(); actLog.push([ts, id, 'e', p, 'i'], [ts, id, 'c', p, 'i']); }
+      else actLog.push([0, id, 'c', 0, 'i']);
+    } else if (p > 0 && e.updatedAt) actLog.push([e.updatedAt * 1000, id, 'e', p, 'i']);
+    else actLog.push([0, id, 'a', 0, 'i']);
+  });
+  actLog.sort((a, b) => a[0] - b[0]);
+  watchlist.push(...fresh);
+  flags.imported = true; saveFlags();
+  saveLog(); saveWL();
+  location.hash = '#/watchlist';
+}
+
+/* ================= AnimeScout Wrapped: your year (or month) in anime ================= */
+const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const wrapInfo = new Map();
+async function wrapLoad(ids) {
+  const need = ids.filter(id => !wrapInfo.has(id));
+  for (let i = 0; i < need.length; i += 50) (await gql(Q_STATS, {ids: need.slice(i, i + 50)})).Page.media.forEach(m => wrapInfo.set(m.id, m));
+}
+function wrapCompute(a, b) {
+  const logged = new Set(actLog.map(r => r[1]));
+  const per = new Map(), days = new Set(), monthEps = Array(12).fill(0);
+  const get = id => { if (!per.has(id)) per.set(id, {eps: 0, done: false, started: false, added: false, est: false}); return per.get(id); };
+  for (const [ts, id, k, n] of actLog) {
+    if (ts < a || ts >= b) continue;
+    const r = get(id);
+    if (k === 'e') { r.eps += n; monthEps[new Date(ts).getMonth()] += n; if (n > 0) days.add(dayKey(ts)); }
+    else if (k === 'c') { r.done = true; days.add(dayKey(ts)); }
+    else if (k === 'w') r.started = true;
+    else if (k === 'a') r.added = true;
+  }
+  // before the log existed: estimate from each saved show's "last updated" time
+  for (const e of watchlist) {
+    if (logged.has(e.id) || !(e.t >= a && e.t < b) || !(e.s === 'completed' || e.p > 0)) continue;
+    const r = get(e.id); r.eps += e.p; r.done = e.s === 'completed'; r.est = true; monthEps[new Date(e.t).getMonth()] += e.p; days.add(dayKey(e.t));
+  }
+  per.forEach(r => { if (r.eps < 0) r.eps = 0; });
+  return {per, days, monthEps: monthEps.map(n => Math.max(0, n))};
+}
+function longestStreak(days) {
+  const t = [...days].map(k => { const [y, m, d] = k.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; }).sort((a, b) => a - b);
+  let best = 0, run = 0;
+  t.forEach((d, i) => { run = i && d === t[i - 1] + 1 ? run + 1 : 1; best = Math.max(best, run); });
+  return best;
+}
+const wrapYears = () => {
+  const now = new Date().getFullYear();
+  return [...new Set([now, ...actLog.filter(r => r[0] > 0).map(r => new Date(r[0]).getFullYear()), ...watchlist.filter(e => e.t).map(e => new Date(e.t).getFullYear())])]
+    .filter(y => y > 2000 && y <= now).sort((a, b) => b - a).slice(0, 8);
+};
+let wrapData = null;
+async function renderWrapped(yArg, mArg) {
+  const now = new Date();
+  const year = /^\d{4}$/.test(yArg || '') && Number(yArg) <= now.getFullYear() ? Number(yArg) : now.getFullYear();
+  let month = /^\d{1,2}$/.test(mArg || '') && Number(mArg) >= 1 && Number(mArg) <= 12 ? Number(mArg) - 1 : null;
+  if (month != null && year === now.getFullYear() && month > now.getMonth()) month = now.getMonth();
+  const label = month == null ? String(year) : `${MONTHS_LONG[month]} ${year}`;
+  document.title = `My ${label} in anime — AnimeScout Wrapped`;
+  const yr = wrapCompute(new Date(year, 0, 1).getTime(), new Date(year + 1, 0, 1).getTime());
+  const cur = month == null ? yr : wrapCompute(new Date(year, month, 1).getTime(), new Date(year, month + 1, 1).getTime());
+  const maxM = Math.max(1, ...yr.monthEps), lastM = year === now.getFullYear() ? now.getMonth() : 11;
+  const nav = `<div class="bar" style="margin-top:34px"><h2>AnimeScout Wrapped</h2><div class="linkrow" style="margin:0"><a class="btn ghost" href="#/stats">All-time stats</a></div></div>
+    <nav class="wyears" aria-label="Year">${wrapYears().map(y => `<a class="tablink" href="#/wrapped/${y}" aria-pressed="${y === year && month == null}">${y}</a>`).join('')}</nav>
+    <nav class="wmonths" aria-label="Monthly recaps for ${year}">${MONTHS_LONG.map((m, i) => i > lastM ? `<span aria-hidden="true"><i style="height:0"></i>${m.slice(0, 3)}</span>`
+      : `<a href="#/wrapped/${year}/${i + 1}" aria-current="${month === i ? 'page' : 'false'}" aria-label="${m} recap: ${yr.monthEps[i]} episodes"><i style="height:${Math.round(yr.monthEps[i] / maxM * 70)}px"></i>${m.slice(0, 3)}</a>`).join('')}</nav>`;
+  app.innerHTML = `<section class="wrap">${nav}<div class="wrapped sk" style="min-height:300px"></div></section>`;
+  const ids = [...cur.per.keys()];
+  try { await wrapLoad(ids); } catch (e) { if (location.hash.startsWith('#/wrapped')) app.innerHTML = `<section class="wrap">${nav}<p class="msg">Couldn't load your shows (${esc(e.message)}). Check your connection and try again.</p></section>`; return; }
+  if (!location.hash.startsWith('#/wrapped')) return;
+  const rows = ids.map(id => ({id, r: cur.per.get(id), m: wrapInfo.get(id) || wlGet(id)})).filter(x => x.m);
+  const active = rows.filter(x => x.r.eps > 0 || x.r.done);
+  if (!active.length) {
+    app.innerHTML = `<section class="wrap">${nav}<div class="scard" style="text-align:center;padding:34px 22px">
+      <h3 style="font-size:22px">Nothing tracked in ${esc(label)} yet</h3>
+      <p class="hint" style="max-width:52ch;margin:8px auto 18px">Wrapped is built from what you track: tap <b>+1</b> after each episode, or mark shows <b>Completed</b>. Already use AniList? Import your list and your finished dates come with it.</p>
+      <div class="linkrow" style="justify-content:center;margin:0"><a class="btn" href="#/watchlist">My watchlist</a><a class="btn ghost" href="#/import">Import from AniList</a></div></div></section>`;
+    return;
+  }
+  const eps = active.reduce((s, x) => s + x.r.eps, 0);
+  const mins = active.reduce((s, x) => s + x.r.eps * (x.m.duration || 24), 0), hrs = Math.round(mins / 60);
+  const done = active.filter(x => x.r.done);
+  const genres = tally(active.flatMap(x => x.m.genres || [])).slice(0, 6);
+  const studios = tally(active.flatMap(x => (x.m.studios?.nodes || []).map(s => s.name))).slice(0, 3);
+  const persona = PERSONA[genres[0]?.[0]] || 'Anime Explorer';
+  const top = [...active].sort((x, y) => y.r.eps - x.r.eps || y.r.done - x.r.done).slice(0, 6);
+  const streak = longestStreak(cur.days);
+  const started = rows.filter(x => x.r.started).length, added = rows.filter(x => x.r.added).length;
+  const busiest = yr.monthEps.indexOf(Math.max(...yr.monthEps));
+  let vs = '';
+  if (month != null) {
+    const pm = new Date(year, month - 1, 1), prevEps = [...wrapCompute(pm.getTime(), new Date(year, month, 1).getTime()).per.values()].reduce((s, r) => s + r.eps, 0);
+    const diff = eps - prevEps;
+    vs = prevEps ? `${diff >= 0 ? '+' : '−'}${Math.abs(diff)} episodes vs ${MONTHS_LONG[pm.getMonth()]}` : '';
+  }
+  const kicker = month == null ? `AnimeScout Wrapped · ${year}` : `Monthly recap · ${label}`;
+  const gl = genres.slice(0, 3).map(g => g[0]);
+  wrapData = {label, kicker, persona, eps, hrs, done: done.length, streak, genres: gl, top: top.slice(0, 5), year, month};
+  const highlights = [
+    month == null && Math.max(...yr.monthEps) > 0 ? ['Busiest month', `${MONTHS_LONG[busiest]} · ${yr.monthEps[busiest]} episodes`] : null,
+    vs ? ['Compared with last month', vs] : null,
+    studios[0] ? ['Top studio', `${studios[0][0]} · ${studios[0][1]} show${studios[0][1] > 1 ? 's' : ''}`] : null,
+    ['Days you watched', `${cur.days.size} day${cur.days.size === 1 ? '' : 's'}${streak > 1 ? ` · longest streak ${streak} days in a row` : ''}`],
+    started ? ['New shows started', String(started)] : null,
+    added ? ['Added to plan to watch', String(added)] : null
+  ].filter(Boolean);
+  app.innerHTML = `<section class="wrap">${nav}
+    <div class="wrapped" style="${genres[0] ? gstyle(genres[0][0]) : ''}">
+      <p class="wk">${esc(kicker)} · your anime personality</p>
+      <h1 class="wp">${esc(persona)}</h1>
+      <p class="ws">${gl.length ? `This ${month == null ? 'year' : 'month'} you watched mostly ${esc(gl.join(', '))}.` : ''}${top[0] ? ` Your most-watched show was ${esc(titleOf(top[0].m))}.` : ''}</p>
+      <div class="tiles">
+        <div><b>${eps.toLocaleString()}</b><span>episodes watched</span></div>
+        <div><b>${hrs.toLocaleString()}</b><span>hours${mins >= 1440 ? ` (${(mins / 1440).toFixed(1)} days)` : ''}</span></div>
+        <div><b>${done.length}</b><span>show${done.length === 1 ? '' : 's'} completed</span></div>
+        <div><b>${streak}</b><span>day streak</span></div>
+      </div>
+    </div>
+    <div class="linkrow"><button class="btn" id="wrapImg">Download image</button><button class="btn ghost" id="wrapCopy">Copy summary</button></div>
+    <p class="hint" id="wrapMsg" role="status"></p>
+    <section class="sec"><h2>Most watched</h2><p class="sub">${month == null ? 'Your top shows of the year' : `Your top shows in ${esc(MONTHS_LONG[month])}`}, by episodes watched.</p>
+      <div class="grid">${top.map(x => card(x.m, {note: x.r.eps ? `${x.r.eps} episode${x.r.eps === 1 ? '' : 's'}${x.r.done ? ' · finished' : ''}` : 'Finished'})).join('')}</div></section>
+    ${done.length ? `<section class="sec"><h2>Finished ${month == null ? `in ${year}` : `in ${esc(MONTHS_LONG[month])}`}</h2><p class="sub">${done.length} show${done.length === 1 ? '' : 's'} crossed off.</p>
+      <div class="rail">${done.map(x => card(x.m)).join('')}</div></section>` : ''}
+    <div class="scols" style="margin-top:28px">
+      <section class="scard"><h3>Top genres</h3>${genres.length ? bars(genres, g => GCOL[g] || 'var(--acc)') : '<p class="hint">No genres yet.</p>'}</section>
+      <section class="scard"><h3>Highlights</h3><dl class="whl">${highlights.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>
+    </div>
+    <p class="hint">Wrapped counts what you track on AnimeScout: episodes you tick off with +1 and shows you mark Completed, in the month you do it. Shows imported from AniList count on their finished date.${active.some(x => x.r.est) ? ' Some of this period is estimated from when you last updated each show, from before Wrapped existed.' : ''}</p>
+  </section>`;
+  const summary = `My ${label} in anime on AnimeScout: ${eps} episodes (~${hrs} hours), ${done.length} show${done.length === 1 ? '' : 's'} completed${gl.length ? `, mostly ${gl.join(', ')}` : ''}. Anime personality: ${persona}. ${location.href.split('#')[0]}`;
+  document.getElementById('wrapCopy').onclick = e => copyText(summary, e.currentTarget);
+  document.getElementById('wrapImg').onclick = e => wrapDownload(e.currentTarget);
+}
+async function wrapDownload(btn) {
+  const d = wrapData, msg = document.getElementById('wrapMsg'); if (!d) return;
+  btn.disabled = true; btn.textContent = 'Drawing…';
+  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const x = cv.getContext('2d');
+  const covers = await Promise.all(d.top.map(r => loadImg(r.m.coverImage?.large)));
+  const rr = (X, Y, w, h, r) => { x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); };
+  const lines = (text, X, Y, maxW, lh, max = 2) => {
+    const words = String(text).split(' '); let line = '', n = 0;
+    for (const w of words) { if (line && x.measureText(line + w).width > maxW) { x.fillText(line.trim(), X, Y + n * lh); line = ''; if (++n >= max) return; } line += w + ' '; }
+    x.fillText(line.trim(), X, Y + n * lh);
+  };
+  const draw = useImgs => {
+    const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#ff3b5c'); g.addColorStop(.45, '#ff7a3d'); g.addColorStop(.75, '#7c5cff'); g.addColorStop(1, '#1b1240');
+    x.fillStyle = g; x.fillRect(0, 0, W, H); x.fillStyle = 'rgba(11,11,16,.38)'; x.fillRect(0, 0, W, H);
+    x.textBaseline = 'alphabetic'; x.fillStyle = '#fff';
+    x.font = '700 30px "Zen Kaku Gothic New", sans-serif'; x.fillText(d.kicker.toUpperCase(), 70, 110);
+    x.font = '600 30px "Zen Kaku Gothic New", sans-serif'; x.globalAlpha = .85; x.fillText('My anime personality', 70, 180); x.globalAlpha = 1;
+    x.font = '72px "Dela Gothic One", sans-serif'; lines(d.persona, 70, 262, W - 140, 82);
+    [[d.eps.toLocaleString(), 'episodes watched'], [d.hrs.toLocaleString(), 'hours'], [String(d.done), 'shows completed'], [String(d.streak), 'day streak']].forEach(([v, l], i) => {
+      const tx = 70 + (i % 2) * 480, ty = 370 + Math.floor(i / 2) * 186;
+      x.fillStyle = 'rgba(255,255,255,.16)'; rr(tx, ty, 460, 166, 26); x.fill();
+      x.fillStyle = '#fff'; x.font = '62px "Dela Gothic One", sans-serif'; x.fillText(v, tx + 30, ty + 90);
+      x.font = '600 28px "Zen Kaku Gothic New", sans-serif'; x.fillText(l, tx + 30, ty + 136);
+    });
+    x.font = '700 28px "Zen Kaku Gothic New", sans-serif'; x.globalAlpha = .85; x.fillText('TOP GENRES', 70, 800); x.globalAlpha = 1;
+    x.font = '700 38px "Zen Kaku Gothic New", sans-serif'; lines(d.genres.join(' · ') || '—', 70, 850, W - 140, 46, 1);
+    x.font = '700 28px "Zen Kaku Gothic New", sans-serif'; x.globalAlpha = .85; x.fillText('MOST WATCHED', 70, 930); x.globalAlpha = 1;
+    const cw = 172, ch = 244, gap = 16;
+    d.top.forEach((r, i) => {
+      const cx = 70 + i * (cw + gap), cy = 958, im = useImgs && covers[i];
+      x.save(); rr(cx, cy, cw, ch, 16); x.clip();
+      if (im) { const s = Math.max(cw / im.width, ch / im.height), sw = cw / s, sh = ch / s; x.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, cx, cy, cw, ch); }
+      else { x.fillStyle = col(r.m.coverImage?.color) || '#2a2a36'; x.fillRect(cx, cy, cw, ch); x.fillStyle = 'rgba(0,0,0,.4)'; x.fillRect(cx, cy, cw, ch);
+        x.fillStyle = '#fff'; x.font = '700 20px "Zen Kaku Gothic New", sans-serif'; lines(titleOf(r.m), cx + 12, cy + 34, cw - 24, 24, 6); }
+      x.restore();
+    });
+    x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '600 26px "Zen Kaku Gothic New", sans-serif'; x.fillText('Made with AnimeScout · storyoftmd.github.io/AnimeSugg', 70, 1290);
+  };
+  const toBlob = () => new Promise(res => { try { cv.toBlob(res, 'image/png'); } catch { res(null); } });
+  draw(true);
+  let blob = await toBlob(), note = '';
+  if (!blob) { draw(false); blob = await toBlob(); note = ' Some cover pictures could not be added, so titles are shown instead.'; }
+  const name = `animescout-wrapped-${slug(d.label)}.png`;
+  if (!blob) { msg.textContent = "Sorry, your browser couldn't make the image."; }
+  else {
+    const file = new File([blob], name, {type: 'image/png'});
+    if (navigator.canShare?.({files: [file]}) && /Mobi|Android|iPhone|iPad/.test(navigator.userAgent)) {
+      try { await navigator.share({files: [file], title: `My ${d.label} in anime`}); msg.textContent = 'Shared!' + note; }
+      catch { downloadFile(name, blob, 'image/png'); msg.textContent = 'Downloaded.' + note; }
+    } else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); msg.textContent = 'Downloaded your Wrapped image.' + note; }
+  }
+  btn.disabled = false; btn.textContent = 'Download image';
+}
+/* a card on the home page: the yearly Wrapped in Dec/Jan, last month's recap in the first 10 days of other months */
+function wrapCardHTML() {
+  if (!watchlist.length && !actLog.length) return '';
+  const d = new Date(), m = d.getMonth();
+  let href, t, s;
+  if (m === 11 || m === 0) { const y = m === 11 ? d.getFullYear() : d.getFullYear() - 1; href = `#/wrapped/${y}`; t = `Your ${y} in anime`; s = 'Episodes watched, top genres, most-watched shows and your anime personality, plus an image to share.'; }
+  else if (d.getDate() <= 10) { const pm = new Date(d.getFullYear(), m - 1, 1); href = `#/wrapped/${pm.getFullYear()}/${pm.getMonth() + 1}`; t = `Your ${MONTHS_LONG[pm.getMonth()]} recap`; s = 'See what you watched last month.'; }
+  else return '';
+  return `<section class="wrap sec"><a class="wrapcard" href="${href}"><span class="wck">AnimeScout Wrapped</span><b>${esc(t)}</b><span>${esc(s)}</span><em>See it →</em></a></section>`;
+}
+
 function route() {
-  const h = location.hash.replace(/^#\/?/, '');
+  let h = location.hash.replace(/^#\/?/, ''), qs = '';
+  const qi = h.indexOf('?');
+  if (qi >= 0 && BROWSE_KINDS.includes(h.slice(0, qi).split('/')[0])) { qs = h.slice(qi + 1); h = h.slice(0, qi); }
   const [kind, ...rest] = h.split('/');
   const navKey = kind === 'import' ? 'lists' : ['play', 'guess', 'quiz', 'vs', 'tiers', 'wheel', 'whoami'].includes(kind) ? 'play' : ['lists', 'season', 'schedule', 'free', 'top', 'powers'].includes(kind) ? kind : kind ? '-' : '';
   document.querySelectorAll('[data-nav]').forEach(a => a.setAttribute('aria-current', a.dataset.nav === navKey ? 'page' : 'false'));
@@ -3729,7 +4244,8 @@ function route() {
   if (kind === 'whoami') { window.scrollTo(0, 0); wq.step = 0; wq.ans = []; return renderWhoami(); }
   if (kind === 'guess') { window.scrollTo(0, 0); return renderGuess(false); }
   if (kind === 'achievements') { window.scrollTo(0, 0); return renderAchievements(); }
-  if (kind === 'powers') { window.scrollTo(0, 0); return rest[0] ? renderPower(rest[0]) : renderPowersHub(); }
+  if (kind === 'powers') { window.scrollTo(0, 0); return rest[0] ? renderPower(rest[0], rest[1]) : renderPowersHub(); }
+  if (kind === 'wrapped') { window.scrollTo(0, 0); return renderWrapped(rest[0], rest[1]); }
   if (kind === 'order' && /^\d+$/.test(rest[0] || '')) { window.scrollTo(0, 0); return renderOrder(Number(rest[0])); }
   if (kind === 'lists') { window.scrollTo(0, 0); return rest[0] ? renderListPage(rest[0]) : renderLists(); }
   if (kind === 'import') { window.scrollTo(0, 0); return renderImport(rest[0]); }
@@ -3744,6 +4260,7 @@ function route() {
   st.genres = kind === 'genre' && arg ? [...new Set(arg.split('+').map(x => x.trim()).filter(Boolean))].slice(0, 4) : [];
   st.search = kind === 'search' && arg ? arg : '';
   st.mood = kind === 'mood' && MOODS[arg] ? arg : null;
+  readQS(qs); st.fromLink = !!qs && !st.search;
   document.getElementById('q').value = st.search;
   renderBrowse();
   window.scrollTo(0, 0);
