@@ -1032,7 +1032,7 @@ img.av{background:var(--surf2)}
 @media(prefers-color-scheme:light){:root:not([data-theme=dark]) .dglow{opacity:.22}}
 .dglow ~ .wrap{position:relative;z-index:1}
 @media(min-width:761px){.dtop{grid-template-columns:260px minmax(0,1fr);gap:42px}}
-.dtop .cover{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 34px 70px -18px color-mix(in srgb,var(--c,#000) 85%,#000),0 0 70px -6px rgba(45,212,191,.38);transition:transform .3s}
+.dtop .cover{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 34px 70px -18px color-mix(in srgb,var(--c,#000) 85%,#000),0 0 70px -6px color-mix(in srgb,var(--acc) 40%,transparent);transition:transform .3s}
 .dtop .cover:hover{transform:translateY(-4px) rotate(-.6deg)}
 .char{grid-template-columns:88px minmax(0,1fr);align-items:center;padding:12px 14px 12px 0}
 .char img{width:72px;height:72px;min-height:0;border-radius:50%;margin-left:14px;object-fit:cover;object-position:center top;box-shadow:0 0 0 3px var(--surf),0 0 0 5px color-mix(in srgb,var(--acc) 60%,transparent)}
@@ -1886,6 +1886,7 @@ async function renderDetail(id) {
   </div>`;
 
   { const dg = app.querySelector('.dglow'), dh = app.querySelector('.dhead'); if (dg && dh) dg.style.top = dh.offsetHeight + 'px'; }
+  applyShowTheme(m.coverImage?.color);
   known.set(Number(m.id), slim(m));
   const saved = wlGet(m.id);
   if (saved && m.episodes && saved.episodes !== m.episodes) { saved.episodes = m.episodes; saveWL(); }
@@ -5791,7 +5792,36 @@ peekBg.addEventListener('click', hidePeek);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !peekEl.hidden) hidePeek(); });
 window.addEventListener('hashchange', hidePeek);
 
+
+/* ================= Show colours: each anime page takes its accent from the cover art ================= */
+const hsl2rgb = (h, s, l) => { s /= 100; l /= 100; const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); return [f(0), f(8), f(4)]; };
+const lum = ([r, g, b]) => { const c = v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * c(r) + .7152 * c(g) + .0722 * c(b); };
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+function showTheme(hex) {
+  const c = col(hex); if (!c) return null;
+  const [r, g, b] = hex2rgb(c), max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2;
+  if (max === min) return null;
+  const d = max - min, sat = l > .5 ? d / (2 - max - min) : d / (max + min);
+  if (sat < .2) return null;                           // greyish covers keep the usual teal
+  let h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4; h = Math.round(h * 60);
+  const S = Math.round(Math.min(sat, .85) * 100), Sf = Math.min(S, 72);
+  const WHITE = [1, 1, 1], DARK = hex2rgb('#0e1011'), LIGHT = hex2rgb('#f4f6f6');
+  const fit = (sat, from, step, ok) => { let L = from; while (L > 8 && L < 92 && !ok(hsl2rgb(h, sat, L))) L += step; return `hsl(${h} ${sat}% ${L}%)`; };
+  const fill = fit(Sf, 36, -1, x => contrast(x, WHITE) >= 4.6);                     // buttons with white text
+  const fill2 = fit(Sf, 30, -1, x => contrast(x, WHITE) >= 4.6).replace(`hsl(${h} `, `hsl(${(h + 18) % 360} `);
+  const textDark = fit(S, 66, 1, x => contrast(x, DARK) >= 5);                       // links on the dark page
+  const textLight = fit(Math.min(S, 80), 34, -1, x => contrast(x, LIGHT) >= 5);     // links on the light page
+  return {acc: `light-dark(${textLight}, ${textDark})`, bg: fill, grad: `linear-gradient(135deg, ${fill}, ${fill2})`};
+}
+function applyShowTheme(hex) {
+  const t = showTheme(hex); if (!t) return;
+  app.style.setProperty('--acc', t.acc); app.style.setProperty('--acc-bg', t.bg); app.style.setProperty('--grad', t.grad);
+  app.classList.add('themed');
+}
+
 function route() {
+  app.removeAttribute('style'); app.classList.remove('themed');
   app.classList.remove('pagein'); void app.offsetWidth; app.classList.add('pagein');
   if (acctOn() && /(^#|[#&/])(access_token|error_description)=/.test(location.hash)) return acctFromLink();
   let h = location.hash.replace(/^#\/?/, ''), qs = '';
