@@ -1082,6 +1082,43 @@ img.av{background:var(--surf2)}
 .dmaybe .sgi{background:var(--surf);border:1px solid var(--line);border-radius:14px}
 .dform .btn{border-radius:18px;padding:0 28px;justify-content:center}
 @media(max-width:600px){.dform{flex-direction:column}.dform .btn{min-height:50px}.dex{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.dex .chip{flex:none}}
+
+/* ================= Anime shelf (3D) ================= */
+.shf-shelfroom{position:relative;padding-bottom:30px;background:
+  radial-gradient(520px 260px at 20% 0%,color-mix(in srgb,#2dd4bf 14%,transparent),transparent 70%),
+  radial-gradient(520px 260px at 80% 0%,color-mix(in srgb,#94a3b8 12%,transparent),transparent 70%)}
+.shf-shelfroom.shf-mini{background:none;padding:0}
+.shf-shead{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;padding-top:34px;margin-bottom:8px}
+.shf-shead h1{font-family:var(--disp);font-weight:400;font-size:clamp(30px,4.4vw,48px);line-height:1.06;margin:4px 0 0}
+.shf-shead .chapk a{color:inherit}
+.shf-sctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.shf-sctl .tsel{width:auto;min-height:44px}
+.shf-shelf{--bw:112px;--gap:20px;--bd:calc(var(--bw) * .17);padding-top:22px}
+.shf-slabel{display:flex;align-items:center;gap:8px;margin:26px 0 4px;font-weight:700}
+.shf-slabel span{background:var(--acc-bg);color:#fff;padding:3px 12px;border-radius:999px;font-size:14px}
+.shf-slabel small{color:var(--mute)}
+.shf-srow{display:flex;gap:var(--gap);align-items:flex-end;padding:18px 24px 0;perspective:1300px;perspective-origin:50% 0%;min-height:calc(var(--bw) * 1.5 + 18px)}
+.shf-sbox{position:relative;flex:none;width:var(--bw);aspect-ratio:2/3;display:block;text-decoration:none;color:#fff;outline:none}
+.shf-sb3{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(26deg);transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+.shf-sbox::after{content:"";position:absolute;left:4%;right:-10%;bottom:-7px;height:12px;background:radial-gradient(ellipse at 45% 50%,rgba(0,0,0,.55),transparent 70%);z-index:-1;pointer-events:none}
+.shf-sbox:hover .shf-sb3,.shf-sbox:focus-visible .shf-sb3{transform:rotateY(6deg) translateZ(calc(var(--bd) * 1.6)) translateY(-10px)}
+.shf-sbox:focus-visible .shf-sf{outline:3px solid var(--acc);outline-offset:3px}
+.shf-sf{position:absolute;inset:0;transform:translateZ(calc(var(--bd) / 2));border-radius:3px 6px 6px 3px;overflow:hidden;background:var(--k);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 6px 0 10px -6px rgba(0,0,0,.6)}
+.shf-sf img{width:100%;height:100%;object-fit:cover;display:block}
+.shf-sf::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08) 100%);pointer-events:none}
+.shf-sft{display:grid;place-items:center;height:100%;padding:8px;text-align:center;font-weight:700;font-size:13px;background:linear-gradient(160deg,var(--k),#0e1011)}
+.shf-ss{position:absolute;top:0;bottom:0;left:calc(var(--bd) / -2);width:var(--bd);transform:rotateY(-90deg);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--k) 55%,#000),color-mix(in srgb,var(--k) 80%,#000));display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:2px}
+.shf-ss b{writing-mode:vertical-rl;transform:rotate(180deg);font-size:calc(var(--bd) * .5);line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-height:92%;color:rgba(255,255,255,.92);font-weight:700;letter-spacing:.02em}
+.shf-st{position:absolute;left:0;right:0;top:calc(var(--bd) / -2);height:var(--bd);transform:rotateX(90deg);background:color-mix(in srgb,var(--k) 45%,#c9d3d3)}
+.shf-srate{position:absolute;left:6px;top:6px;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:rgba(14,16,17,.82);color:#ffd23f;font-weight:700;font-size:13px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18)}
+.shf-splank{position:relative;height:16px;margin:0 6px 6px;border-radius:2px 2px 4px 4px;
+  background:linear-gradient(180deg,light-dark(#cfd8d8,#3a4448) 0%,light-dark(#b8c3c4,#2a3134) 60%,light-dark(#a3afb0,#1d2326) 100%);
+  box-shadow:0 22px 26px -14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+.shf-splank i{position:absolute;left:0;right:0;top:-10px;height:10px;background:linear-gradient(180deg,transparent,light-dark(rgba(15,118,110,.08),rgba(45,212,191,.10)));border-radius:4px 4px 0 0}
+.shf-sempty{text-align:center;padding:50px 16px;border:1px dashed var(--line);border-radius:20px;margin-top:20px}
+@media(max-width:560px){.shf-srow{padding:14px 12px 0;perspective:900px}.shf-splank{height:12px}.shf-srate{min-width:22px;height:22px;font-size:12px}}
 /* ================= beta additions ================= */
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -1158,7 +1195,7 @@ p .seeall{white-space:normal}
 </nav>
 <div class="sheet" id="moreSheet" hidden><div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="moreTitle">
  <div class="sheethead"><h2 id="moreTitle">More</h2><button type="button" class="sheetx" id="moreClose" aria-label="Close menu">×</button></div>
- <div class="sheetgrid"><a href="#/season"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>This season</span></a><a href="#/schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Schedule</span></a><a href="#/free"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5S10.5 4 8 4.5 7 8.5 12 8.5zm0 0s1.5-4.5 4-4 1 4-4 4z"/></svg><span>Free to watch</span></a><a href="#/top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3M8 20h8M9.5 17h5"/></svg><span>Top 100</span></a><a href="#/powers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg><span>Power systems</span></a><a href="#/lists"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span>My lists</span></a><a href="#/friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.5-3.6 3.2-5.5 6.5-5.5s6 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.6.2 4.2 1.9 4.5 4.5"/></svg><span>Friends</span></a><a href="#/leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="5"/><path d="M8.5 11 6 3h4l2 5 2-5h4l-2.5 8"/></svg><span>Leaderboards</span></a><a href="#/wrapped"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.9 4.6 2.4 6.1 7 7-4.6.9-6.1 2.4-7 7-.9-4.6-2.4-6.1-7-7 4.6-.9 6.1-2.4 7-7z"/></svg><span>Wrapped</span></a><a href="#/stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>My stats</span></a><a href="#/achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/></svg><span>Achievements</span></a><a href="#/describe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h10M4 15h7"/><circle cx="17.5" cy="16.5" r="3"/><path d="m21 20-1.4-1.4"/></svg><span>Describe it</span></a><a href="#/quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r=".8"/><circle cx="15.5" cy="15.5" r=".8"/><circle cx="12" cy="12" r=".8"/></svg><span>Find my anime</span></a><a href="#/import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span>Import a list</span></a><a href="#/account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.2 3.8-6.5 8-6.5s7.4 2.3 8 6.5"/></svg><span>My account</span></a></div>
+ <div class="sheetgrid"><a href="#/season"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>This season</span></a><a href="#/schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Schedule</span></a><a href="#/free"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5S10.5 4 8 4.5 7 8.5 12 8.5zm0 0s1.5-4.5 4-4 1 4-4 4z"/></svg><span>Free to watch</span></a><a href="#/top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3M8 20h8M9.5 17h5"/></svg><span>Top 100</span></a><a href="#/powers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg><span>Power systems</span></a><a href="#/lists"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span>My lists</span></a><a href="#/friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.5-3.6 3.2-5.5 6.5-5.5s6 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.6.2 4.2 1.9 4.5 4.5"/></svg><span>Friends</span></a><a href="#/leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="5"/><path d="M8.5 11 6 3h4l2 5 2-5h4l-2.5 8"/></svg><span>Leaderboards</span></a><a href="#/wrapped"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.9 4.6 2.4 6.1 7 7-4.6.9-6.1 2.4-7 7-.9-4.6-2.4-6.1-7-7 4.6-.9 6.1-2.4 7-7z"/></svg><span>Wrapped</span></a><a href="#/shelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M3 13h18M5 13V5h3v8M10 13V7h3v6M15 13l1.5-7 3 .6-1.5 6.4M5 20v-4h4v4M11 20v-5h3v5"/></svg><span>My shelf</span></a><a href="#/stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>My stats</span></a><a href="#/achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/></svg><span>Achievements</span></a><a href="#/describe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h10M4 15h7"/><circle cx="17.5" cy="16.5" r="3"/><path d="m21 20-1.4-1.4"/></svg><span>Describe it</span></a><a href="#/quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r=".8"/><circle cx="15.5" cy="15.5" r=".8"/><circle cx="12" cy="12" r=".8"/></svg><span>Find my anime</span></a><a href="#/import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span>Import a list</span></a><a href="#/account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.2 3.8-6.5 8-6.5s7.4 2.3 8 6.5"/></svg><span>My account</span></a></div>
  <button class="installbtn btn ghost" hidden style="margin-top:14px;width:100%;justify-content:center">Install AnimeScout as an app</button>
 </div></div>
 <main id="app"><p class="msg">Loading…</p></main>
@@ -1169,7 +1206,7 @@ p .seeall{white-space:normal}
 
 <footer><div class="wrap fgrid">
  <div><a class="logo" href="#/">Anime<b>Scout</b></a><p>Find your next favourite anime by genre, mood or season — then track every episode.</p></div>
- <nav class="fnav" aria-label="Footer"><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Discover</h2><ul><li><a href="#/season">This season</a></li><li><a href="#/top">Top 100</a></li><li><a href="#/top/gems">Hidden gems</a></li><li><a href="#/free">Free to watch</a></li><li><a href="#/schedule">Schedule</a></li><li><a href="#/powers">Power systems</a></li><li><a href="#/describe">Describe it</a></li><li><a href="#/quiz">Find my anime</a></li><li><a href="#/vs/0/0">Anime vs anime</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.5 5 6.8 5c2 0 3.4 1.1 4.2 2.4.8-1.3 2.2-2.4 4.2-2.4 3.3 0 5.2 3.3 3.8 6.4-2 4.2-9 8.6-9 8.6z"/></svg>Your anime</h2><ul><li><a href="#/watchlist">My watchlist</a></li><li><a href="#/lists">My lists</a></li><li><a href="#/import">Import a list</a></li><li><a href="#/stats">My stats</a></li><li><a href="#/wrapped">Wrapped</a></li><li><a href="#/achievements">Achievements</a></li><li><a href="#/account">My account</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.8" cy="13.8" r=".6"/></svg>Play</h2><ul><li><a href="#/play">All games</a></li><li><a href="#/guess">Guess the anime</a></li><li><a href="#/guess-character">Guess the character</a></li><li><a href="#/leaderboard">Leaderboards</a></li><li><a href="#/wheel">Spin the wheel</a></li><li><a href="#/tiers">Tier list</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.5-3.6 3.2-5.5 6.5-5.5s6 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.6.2 4.2 1.9 4.5 4.5"/></svg>Community</h2><ul><li><a href="#/friends">Friends activity</a></li><li><a href="#/friends/manage">Add friends</a></li><li><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></nav>
+ <nav class="fnav" aria-label="Footer"><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Discover</h2><ul><li><a href="#/season">This season</a></li><li><a href="#/top">Top 100</a></li><li><a href="#/top/gems">Hidden gems</a></li><li><a href="#/free">Free to watch</a></li><li><a href="#/schedule">Schedule</a></li><li><a href="#/powers">Power systems</a></li><li><a href="#/describe">Describe it</a></li><li><a href="#/quiz">Find my anime</a></li><li><a href="#/vs/0/0">Anime vs anime</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.5 5 6.8 5c2 0 3.4 1.1 4.2 2.4.8-1.3 2.2-2.4 4.2-2.4 3.3 0 5.2 3.3 3.8 6.4-2 4.2-9 8.6-9 8.6z"/></svg>Your anime</h2><ul><li><a href="#/watchlist">My watchlist</a></li><li><a href="#/lists">My lists</a></li><li><a href="#/import">Import a list</a></li><li><a href="#/shelf">My shelf</a></li><li><a href="#/stats">My stats</a></li><li><a href="#/wrapped">Wrapped</a></li><li><a href="#/achievements">Achievements</a></li><li><a href="#/account">My account</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.8" cy="13.8" r=".6"/></svg>Play</h2><ul><li><a href="#/play">All games</a></li><li><a href="#/guess">Guess the anime</a></li><li><a href="#/guess-character">Guess the character</a></li><li><a href="#/leaderboard">Leaderboards</a></li><li><a href="#/wheel">Spin the wheel</a></li><li><a href="#/tiers">Tier list</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.5-3.6 3.2-5.5 6.5-5.5s6 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.6.2 4.2 1.9 4.5 4.5"/></svg>Community</h2><ul><li><a href="#/friends">Friends activity</a></li><li><a href="#/friends/manage">Add friends</a></li><li><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></nav>
  <p class="fapp"><button class="installbtn btn ghost" hidden>Install AnimeScout as an app</button> <span>On iPhone: tap Share, then “Add to Home Screen”.</span></p>
  <p class="fsmall">Beta preview: visits here are not counted. On the live site, visits are counted anonymously with GoatCounter (no cookies, no personal data). Anime data, artwork and character info from <a href="https://anilist.co" rel="noopener">AniList</a>. AnimeScout is a fan-made discovery tool.</p>
 </div></footer>
@@ -4680,7 +4717,7 @@ async function renderAccount(sub) {
     <div class="acard">
       <div class="ahead">${avatarHTML(p, 96)}<div><h1>${p.username ? esc(p.username) : 'Your account'}</h1><p class="hint" style="margin:2px 0 0">${esc(session.user.email || '')}</p>
         ${p.avatar?.name ? `<p class="hint" style="margin:2px 0 0">Profile picture: ${esc(p.avatar.name)}${p.avatar.anime ? ` · ${esc(p.avatar.anime)}` : ''}</p>` : ''}</div></div>
-      <div class="linkrow"><a class="btn" href="#/account/avatar">${p.avatar ? 'Change profile picture' : 'Choose a profile picture'}</a><a class="btn ghost" href="#/watchlist">My watchlist</a></div>
+      <div class="linkrow"><a class="btn" href="#/account/avatar">${p.avatar ? 'Change profile picture' : 'Choose a profile picture'}</a><a class="btn ghost" href="#/watchlist">My watchlist</a><a class="btn ghost" href="#/shelf">My shelf</a></div>
       ${p.username ? '' : `<form class="aform" id="unForm" style="margin-top:18px"><label for="unIn">Pick a username</label><p class="hint" style="margin:0 0 6px">3–20 letters, numbers or _.</p>
         <div class="alrow"><input id="unIn" class="code" required maxlength="20" autocomplete="username" pattern="[A-Za-z0-9_]{3,20}"><button class="btn">Save</button></div><p class="hint" id="unMsg" role="status"></p></form>`}
     </div>
@@ -4977,6 +5014,8 @@ function buildPublic() {
     doneN: done.length, recent: done.slice(0, 12).map(pubItem), genres, persona: PERSONA[genres[0]] || 'Anime Explorer',
     tier: {title: String(tl?.title || '').slice(0, 60), s: tierS, sLabel: tl?.tiers?.[0]?.l || 'S'},
     year: {y, eps: [...yr.per.values()].reduce((a, r) => a + r.eps, 0), done: [...yr.per.values()].filter(r => r.done).length},
+    shelf: done.slice(0, 120).map(e => ({id: Number(e.id), t: titleOf(e).slice(0, 90), c: safeImg(e.coverImage?.large) ? e.coverImage.large : '', k: col(e.coverImage?.color) || '',
+      y: e.seasonYear || 0, g: (e.genres || [])[0] || 'Other', s: myRatings[e.id]?.s || 0, at: e.t || 0})),
     rated: Object.entries(myRatings).filter(([, r]) => r?.s).sort((a, b) => b[1].s - a[1].s).slice(0, 12).map(([id, r]) => ({id: Number(id), t: String(r.t || '').slice(0, 90), c: safeImg(r.c) ? r.c : '', s: r.s}))};
 }
 function buildStats() {
@@ -5024,11 +5063,14 @@ async function renderProfilePage(name) {
       ${rel === 'self' && !p.is_public ? '<p class="hint" style="margin-top:16px">Only you and your friends can see this page. Turn on “Public profile” in <a href="#/account">your account</a> to share it with anyone.</p>' : ''}
       ${d.watching?.length ? `<section class="sec"><h2>Watching now</h2><div class="rail">${d.watching.map(x => pubCard(x, x.p ? `Episode ${x.p}${x.e ? ` of ${x.e}` : ''}` : 'Just started')).join('')}</div></section>` : ''}
       ${d.tier?.s?.length ? `<section class="sec"><h2>${esc(d.tier.sLabel || 'S')} tier${d.tier.title ? ` · ${esc(d.tier.title)}` : ''}</h2><div class="rail">${d.tier.s.map(x => pubCard(x, `${d.tier.sLabel || 'S'} tier`)).join('')}</div></section>` : ''}
+      ${d.shelf?.length ? `<section class="sec"><div class="rowhead"><h2>Shelf</h2><a class="seeall" href="${profLink(p.username)}/shelf">See the whole shelf (${d.shelf.length})</a></div><div class="shf-shelfroom shf-mini"><div class="shf-shelf" id="pShelf"></div></div></section>` : ''}
       ${d.rated?.length ? `<section class="sec"><h2>Top rated</h2><div class="rail">${d.rated.map(x => pubCard(x, `Rated ${Number(x.s)}/10`)).join('')}</div></section>` : ''}
-      ${d.recent?.length ? `<section class="sec"><h2>Recently finished</h2><div class="rail">${d.recent.map(x => pubCard(x, 'Finished')).join('')}</div></section>` : ''}
+      ${d.recent?.length && !d.shelf?.length ? `<section class="sec"><h2>Recently finished</h2><div class="rail">${d.recent.map(x => pubCard(x, 'Finished')).join('')}</div></section>` : ''}
       ${d.year?.eps ? `<div class="acard"><h2>${Number(d.year.y)} so far</h2><div class="tiles mini"><div><b>${Number(d.year.eps)}</b><span>episodes</span></div><div><b>${Number(d.year.done)}</b><span>finished</span></div><div><b>${Number(s.anime?.max || 0)}</b><span>best anime streak</span></div><div><b>${Number(s.character?.max || 0)}</b><span>best character streak</span></div></div></div>` : ''}
       ${!d.watching?.length && !d.recent?.length && !d.tier?.s?.length ? '<p class="msg">Nothing shared yet.</p>' : ''}`}
   </section>`;
+  const ps = document.getElementById('pShelf');
+  if (ps && d?.shelf?.length) { const draw = () => { const w = ps.clientWidth || 360, per = Math.max(2, Math.floor((w - (w < 560 ? 24 : 48) + (w < 560 ? 14 : 20)) / ((w < 560 ? 78 : 112) + (w < 560 ? 14 : 20)))); layShelf(ps, sortShelf(d.shelf, 'recent').slice(0, per), 'recent'); }; draw(); }
   const msg = document.getElementById('pMsg');
   const add = document.getElementById('pAdd'); if (add) add.onclick = async () => { add.disabled = true; try { await sendFriendRequest(p); msg.textContent = 'Friend request sent.'; add.outerHTML = '<span class="pill">Friend request sent</span>'; } catch (e) { msg.textContent = niceAuthError(e); add.disabled = false; } };
   const acc = document.getElementById('pAccept'); if (acc) acc.onclick = async () => { try { await acceptFriend(p.id); renderProfilePage(name); } catch (e) { msg.textContent = niceAuthError(e); } };
@@ -5373,7 +5415,7 @@ function paintTabbar(kind, navKey) {
   document.body.classList.remove('sopen');
   const cur = homeish ? 'home' : kind === 'watchlist' ? 'watchlist' : navKey === 'play' ? 'play' : '';
   document.querySelectorAll('#tabbar [data-tab]').forEach(t => { if (t.tagName === 'A') t.setAttribute('aria-current', t.dataset.tab === cur ? 'page' : 'false'); });
-  document.getElementById('tabMore').classList.toggle('on', !cur && ['season', 'schedule', 'free', 'top', 'powers', 'lists', 'friends', 'wrapped', 'stats', 'achievements', 'import', 'account'].includes(kind));
+  document.getElementById('tabMore').classList.toggle('on', !cur && ['season', 'schedule', 'free', 'top', 'powers', 'lists', 'friends', 'wrapped', 'stats', 'achievements', 'import', 'account', 'shelf', 'describe'].includes(kind));
 }
 
 /* ================= "Describe it": find an anime from a description =================
@@ -5566,6 +5608,90 @@ function renderDescribe(q) {
   if (dState.text) runDescribe(dState.text); else inp.focus({preventScroll: true});
 }
 
+/* ================= Anime shelf: your finished shows as boxes on a 3D shelf ================= */
+const SHELF_SORTS = [['recent', 'Recently finished'], ['az', 'Title A–Z'], ['year', 'Newest first'], ['rating', 'My rating'], ['genre', 'By genre']];
+const shelfState = {sort: 'recent', show: 'completed'};
+try { Object.assign(shelfState, JSON.parse(localStorage.getItem('animescout.shelfview.v1') || '{}')); } catch {}
+NO_SYNC.add('animescout.shelfview.v1');
+// your own items, from the watchlist
+function myShelfItems(show) {
+  return watchlist.filter(e => show === 'all' ? e.s !== 'dropped' : e.s === show).map(e => ({id: Number(e.id), t: titleOf(e), c: e.coverImage?.large || '', k: e.coverImage?.color || '',
+    y: e.seasonYear || 0, g: (e.genres || [])[0] || 'Other', s: myRatings[e.id]?.s || 0, at: e.t || 0}));
+}
+function sortShelf(items, sort) {
+  const a = [...items];
+  if (sort === 'az') a.sort((x, y) => x.t.localeCompare(y.t));
+  else if (sort === 'year') a.sort((x, y) => (y.y || 0) - (x.y || 0) || x.t.localeCompare(y.t));
+  else if (sort === 'rating') a.sort((x, y) => (y.s || 0) - (x.s || 0) || (y.at || 0) - (x.at || 0));
+  else a.sort((x, y) => (y.at || 0) - (x.at || 0));
+  return a;
+}
+const shelfBox = x => {
+  const spine = col(x.k) || '#334155';
+  return `<a class="shf-sbox" href="#/anime/${Number(x.id)}" style="--k:${spine}" aria-label="${esc(x.t)}${x.s ? `, rated ${Number(x.s)} out of 10` : ''}">
+    <span class="shf-sb3"><span class="shf-sf">${safeImg(x.c) ? `<img src="${esc(x.c)}" alt="" loading="lazy" decoding="async">` : `<span class="shf-sft">${esc(x.t)}</span>`}${x.s ? `<span class="shf-srate">${Number(x.s)}</span>` : ''}</span>
+      <span class="shf-ss" aria-hidden="true"><b>${esc(x.t)}</b></span><span class="shf-st" aria-hidden="true"></span></span></a>`;
+};
+/* lay the boxes out in rows that fit the width, each row on its own plank */
+function layShelf(el, items, sort) {
+  if (!el) return;
+  const wide = el.clientWidth || 360, phone = wide < 560;
+  const bw = phone ? 78 : 112, gap = phone ? 14 : 20;
+  const per = Math.max(2, Math.floor((wide - (phone ? 24 : 48) + gap) / (bw + gap)));
+  const groups = sort === 'genre'
+    ? [...items.reduce((m, x) => m.set(x.g, [...(m.get(x.g) || []), x]), new Map())].sort((a, b) => b[1].length - a[1].length)
+    : [['', items]];
+  el.innerHTML = groups.map(([label, list]) => {
+    const rows = []; for (let i = 0; i < list.length; i += per) rows.push(list.slice(i, i + per));
+    return (label ? `<p class="shf-slabel"><span>${esc(label)}</span> <small>${list.length}</small></p>` : '')
+      + rows.map(r => `<div class="shf-srow">${r.map(shelfBox).join('')}</div><div class="shf-splank" aria-hidden="true"><i></i></div>`).join('');
+  }).join('');
+  el.style.setProperty('--bw', bw + 'px'); el.style.setProperty('--gap', gap + 'px');
+}
+let shelfResize = null;
+function watchShelfSize(redraw) {
+  if (shelfResize) window.removeEventListener('resize', shelfResize);
+  let t; shelfResize = () => { clearTimeout(t); t = setTimeout(() => { if (document.getElementById('shelf')) redraw(); else window.removeEventListener('resize', shelfResize); }, 150); };
+  window.addEventListener('resize', shelfResize);
+}
+function renderShelf() {
+  document.title = 'My anime shelf — AnimeScout';
+  const counts = {completed: watchlist.filter(e => e.s === 'completed').length, watching: watchlist.filter(e => e.s === 'watching').length, all: watchlist.filter(e => e.s !== 'dropped').length};
+  app.innerHTML = `<section class="shf-shelfroom">
+    <div class="wrap shf-shead"><div><p class="chapk">Collection</p><h1>My anime shelf</h1>
+      <p class="hint" style="margin:4px 0 0">${counts.completed} finished${counts.watching ? ` · ${counts.watching} watching` : ''}. Hover or tap a box to pull it off the shelf.</p></div>
+      <div class="shf-sctl"><label><span class="sr">Show</span><select id="shShow" class="tsel">${[['completed', 'Finished'], ['watching', 'Watching'], ['all', 'Everything saved']].map(([v, l]) => `<option value="${v}" ${shelfState.show === v ? 'selected' : ''}>${l} (${counts[v]})</option>`).join('')}</select></label>
+        <label><span class="sr">Sort</span><select id="shSort" class="tsel">${SHELF_SORTS.map(([v, l]) => `<option value="${v}" ${shelfState.sort === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        ${session && profile?.username ? `<a class="btn ghost" href="#/u/${encodeURIComponent(profile.username)}">My profile</a>` : ''}</div></div>
+    <div class="wrap"><div class="shf-shelf" id="shelf"></div></div></section>`;
+  const draw = () => {
+    const items = sortShelf(myShelfItems(shelfState.show), shelfState.sort), el = document.getElementById('shelf');
+    if (!items.length) { el.innerHTML = `<div class="shf-sempty"><p><b>${shelfState.show === 'completed' ? 'Your shelf is empty' : 'Nothing here yet'}</b></p><p class="hint">Mark shows as Completed in your watchlist and they'll appear here as boxes, ready to show off.</p><div class="linkrow" style="justify-content:center"><a class="btn" href="#/watchlist">My watchlist</a><a class="btn ghost" href="#/import">Import a list</a></div></div>`; return; }
+    layShelf(el, items, shelfState.sort);
+  };
+  const save = () => { try { localStorage.setItem('animescout.shelfview.v1', JSON.stringify(shelfState)); } catch {} };
+  document.getElementById('shShow').onchange = e => { shelfState.show = e.target.value; save(); draw(); };
+  document.getElementById('shSort').onchange = e => { shelfState.sort = e.target.value; save(); draw(); };
+  draw(); watchShelfSize(draw);
+}
+/* someone's public shelf: #/u/<name>/shelf */
+async function renderPublicShelf(name) {
+  document.title = `${name}'s anime shelf — AnimeScout`;
+  app.innerHTML = `<section class="shf-shelfroom"><div class="wrap"><p class="msg">Loading shelf…</p></div></section>`;
+  let p; try { p = (await rpc('get_profile', {name}))?.[0]; } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this shelf (${esc(niceAuthError(e))}).</p></div>`; return; }
+  if (!location.hash.startsWith('#/u/')) return;
+  const items = p?.public_data?.shelf || [];
+  if (!p || !p.public_data) { app.innerHTML = `<section class="wrap acct"><div class="acard"><h1>${p ? 'This shelf is private' : 'No one by that name'}</h1><p class="hint">${p ? `${esc(p.username)} only shares with friends.` : 'Check the username.'}</p></div></section>`; return; }
+  let sort = 'recent';
+  app.innerHTML = `<section class="shf-shelfroom"><div class="wrap shf-shead"><div><p class="chapk"><a href="${profLink(p.username)}">${esc(p.username)}</a>'s collection</p><h1>Anime shelf</h1>
+      <p class="hint" style="margin:4px 0 0">${items.length} finished show${items.length === 1 ? '' : 's'} on display.</p></div>
+      <div class="shf-sctl"><label><span class="sr">Sort</span><select id="shSort" class="tsel">${SHELF_SORTS.map(([v, l]) => `<option value="${v}">${v === 'rating' ? 'Their rating' : l}</option>`).join('')}</select></label></div></div>
+    <div class="wrap"><div class="shf-shelf" id="shelf"></div></div></section>`;
+  const draw = () => { const el = document.getElementById('shelf'); if (!items.length) { el.innerHTML = '<div class="shf-sempty"><p class="hint">Nothing on this shelf yet.</p></div>'; return; } layShelf(el, sortShelf(items, sort), sort); };
+  document.getElementById('shSort').onchange = e => { sort = e.target.value; draw(); };
+  draw(); watchShelfSize(draw);
+}
+
 function route() {
   app.classList.remove('pagein'); void app.offsetWidth; app.classList.add('pagein');
   if (acctOn() && /(^#|[#&/])(access_token|error_description)=/.test(location.hash)) return acctFromLink();
@@ -5592,6 +5718,8 @@ function route() {
   if (kind === 'powers') { window.scrollTo(0, 0); return rest[0] ? renderPower(rest[0], rest[1]) : renderPowersHub(); }
   if (kind === 'describe') { window.scrollTo(0, 0); return renderDescribe(arg); }
   if (kind === 'guess-character') { window.scrollTo(0, 0); return renderCharGuess(false); }
+  if (kind === 'shelf') { window.scrollTo(0, 0); return renderShelf(); }
+  if (kind === 'u' && rest[0] && rest[1] === 'shelf') { window.scrollTo(0, 0); return renderPublicShelf(decodeURIComponent(rest[0])); }
   if (kind === 'u' && rest[0]) { window.scrollTo(0, 0); return renderProfilePage(decodeURIComponent(rest[0])); }
   if (kind === 'friends') { window.scrollTo(0, 0); return rest[0] === 'manage' ? renderFriends() : renderFeed(); }
   if (kind === 'admin') { window.scrollTo(0, 0); return renderAdmin(); }
