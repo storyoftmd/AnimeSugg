@@ -886,6 +886,36 @@ a.pav:hover{outline:2px solid var(--acc)}
 .whl{margin:0;display:grid;gap:12px}
 .whl dt{font-size:14px;color:var(--mute)}
 .whl dd{margin:2px 0 0;font-weight:700}
+
+/* ================= accounts + profile pictures ================= */
+.acctbtn{text-decoration:none;overflow:hidden;padding:0}
+.acctbtn[hidden]{display:none}
+.top .acctbtn{margin-left:8px}
+.acctbtn .av{width:34px;height:34px;font-size:15px}
+.av{border-radius:50%;object-fit:cover;flex:none;display:inline-grid;place-items:center;background:var(--grad);color:#fff;font-weight:700;font-size:28px}
+img.av{background:var(--surf2)}
+.acct{max-width:760px}
+.acard{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:22px}
+.acard h1{font-family:var(--disp);font-weight:400;font-size:clamp(26px,4vw,34px);line-height:1.15;margin:0 0 6px;overflow-wrap:anywhere}
+.acard h2{font-size:20px;margin:0 0 6px}
+.ahead{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.ahead > div{min-width:0}
+.aform{display:grid;gap:4px;max-width:440px}
+.aform > label:not(.toggle){font-weight:700;margin-top:10px}
+.aform .code{width:100%}
+.aform .btn{justify-self:start}
+.danger summary{cursor:pointer;font-weight:700;color:var(--mute);min-height:40px;display:flex;align-items:center}
+.btn.danger{background:#d6334a;box-shadow:none}
+.pfpcats{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.pfpcats .chip{flex:none}
+.pfpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;margin-top:12px}
+.pfp{display:grid;justify-items:center;align-content:start;gap:8px;padding:10px 6px;border-radius:16px;border:2px solid transparent;background:var(--surf);cursor:pointer;color:var(--ink);font:inherit;font-size:13px;font-weight:700;text-align:center;min-height:140px}
+.pfp img,.pfp.sk i{width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--surf2);display:block}
+.pfp:hover{border-color:var(--line)}
+.pfp[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--surf))}
+.pfp.sk span{width:70%;height:12px;background:var(--surf2);border-radius:6px}
+.note{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:700;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.note[hidden]{display:none}
 /* ================= beta additions ================= */
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -913,6 +943,9 @@ body{padding-bottom:64px}
  .logo{font-size:21px}
 }
 @media(max-width:420px){.wl .wlt{display:none}.wl{padding:0 6px}}
+@media(max-width:600px){.top .acctbtn{order:1;margin-left:0}}
+@media(max-width:420px){.top .wrap{gap:8px}.top .themebtn{width:40px;height:40px}.acctbtn .av{width:30px;height:30px}.logo{font-size:19px}}
+@media(max-width:350px){.logo{font-size:16px}.lmark{width:22px;height:22px}.top .wrap{gap:6px}.wl{padding:0 2px}}
 .logo{min-height:44px;display:inline-flex;align-items:center}
 p .seeall{white-space:normal}
 .sgen .chip{min-height:40px}
@@ -934,6 +967,7 @@ p .seeall{white-space:normal}
   <button type="submit">Search</button>
  </form>
  <button class="themebtn" id="themeBtn" type="button" aria-label="Colour theme: Auto" title="Colour theme: Auto"></button>
+ <a class="themebtn acctbtn" id="acctBtn" href="#/account" aria-label="Sign in or create an account" hidden></a>
 </div>
 <nav class="wrap nav" aria-label="Sections">
  <a href="#/" data-nav="">Home</a>
@@ -957,7 +991,7 @@ p .seeall{white-space:normal}
 
 <footer><div class="wrap fgrid">
  <div><a class="logo" href="#/">Anime<b>Scout</b></a><p>Find your next favourite anime by genre, mood or season — then track every episode.</p></div>
- <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a><a href="#/stats">My stats</a><a href="#/wrapped">Wrapped</a><a href="#/achievements">Achievements</a><a href="#/play">Play</a><a href="#/guess">Daily game</a><a href="#/wheel">Spin the wheel</a><a href="#/tiers">Tier list</a><a href="#/lists">My lists</a><a href="#/import">Import a list</a><a href="#/free">Free to watch</a><a href="#/powers">Power systems</a><a href="#/schedule">Schedule</a><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> ↗</a></nav>
+ <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a><a href="#/account">My account</a><a href="#/stats">My stats</a><a href="#/wrapped">Wrapped</a><a href="#/achievements">Achievements</a><a href="#/play">Play</a><a href="#/guess">Daily game</a><a href="#/wheel">Spin the wheel</a><a href="#/tiers">Tier list</a><a href="#/lists">My lists</a><a href="#/import">Import a list</a><a href="#/free">Free to watch</a><a href="#/powers">Power systems</a><a href="#/schedule">Schedule</a><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> ↗</a></nav>
  <p class="fapp"><button class="installbtn btn ghost" hidden>Install AnimeScout as an app</button> <span>On iPhone: tap Share, then “Add to Home Screen”.</span></p>
  <p class="fsmall">Beta preview: visits here are not counted. On the live site, visits are counted anonymously with GoatCounter (no cookies, no personal data). Anime data, artwork and character info from <a href="https://anilist.co" rel="noopener">AniList</a>. AnimeScout is a fan-made discovery tool.</p>
 </div></footer>
@@ -4224,7 +4258,369 @@ function wrapCardHTML() {
   return `<section class="wrap sec"><a class="wrapcard" href="${href}"><span class="wck">AnimeScout Wrapped</span><b>${esc(t)}</b><span>${esc(s)}</span><em>See it →</em></a></section>`;
 }
 
+/* ================= Accounts + cloud sync (Supabase free plan) =================
+   Sign up / sign in with email + password. While signed in, everything the site saves (watchlist, lists, game
+   stats, achievements, tier list, Wrapped history) is copied to your account, so it follows you to other devices.
+   The key below is the project's PUBLIC key: it's meant to be in the page. Each person can only read and write
+   their own rows (row-level security in the database). */
+const SUPA = window.__SUPA_TEST || {url: '', key: ''};   // filled in once the Supabase project exists
+const AUTH_KEY = 'animescout.auth.v1', SYNC_KEY = 'animescout.sync.v1', PROF_KEY = 'animescout.profile.v1';
+const NO_SYNC = new Set([AUTH_KEY, SYNC_KEY, PROF_KEY, 'animescout.moved.v1', 'animescout.theme.v1']);
+const acctOn = () => !!(SUPA.url && SUPA.key);
+const jget = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
+const jset = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const synced = k => typeof k === 'string' && k.startsWith('animescout.') && !NO_SYNC.has(k);
+let session = jget(AUTH_KEY, null), profile = jget(PROF_KEY, null), syncSt = jget(SYNC_KEY, {});
+let acctMode = '', applying = false, acctReady = false, version = 0, pushTimer = null, pushing = null, lastPull = 0;
+const SITE = () => location.origin + location.pathname;
+
+async function supa(path, {method = 'GET', body, auth = true, headers = {}, keepalive = false} = {}) {
+  const h = {apikey: SUPA.key, 'Content-Type': 'application/json', ...headers};
+  if (auth) { const t = await accessToken(); if (!t) { const e = new Error('Please sign in again.'); e.status = 401; throw e; } h.Authorization = 'Bearer ' + t; }
+  const r = await fetch(SUPA.url + path, {method, headers: h, keepalive, body: body === undefined ? undefined : JSON.stringify(body)});
+  const text = await r.text(); let j = null; try { j = text ? JSON.parse(text) : null; } catch {}
+  if (!r.ok) { const e = new Error(j?.msg || j?.message || j?.error_description || j?.error || `Error ${r.status}`); e.status = r.status; e.code = j?.code || j?.error_code || ''; throw e; }
+  return j;
+}
+function setSession(s) {
+  if (!s?.access_token) { session = null; jset(AUTH_KEY, null); paintAcctBtn(); return; }
+  const u = s.user || {};
+  session = {access_token: s.access_token, refresh_token: s.refresh_token || session?.refresh_token,
+    expires_at: Number(s.expires_at) || Math.floor(Date.now() / 1000) + (Number(s.expires_in) || 3600),
+    user: {id: u.id || session?.user?.id, email: u.email || session?.user?.email, meta: u.user_metadata || session?.user?.meta || {}}};
+  jset(AUTH_KEY, session); paintAcctBtn();
+}
+let refreshing = null;
+async function accessToken() {
+  if (!session) return null;
+  if (session.expires_at - 60 > Date.now() / 1000) return session.access_token;
+  if (!refreshing) refreshing = (async () => {
+    try { setSession(await supa('/auth/v1/token?grant_type=refresh_token', {method: 'POST', auth: false, body: {refresh_token: session.refresh_token}})); }
+    catch (e) { if (e.status === 400 || e.status === 401) signedOutLocally(); }   // the sign-in has expired; offline errors keep you signed in
+    finally { refreshing = null; }
+  })();
+  await refreshing;
+  return session?.access_token || null;
+}
+function signedOutLocally() { setSession(null); profile = null; jset(PROF_KEY, null); syncSt = {}; jset(SYNC_KEY, null); }
+const niceAuthError = e => {
+  const m = String(e.message || '');
+  if (/invalid login credentials/i.test(m)) return 'That email and password don\'t match. Check them, or use “Forgot password?”.';
+  if (/already registered|already exists/i.test(m)) return 'There\'s already an account with that email. Try signing in instead.';
+  if (/not confirmed/i.test(m)) return 'Please confirm your email first: tap the link we sent you, then sign in.';
+  if (/password should be|weak|at least/i.test(m)) return 'Please choose a longer password (at least 8 characters).';
+  if (/rate limit|too many|security purposes/i.test(m)) return 'Too many tries in a short time. Please wait a minute and try again.';
+  if (/failed to fetch|network/i.test(m)) return 'Couldn\'t reach the account server. Check your connection and try again.';
+  return m || 'Something went wrong. Please try again.';
+};
+
+/* ---------- profile ---------- */
+const USER_RE = /^[A-Za-z0-9_]{3,20}$/;
+const safeImg = u => /^https:\/\/s\d+\.anilist\.co\//.test(u || '') ? u : '';
+function avatarHTML(p, size = 40) {
+  const img = safeImg(p?.avatar?.img), n = p?.username || session?.user?.email || '?';
+  return img ? `<img class="av" src="${esc(img)}" alt="" width="${size}" height="${size}">` : `<span class="av ini" style="width:${size}px;height:${size}px">${esc(n.slice(0, 1).toUpperCase())}</span>`;
+}
+async function loadProfile() {
+  const uid = session?.user?.id; if (!uid) return null;
+  let rows = await supa(`/rest/v1/profiles?select=username,avatar&id=eq.${uid}`);
+  if (!rows?.length) {
+    const want = session.user.meta?.username;
+    try { rows = await supa('/rest/v1/profiles', {method: 'POST', headers: {Prefer: 'return=representation'}, body: {id: uid, username: USER_RE.test(want || '') ? want : null}}); }
+    catch (e) { if (e.code === '23505') rows = await supa('/rest/v1/profiles', {method: 'POST', headers: {Prefer: 'return=representation'}, body: {id: uid, username: null}}); else throw e; }
+  }
+  profile = {username: rows?.[0]?.username || null, avatar: rows?.[0]?.avatar || null};
+  jset(PROF_KEY, profile); paintAcctBtn();
+  return profile;
+}
+async function saveProfile(patch) {
+  const rows = await supa(`/rest/v1/profiles?id=eq.${session.user.id}`, {method: 'PATCH', headers: {Prefer: 'return=representation'}, body: patch});
+  profile = {...profile, ...(rows?.[0] ? {username: rows[0].username, avatar: rows[0].avatar} : patch)};
+  jset(PROF_KEY, profile); paintAcctBtn();
+}
+function paintAcctBtn() {
+  const b = document.getElementById('acctBtn'); if (!b) return;
+  b.hidden = !acctOn();
+  const signed = !!session;
+  b.innerHTML = signed ? avatarHTML(profile, 32) : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.3-8 5.2V21h16v-1.8C20 16.3 16.4 14 12 14z"/></svg>';
+  const label = signed ? `My account${profile?.username ? ': ' + profile.username : ''}` : 'Sign in or create an account';
+  b.setAttribute('aria-label', label); b.title = label;
+}
+
+/* ---------- cloud sync ---------- */
+function localSnapshot() { const d = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (synced(k)) d[k] = localStorage.getItem(k); } return d; }
+function applyData(data) {
+  applying = true;
+  try {
+    Object.keys(localSnapshot()).forEach(k => { if (!(k in data)) localStorage.removeItem(k); });
+    Object.entries(data || {}).forEach(([k, v]) => { if (synced(k) && typeof v === 'string') localStorage.setItem(k, v); });
+  } finally { applying = false; }
+}
+const localIsEmpty = d => {
+  const P = k => { try { return JSON.parse(d[k] || 'null'); } catch { return null; } };
+  return !(P(WL_KEY) || []).length && !(P(LS_KEY) || []).length && !(P(LOG_KEY) || []).length && !(P(G_KEY)?.stats?.played) && !(P(TL_KEY)?.pool?.length);
+};
+/* combine this device's saves (a) with the account's saves (b) */
+function mergeData(a, b) {
+  const out = {...b, ...a};
+  const P = (d, k, def) => { try { return JSON.parse(d[k]) ?? def; } catch { return def; } };
+  const both = k => k in a && k in b;
+  if (both(WL_KEY)) {
+    const m = new Map();
+    [...P(b, WL_KEY, []), ...P(a, WL_KEY, [])].forEach(e => { if (!e || !(Number(e.id) > 0)) return; const o = m.get(Number(e.id)); if (!o || (Number(e.t) || 0) >= (Number(o.t) || 0)) m.set(Number(e.id), e); });
+    out[WL_KEY] = JSON.stringify([...m.values()].sort((x, y) => (Number(y.t) || 0) - (Number(x.t) || 0)));
+  }
+  if (both(LS_KEY)) {
+    const m = new Map();
+    [...P(a, LS_KEY, []), ...P(b, LS_KEY, [])].forEach(l => { if (!l?.id) return; const o = m.get(l.id); m.set(l.id, o ? {...o, items: [...new Set([...(o.items || []), ...(l.items || [])])]} : l); });
+    out[LS_KEY] = JSON.stringify([...m.values()]);
+  }
+  if (both(LOG_KEY)) {
+    const seen = new Set(), rows = [];
+    [...P(b, LOG_KEY, []), ...P(a, LOG_KEY, [])].forEach(r => { const k = JSON.stringify(r); if (!seen.has(k)) { seen.add(k); rows.push(r); } });
+    out[LOG_KEY] = JSON.stringify(rows.sort((x, y) => x[0] - y[0]).slice(-12000));
+  }
+  if (both(FL_KEY)) { const x = P(a, FL_KEY, {}), y = P(b, FL_KEY, {}); out[FL_KEY] = JSON.stringify({...y, ...x, pw: [...new Set([...(y.pw || []), ...(x.pw || [])])], imported: !!(x.imported || y.imported), owl: !!(x.owl || y.owl)}); }
+  if (both(A_KEY)) out[A_KEY] = JSON.stringify([...new Set([...P(b, A_KEY, []), ...P(a, A_KEY, [])])]);
+  if (both(G_KEY)) out[G_KEY] = (P(b, G_KEY, {}).stats?.played || 0) > (P(a, G_KEY, {}).stats?.played || 0) ? b[G_KEY] : a[G_KEY];
+  return out;
+}
+function markDirty() {
+  version++; syncSt.dirty = true; jset(SYNC_KEY, syncSt);
+  clearTimeout(pushTimer); pushTimer = setTimeout(() => push().catch(() => {}), 4000);
+}
+async function push({keepalive = false} = {}) {
+  if (!session || !acctOn()) return;
+  if (pushing) { await pushing.catch(() => {}); }
+  const v = version, uid = session.user.id;
+  pushing = (async () => {
+    const rows = await supa('/rest/v1/user_data?on_conflict=user_id', {method: 'POST', keepalive, headers: {Prefer: 'resolution=merge-duplicates,return=representation'}, body: {user_id: uid, data: localSnapshot()}});
+    syncSt = {uid, at: rows?.[0]?.updated_at || syncSt.at, dirty: version !== v, last: Date.now()}; jset(SYNC_KEY, syncSt);
+    paintSyncStatus();
+  })();
+  try { await pushing; } finally { pushing = null; }
+}
+/* fetch the account's saves; reloads the page if they changed what's on screen */
+async function pull({reload = true} = {}) {
+  if (!session || !acctOn()) return;
+  lastPull = Date.now();
+  const uid = session.user.id;
+  const row = (await supa(`/rest/v1/user_data?select=data,updated_at&user_id=eq.${uid}`))?.[0];
+  const local = localSnapshot();
+  if (!row) { await push(); return; }
+  let next = null, msg = '';
+  if (syncSt.uid !== uid) {            // first time this account is used on this device
+    if (localIsEmpty(local)) { next = row.data; msg = 'Signed in. Your saved anime are here.'; }
+    else { next = mergeData(local, row.data); msg = 'Signed in. Your saves from this device were added to your account.'; }
+  } else if (row.updated_at !== syncSt.at) next = syncSt.dirty ? mergeData(local, row.data) : row.data;
+  else if (syncSt.dirty) { await push(); return; }
+  else { syncSt.last = Date.now(); jset(SYNC_KEY, syncSt); paintSyncStatus(); return; }
+  const changed = JSON.stringify(next) !== JSON.stringify(local);
+  applyData(next);
+  syncSt = {uid, at: row.updated_at, dirty: JSON.stringify(next) !== JSON.stringify(row.data), last: Date.now()}; jset(SYNC_KEY, syncSt);
+  if (syncSt.dirty) await push();
+  if (changed && reload) { try { if (msg) sessionStorage.setItem('animescout.note', msg); } catch {} location.reload(); }
+  else if (msg) note(msg);
+}
+function paintSyncStatus() {
+  const el = document.getElementById('syncStatus'); if (!el) return;
+  const ago = syncSt.last ? Math.round((Date.now() - syncSt.last) / 60000) : null;
+  el.textContent = syncSt.dirty ? 'Saving your latest changes…' : ago == null ? 'Not synced yet.' : ago < 1 ? 'Synced just now.' : `Synced ${ago} minute${ago === 1 ? '' : 's'} ago.`;
+}
+function note(msg) {
+  let n = document.getElementById('note');
+  if (!n) { n = document.createElement('div'); n.id = 'note'; n.className = 'note'; n.setAttribute('role', 'status'); document.body.appendChild(n); }
+  n.textContent = msg; n.hidden = false; clearTimeout(n._t); n._t = setTimeout(() => { n.hidden = true; }, 5000);
+}
+/* notice every save the app makes, so it can be copied to the account a few seconds later */
+{
+  const set = Storage.prototype.setItem, rm = Storage.prototype.removeItem;
+  const watch = (store, k) => { try { return acctReady && !applying && session && store === window.localStorage && synced(String(k)); } catch { return false; } };
+  Storage.prototype.setItem = function (k, v) { const w = watch(this, k), old = w ? this.getItem(k) : null; set.call(this, k, v); if (w && old !== String(v)) markDirty(); };
+  Storage.prototype.removeItem = function (k) { const w = watch(this, k) && this.getItem(k) !== null; rm.call(this, k); if (w) markDirty(); };
+}
+document.addEventListener('visibilitychange', () => {
+  if (!session || !acctOn()) return;
+  if (document.visibilityState === 'hidden' && syncSt.dirty) { clearTimeout(pushTimer); push({keepalive: JSON.stringify(localSnapshot()).length < 60000}).catch(() => {}); }
+  if (document.visibilityState === 'visible' && Date.now() - lastPull > 60000 && !syncSt.dirty) pull().catch(() => {});
+});
+/* links in emails (password reset, email confirmation) come back with the sign-in in the address */
+async function acctFromLink() {
+  const p = new URLSearchParams(location.hash.replace(/^#\/?/, ''));
+  history.replaceState(null, '', location.pathname + location.search + '#/account');
+  if (p.get('error_description')) { acctMode = 'linkerror:' + p.get('error_description'); return route(); }
+  setSession({access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expires_in: p.get('expires_in'), expires_at: p.get('expires_at')});
+  try { setSession({...session, user: await supa('/auth/v1/user')}); } catch {}
+  acctMode = p.get('type') === 'recovery' ? 'recovery' : '';
+  try { await loadProfile(); await pull({reload: false}); } catch {}
+  route();
+}
+
+/* ---------- account page ---------- */
+async function renderAccount(sub) {
+  document.title = 'My account — AnimeScout';
+  if (!acctOn()) { app.innerHTML = `<section class="wrap acct"><div class="acard"><h1>Accounts are coming soon</h1><p class="hint">Soon you'll be able to sign in and keep your watchlist on every device.</p></div></section>`; return; }
+  if (!session) return renderSignIn(sub === 'signin' ? 'in' : sub === 'reset' ? 'reset' : 'up');
+  if (acctMode === 'recovery') return renderNewPassword();
+  if (sub === 'avatar') return renderPfp();
+  app.innerHTML = `<section class="wrap acct"><div class="acard"><div class="msg" style="padding:30px 0">Loading your account…</div></div></section>`;
+  try { await loadProfile(); } catch (e) { if (!session) return renderAccount(); }
+  if (!location.hash.startsWith('#/account')) return;
+  const p = profile || {};
+  app.innerHTML = `<section class="wrap acct">
+    <div class="acard">
+      <div class="ahead">${avatarHTML(p, 96)}<div><h1>${p.username ? esc(p.username) : 'Your account'}</h1><p class="hint" style="margin:2px 0 0">${esc(session.user.email || '')}</p>
+        ${p.avatar?.name ? `<p class="hint" style="margin:2px 0 0">Profile picture: ${esc(p.avatar.name)}${p.avatar.anime ? ` · ${esc(p.avatar.anime)}` : ''}</p>` : ''}</div></div>
+      <div class="linkrow"><a class="btn" href="#/account/avatar">${p.avatar ? 'Change profile picture' : 'Choose a profile picture'}</a><a class="btn ghost" href="#/watchlist">My watchlist</a></div>
+      ${p.username ? '' : `<form class="aform" id="unForm" style="margin-top:18px"><label for="unIn">Pick a username</label><p class="hint" style="margin:0 0 6px">3–20 letters, numbers or _.</p>
+        <div class="alrow"><input id="unIn" class="code" required maxlength="20" autocomplete="username" pattern="[A-Za-z0-9_]{3,20}"><button class="btn">Save</button></div><p class="hint" id="unMsg" role="status"></p></form>`}
+    </div>
+    <div class="acard"><h2>Sync</h2><p class="hint" id="syncStatus" role="status"></p>
+      <p class="hint">Your watchlist, lists, game stats, achievements, tier list and Wrapped history are saved to your account and follow you to any device you sign in on.</p>
+      <div class="linkrow"><button class="btn ghost" id="syncNow">Sync now</button><button class="btn ghost" id="signOut">Sign out</button></div></div>
+    <details class="acard danger"><summary>Delete my account</summary>
+      <p class="hint">This permanently deletes your account and everything saved in it. What's saved on this device stays here.</p>
+      <form class="aform" id="delForm"><label for="delIn">Type <b>DELETE</b> to confirm</label><div class="alrow"><input id="delIn" class="code" autocomplete="off"><button class="btn danger">Delete account</button></div><p class="hint" id="delMsg" role="status"></p></form></details>
+  </section>`;
+  paintSyncStatus();
+  document.getElementById('syncNow').onclick = async e => { const b = e.currentTarget; b.disabled = true; b.textContent = 'Syncing…'; try { await pull(); b.textContent = 'Synced'; } catch (er) { b.textContent = 'Sync now'; note(niceAuthError(er)); } b.disabled = false; setTimeout(() => { if (b.isConnected) b.textContent = 'Sync now'; }, 2000); };
+  document.getElementById('signOut').onclick = async () => {
+    try { if (syncSt.dirty) await push(); } catch {}
+    supa('/auth/v1/logout', {method: 'POST'}).catch(() => {});
+    signedOutLocally(); note('Signed out. Your saves stay on this device.'); renderAccount();
+  };
+  const un = document.getElementById('unForm');
+  if (un) un.onsubmit = async e => { e.preventDefault(); const v = document.getElementById('unIn').value.trim(), m = document.getElementById('unMsg');
+    if (!USER_RE.test(v)) { m.textContent = 'Use 3–20 letters, numbers or _.'; return; }
+    try { await saveProfile({username: v}); renderAccount(); } catch (er) { m.textContent = er.code === '23505' ? 'That username is taken. Try another.' : niceAuthError(er); } };
+  document.getElementById('delForm').onsubmit = async e => { e.preventDefault(); const m = document.getElementById('delMsg');
+    if (document.getElementById('delIn').value.trim() !== 'DELETE') { m.textContent = 'Type DELETE in capitals to confirm.'; return; }
+    try { await supa('/rest/v1/rpc/delete_my_account', {method: 'POST', body: {}}); signedOutLocally(); note('Your account was deleted.'); location.hash = '#/'; } catch (er) { m.textContent = niceAuthError(er); } };
+}
+function renderSignIn(mode) {
+  const up = mode === 'up', reset = mode === 'reset';
+  const err = acctMode.startsWith('linkerror:') ? acctMode.slice(10) : ''; acctMode = '';
+  app.innerHTML = `<section class="wrap acct"><div class="acard">
+    <h1>${reset ? 'Reset your password' : up ? 'Create your account' : 'Welcome back'}</h1>
+    <p class="hint" style="margin:0 0 14px">${reset ? 'We\'ll email you a link to set a new password.' : 'Keep your watchlist, lists, streaks and achievements on every device, and pick an anime profile picture.'}</p>
+    ${reset ? '' : `<div class="tabs" role="group" aria-label="Account" style="margin-bottom:16px;display:inline-flex"><a class="tablink" href="#/account" aria-pressed="${up}">Create account</a><a class="tablink" href="#/account/signin" aria-pressed="${!up}">Sign in</a></div>`}
+    <form class="aform" id="aForm" novalidate>
+      ${up ? `<label for="aUser">Username</label><input id="aUser" class="code" autocomplete="username" maxlength="20" required placeholder="3–20 letters, numbers or _">` : ''}
+      <label for="aEmail">Email</label><input id="aEmail" class="code" type="email" autocomplete="email" required>
+      ${reset ? '' : `<label for="aPass">Password</label><input id="aPass" class="code" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" minlength="8" required ${up ? 'placeholder="At least 8 characters"' : ''}>
+        <label class="toggle" style="margin-top:8px"><input type="checkbox" id="aShow"> Show password</label>`}
+      <button class="btn" id="aGo" style="margin-top:14px">${reset ? 'Send reset link' : up ? 'Create account' : 'Sign in'}</button>
+      <p class="hint" id="aMsg" role="status">${esc(err)}</p>
+    </form>
+    ${!up && !reset ? '<p class="hint"><a href="#/account/reset">Forgot password?</a></p>' : ''}${reset ? '<p class="hint"><a href="#/account/signin">Back to sign in</a></p>' : ''}
+    <p class="hint" style="margin-top:14px">Your watchlist keeps working without an account. Signing in just backs it up and syncs it.</p>
+  </div></section>`;
+  const sh = document.getElementById('aShow'); if (sh) sh.onchange = () => { document.getElementById('aPass').type = sh.checked ? 'text' : 'password'; };
+  document.getElementById('aForm').onsubmit = async e => {
+    e.preventDefault();
+    const m = document.getElementById('aMsg'), go = document.getElementById('aGo');
+    const email = document.getElementById('aEmail').value.trim(), pass = document.getElementById('aPass')?.value || '', user = document.getElementById('aUser')?.value.trim() || '';
+    if (up && !USER_RE.test(user)) { m.textContent = 'Usernames are 3–20 letters, numbers or _.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { m.textContent = 'Please type a valid email address.'; return; }
+    if (!reset && pass.length < 8) { m.textContent = 'Passwords need at least 8 characters.'; return; }
+    go.disabled = true; m.textContent = reset ? 'Sending…' : up ? 'Creating your account…' : 'Signing in…';
+    try {
+      if (reset) { await supa('/auth/v1/recover?redirect_to=' + encodeURIComponent(SITE()), {method: 'POST', auth: false, body: {email}}); m.textContent = 'If there\'s an account with that email, a reset link is on its way. Check your inbox (and spam).'; go.disabled = false; return; }
+      const s = up ? await supa('/auth/v1/signup?redirect_to=' + encodeURIComponent(SITE()), {method: 'POST', auth: false, body: {email, password: pass, data: {username: user}}})
+                   : await supa('/auth/v1/token?grant_type=password', {method: 'POST', auth: false, body: {email, password: pass}});
+      if (!s?.access_token) { m.textContent = 'Almost done: check your email and tap the link to confirm your account.'; go.disabled = false; return; }
+      setSession(s);
+      await loadProfile();
+      location.hash = up ? '#/account/avatar' : '#/account';
+      await pull();                       // reloads (onto that page) if your saved data changed
+    } catch (er) { m.textContent = niceAuthError(er); go.disabled = false; }
+  };
+}
+function renderNewPassword() {
+  app.innerHTML = `<section class="wrap acct"><div class="acard"><h1>Set a new password</h1>
+    <form class="aform" id="npForm"><label for="npIn">New password</label><input id="npIn" class="code" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters">
+      <button class="btn" style="margin-top:14px">Save new password</button><p class="hint" id="npMsg" role="status"></p></form></div></section>`;
+  document.getElementById('npForm').onsubmit = async e => { e.preventDefault(); const v = document.getElementById('npIn').value, m = document.getElementById('npMsg');
+    if (v.length < 8) { m.textContent = 'Passwords need at least 8 characters.'; return; }
+    try { await supa('/auth/v1/user', {method: 'PUT', body: {password: v}}); acctMode = ''; note('Password updated.'); renderAccount(); } catch (er) { m.textContent = niceAuthError(er); } };
+}
+
+/* ---------- profile picture picker: main characters (plus fan favourites) from popular anime ---------- */
+const PFP_ANIME = [
+  ['Naruto', 'Naruto'], ['One Piece', 'One Piece'], ['Dragon Ball Z', 'Dragon Ball Z'], ['Attack on Titan', 'Shingeki no Kyojin'],
+  ['Demon Slayer', 'Kimetsu no Yaiba'], ['Jujutsu Kaisen', 'Jujutsu Kaisen'], ['My Hero Academia', 'Boku no Hero Academia'],
+  ['Hunter x Hunter', 'Hunter x Hunter (2011)'], ['Bleach', 'Bleach'], ['Death Note', 'Death Note'],
+  ['Fullmetal Alchemist', 'Fullmetal Alchemist: Brotherhood'], ['Chainsaw Man', 'Chainsaw Man'], ['Spy x Family', 'Spy x Family'],
+  ['One-Punch Man', 'One Punch Man'], ['Tokyo Ghoul', 'Tokyo Ghoul'], ['Haikyu!!', 'Haikyuu!!'], ["JoJo's Bizarre Adventure", "JoJo's Bizarre Adventure (2012)"],
+  ['Black Clover', 'Black Clover'], ['Solo Leveling', 'Solo Leveling'], ['Frieren', 'Sousou no Frieren'], ['Blue Lock', 'Blue Lock'],
+  ['Mob Psycho 100', 'Mob Psycho 100'], ['Code Geass', 'Code Geass: Hangyaku no Lelouch'], ['Dandadan', 'Dandadan'],
+  ['Kaiju No. 8', 'Kaiju No. 8'], ['Sword Art Online', 'Sword Art Online']
+];
+const Q_PFP = `query($s:String){Media(search:$s,type:ANIME,isAdult:false,sort:[SEARCH_MATCH]){id title{romaji english}
+  characters(sort:[ROLE,FAVOURITES_DESC],perPage:40){edges{role node{id name{full} image{large} favourites}}}}}`;
+const Q_PFP_FIND = `query($q:String){Page(perPage:12){characters(search:$q,sort:[SEARCH_MATCH,FAVOURITES_DESC]){id name{full} image{large} media(perPage:1,sort:[POPULARITY_DESC],type:ANIME){nodes{title{romaji english}}}}}}`;
+const pfpPick = edges => {
+  const main = edges.filter(e => e.role === 'MAIN').map(e => e.node).slice(0, 8);
+  const fav = edges.filter(e => e.role !== 'MAIN').map(e => e.node).sort((a, b) => (b.favourites || 0) - (a.favourites || 0));
+  return [...main, ...fav].filter(c => safeImg(c.image?.large) && !/default\.jpg/.test(c.image.large)).slice(0, 12);
+};
+let pfpCat = 0;
+function renderPfp() {
+  document.title = 'Choose a profile picture — AnimeScout';
+  const cur = profile?.avatar;
+  app.innerHTML = `<section class="wrap acct">
+    <div class="bar" style="margin-top:34px"><h2>Choose a profile picture</h2><a class="btn ghost" href="#/account">Done</a></div>
+    <p class="sub" style="margin:-6px 0 14px;color:var(--mute)">Pick an anime, then tap a character.${cur?.name ? ` Current: <b>${esc(cur.name)}</b>.` : ''}</p>
+    <nav class="pfpcats scroll" aria-label="Anime">${PFP_ANIME.map(([l], i) => `<button type="button" class="chip" data-cat="${i}" aria-pressed="${i === pfpCat}">${esc(l)}</button>`).join('')}</nav>
+    <div class="pfpgrid" id="pfpGrid" aria-live="polite"></div>
+    <form class="psearch" id="pfpFind" role="search" style="margin-top:26px"><label class="hint" for="pfpQ" style="display:block;margin:0 0 6px">Or search for any character</label>
+      <input id="pfpQ" type="search" autocomplete="off" placeholder="e.g. Levi, Gojo, Anya"></form>
+    <p class="hint" id="pfpMsg" role="status"></p>
+  </section>`;
+  const grid = document.getElementById('pfpGrid'), msg = document.getElementById('pfpMsg');
+  const paint = list => {
+    grid.innerHTML = list.length ? list.map(c => `<button type="button" class="pfp" data-id="${Number(c.id)}" aria-pressed="${cur?.id === c.id}">
+        <img src="${esc(c.image.large)}" alt="" loading="lazy" decoding="async" width="88" height="88"><span>${esc(c.name.full)}</span></button>`).join('')
+      : '<p class="hint">No characters found.</p>';
+    grid.querySelectorAll('.pfp').forEach(b => b.onclick = async () => {
+      const c = list.find(x => x.id === Number(b.dataset.id)); if (!c) return;
+      const anime = c.anime || PFP_ANIME[pfpCat][0];
+      grid.querySelectorAll('.pfp').forEach(x => x.setAttribute('aria-pressed', x === b));
+      msg.textContent = 'Saving…';
+      try { await saveProfile({avatar: {id: c.id, name: c.name.full, img: c.image.large, anime}}); msg.textContent = `Saved: ${c.name.full} is your profile picture.`; }
+      catch (e) { msg.textContent = niceAuthError(e); }
+    });
+  };
+  const load = async i => {
+    pfpCat = i;
+    document.querySelectorAll('[data-cat]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.cat) === i));
+    grid.innerHTML = Array.from({length: 8}, () => '<div class="pfp sk"><i></i><span></span></div>').join('');
+    try {
+      const d = await gql(Q_PFP, {s: PFP_ANIME[i][1]});
+      if (pfpCat === i && grid.isConnected) paint(pfpPick(d.Media?.characters?.edges || []).map(c => ({...c, anime: PFP_ANIME[i][0]})));
+    } catch (e) { if (grid.isConnected) grid.innerHTML = `<p class="hint">Couldn't load characters (${esc(e.message)}). Try again in a moment.</p>`; }
+  };
+  document.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => load(Number(b.dataset.cat)));
+  let t;
+  const q = document.getElementById('pfpQ');
+  const find = async () => {
+    const v = q.value.trim(); if (v.length < 2) return load(pfpCat);
+    try { const d = await gql(Q_PFP_FIND, {q: v}); if (q.value.trim() === v) paint(d.Page.characters.filter(c => safeImg(c.image?.large) && !/default\.jpg/.test(c.image.large)).map(c => ({...c, anime: titleOf(c.media?.nodes?.[0]) === 'Untitled' ? '' : titleOf(c.media?.nodes?.[0])}))); } catch {}
+  };
+  q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(find, 350); });
+  document.getElementById('pfpFind').onsubmit = e => { e.preventDefault(); find(); };
+  load(pfpCat);
+}
+/* start-up: show any message saved before a reload, and check the account's saves */
+function acctBoot() {
+  acctReady = true;
+  paintAcctBtn();
+  try { const n = sessionStorage.getItem('animescout.note'); if (n) { sessionStorage.removeItem('animescout.note'); setTimeout(() => note(n), 400); } } catch {}
+  if (session && acctOn()) { setTimeout(() => { loadProfile().catch(() => {}); pull().catch(() => {}); }, 1200); }
+}
+
 function route() {
+  if (acctOn() && /(^#|[#&/])(access_token|error_description)=/.test(location.hash)) return acctFromLink();
   let h = location.hash.replace(/^#\/?/, ''), qs = '';
   const qi = h.indexOf('?');
   if (qi >= 0 && BROWSE_KINDS.includes(h.slice(0, qi).split('/')[0])) { qs = h.slice(qi + 1); h = h.slice(0, qi); }
@@ -4245,6 +4641,7 @@ function route() {
   if (kind === 'guess') { window.scrollTo(0, 0); return renderGuess(false); }
   if (kind === 'achievements') { window.scrollTo(0, 0); return renderAchievements(); }
   if (kind === 'powers') { window.scrollTo(0, 0); return rest[0] ? renderPower(rest[0], rest[1]) : renderPowersHub(); }
+  if (kind === 'account') { window.scrollTo(0, 0); return renderAccount(rest[0]); }
   if (kind === 'wrapped') { window.scrollTo(0, 0); return renderWrapped(rest[0], rest[1]); }
   if (kind === 'order' && /^\d+$/.test(rest[0] || '')) { window.scrollTo(0, 0); return renderOrder(Number(rest[0])); }
   if (kind === 'lists') { window.scrollTo(0, 0); return rest[0] ? renderListPage(rest[0]) : renderLists(); }
@@ -4322,6 +4719,7 @@ document.addEventListener('toggle', e => {
   if (r.right > vw - 12) pop.style.left = Math.min(0, vw - 12 - r.right) + 'px';
 }, true);
 saveWL();
+acctBoot();
 route();
 }
 </script>
