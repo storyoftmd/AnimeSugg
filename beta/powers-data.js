@@ -3,7 +3,7 @@
    Item format: {n: name, d: description, u: [character names], s: true if it's a spoiler} */
 window.POWERS = [
 {
-  key: 'stands', name: 'Stands', franchise: "JoJo's Bizarre Adventure", color: '#b06bff',
+  key: 'stands', name: 'Stands', franchise: "JoJo's Bizarre Adventure", color: '#0d9488',
   match: /jojo/i, search: "JoJo's Bizarre Adventure", wiki: 'https://jojo.fandom.com/wiki/Stand',
   intro: "A Stand is a person's fighting spirit given a body: a ghostly figure (or object) that stands beside its user and has one unique ability. Stands first appear in Part 3, Stardust Crusaders. Before that, Parts 1–2 use the Ripple, a breathing technique that channels sunlight-like energy.",
   rules: [
@@ -39,7 +39,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'chakra', name: 'Chakra', franchise: 'Naruto & Boruto', color: '#ff8a3d',
+  key: 'chakra', name: 'Chakra', franchise: 'Naruto & Boruto', color: '#0e7490',
   match: /naruto|boruto/i, search: 'Naruto', wiki: 'https://naruto.fandom.com/wiki/Chakra',
   intro: "Chakra is the mix of a ninja's physical energy and spiritual energy. Ninja mold it with hand signs to perform jutsu — from simple clones to giant fireballs — and it flows through a network of channels inside the body.",
   rules: [
@@ -81,7 +81,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'quirks', name: 'Quirks', franchise: 'My Hero Academia', color: '#2ec4b6',
+  key: 'quirks', name: 'Quirks', franchise: 'My Hero Academia', color: '#475569',
   match: /my hero academia|boku no hero|vigilante.*hero/i, search: 'My Hero Academia', wiki: 'https://myheroacademia.fandom.com/wiki/Quirk',
   intro: "About 80% of people are born with a Quirk — one unique superpower that usually shows up by age four. Pro heroes use them to save people; villains use them for crime. People without one are called Quirkless.",
   rules: [
@@ -112,7 +112,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'nen', name: 'Nen', franchise: 'Hunter x Hunter', color: '#5cc97b',
+  key: 'nen', name: 'Nen', franchise: 'Hunter x Hunter', color: '#0f766e',
   match: /hunter\s*x\s*hunter/i, search: 'Hunter x Hunter', wiki: 'https://hunterxhunter.fandom.com/wiki/Nen',
   intro: "Nen is the skill of controlling your aura — the life energy everyone gives off. Everyone has aura, but only trained users can wield it to boost their bodies or create unique abilities.",
   rules: [
@@ -143,7 +143,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'cursed-energy', name: 'Cursed Energy', franchise: 'Jujutsu Kaisen', color: '#6a7dff',
+  key: 'cursed-energy', name: 'Cursed Energy', franchise: 'Jujutsu Kaisen', color: '#64748b',
   match: /jujutsu kaisen/i, search: 'Jujutsu Kaisen', wiki: 'https://jujutsu-kaisen.fandom.com/wiki/Cursed_Energy',
   intro: "Cursed energy is born from negative emotions like fear and hatred. Leaked energy becomes Curses — monsters invisible to most people. Jujutsu sorcerers learn to channel their own cursed energy to fight them.",
   rules: [
@@ -182,7 +182,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'devil-fruits', name: 'Devil Fruits & Haki', franchise: 'One Piece', color: '#ff3b5c',
+  key: 'devil-fruits', name: 'Devil Fruits & Haki', franchise: 'One Piece', color: '#155e75',
   match: /one piece/i, search: 'One Piece', wiki: 'https://onepiece.fandom.com/wiki/Devil_Fruit',
   intro: "Devil Fruits are rare fruits that grant one power each — at the cost of never being able to swim again. Haki is the other great power: a hidden strength of will that anyone can train.",
   rules: [
@@ -212,7 +212,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'breathing', name: 'Breathing Styles', franchise: 'Demon Slayer', color: '#29b6f6',
+  key: 'breathing', name: 'Breathing Styles', franchise: 'Demon Slayer', color: '#115e59',
   match: /demon slayer|kimetsu no yaiba/i, search: 'Demon Slayer', wiki: 'https://kimetsu-no-yaiba.fandom.com/wiki/Breathing_Styles',
   intro: "Demon Slayers can't match demons on raw power, so they use Total Concentration Breathing: special breathing that floods the body with oxygen, giving superhuman strength and speed. Each style has its own forms, shown with elemental effects.",
   rules: [
@@ -251,7 +251,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'zanpakuto', name: 'Zanpakutō & Spiritual Power', franchise: 'Bleach', color: '#ffa62b',
+  key: 'zanpakuto', name: 'Zanpakutō & Spiritual Power', franchise: 'Bleach', color: '#334155',
   match: /bleach/i, search: 'Bleach', wiki: 'https://bleach.fandom.com/wiki/Zanpakut%C5%8D',
   intro: "Soul Reapers fight with Zanpakutō — swords with a living spirit and name. Power comes from Reiatsu (spiritual pressure). Hollows, Arrancar and Quincy each have their own versions of power.",
   rules: [
@@ -285,7 +285,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'grimoires', name: 'Magic & Grimoires', franchise: 'Black Clover', color: '#ff6f91',
+  key: 'grimoires', name: 'Magic & Grimoires', franchise: 'Black Clover', color: '#0891b2',
   match: /black clover/i, search: 'Black Clover', wiki: 'https://blackclover.fandom.com/wiki/Grimoire',
   intro: "In the Clover Kingdom almost everyone has magic, and at 15 they receive a grimoire — a spellbook that fits their magic attribute. Magic Knights protect the kingdom in squads.",
   rules: [
@@ -314,7 +314,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'ki', name: 'Ki & Transformations', franchise: 'Dragon Ball', color: '#ffc93d',
+  key: 'ki', name: 'Ki & Transformations', franchise: 'Dragon Ball', color: '#52606d',
   match: /dragon ball/i, search: 'Dragon Ball', wiki: 'https://dragonball.fandom.com/wiki/Ki',
   intro: "Ki is life energy that fighters use to fly, sense others and fire energy blasts. Saiyans can also transform, multiplying their power in leaps that fans love to compare.",
   rules: [
@@ -341,7 +341,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'alchemy', name: 'Alchemy', franchise: 'Fullmetal Alchemist', color: '#e65050',
+  key: 'alchemy', name: 'Alchemy', franchise: 'Fullmetal Alchemist', color: '#0d9488',
   match: /fullmetal alchemist|hagane no renkinjutsushi/i, search: 'Fullmetal Alchemist', wiki: 'https://fma.fandom.com/wiki/Alchemy',
   intro: "Alchemy is the science of understanding matter, breaking it down and rebuilding it into something new. It follows one law above all: Equivalent Exchange — to gain something, something of equal value must be lost.",
   rules: [
@@ -369,7 +369,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'titans', name: 'The Nine Titans', franchise: 'Attack on Titan', color: '#c2394b',
+  key: 'titans', name: 'The Nine Titans', franchise: 'Attack on Titan', color: '#0e7490',
   match: /attack on titan|shingeki no kyojin/i, search: 'Attack on Titan', wiki: 'https://attackontitan.fandom.com/wiki/Nine_Titans',
   intro: "Titans are giant man-eating humanoids. Nine special Titan powers are passed from person to person — each with its own ability — and whoever holds one can turn into a Titan at will. Big story spoilers are hidden below.",
   rules: [
@@ -396,7 +396,7 @@ window.POWERS = [
   ]
 },
 {
-  key: 'kagune', name: 'Kagune', franchise: 'Tokyo Ghoul', color: '#9d6bff',
+  key: 'kagune', name: 'Kagune', franchise: 'Tokyo Ghoul', color: '#475569',
   match: /tokyo ghoul/i, search: 'Tokyo Ghoul', wiki: 'https://tokyoghoul.fandom.com/wiki/Kagune',
   intro: "Ghouls look human but can only survive by eating humans. Their weapon is the kagune: a predatory organ that bursts out of the body. Ghoul investigators fight back with quinque — weapons made from defeated ghouls' kagune.",
   rules: [
@@ -418,7 +418,7 @@ window.POWERS = [
   ]
 },
 {
-  key: 'devils', name: 'Devils & Contracts', franchise: 'Chainsaw Man', color: '#ff7a3d',
+  key: 'devils', name: 'Devils & Contracts', franchise: 'Chainsaw Man', color: '#0f766e',
   match: /chainsaw man/i, search: 'Chainsaw Man', wiki: 'https://chainsaw-man.fandom.com/wiki/Devils',
   intro: "Devils are born from human fears, and the more people fear something, the stronger its devil is. Humans can make contracts with devils, trading something precious for their power.",
   rules: [
@@ -437,7 +437,7 @@ window.POWERS = [
   ]
 },
 {
-  key: 'psychic', name: 'Psychic Powers', franchise: 'Mob Psycho 100', color: '#29b6f6',
+  key: 'psychic', name: 'Psychic Powers', franchise: 'Mob Psycho 100', color: '#64748b',
   match: /mob psycho/i, search: 'Mob Psycho 100', wiki: 'https://mob-psycho-100.fandom.com/wiki/Psychic_Powers',
   intro: "Espers have psychic powers like telekinesis and spirit exorcism. Mob is one of the strongest ever — so he keeps his emotions bottled up, because when they reach 100%, his power explodes.",
   rules: [
@@ -456,7 +456,7 @@ window.POWERS = [
   ]
 },
 {
-  key: 'hunter-ranks', name: 'Hunters & Gates', franchise: 'Solo Leveling', color: '#5a6cff',
+  key: 'hunter-ranks', name: 'Hunters & Gates', franchise: 'Solo Leveling', color: '#155e75',
   match: /solo leveling|ore dake level up/i, search: 'Solo Leveling', wiki: 'https://solo-leveling.fandom.com/wiki/Hunter',
   intro: "Gates to monster dungeons appeared around the world, and some people awakened powers to fight inside them. They're called Hunters and ranked by strength. One weak Hunter gets a mysterious System that lets him level up like a game.",
   rules: [
@@ -481,7 +481,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'geass', name: 'Geass', franchise: 'Code Geass', color: '#e65050',
+  key: 'geass', name: 'Geass', franchise: 'Code Geass', color: '#115e59',
   match: /code geass/i, search: 'Code Geass', wiki: 'https://codegeass.fandom.com/wiki/Geass',
   intro: "Geass is a supernatural power given by immortal Code bearers. It appears as a glowing red bird-shaped sigil, usually in the eye, and grants each person a different ability — at a heavy price.",
   rules: [
@@ -504,7 +504,7 @@ window.POWERS = [
   ]
 }
 ,{
-  key: 'pyrokinesis', name: 'Pyrokinesis', franchise: 'Fire Force', color: '#ff7a3d',
+  key: 'pyrokinesis', name: 'Pyrokinesis', franchise: 'Fire Force', color: '#334155',
   match: /fire force|enen no shouboutai/i, search: 'Fire Force', wiki: 'https://fireforce.fandom.com/wiki/Pyrokinesis',
   intro: "People are suddenly bursting into flames and turning into fiery monsters called Infernals. Special Fire Force companies fight them — many members are pyrokinetics who can control or create fire.",
   rules: [
@@ -531,7 +531,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'sins', name: 'Sacred Treasures & Magic', franchise: 'The Seven Deadly Sins', color: '#c56bff',
+  key: 'sins', name: 'Sacred Treasures & Magic', franchise: 'The Seven Deadly Sins', color: '#0891b2',
   match: /seven deadly sins|nanatsu no taizai|four knights of the apocalypse/i, search: 'The Seven Deadly Sins', wiki: 'https://nanatsu-no-taizai.fandom.com/wiki/Magic',
   intro: "In Britannia, almost every powerful being has one special magic. The Seven Deadly Sins are a band of knights, each named after a sin and an animal sign, each with a unique magic and a Sacred Treasure weapon.",
   rules: [
@@ -559,7 +559,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'servants', name: 'Servants & the Holy Grail War', franchise: 'Fate series', color: '#5a6cff',
+  key: 'servants', name: 'Servants & the Holy Grail War', franchise: 'Fate series', color: '#52606d',
   match: /^fate|fate\/|today'?s menu for the emiya/i, search: 'Fate', wiki: 'https://typemoon.fandom.com/wiki/Servant',
   intro: "In a Holy Grail War, seven mages called Masters summon Servants — legendary heroes from history and myth — and fight until one pair remains to claim the wish-granting Grail.",
   rules: [
@@ -590,7 +590,7 @@ window.POWERS = [
   ]
 },
 {
-  key: 'mages', name: 'Magic & Mages', franchise: "Frieren: Beyond Journey's End", color: '#5cc97b',
+  key: 'mages', name: 'Magic & Mages', franchise: "Frieren: Beyond Journey's End", color: '#0d9488',
   match: /frieren|sousou no frieren/i, search: 'Frieren', wiki: 'https://frieren.fandom.com/wiki/Magic',
   intro: "In Frieren's world, magic is a lifelong craft. Mages measure each other by mana, study spells for decades, and the best can hide their true strength.",
   rules: [
@@ -621,7 +621,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'sword-skills', name: 'Sword Skills & Game Systems', franchise: 'Sword Art Online', color: '#29b6f6',
+  key: 'sword-skills', name: 'Sword Skills & Game Systems', franchise: 'Sword Art Online', color: '#0e7490',
   match: /sword art online/i, search: 'Sword Art Online', wiki: 'https://swordartonline.fandom.com/wiki/Sword_Skills',
   intro: "In Sword Art Online, players are trapped in virtual worlds with real stakes. Power comes from game systems — levels, stats and Sword Skills — plus rare Unique Skills given to just one player.",
   rules: [
@@ -641,7 +641,7 @@ window.POWERS = [
   ]
 },
 {
-  key: 'fairy-magic', name: 'Magic & Guilds', franchise: 'Fairy Tail', color: '#ff3b5c',
+  key: 'fairy-magic', name: 'Magic & Guilds', franchise: 'Fairy Tail', color: '#475569',
   match: /fairy tail/i, search: 'Fairy Tail', wiki: 'https://fairytail.fandom.com/wiki/Magic',
   intro: "In Fiore, wizards join guilds and take on jobs. Each wizard specializes in a kind of magic, and the guild Fairy Tail is famous for its powerful — and destructive — members.",
   rules: [
@@ -668,7 +668,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'exorcists', name: 'Exorcists & Meisters', franchise: 'Blue Exorcist', color: '#6a7dff',
+  key: 'exorcists', name: 'Exorcists & Meisters', franchise: 'Blue Exorcist', color: '#0f766e',
   match: /blue exorcist|ao no exorcist/i, search: 'Blue Exorcist', wiki: 'https://aonoexorcist.fandom.com/wiki/Exorcist',
   intro: "Demons from the world of Gehenna possess things in our world. Exorcists train at True Cross Academy and earn \"Meisters\" — qualifications in different ways of fighting demons.",
   rules: [
@@ -694,7 +694,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'abilities', name: 'Abilities', franchise: 'Bungo Stray Dogs', color: '#ffb020',
+  key: 'abilities', name: 'Abilities', franchise: 'Bungo Stray Dogs', color: '#64748b',
   match: /bungo stray dogs|bungou stray dogs/i, search: 'Bungo Stray Dogs', wiki: 'https://bungostraydogs.fandom.com/wiki/Ability',
   intro: "Some people are born with special Abilities, each named after a famous work of literature by the author the character is named after. The Armed Detective Agency and the Port Mafia both rely on them.",
   rules: [
@@ -718,7 +718,7 @@ window.POWERS = [
   ]
 },
 {
-  key: 'combat-power', name: 'Combat Power & Kaiju Fortitude', franchise: 'Kaiju No. 8', color: '#3ddc97',
+  key: 'combat-power', name: 'Combat Power & Kaiju Fortitude', franchise: 'Kaiju No. 8', color: '#155e75',
   match: /kaiju no\.? ?8|kaijuu 8/i, search: 'Kaiju No. 8', wiki: 'https://kaiju-no-8.fandom.com/wiki/Kaiju',
   intro: "Japan is attacked by kaiju so often that fighting them is a job. The Defense Force wears suits built from kaiju parts and measures every officer by how much of the suit's power they can unlock. Kaiju get measured too — on a fortitude scale of how dangerous they are.",
   rules: [
@@ -751,7 +751,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'skills', name: 'Skills & Demon Lords', franchise: 'That Time I Got Reincarnated as a Slime', color: '#4fc3f7',
+  key: 'skills', name: 'Skills & Demon Lords', franchise: 'That Time I Got Reincarnated as a Slime', color: '#115e59',
   match: /reincarnated as a slime|tensei shitara slime|tensura/i, search: 'That Time I Got Reincarnated as a Slime', wiki: 'https://tensura.fandom.com/wiki/Tensei_Shitara_Slime_Datta_Ken_Wiki:Terminology_Guide',
   intro: "Reborn as a slime in a fantasy world, Rimuru grows strong through skills — abilities that the world's 'Voice of the World' announces when they are gained. Skills come in grades, and the rarest can bend the rules of reality.",
   rules: [
@@ -788,7 +788,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'magic-ranks', name: 'Magic & Sword Styles', franchise: 'Mushoku Tensei: Jobless Reincarnation', color: '#7fa8ff',
+  key: 'magic-ranks', name: 'Magic & Sword Styles', franchise: 'Mushoku Tensei: Jobless Reincarnation', color: '#334155',
   match: /mushoku tensei/i, search: 'Mushoku Tensei', wiki: 'https://mushokutensei.fandom.com/wiki/Magic',
   intro: "In Mushoku Tensei, magic and swordsmanship are crafts with clear ranks. Rudeus, reborn with his old memories, starts training as a baby — and his huge mana and silent casting soon make him a prodigy.",
   rules: [
@@ -825,7 +825,7 @@ window.POWERS = [
   ]}
 },
 {
-  key: 'yokai-psychics', name: 'Yokai, Aliens & Psychic Powers', franchise: 'Dandadan', color: '#ff6fb5',
+  key: 'yokai-psychics', name: 'Yokai, Aliens & Psychic Powers', franchise: 'Dandadan', color: '#0891b2',
   match: /dan ?da ?dan/i, search: 'Dandadan', wiki: 'https://dandadan.fandom.com/wiki/Spiritual_Power',
   intro: "Momo believes in ghosts but not aliens; Okarun believes in aliens but not ghosts. Both turn out to be real. Their powers come from psychic gifts, curses and the yokai they meet.",
   rules: [
@@ -851,7 +851,7 @@ window.POWERS = [
   ]
 },
 {
-  key: 'tier-magic', name: 'Tier Magic', franchise: 'Overlord', color: '#9e7bff',
+  key: 'tier-magic', name: 'Tier Magic', franchise: 'Overlord', color: '#52606d',
   match: /^overlord/i, search: 'Overlord', wiki: 'https://overlordmaruyama.fandom.com/wiki/Tier_Spells',
   intro: "Overlord's magic comes from the game YGGDRASIL. When the game shuts down, Momonga — now Ainz Ooal Gown — is pulled into a new world with his skeleton body, his guild's servants and every spell he knew, in a world where most mages can barely reach the third tier.",
   rules: [
@@ -892,7 +892,7 @@ window.POWERS.push({
   key: 'tao',
   name: 'Tao & the Five Elements',
   franchise: 'Hell\'s Paradise: Jigokuraku',
-  color: '#e0518a',
+  color: '#0d9488',
   match: /jigokuraku|hell'?s paradise/i,
   search: 'Jigokuraku',
   wiki: 'https://jigokuraku.fandom.com/',
@@ -960,7 +960,7 @@ window.POWERS.push({
   key: 'weapons',
   name: 'Egoist Weapons & the Blue Lock Project',
   franchise: 'Blue Lock',
-  color: '#1e90ff',
+  color: '#0e7490',
   match: /blue ?lock/i,
   search: 'Blue Lock',
   wiki: 'https://bluelock.fandom.com/',
@@ -1028,7 +1028,7 @@ window.POWERS.push({
   key: 'hitmen',
   name: 'Hitmen, the Order & the JCC',
   franchise: 'Sakamoto Days',
-  color: '#f2b134',
+  color: '#475569',
   match: /sakamoto days/i,
   search: 'Sakamoto Days',
   wiki: 'https://sakamotodays.fandom.com/',
