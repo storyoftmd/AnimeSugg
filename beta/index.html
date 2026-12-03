@@ -944,6 +944,41 @@ img.av{background:var(--surf2)}
 .lbs b{font-size:20px}.lbs small{font-size:12px;color:var(--mute)}
 .lbs.dim b{font-size:16px;color:var(--mute)}
 @media(max-width:600px){.tiles.mini{grid-template-columns:repeat(2,minmax(0,1fr))}.lb li{grid-template-columns:28px minmax(0,1fr) auto;padding:8px 10px}.lbs.dim{display:none}}
+
+/* ================= reviews, activity feed, moderation ================= */
+.ascore{display:inline-flex;align-items:baseline;gap:2px;font-family:var(--disp);font-size:28px;color:var(--acc);margin-right:8px}
+.ascore small{font-size:15px;color:var(--mute);font-family:inherit}
+.revform{max-width:640px;margin:6px 0 16px}
+.revform h3{margin:0 0 10px;font-size:18px}
+.revform textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical}
+.scorebtns{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:520px}
+.scorebtns button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.scorebtns button:hover{border-color:var(--acc)}
+.scorebtns button[aria-checked=true]{background:var(--acc-bg);border-color:var(--acc-bg);color:#fff}
+.revlist{display:grid;gap:12px;max-width:760px}
+.rev{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.rhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.rscore{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;background:var(--acc-bg);color:#fff;font-weight:700;font-size:14px}
+.rbody{position:relative;margin-top:8px}
+.rbody p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.rbody.blur p{filter:blur(6px);user-select:none}
+.rbody .rspoil{display:block;margin-top:4px}
+.rep{margin-top:8px}
+.rep summary{cursor:pointer;color:var(--mute);font-size:13px;min-height:40px;display:inline-flex;align-items:center}
+.repform{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.repform .tsel{width:auto;flex:1 1 180px}
+.feed{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:760px}
+.fitem{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.fitem .fwho{min-height:0}
+.fmain p{margin:0 0 4px;line-height:1.45}
+.fname{font-weight:700;color:var(--ink);text-decoration:none}
+.fcover img{width:52px;height:74px;object-fit:cover;border-radius:8px;display:block;background:var(--surf2)}
+.rx{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rx button{min-height:40px;min-width:48px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.rx button[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--bg))}
+.rx button span{font-weight:700;font-size:13px}
+.adm p{margin:0 0 4px}
+@media(max-width:600px){.scorebtns{grid-template-columns:repeat(5,minmax(0,1fr))}.fitem{grid-template-columns:40px minmax(0,1fr);padding:10px 12px}.fcover{display:none}}
 /* ================= beta additions ================= */
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -1019,7 +1054,7 @@ p .seeall{white-space:normal}
 
 <footer><div class="wrap fgrid">
  <div><a class="logo" href="#/">Anime<b>Scout</b></a><p>Find your next favourite anime by genre, mood or season — then track every episode.</p></div>
- <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a><a href="#/account">My account</a><a href="#/stats">My stats</a><a href="#/wrapped">Wrapped</a><a href="#/achievements">Achievements</a><a href="#/play">Play</a><a href="#/guess">Guess the anime</a><a href="#/guess-character">Guess the character</a><a href="#/leaderboard">Leaderboards</a><a href="#/friends">Friends</a><a href="#/wheel">Spin the wheel</a><a href="#/tiers">Tier list</a><a href="#/lists">My lists</a><a href="#/import">Import a list</a><a href="#/free">Free to watch</a><a href="#/powers">Power systems</a><a href="#/schedule">Schedule</a><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> ↗</a></nav>
+ <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a><a href="#/account">My account</a><a href="#/stats">My stats</a><a href="#/wrapped">Wrapped</a><a href="#/achievements">Achievements</a><a href="#/play">Play</a><a href="#/guess">Guess the anime</a><a href="#/guess-character">Guess the character</a><a href="#/leaderboard">Leaderboards</a><a href="#/friends">Friends</a><a href="#/friends/manage">Add friends</a><a href="#/wheel">Spin the wheel</a><a href="#/tiers">Tier list</a><a href="#/lists">My lists</a><a href="#/import">Import a list</a><a href="#/free">Free to watch</a><a href="#/powers">Power systems</a><a href="#/schedule">Schedule</a><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> ↗</a></nav>
  <p class="fapp"><button class="installbtn btn ghost" hidden>Install AnimeScout as an app</button> <span>On iPhone: tap Share, then “Add to Home Screen”.</span></p>
  <p class="fsmall">Beta preview: visits here are not counted. On the live site, visits are counted anonymously with GoatCounter (no cookies, no personal data). Anime data, artwork and character info from <a href="https://anilist.co" rel="noopener">AniList</a>. AnimeScout is a fan-made discovery tool.</p>
 </div></footer>
@@ -1660,6 +1695,7 @@ async function renderDetail(id) {
     </section>
 
     ${mangaHTML(m)}
+    ${reviewsShell()}
     <section class="sec">
       <h2>More like this</h2>
       <p class="sub" id="recSub">${recs.length ? 'Recommended by fans who watched this.' : ''}</p>
@@ -1673,6 +1709,7 @@ async function renderDetail(id) {
   paintDetailTrack();
   app.querySelectorAll('[data-play]').forEach(b => b.onclick = () => openVideo(b.dataset.play, `${titleOf(m)} — official free stream`));
   epMedia = m; paintEpisodes(m); loadMangaLinks();
+  whenNear(document.getElementById('revSec'), () => loadReviews(m), '600px 0px');
   const tb = document.getElementById('trailerBtn');
   if (tb) tb.onclick = () => openTrailer(m.trailer, titleOf(m));
   const sm = document.getElementById('synMore');
@@ -3483,7 +3520,7 @@ function submitGuess(id, t) {
       const s = gs.stats;
       if (s.last !== g.day) {
         s.played++; s.last = g.day;
-        if (won) { s.wins++; s.dist[g.guesses.length - 1]++; s.streak = s.lastWin === g.day - 1 ? s.streak + 1 : 1; s.lastWin = g.day; s.max = Math.max(s.max, s.streak); }
+        if (won) { s.wins++; s.dist[g.guesses.length - 1]++; s.streak = s.lastWin === g.day - 1 ? s.streak + 1 : 1; s.lastWin = g.day; s.max = Math.max(s.max, s.streak); postStreak('anime', s); }
         else s.streak = 0;
       }
     }
@@ -4005,6 +4042,7 @@ function logChange(id, before, e) {
   if (dp) logEv(id, 'e', dp);
   if (!before || before.s !== e.s) logEv(id, SKIND[e.s] || 'a', e.s === 'completed' ? e.p || 0 : 0);
   saveLog();
+  if (!before || before.s !== e.s) { if (e.s === 'completed') postActivity('finished', e); else if (e.s === 'watching' && (!before || before.s === 'plan')) postActivity('started', e); }
 }
 /* shows imported without a date shouldn't land in this month's Wrapped */
 function logNoDate(id) { if (!actLog.some(r => r[1] === id && r[0] === 0)) actLog.push([0, Number(id), 'c', 0, 'i']); }
@@ -4354,15 +4392,20 @@ function avatarHTML(p, size = 40) {
 async function loadProfile() {
   const uid = session?.user?.id; if (!uid) return null;
   let rows;
-  try { rows = await supa(`/rest/v1/profiles?select=username,avatar,is_public,on_board&id=eq.${uid}`); socialReady = true; }
-  catch (e) { if (e.status !== 400) throw e; socialReady = false; rows = await supa(`/rest/v1/profiles?select=username,avatar&id=eq.${uid}`); }
+  try { rows = await supa(`/rest/v1/profiles?select=username,avatar,is_public,on_board,share_activity&id=eq.${uid}`); socialReady = true; community = true; }
+  catch (e) {
+    if (e.status !== 400) throw e;
+    community = false;
+    try { rows = await supa(`/rest/v1/profiles?select=username,avatar,is_public,on_board&id=eq.${uid}`); socialReady = true; }
+    catch (e2) { if (e2.status !== 400) throw e2; socialReady = false; rows = await supa(`/rest/v1/profiles?select=username,avatar&id=eq.${uid}`); }
+  }
   if (!rows?.length) {
     const want = session.user.meta?.username;
     try { rows = await supa('/rest/v1/profiles', {method: 'POST', headers: {Prefer: 'return=representation'}, body: {id: uid, username: USER_RE.test(want || '') ? want : null}}); }
-    catch (e) { if (e.code === '23505') rows = await supa('/rest/v1/profiles', {method: 'POST', headers: {Prefer: 'return=representation'}, body: {id: uid, username: null}}); else throw e; }
+    catch (e) { if (e.code === '23505' || e.code === '23514') rows = await supa('/rest/v1/profiles', {method: 'POST', headers: {Prefer: 'return=representation'}, body: {id: uid, username: null}}); else throw e; }
   }
   const r0 = rows?.[0] || {};
-  profile = {username: r0.username || null, avatar: r0.avatar || null, is_public: !!r0.is_public, on_board: r0.on_board !== false};
+  profile = {username: r0.username || null, avatar: r0.avatar || null, is_public: !!r0.is_public, on_board: r0.on_board !== false, share_activity: r0.share_activity !== false};
   jset(PROF_KEY, profile); paintAcctBtn();
   return profile;
 }
@@ -4415,6 +4458,7 @@ function mergeData(a, b) {
   }
   if (both(FL_KEY)) { const x = P(a, FL_KEY, {}), y = P(b, FL_KEY, {}); out[FL_KEY] = JSON.stringify({...y, ...x, pw: [...new Set([...(y.pw || []), ...(x.pw || [])])], imported: !!(x.imported || y.imported), owl: !!(x.owl || y.owl)}); }
   if (both(A_KEY)) out[A_KEY] = JSON.stringify([...new Set([...P(b, A_KEY, []), ...P(a, A_KEY, [])])]);
+  [RT_KEY, FEEDLOG_KEY].forEach(k => { if (both(k)) out[k] = JSON.stringify({...P(b, k, {}), ...P(a, k, {})}); });
   if (both(CG_KEY)) out[CG_KEY] = (P(b, CG_KEY, {}).stats?.played || 0) > (P(a, CG_KEY, {}).stats?.played || 0) ? b[CG_KEY] : a[CG_KEY];
   if (both(G_KEY)) out[G_KEY] = (P(b, G_KEY, {}).stats?.played || 0) > (P(a, G_KEY, {}).stats?.played || 0) ? b[G_KEY] : a[G_KEY];
   return out;
@@ -4514,7 +4558,8 @@ async function renderAccount(sub) {
       <label class="toggle"><input type="checkbox" id="pubOn" ${p.is_public ? 'checked' : ''}> Public profile</label>
       <p class="hint" style="margin:0 0 10px 30px">Anyone with your link can see your picture, what you're watching, finished shows and S-tier picks. Friends can always see them.</p>
       <label class="toggle"><input type="checkbox" id="boardOn" ${p.on_board !== false ? 'checked' : ''}> Show me on the Everyone leaderboard</label>
-      <div class="linkrow">${p.username ? `<a class="btn ghost" href="#/u/${encodeURIComponent(p.username)}">View my profile</a>` : ''}<a class="btn ghost" href="#/friends">Friends</a><a class="btn ghost" href="#/leaderboard">Leaderboards</a></div>
+      ${community ? `<label class="toggle"><input type="checkbox" id="shareOn" ${p.share_activity !== false ? 'checked' : ''}> Share my activity with friends (finished, started and rated shows)</label>` : ''}
+      <div class="linkrow" id="pubLinks">${p.username ? `<a class="btn ghost" href="#/u/${encodeURIComponent(p.username)}">View my profile</a>` : ''}<a class="btn ghost" href="#/friends">Friends</a><a class="btn ghost" href="#/leaderboard">Leaderboards</a></div>
       <p class="hint" id="pubMsg" role="status"></p></div>` : ''}
     <div class="acard"><h2>Sync</h2><p class="hint" id="syncStatus" role="status"></p>
       <p class="hint">Your watchlist, lists, game stats, achievements, tier list and Wrapped history are saved to your account and follow you to any device you sign in on.</p>
@@ -4524,7 +4569,8 @@ async function renderAccount(sub) {
       <form class="aform" id="delForm"><label for="delIn">Type <b>DELETE</b> to confirm</label><div class="alrow"><input id="delIn" class="code" autocomplete="off"><button class="btn danger">Delete account</button></div><p class="hint" id="delMsg" role="status"></p></form></details>
   </section>`;
   paintSyncStatus();
-  [['pubOn', 'is_public'], ['boardOn', 'on_board']].forEach(([elId, col]) => { const c = document.getElementById(elId); if (!c) return;
+  if (community) rpc('is_admin', {}).then(ok => { const l = document.getElementById('pubLinks'); if (ok && l) l.insertAdjacentHTML('beforeend', '<a class="btn ghost" href="#/admin">Moderation</a>'); }).catch(() => {});
+  [['pubOn', 'is_public'], ['boardOn', 'on_board'], ['shareOn', 'share_activity']].forEach(([elId, col]) => { const c = document.getElementById(elId); if (!c) return;
     c.onchange = async () => { const m = document.getElementById('pubMsg'); c.disabled = true;
       try { await saveProfile({[col]: c.checked}); await publishPublic(true); m.textContent = 'Saved.'; } catch (er) { c.checked = !c.checked; m.textContent = niceAuthError(er); } c.disabled = false; }; });
   document.getElementById('syncNow').onclick = async e => { const b = e.currentTarget; b.disabled = true; b.textContent = 'Syncing…'; try { await pull(); b.textContent = 'Synced'; } catch (er) { b.textContent = 'Sync now'; note(niceAuthError(er)); } b.disabled = false; setTimeout(() => { if (b.isConnected) b.textContent = 'Sync now'; }, 2000); };
@@ -4536,7 +4582,8 @@ async function renderAccount(sub) {
   const un = document.getElementById('unForm');
   if (un) un.onsubmit = async e => { e.preventDefault(); const v = document.getElementById('unIn').value.trim(), m = document.getElementById('unMsg');
     if (!USER_RE.test(v)) { m.textContent = 'Use 3–20 letters, numbers or _.'; return; }
-    try { await saveProfile({username: v}); renderAccount(); } catch (er) { m.textContent = er.code === '23505' ? 'That username is taken. Try another.' : niceAuthError(er); } };
+    if (badUsername(v)) { m.textContent = 'That username isn\'t allowed. Please pick another.'; return; }
+    try { await saveProfile({username: v}); renderAccount(); } catch (er) { m.textContent = er.code === '23505' ? 'That username is taken. Try another.' : er.code === '23514' ? 'That username isn\'t allowed. Please pick another.' : niceAuthError(er); } };
   document.getElementById('delForm').onsubmit = async e => { e.preventDefault(); const m = document.getElementById('delMsg');
     if (document.getElementById('delIn').value.trim() !== 'DELETE') { m.textContent = 'Type DELETE in capitals to confirm.'; return; }
     try { await supa('/rest/v1/rpc/delete_my_account', {method: 'POST', body: {}}); signedOutLocally(); note('Your account was deleted.'); location.hash = '#/'; } catch (er) { m.textContent = niceAuthError(er); } };
@@ -4565,6 +4612,7 @@ function renderSignIn(mode) {
     const m = document.getElementById('aMsg'), go = document.getElementById('aGo');
     const email = document.getElementById('aEmail').value.trim(), pass = document.getElementById('aPass')?.value || '', user = document.getElementById('aUser')?.value.trim() || '';
     if (up && !USER_RE.test(user)) { m.textContent = 'Usernames are 3–20 letters, numbers or _.'; return; }
+    if (up && badUsername(user)) { m.textContent = 'That username isn\'t allowed. Please pick another.'; return; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { m.textContent = 'Please type a valid email address.'; return; }
     if (!reset && pass.length < 8) { m.textContent = 'Passwords need at least 8 characters.'; return; }
     go.disabled = true; m.textContent = reset ? 'Sending…' : up ? 'Creating your account…' : 'Signing in…';
@@ -4771,7 +4819,7 @@ function submitCharGuess(id, t, showId) {
       const s = cgs.stats;
       if (s.last !== cg.day) {
         s.played++; s.last = cg.day;
-        if (ok) { s.wins++; s.dist[cg.guesses.length - 1]++; s.streak = s.lastWin === cg.day - 1 ? s.streak + 1 : 1; s.lastWin = cg.day; s.max = Math.max(s.max, s.streak); }
+        if (ok) { s.wins++; s.dist[cg.guesses.length - 1]++; s.streak = s.lastWin === cg.day - 1 ? s.streak + 1 : 1; s.lastWin = cg.day; s.max = Math.max(s.max, s.streak); postStreak('character', s); }
         else s.streak = 0;
       }
     }
@@ -4798,7 +4846,8 @@ function buildPublic() {
   return {v: 1, watching: by('watching').slice(0, 40).map(pubItem), plan: by('plan').slice(0, 300).map(pubItem), done: done.slice(0, 800).map(e => Number(e.id)),
     doneN: done.length, recent: done.slice(0, 12).map(pubItem), genres, persona: PERSONA[genres[0]] || 'Anime Explorer',
     tier: {title: String(tl?.title || '').slice(0, 60), s: tierS, sLabel: tl?.tiers?.[0]?.l || 'S'},
-    year: {y, eps: [...yr.per.values()].reduce((a, r) => a + r.eps, 0), done: [...yr.per.values()].filter(r => r.done).length}};
+    year: {y, eps: [...yr.per.values()].reduce((a, r) => a + r.eps, 0), done: [...yr.per.values()].filter(r => r.done).length},
+    rated: Object.entries(myRatings).filter(([, r]) => r?.s).sort((a, b) => b[1].s - a[1].s).slice(0, 12).map(([id, r]) => ({id: Number(id), t: String(r.t || '').slice(0, 90), c: safeImg(r.c) ? r.c : '', s: r.s}))};
 }
 function buildStats() {
   const one = s => ({streak: curStreak(s), max: s.max || 0, wins: s.wins || 0, played: s.played || 0, lastWin: s.lastWin});
@@ -4828,7 +4877,7 @@ async function renderProfilePage(name) {
   try { p = (await rpc('get_profile', {name}))?.[0]; }
   catch (e) { app.innerHTML = /function|schema cache/i.test(e.message) ? notReady() : `<div class="wrap"><p class="msg">Couldn't load this profile (${esc(niceAuthError(e))}).</p></div>`; return; }
   if (!location.hash.startsWith('#/u/')) return;
-  if (!p) { app.innerHTML = `<section class="wrap acct"><div class="acard"><h1>No one called “${esc(name)}”</h1><p class="hint">Check the spelling of the username.</p><div class="linkrow"><a class="btn ghost" href="#/friends">Find friends</a></div></div></section>`; return; }
+  if (!p) { app.innerHTML = `<section class="wrap acct"><div class="acard"><h1>No one called “${esc(name)}”</h1><p class="hint">Check the spelling of the username.</p><div class="linkrow"><a class="btn ghost" href="#/friends/manage">Find friends</a></div></div></section>`; return; }
   const d = p.public_data, s = p.stats || {}, rel = p.relation;
   const action = rel === 'self' ? `<a class="btn ghost" href="#/account">Edit my profile</a>`
     : rel === 'friend' ? `<a class="btn" href="#/together/${encodeURIComponent(p.username)}">Watch together</a>`
@@ -4840,11 +4889,12 @@ async function renderProfilePage(name) {
     <div class="acard phead2">${avatarHTML(p, 104)}<div><h1>${esc(p.username)}</h1>
       ${d ? `<p class="hint" style="margin:2px 0 8px">${esc(d.persona || '')}${d.doneN ? ` · ${Number(d.doneN)} anime finished` : ''}</p>` : ''}
       <div class="pills">${streaks}${d?.genres?.length ? d.genres.slice(0, 3).map(g => `<span class="chip" style="${gstyle(g)}"><i></i>${esc(g)}</span>`).join('') : ''}</div>
-      <div class="linkrow">${action}${d && (p.is_public || rel === 'self') ? '<button class="btn ghost" id="pShare">Copy profile link</button>' : ''}</div><p class="hint" id="pMsg" role="status"></p></div></div>
+      <div class="linkrow">${action}${d && (p.is_public || rel === 'self') ? '<button class="btn ghost" id="pShare">Copy profile link</button>' : ''}</div><p class="hint" id="pMsg" role="status"></p>${session && rel !== 'self' && community ? reportHTML('profile', p.id) : ''}</div></div>
     ${!d ? `<div class="acard"><h2>This profile is private</h2><p class="hint">${esc(p.username)} only shares their anime with friends.${rel === 'none' && session ? ' Send a friend request to see it.' : ''}</p></div>` : `
       ${rel === 'self' && !p.is_public ? '<p class="hint" style="margin-top:16px">Only you and your friends can see this page. Turn on “Public profile” in <a href="#/account">your account</a> to share it with anyone.</p>' : ''}
       ${d.watching?.length ? `<section class="sec"><h2>Watching now</h2><div class="rail">${d.watching.map(x => pubCard(x, x.p ? `Episode ${x.p}${x.e ? ` of ${x.e}` : ''}` : 'Just started')).join('')}</div></section>` : ''}
       ${d.tier?.s?.length ? `<section class="sec"><h2>${esc(d.tier.sLabel || 'S')} tier${d.tier.title ? ` · ${esc(d.tier.title)}` : ''}</h2><div class="rail">${d.tier.s.map(x => pubCard(x, `${d.tier.sLabel || 'S'} tier`)).join('')}</div></section>` : ''}
+      ${d.rated?.length ? `<section class="sec"><h2>Top rated</h2><div class="rail">${d.rated.map(x => pubCard(x, `Rated ${Number(x.s)}/10`)).join('')}</div></section>` : ''}
       ${d.recent?.length ? `<section class="sec"><h2>Recently finished</h2><div class="rail">${d.recent.map(x => pubCard(x, 'Finished')).join('')}</div></section>` : ''}
       ${d.year?.eps ? `<div class="acard"><h2>${Number(d.year.y)} so far</h2><div class="tiles mini"><div><b>${Number(d.year.eps)}</b><span>episodes</span></div><div><b>${Number(d.year.done)}</b><span>finished</span></div><div><b>${Number(s.anime?.max || 0)}</b><span>best anime streak</span></div><div><b>${Number(s.character?.max || 0)}</b><span>best character streak</span></div></div></div>` : ''}
       ${!d.watching?.length && !d.recent?.length && !d.tier?.s?.length ? '<p class="msg">Nothing shared yet.</p>' : ''}`}
@@ -4886,7 +4936,7 @@ async function renderFriends() {
   const inc = rows.filter(r => r.status === 'pending' && r.incoming), out = rows.filter(r => r.status === 'pending' && !r.incoming), fr = rows.filter(r => r.status === 'accepted');
   const who = r => `<a class="fwho" href="${profLink(r.card.username)}">${avatarHTML(r.card, 48)}<b>${esc(r.card.username)}</b></a>`;
   app.innerHTML = `<section class="wrap acct">
-    <div class="bar" style="margin-top:34px"><h2>Friends</h2><a class="btn ghost" href="#/leaderboard">Leaderboards</a></div>
+    <div class="bar" style="margin-top:34px"><h2>Friends</h2><a class="btn ghost" href="#/leaderboard">Leaderboards</a></div>${friendsTabs('manage')}
     <div class="acard"><h2>Add a friend</h2><form class="aform" id="fAdd"><label for="fName">Their AnimeScout username</label>
       <div class="alrow"><input id="fName" class="code" autocomplete="off" autocapitalize="off" maxlength="20" required><button class="btn">Send request</button></div><p class="hint" id="fMsg" role="status"></p></form>
       ${profile?.username ? `<p class="hint">Your username is <b>${esc(profile.username)}</b>. Share it so friends can add you.</p>` : ''}</div>
@@ -4967,6 +5017,206 @@ async function renderLeaderboard(kind, scope) {
   body.insertAdjacentHTML('beforeend', `<p class="hint">Streaks count consecutive days solved. ${session ? 'You can hide yourself from the Everyone board in <a href="#/account">your account</a>.' : '<a href="#/account">Sign in</a> to appear here.'}</p>`);
 }
 
+/* ================= Ratings & reviews, friends activity, reports and moderation ================= */
+const RT_KEY = 'animescout.ratings.v1';      // your own ratings {animeId: {s, t, c}}, synced to your account
+const FEEDLOG_KEY = 'animescout.feedlog.v1'; // what you've already posted to the feed, so nothing is posted twice
+let myRatings = jget(RT_KEY, {}) || {};
+let community = true;                         // false until the database has the community setup
+const SLUR_RE = /(nigg|faggot|fagot|kike|retard|tranny|wetback)/;
+const BADNAME_RE = /(fuck|shit|cunt|bitch|whore|slut|porn|rape|nazi|hitler|penis|vagina|pussy|asshole|cock|dick|sex)/;
+const lettersOnly = t => String(t || '').toLowerCase().replace(/[^a-z]/g, '');
+const hasSlur = t => SLUR_RE.test(lettersOnly(t));
+const badUsername = t => hasSlur(t) || BADNAME_RE.test(lettersOnly(t));
+const missingSetup = e => /function|schema cache|relation|does not exist|column/i.test(e?.message || '');
+const timeAgo = ts => {
+  const s = Math.max(0, (Date.now() - new Date(ts).getTime()) / 1000);
+  if (s < 60) return 'just now'; if (s < 3600) return `${Math.floor(s / 60)}m ago`; if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
+  if (s < 86400 * 7) return `${Math.floor(s / 86400)}d ago`;
+  return new Date(ts).toLocaleDateString(undefined, {day: 'numeric', month: 'short', year: new Date(ts).getFullYear() === new Date().getFullYear() ? undefined : 'numeric'});
+};
+const SCORE_WORDS = ['', 'Awful', 'Very bad', 'Bad', 'Weak', 'Okay', 'Decent', 'Good', 'Great', 'Amazing', 'Masterpiece'];
+
+/* ---------- posting to the friends feed ---------- */
+function postActivity(kind, m, extra) {
+  if (!session || !acctOn() || !community || !socialReady || profile?.share_activity === false || !profile?.username) return;
+  const key = `${kind}:${m?.id || ''}:${extra?.n || ''}`, now = Date.now();
+  const log = jget(FEEDLOG_KEY, {}) || {};
+  if (log[key] && now - log[key] < (kind === 'rated' || kind === 'reviewed' ? 6 * 3600e3 : 7 * 864e5)) return;
+  log[key] = now;
+  const keys = Object.keys(log); if (keys.length > 500) keys.sort((a, b) => log[a] - log[b]).slice(0, keys.length - 500).forEach(k => delete log[k]);
+  jset(FEEDLOG_KEY, log);
+  const cover = m?.coverImage?.large || m?.c || null;
+  supa('/rest/v1/activity', {method: 'POST', body: {kind, anime_id: m?.id ? Number(m.id) : null, title: m ? titleOf(m).slice(0, 200) : null, cover: safeImg(cover) ? cover : null, extra: extra || null}})
+    .catch(e => { if (missingSetup(e)) community = false; });
+}
+const STREAK_MARKS = new Set([3, 7, 14, 30, 50, 100, 200, 365]);
+function postStreak(game, s) { if (STREAK_MARKS.has(s.streak)) postActivity('streak', null, {game, n: s.streak}); }
+
+/* ---------- report form (reviews and profiles) ---------- */
+const REPORT_REASONS = ['Offensive or hateful', 'Spam or advertising', 'Spoilers not marked', 'Harassment', 'Something else'];
+function reportHTML(kind, target) {
+  return `<details class="rep"><summary>Report</summary><form class="repform" data-kind="${kind}" data-target="${esc(target)}">
+    <label class="sr" for="rr-${esc(target)}">Reason</label><select class="tsel" id="rr-${esc(target)}">${REPORT_REASONS.map(r => `<option>${r}</option>`).join('')}</select>
+    <button class="btn ghost">Send report</button><span class="hint" role="status"></span></form></details>`;
+}
+document.addEventListener('submit', async e => {
+  const f = e.target.closest('.repform'); if (!f) return;
+  e.preventDefault();
+  const out = f.querySelector('[role=status]'), b = f.querySelector('button');
+  if (!session) { out.textContent = 'Please sign in to report.'; return; }
+  b.disabled = true;
+  try { await supa('/rest/v1/reports', {method: 'POST', body: {kind: f.dataset.kind, target: f.dataset.target, reason: f.querySelector('select').value}}); out.textContent = 'Thanks. We\'ll take a look.'; }
+  catch (er) { out.textContent = er.code === '23505' ? 'You already reported this. Thanks!' : niceAuthError(er); }
+});
+
+/* ---------- ratings & reviews on anime pages ---------- */
+const reviewsShell = () => `<section class="sec" id="revSec"><h2>Ratings &amp; reviews</h2><p class="sub" id="revScore">Scores from AnimeScout members.</p>
+  <div id="revMine"></div><div id="revList" class="revlist"></div></section>`;
+async function loadReviews(m) {
+  const sec = document.getElementById('revSec'); if (!sec) return;
+  if (!acctOn()) { sec.hidden = true; return; }
+  const aid = Number(m.id);
+  let sc, list;
+  try { [sc, list] = await Promise.all([rpc('anime_score', {aid}), rpc('anime_reviews', {aid, lim: 40})]); community = true; }
+  catch (e) { if (missingSetup(e)) { community = false; sec.hidden = true; } else if (sec.isConnected) document.getElementById('revList').innerHTML = `<p class="hint">Couldn't load reviews (${esc(niceAuthError(e))}).</p>`; return; }
+  if (!sec.isConnected) return;
+  const s = sc?.[0] || {}, n = Number(s.n) || 0;
+  document.getElementById('revScore').innerHTML = n ? `<span class="ascore">★ ${Number(s.avg).toFixed(1)}<small>/10</small></span> AnimeScout score from ${n} rating${n === 1 ? '' : 's'}.` : 'No ratings from AnimeScout members yet. Be the first!';
+  const mine = (list || []).find(r => r.mine);
+  const rated = myRatings[aid];
+  if (mine && (!rated || rated.s !== mine.score)) { myRatings[aid] = {s: mine.score, t: titleOf(m), c: m.coverImage?.large || ''}; jset(RT_KEY, myRatings); }
+  paintMyReview(m, mine);
+  const others = (list || []).filter(r => !r.mine);
+  const el = document.getElementById('revList');
+  el.innerHTML = others.length ? others.map(r => reviewHTML(r)).join('') : '';
+}
+function reviewHTML(r, own) {
+  return `<article class="rev">
+    <div class="rhead"><a class="fwho" href="${profLink(r.username)}">${avatarHTML(r, 36)}<b>${esc(r.username)}</b></a>
+      <span class="rscore">${Number(r.score)}/10</span>${r.friend ? '<span class="pill">Friend</span>' : ''}<span class="hint" style="margin:0">${esc(timeAgo(r.updated_at || r.created_at))}</span></div>
+    ${r.body ? `<div class="rbody ${r.spoiler ? 'blur' : ''}"><p>${esc(r.body)}</p>${r.spoiler ? '<button type="button" class="linkbtn rspoil">Contains spoilers. Tap to show.</button>' : ''}</div>` : ''}
+    ${own || !session ? '' : reportHTML('review', String(r.id))}</article>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('.rspoil'); if (b) { b.parentElement.classList.remove('blur'); b.remove(); } });
+function paintMyReview(m, mine) {
+  const box = document.getElementById('revMine'); if (!box) return;
+  if (!session) { box.innerHTML = `<p class="hint"><a href="#/account">Sign in</a> to rate and review this anime.</p>`; return; }
+  const aid = Number(m.id);
+  let score = mine?.score || 0;
+  box.innerHTML = `<form class="revform acard" id="revForm"><h3>${mine ? 'Your rating' : 'Rate this anime'}</h3>
+    <div class="scorebtns" role="radiogroup" aria-label="Your score out of 10">${Array.from({length: 10}, (_, i) => `<button type="button" role="radio" data-sc="${i + 1}" aria-checked="${score === i + 1}" aria-label="${i + 1} out of 10, ${SCORE_WORDS[i + 1]}">${i + 1}</button>`).join('')}</div>
+    <p class="hint" id="scWord" style="margin:6px 0 0">${score ? `${score}/10 · ${SCORE_WORDS[score]}` : 'Tap a number from 1 (awful) to 10 (masterpiece).'}</p>
+    <label for="revText" style="display:block;font-weight:700;margin:14px 0 4px">Your review <span class="hint" style="font-weight:400">(optional)</span></label>
+    <textarea id="revText" rows="4" maxlength="1500" placeholder="What did you think? Keep big twists out, or tick the spoiler box.">${esc(mine?.body || '')}</textarea>
+    <label class="toggle" style="margin-top:8px"><input type="checkbox" id="revSpoil" ${mine?.spoiler ? 'checked' : ''}> My review contains spoilers</label>
+    <div class="linkrow"><button class="btn" id="revSave">${mine ? 'Update' : 'Save rating'}</button>${mine ? '<button type="button" class="btn ghost" id="revDel">Delete</button>' : ''}</div>
+    <p class="hint" id="revMsg" role="status"></p></form>`;
+  const word = document.getElementById('scWord');
+  box.querySelectorAll('[data-sc]').forEach(b => b.onclick = () => { score = Number(b.dataset.sc); box.querySelectorAll('[data-sc]').forEach(x => x.setAttribute('aria-checked', x === b)); word.textContent = `${score}/10 · ${SCORE_WORDS[score]}`; });
+  const msg = document.getElementById('revMsg');
+  document.getElementById('revForm').onsubmit = async e => {
+    e.preventDefault();
+    const text = document.getElementById('revText').value.trim(), spoiler = document.getElementById('revSpoil').checked;
+    if (!score) { msg.textContent = 'Pick a score from 1 to 10 first.'; return; }
+    if (hasSlur(text)) { msg.textContent = 'Please remove offensive words from your review.'; return; }
+    const btn = document.getElementById('revSave'); btn.disabled = true; msg.textContent = 'Saving…';
+    try {
+      await supa('/rest/v1/reviews?on_conflict=user_id,anime_id', {method: 'POST', headers: {Prefer: 'resolution=merge-duplicates,return=minimal'}, body: {anime_id: aid, score, body: text || null, spoiler}});
+      myRatings[aid] = {s: score, t: titleOf(m), c: m.coverImage?.large || ''}; jset(RT_KEY, myRatings);
+      postActivity(text ? 'reviewed' : 'rated', m, {score, ...(text ? {text: text.slice(0, 200), spoiler} : {})});
+      msg.textContent = 'Saved!'; loadReviews(m);
+    } catch (er) { msg.textContent = missingSetup(er) ? 'Ratings aren\'t switched on yet.' : niceAuthError(er); btn.disabled = false; }
+  };
+  const del = document.getElementById('revDel');
+  if (del) del.onclick = async () => {
+    if (del.dataset.go !== '1') { del.dataset.go = '1'; del.textContent = 'Tap again to delete'; return; }
+    try { await supa(`/rest/v1/reviews?anime_id=eq.${aid}&user_id=eq.${session.user.id}`, {method: 'DELETE'}); delete myRatings[aid]; jset(RT_KEY, myRatings); loadReviews(m); }
+    catch (er) { msg.textContent = niceAuthError(er); }
+  };
+}
+
+/* ---------- friends activity: #/friends ---------- */
+const REACTS = [['fire', '🔥'], ['like', '👍'], ['laugh', '😂'], ['heart', '❤️']];
+let feedItems = [], feedDone = false;
+function feedLine(a) {
+  const show = a.anime_id ? `<a href="#/anime/${Number(a.anime_id)}">${esc(a.title || 'an anime')}</a>` : '';
+  const x = a.extra || {};
+  switch (a.kind) {
+    case 'finished': return `finished ${show}`;
+    case 'started': return `started watching ${show}`;
+    case 'rated': return `rated ${show} <span class="rscore">${Number(x.score) || '?'}/10</span>`;
+    case 'reviewed': return `reviewed ${show} <span class="rscore">${Number(x.score) || '?'}/10</span>`;
+    case 'streak': return `is on a ${Number(x.n) || 0}-day ${x.game === 'character' ? '<a href="#/guess-character">Guess the character</a>' : '<a href="#/guess">Guess the anime</a>'} streak 🔥`;
+    default: return '';
+  }
+}
+function feedItemHTML(a) {
+  const x = a.extra || {}, mine = new Set(a.mine || []), counts = a.counts || {};
+  return `<li class="fitem" data-aid="${Number(a.id)}">
+    <a class="fwho" href="${profLink(a.username)}" aria-label="${esc(a.username)}">${avatarHTML(a, 44)}</a>
+    <div class="fmain"><p><a class="fname" href="${profLink(a.username)}">${a.own ? 'You' : esc(a.username)}</a> ${feedLine(a)} <span class="hint" style="margin:0">· ${esc(timeAgo(a.created_at))}</span></p>
+      ${a.kind === 'reviewed' && x.text ? `<div class="rbody ${x.spoiler ? 'blur' : ''}"><p>${esc(x.text)}${String(x.text).length >= 200 ? '…' : ''}</p>${x.spoiler ? '<button type="button" class="linkbtn rspoil">Contains spoilers. Tap to show.</button>' : ''}</div>` : ''}
+      <div class="rx" role="group" aria-label="Reactions">${REACTS.map(([k, e]) => `<button type="button" data-rx="${k}" aria-pressed="${mine.has(k)}" aria-label="${k}${counts[k] ? `, ${counts[k]}` : ''}">${e}${counts[k] ? ` <span>${Number(counts[k])}</span>` : ''}</button>`).join('')}</div></div>
+    ${safeImg(a.cover) && a.anime_id ? `<a class="fcover" href="#/anime/${Number(a.anime_id)}" tabindex="-1" aria-hidden="true"><img src="${esc(a.cover)}" alt="" loading="lazy" decoding="async" width="52" height="74"></a>` : ''}</li>`;
+}
+const friendsTabs = cur => `<div class="tabs" role="group" aria-label="Friends" style="display:inline-flex;margin-bottom:16px"><a class="tablink" href="#/friends" aria-pressed="${cur === 'feed'}">Activity</a><a class="tablink" href="#/friends/manage" aria-pressed="${cur === 'manage'}">Friends</a></div>`;
+async function renderFeed() {
+  document.title = 'Friends activity — AnimeScout';
+  if (!acctOn()) { app.innerHTML = `<div class="wrap"><p class="msg">Coming soon.</p></div>`; return; }
+  if (!session) { app.innerHTML = needSignIn('Friends'); return; }
+  app.innerHTML = `<section class="wrap acct"><div class="bar" style="margin-top:34px"><h2>Friends</h2><a class="btn ghost" href="#/leaderboard">Leaderboards</a></div>${friendsTabs('feed')}
+    <ol class="feed" id="feed"><li class="msg">Loading…</li></ol><div class="more" id="feedMore"></div></section>`;
+  feedItems = []; feedDone = false;
+  await loadFeed();
+}
+async function loadFeed() {
+  const list = document.getElementById('feed'), more = document.getElementById('feedMore'); if (!list) return;
+  let rows;
+  try { rows = await rpc('friend_feed', {lim: 30, before: feedItems.length ? feedItems[feedItems.length - 1].id : null}); }
+  catch (e) { list.innerHTML = missingSetup(e) ? '<li class="msg">The activity feed needs one more setup step in the database.</li>' : `<li class="msg">Couldn't load activity (${esc(niceAuthError(e))}).</li>`; return; }
+  if (!list.isConnected) return;
+  feedItems.push(...(rows || [])); feedDone = (rows || []).length < 30;
+  list.innerHTML = feedItems.length ? feedItems.map(feedItemHTML).join('')
+    : `<li class="msg">Nothing here yet. When you or your friends finish, start or rate shows, it shows up here.<br><br><a class="btn" href="#/friends/manage">Add friends</a></li>`;
+  more.innerHTML = feedDone ? '' : '<button class="btn ghost" id="feedLoad">Load more</button>';
+  const lm = document.getElementById('feedLoad'); if (lm) lm.onclick = () => { lm.disabled = true; loadFeed(); };
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-rx]'); if (!b || !session) return;
+  const li = b.closest('[data-aid]'), id = Number(li.dataset.aid), k = b.dataset.rx, item = feedItems.find(x => Number(x.id) === id); if (!item) return;
+  const on = b.getAttribute('aria-pressed') === 'true';
+  item.counts = {...(item.counts || {})}; item.mine = [...(item.mine || [])];
+  if (on) { item.mine = item.mine.filter(x => x !== k); item.counts[k] = Math.max(0, (item.counts[k] || 1) - 1); }
+  else { item.mine.push(k); item.counts[k] = (item.counts[k] || 0) + 1; }
+  li.outerHTML = feedItemHTML(item);
+  try {
+    if (on) await supa(`/rest/v1/reactions?activity_id=eq.${id}&user_id=eq.${session.user.id}&emoji=eq.${k}`, {method: 'DELETE'});
+    else await supa('/rest/v1/reactions', {method: 'POST', body: {activity_id: id, emoji: k}});
+  } catch (er) { note(niceAuthError(er)); }
+});
+
+/* ---------- moderation: #/admin (only for people in the admins table) ---------- */
+async function renderAdmin() {
+  document.title = 'Moderation — AnimeScout';
+  if (!session) { app.innerHTML = needSignIn('Moderation'); return; }
+  app.innerHTML = `<section class="wrap acct"><div class="bar" style="margin-top:34px"><h2>Moderation</h2></div><div id="admBody"><p class="msg">Loading reports…</p></div></section>`;
+  const body = document.getElementById('admBody');
+  let ok = false, rows = [];
+  try { ok = await rpc('is_admin', {}); if (ok) rows = await rpc('admin_reports', {}); }
+  catch (e) { body.innerHTML = `<p class="msg">${missingSetup(e) ? 'Moderation needs the community setup in the database first.' : esc(niceAuthError(e))}</p>`; return; }
+  if (!ok) { body.innerHTML = '<p class="msg">This page is only for AnimeScout admins.</p>'; return; }
+  body.innerHTML = rows?.length ? `<ul class="flist">${rows.map(r => `<li class="adm"><div><p><b>${r.kind === 'review' ? 'Review' : 'Profile'}</b> reported by ${esc(r.reporter || '?')} · ${esc(timeAgo(r.created_at))}</p>
+      <p>Reason: <b>${esc(r.reason)}</b></p><p>User: ${r.target_user ? `<a href="${profLink(r.target_user)}">${esc(r.target_user)}</a>` : '(deleted)'}${r.banned ? ' <span class="pill">Banned</span>' : ''}</p>
+      ${r.kind === 'review' ? `<p>Review${r.review_anime ? ` on <a href="#/anime/${Number(r.review_anime)}">anime #${Number(r.review_anime)}</a>` : ''}: ${r.review_score ? `<b>${Number(r.review_score)}/10</b> ` : ''}“${esc(r.review_body || '(no text)')}”${r.hidden ? ' <span class="pill">Hidden</span>' : ''}</p>` : ''}</div>
+      <div class="linkrow">${r.kind === 'review' && !r.hidden ? `<button class="btn" data-act="hide_review" data-rid="${Number(r.id)}">Hide review</button>` : ''}${r.banned ? '' : `<button class="btn danger" data-act="ban_user" data-rid="${Number(r.id)}">Ban user</button>`}<button class="btn ghost" data-act="dismiss" data-rid="${Number(r.id)}">Dismiss</button></div></li>`).join('')}</ul>`
+    : '<p class="msg">No open reports. All clear! ✨</p>';
+  body.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => {
+    if (b.dataset.act === 'ban_user' && b.dataset.go !== '1') { b.dataset.go = '1'; b.textContent = 'Tap again to ban'; return; }
+    b.disabled = true;
+    try { await rpc('admin_act', {report_id: Number(b.dataset.rid), action: b.dataset.act}); renderAdmin(); } catch (e) { note(niceAuthError(e)); b.disabled = false; }
+  });
+}
+
 function route() {
   if (acctOn() && /(^#|[#&/])(access_token|error_description)=/.test(location.hash)) return acctFromLink();
   let h = location.hash.replace(/^#\/?/, ''), qs = '';
@@ -4991,7 +5241,8 @@ function route() {
   if (kind === 'powers') { window.scrollTo(0, 0); return rest[0] ? renderPower(rest[0], rest[1]) : renderPowersHub(); }
   if (kind === 'guess-character') { window.scrollTo(0, 0); return renderCharGuess(false); }
   if (kind === 'u' && rest[0]) { window.scrollTo(0, 0); return renderProfilePage(decodeURIComponent(rest[0])); }
-  if (kind === 'friends') { window.scrollTo(0, 0); return renderFriends(); }
+  if (kind === 'friends') { window.scrollTo(0, 0); return rest[0] === 'manage' ? renderFriends() : renderFeed(); }
+  if (kind === 'admin') { window.scrollTo(0, 0); return renderAdmin(); }
   if (kind === 'together' && rest[0]) { window.scrollTo(0, 0); return renderTogether(decodeURIComponent(rest[0])); }
   if (kind === 'leaderboard') { window.scrollTo(0, 0); return renderLeaderboard(rest[0], rest[1]); }
   if (kind === 'account') { window.scrollTo(0, 0); return renderAccount(rest[0]); }
