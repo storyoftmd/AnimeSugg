@@ -1,0 +1,8 @@
+name: Debug describe queries
+on: {push: {branches: [debug-describe]}}
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/dbg.js
