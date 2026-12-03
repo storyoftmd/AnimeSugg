@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AnimeScout — Find Anime by Genre</title>
 <meta name="description" content="Find anime suggestions by genre, with synopses, main characters, artwork, every season and related shows.">
-<meta name="theme-color" content="#0b0b10">
+<meta name="theme-color" content="#0e1011">
 <script>try{var t=localStorage.getItem('animescout.theme.v1');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script>
 /* Moving day: AnimeScout moved from storyoftmd.github.io/AnimeSugg to sot-animescout.com.
@@ -82,9 +82,9 @@ COLOUR and TYPE: near-black ground, warm white ink, one hot red accent, gold for
 LAYOUT: genre chips + sort up top, poster grid below; show page = banner, synopsis, characters, seasons rail, related rail, recommendations.
 */
 :root{color-scheme:light dark;
- --bg:light-dark(#ffffff,#101014);--surf:light-dark(#f1f0f4,#1b1b22);--surf2:light-dark(#e6e4ec,#25252e);
- --ink:light-dark(#15141a,#f4f1ea);--mute:light-dark(#5c5a66,#a9a7b3);--line:light-dark(#dcdae3,#2c2c36);
- --acc:#ff3b5c;--acc-ink:#fff;--gold:light-dark(#b07a00,#ffd23f);
+ --bg:light-dark(#ffffff,#0f1112);--surf:light-dark(#eff2f2,#191c1d);--surf2:light-dark(#e4e9e9,#232729);
+ --ink:light-dark(#121819,#eef3f3);--mute:light-dark(#566164,#a3afb1);--line:light-dark(#d9e0e0,#2c3234);
+ --acc:light-dark(#0f766e,#2dd4bf);--acc-bg:#0f766e;--acc-ink:#fff;--gold:light-dark(#b07a00,#ffd23f);
  --r:14px;--disp:"Dela Gothic One","Zen Kaku Gothic New",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
@@ -103,7 +103,7 @@ button,input,select{font:inherit;color:inherit}
 .search{flex:1;max-width:460px;margin-left:auto;display:flex;background:var(--surf);border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .search input{flex:1;border:0;background:none;padding:10px 16px;font-size:16px;min-height:44px}
 .search input:focus{outline:none}.search:focus-within{border-color:var(--acc)}
-.search button{border:0;background:var(--acc);color:var(--acc-ink);padding:0 18px;font-weight:700;cursor:pointer}
+.search button{border:0;background:var(--acc-bg);color:var(--acc-ink);padding:0 18px;font-weight:700;cursor:pointer}
 
 /* hero */
 .hero{padding:clamp(28px,5vw,64px) 0 24px;position:relative;overflow:hidden}
@@ -123,7 +123,7 @@ button,input,select{font:inherit;color:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);background:var(--surf);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:15px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;transition:background .15s,border-color .15s}
 .chip:hover{border-color:var(--acc)}
-.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.chip[aria-pressed=true]{background:var(--acc-bg);border-color:var(--acc-bg);color:var(--acc-ink)}
 
 /* controls */
 .bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:28px 0 18px}
@@ -141,14 +141,14 @@ button,input,select{font:inherit;color:inherit}
 .poster img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
 .card:hover .poster img{transform:scale(1.05)}
 .score{position:absolute;top:8px;left:8px;background:rgba(10,10,14,.82);color:#ffd23f;font-weight:700;font-size:13px;padding:2px 8px;border-radius:999px}
-.badge{position:absolute;bottom:8px;left:8px;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:12px;padding:2px 8px;border-radius:999px}
+.badge{position:absolute;bottom:8px;left:8px;background:var(--acc-bg);color:var(--acc-ink);font-weight:700;font-size:12px;padding:2px 8px;border-radius:999px}
 .card h3{font-size:15px;line-height:1.3;margin:10px 0 2px;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card p{margin:0;font-size:13px;color:var(--mute)}
 .sk .poster{animation:pulse 1.2s ease-in-out infinite}
 .sk h3{height:14px;background:var(--surf2);border-radius:4px;width:80%}
 @keyframes pulse{50%{opacity:.5}}
 .more{display:flex;justify-content:center;margin:34px 0 10px}
-.btn{border:0;background:var(--acc);color:var(--acc-ink);font-weight:700;padding:12px 26px;border-radius:999px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn{border:0;background:var(--acc-bg);color:var(--acc-ink);font-weight:700;padding:12px 26px;border-radius:999px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn.ghost{background:var(--surf);color:var(--ink);border:1px solid var(--line)}
 .msg{padding:40px 0;color:var(--mute);text-align:center}
 
@@ -191,7 +191,7 @@ button,input,select{font:inherit;color:inherit}
 .season{text-decoration:none;display:block}
 .season .tag{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;background:var(--surf2);padding:2px 8px;border-radius:999px}
 .season.cur .poster{outline:3px solid var(--acc);outline-offset:3px}
-.season.cur .tag{background:var(--acc);color:var(--acc-ink)}
+.season.cur .tag{background:var(--acc-bg);color:var(--acc-ink)}
 .season h3{font-size:14px;line-height:1.3;margin:6px 0 0;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .season p{margin:0;font-size:13px;color:var(--mute)}
 .railnav{display:flex;gap:8px;float:right;margin-top:-44px}
@@ -202,11 +202,11 @@ button,input,select{font:inherit;color:inherit}
 .heart{position:absolute;top:6px;right:6px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(10,10,14,.72);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .15s}
 .heart:hover{transform:scale(1.08)}
 .heart svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
-.heart[aria-pressed=true]{background:var(--acc)}
+.heart[aria-pressed=true]{background:var(--acc-bg)}
 .heart[aria-pressed=true] svg{fill:currentColor}
 .wl{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:15px;min-height:44px;padding:0 4px;white-space:nowrap}
 .wl svg{width:20px;height:20px;fill:var(--acc);stroke:none}
-.wl .n{background:var(--acc);color:var(--acc-ink);border-radius:999px;font-size:12px;padding:0 7px;min-width:22px;text-align:center}
+.wl .n{background:var(--acc-bg);color:var(--acc-ink);border-radius:999px;font-size:12px;padding:0 7px;min-width:22px;text-align:center}
 .btn svg{width:18px;height:18px;fill:currentColor}
 .btn.saved{background:var(--ink);color:var(--bg)}
 .hint{font-size:14px;color:var(--mute);margin:10px 0 0}
@@ -298,7 +298,7 @@ button,input,select{font:inherit;color:inherit}
 .rank p{margin:2px 0 0;font-size:13px;color:var(--mute)}.rank .rg{font-size:12px}
 .rank .rs{color:var(--gold);font-weight:700;white-space:nowrap}
 .rank .heart{position:static;background:var(--surf2);color:var(--ink)}
-.rank .heart[aria-pressed=true]{background:var(--acc);color:#fff}
+.rank .heart[aria-pressed=true]{background:var(--acc-bg);color:#fff}
 .rank.sk{height:110px;animation:pulse 1.2s ease-in-out infinite}
 @media(max-width:700px){
  .qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -338,11 +338,11 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* ================= visual refresh ================= */
-:root{--bg:light-dark(#f6f5fa,#0b0b10);--surf:light-dark(#ffffff,#15151d);--surf2:light-dark(#ebe9f2,#22222c);--line:light-dark(#e1dfe9,#2a2a36);
-  --mute:light-dark(#5d5a69,#a7a5b4);--acc2:#ff7a3d;--grad:linear-gradient(135deg,#ff3b5c,#ff7a3d)}
+:root{--bg:light-dark(#f4f6f6,#0e1011);--surf:light-dark(#ffffff,#171a1c);--surf2:light-dark(#e9eeee,#222729);--line:light-dark(#dbe2e2,#2b3134);
+  --mute:light-dark(#566164,#a3afb1);--acc2:#0e7490;--grad:linear-gradient(135deg,#0f766e,#0e7490)}
 body{background:
-  radial-gradient(1100px 520px at 0% -8%,color-mix(in srgb,#ff3b5c 13%,transparent),transparent 62%),
-  radial-gradient(900px 520px at 100% -4%,color-mix(in srgb,#7c5cff 13%,transparent),transparent 62%),var(--bg);background-repeat:no-repeat}
+  radial-gradient(1100px 520px at 0% -8%,color-mix(in srgb,#14b8a6 11%,transparent),transparent 62%),
+  radial-gradient(900px 520px at 100% -4%,color-mix(in srgb,#64748b 13%,transparent),transparent 62%),var(--bg);background-repeat:no-repeat}
 #app>*{animation:rise .38s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 ::selection{background:color-mix(in srgb,var(--acc) 35%,transparent)}
@@ -358,8 +358,8 @@ body{background:
 .nav a[aria-current=page]::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:2px;background:var(--grad)}
 
 /* buttons */
-.btn{background:var(--grad);box-shadow:0 8px 22px -8px rgba(255,59,92,.7);transition:transform .15s,box-shadow .15s,filter .15s}
-.btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 12px 26px -8px rgba(255,59,92,.8)}
+.btn{background:var(--grad);box-shadow:0 8px 22px -8px rgba(13,148,136,.7);transition:transform .15s,box-shadow .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.06);box-shadow:0 12px 26px -8px rgba(13,148,136,.8)}
 .btn.ghost{background:var(--surf);box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .btn.ghost:hover{border-color:var(--acc);box-shadow:0 6px 16px rgba(0,0,0,.1)}
 .btn.glass{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);box-shadow:none}
@@ -368,7 +368,7 @@ body{background:
 .chip{gap:8px;background:var(--surf);box-shadow:0 1px 4px rgba(0,0,0,.05)}
 .chip i{width:9px;height:9px;border-radius:50%;background:var(--g,var(--acc));flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--g,var(--acc)) 22%,transparent)}
 .chip:hover{border-color:var(--g,var(--acc));transform:translateY(-1px)}
-.chip[aria-pressed=true]{background:var(--g,var(--acc));border-color:var(--g,var(--acc));color:var(--gi,#fff)}
+.chip[aria-pressed=true]{background:var(--g,var(--acc-bg));border-color:var(--g,var(--acc-bg));color:var(--gi,#fff)}
 .chip[aria-pressed=true] i{background:currentColor;box-shadow:none}
 .chip{transition:background .15s,border-color .15s,transform .15s}
 
@@ -437,8 +437,8 @@ body{background:
 .ghead h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ghead p{margin:0;color:var(--mute);font-size:17px;max-width:56ch}
 .quizcard{display:grid;gap:4px;text-decoration:none;padding:22px 24px;border-radius:20px;color:#fff;background:
-  radial-gradient(circle at 100% 0%,rgba(255,255,255,.22),transparent 45%),linear-gradient(135deg,#7c5cff,#ff3b5c 70%,#ff7a3d);
-  box-shadow:0 18px 40px -16px rgba(124,92,255,.8);transition:transform .2s}
+  radial-gradient(circle at 100% 0%,rgba(255,255,255,.22),transparent 45%),linear-gradient(135deg,#334155,#0f766e 70%,#0e7490);
+  box-shadow:0 18px 40px -16px rgba(51,65,85,.8);transition:transform .2s}
 .quizcard:hover{transform:translateY(-3px) rotate(-.4deg)}
 .quizcard b{font-size:20px}.quizcard span{opacity:.92}.quizcard em{font-style:normal;font-weight:700;margin-top:8px}
 
@@ -461,7 +461,7 @@ body{background:
 .char img{object-position:center top}
 .wlink{border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);transition:transform .15s}
 .wlink:hover{transform:translateY(-2px)}
-.season.cur .poster{outline-color:var(--acc);box-shadow:0 14px 30px -10px rgba(255,59,92,.6)}
+.season.cur .poster{outline-color:var(--acc);box-shadow:0 14px 30px -10px rgba(13,148,136,.6)}
 .season .tag{font-size:12px}
 .season.cur .tag{background:var(--grad)}
 
@@ -474,7 +474,7 @@ body{background:
 .rank:nth-child(1) .rn{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:32px}
 .panel{border:1px solid var(--line)}
 .opt{box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.opt:hover{box-shadow:0 12px 24px -12px rgba(255,59,92,.55)}
+.opt:hover{box-shadow:0 12px 24px -12px rgba(13,148,136,.55)}
 .dots i.done{background:var(--grad)}
 .cmp{background:var(--surf);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .cmp th:first-child{padding-left:16px}
@@ -512,12 +512,12 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
 .cw .cardw{flex-basis:170px}
 .cwx{margin-top:8px}
 .cwrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:14px;font-weight:700}
-.plus1{border:0;background:var(--grad);color:#fff;font-weight:700;border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;box-shadow:0 6px 14px -6px rgba(255,59,92,.7)}
+.plus1{border:0;background:var(--grad);color:#fff;font-weight:700;border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;box-shadow:0 6px 14px -6px rgba(13,148,136,.7)}
 .plus1:active{transform:scale(.95)}
 .cwnote{margin:4px 0 0;font-size:13px;color:var(--mute)}
 .cwnote.hot{color:var(--acc);font-weight:700}
 .wrapped{position:relative;overflow:hidden;border-radius:24px;padding:clamp(24px,4vw,44px);color:#fff;margin-bottom:22px;
-  background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.25),transparent 40%),linear-gradient(135deg,color-mix(in srgb,var(--g,#7c5cff) 85%,#000) 0%,#7c5cff 55%,#ff3b5c 100%);box-shadow:0 24px 60px -24px rgba(124,92,255,.7)}
+  background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.25),transparent 40%),linear-gradient(135deg,color-mix(in srgb,#0f766e 85%,#000) 0%,#334155 55%,#0f766e 100%);box-shadow:0 24px 60px -24px rgba(51,65,85,.7)}
 .wrapped.sk{background:var(--surf2)}
 .wk{margin:0;font-weight:700;opacity:.85}
 .wp{font-family:var(--disp);font-weight:400;font-size:clamp(34px,6vw,64px);line-height:1.02;margin:6px 0 10px}
@@ -538,7 +538,7 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
 .daytabs b{font-size:14px}.daytabs span{font-family:var(--disp);font-size:22px;line-height:1.1}
 .daytabs em{font-style:normal;font-size:11px;color:var(--mute);min-height:14px}
 .daytabs a.today{border-color:var(--acc)}
-.daytabs a[aria-selected=true]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 22px -10px rgba(255,59,92,.8)}
+.daytabs a[aria-selected=true]{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 22px -10px rgba(13,148,136,.8)}
 .daytabs a[aria-selected=true] em{color:#fff}
 .dayh{font-size:20px;margin:22px 0 12px}
 .sched{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -550,7 +550,7 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
 .srow h3{margin:0;font-size:16px;line-height:1.3}.srow a{text-decoration:none}
 .srow p{margin:2px 0 0;font-size:14px;color:var(--mute)}
 .srow .you{color:var(--acc);font-weight:700;font-size:13px}
-.srow.mine{border-color:var(--acc);box-shadow:0 10px 24px -16px rgba(255,59,92,.8)}
+.srow.mine{border-color:var(--acc);box-shadow:0 10px 24px -16px rgba(13,148,136,.8)}
 .srow.aired .stime{color:var(--mute)}
 .srow .heart{position:static;background:var(--surf2);color:var(--ink)}
 .srow .heart[aria-pressed=true]{background:var(--grad);color:#fff}
@@ -595,7 +595,7 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
 .pgrid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px;align-items:start}
 .pimg{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:20px;background:var(--surf2);box-shadow:0 30px 60px -16px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
 .pname{font-family:var(--disp);font-weight:400;font-size:clamp(32px,4.8vw,54px);line-height:1.05;margin:4px 0 0;text-wrap:balance}
-.facts .fav{color:#ff6f91;font-weight:700}
+.facts .fav{color:var(--acc);font-weight:700}
 .bfacts{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:6px 0 16px}
 .bfacts div{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
 .bfacts dt{font-size:12px;font-weight:700;color:var(--mute)}.bfacts dd{margin:2px 0 0;font-size:15px}
@@ -711,13 +711,13 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
 .epn2.future{opacity:.4;cursor:not-allowed}
 .order{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .ord{display:grid;grid-template-columns:40px 56px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surf);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:14px;padding:10px 14px}
-.ord.essential{border-left-color:var(--acc)}.ord.optional{border-left-color:#7c5cff}.ord.recap{opacity:.75}
+.ord.essential{border-left-color:var(--acc)}.ord.optional{border-left-color:#475569}.ord.recap{opacity:.75}
 .ord.here{box-shadow:0 0 0 2px var(--acc)}
 .ord .on{font-family:var(--disp);font-size:20px;color:var(--mute);text-align:center}
 .ord .poster{width:56px;border-radius:8px}
 .ord h3{margin:2px 0 0;font-size:16px}.ord a{text-decoration:none}.ord p{margin:2px 0 0;color:var(--mute);font-size:13px}
 .okind{font-size:11px;font-weight:800;text-transform:none;border-radius:999px;padding:1px 8px;background:var(--surf2)}
-.ord.essential .okind{background:var(--grad);color:#fff}.ord.optional .okind{background:#7c5cff;color:#fff}
+.ord.essential .okind{background:var(--grad);color:#fff}.ord.optional .okind{background:#475569;color:#fff}
 .ord.done h3{text-decoration:line-through;color:var(--mute)}
 .ocheck{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px}
 .ocheck input{width:20px;height:20px;accent-color:#2fbf71}
@@ -733,7 +733,7 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
 .aotd .kicker{color:#ff8aa0}
 .aotd .heart{position:static;width:46px;height:46px}
 .bdays .bday{flex:0 0 130px;scroll-snap-align:start;text-align:center;text-decoration:none;display:grid;justify-items:center;gap:2px}
-.bimg{width:110px;height:110px;border-radius:50%;padding:4px;background:conic-gradient(from 0deg,#ff3b5c,#ffc93d,#2fd17f,#29b6f6,#7c5cff,#ff3b5c)}
+.bimg{width:110px;height:110px;border-radius:50%;padding:4px;background:conic-gradient(from 0deg,#14b8a6,#94a3b8,#0e7490,#cbd5e1,#14b8a6)}
 .bimg img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg)}
 .bday b{font-size:14px;margin-top:8px;line-height:1.25}.bday small{color:var(--mute);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:600px){.aotd{grid-template-columns:100px minmax(0,1fr);gap:16px}.aotd .ssyn{display:none}.ord{grid-template-columns:28px 46px minmax(0,1fr);}.ord .poster{width:46px}.ocheck{grid-column:3}.eprail .ep{flex-basis:210px}}
@@ -752,8 +752,8 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
 .pcard h3{margin:0 0 6px;font-size:18px;display:flex;align-items:center;gap:8px}
 .pcard p{margin:0 0 10px;font-size:15px;color:var(--mute)}
 .pfr{font-size:12px;font-weight:700;color:var(--acc)!important;margin:0 0 4px!important}
-.pcard.eye{background:radial-gradient(circle at 100% 0%,rgba(255,59,92,.16),transparent 55%),var(--surf);border-color:color-mix(in srgb,#ff3b5c 35%,var(--line))}
-.pcard.eye h3 svg{width:24px;height:24px;fill:#ff3b5c;flex:none}
+.pcard.eye{background:radial-gradient(circle at 100% 0%,rgba(13,148,136,.16),transparent 55%),var(--surf);border-color:color-mix(in srgb,#0d9488 35%,var(--line))}
+.pcard.eye h3 svg{width:24px;height:24px;fill:var(--acc);flex:none}
 .pavs{display:flex;flex-wrap:wrap;gap:8px}
 .pav{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px;background:var(--surf2);text-decoration:none;font-size:13px;font-weight:700;min-height:44px}
 a.pav:hover{outline:2px solid var(--acc)}
@@ -765,18 +765,18 @@ a.pav:hover{outline:2px solid var(--acc)}
 .spoil.shown .spoilcover{display:none}
 .ladder{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .ladder li{position:relative;overflow:hidden;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
-.lbar{display:flex;align-items:center;gap:12px;width:var(--w);min-width:min(100%,260px);max-width:100%;padding:8px 14px;border-radius:12px;color:#fff;background:linear-gradient(90deg,#7c5cff,#ff3b5c 70%,#ff7a3d)}
+.lbar{display:flex;align-items:center;gap:12px;width:var(--w);min-width:min(100%,260px);max-width:100%;padding:8px 14px;border-radius:12px;color:#fff;background:linear-gradient(90deg,#334155,#0f766e 70%,#0d9488)}
 .lvl{font-family:var(--disp);font-size:18px;opacity:.9}
 .ladder p{margin:8px 0;color:var(--mute);font-size:15px}
 .pwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:6px}
 .pwcard{display:grid;gap:4px;padding:20px;border-radius:20px;text-decoration:none;color:#fff;min-height:150px;align-content:end;position:relative;overflow:hidden;
-  background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.25),transparent 50%),linear-gradient(140deg,color-mix(in srgb,var(--pc) 92%,#000),color-mix(in srgb,var(--pc) 55%,#0b0b10));box-shadow:0 16px 34px -18px var(--pc);transition:transform .2s}
+  background:radial-gradient(circle at 100% 0%,rgba(255,255,255,.25),transparent 50%),linear-gradient(140deg,color-mix(in srgb,var(--pc) 92%,#000),color-mix(in srgb,var(--pc) 55%,#0e1011));box-shadow:0 16px 34px -18px var(--pc);transition:transform .2s}
 .pwcard:hover{transform:translateY(-3px) rotate(-.4deg)}
 .pwcard b{font-family:var(--disp);font-weight:400;font-size:clamp(20px,1.9vw,25px);line-height:1.08;overflow-wrap:anywhere;hyphens:auto}
 .pwfr{font-size:13px;font-weight:700;opacity:.9}.pwmeta{font-size:13px;opacity:.85}
 .pwbtn{background:linear-gradient(135deg,var(--pc),color-mix(in srgb,var(--pc) 60%,#000));box-shadow:0 8px 22px -8px var(--pc)}
 .pbanner{display:grid;gap:2px;margin:30px 0 0;padding:20px 24px;border-radius:20px;text-decoration:none;color:#fff;position:relative;overflow:hidden;
-  background:radial-gradient(circle at 95% 10%,rgba(255,255,255,.22),transparent 40%),linear-gradient(120deg,color-mix(in srgb,var(--pc) 90%,#000),color-mix(in srgb,var(--pc) 45%,#0b0b10));box-shadow:0 18px 40px -20px var(--pc);transition:transform .2s}
+  background:radial-gradient(circle at 95% 10%,rgba(255,255,255,.22),transparent 40%),linear-gradient(120deg,color-mix(in srgb,var(--pc) 90%,#000),color-mix(in srgb,var(--pc) 45%,#0e1011));box-shadow:0 18px 40px -20px var(--pc);transition:transform .2s}
 .pbanner:hover{transform:translateY(-2px)}
 .pbk{font-size:13px;font-weight:700;opacity:.85}.pbanner b{font-family:var(--disp);font-weight:400;font-size:clamp(24px,3vw,32px);line-height:1.1}
 .pbanner span:not(.pbk){opacity:.92;max-width:62ch}.pbanner em{font-style:normal;font-weight:700;margin-top:6px}
@@ -814,7 +814,7 @@ a.pav:hover{outline:2px solid var(--acc)}
 .tiles.gt div{background:var(--surf2);border-color:var(--line);backdrop-filter:none}
 .tiles.gt span{color:var(--mute)}
 .gdist{margin-top:14px;max-width:520px}.gdist .bar1{grid-template-columns:24px minmax(0,1fr) 34px}
-.gcard{display:grid;gap:2px;padding:20px 24px;border-radius:20px;text-decoration:none;color:#fff;background:radial-gradient(circle at 90% 20%,rgba(255,255,255,.25),transparent 40%),linear-gradient(120deg,#1fae62,#29b6f6 55%,#7c5cff);box-shadow:0 18px 40px -22px #29b6f6;transition:transform .2s}
+.gcard{display:grid;gap:2px;padding:20px 24px;border-radius:20px;text-decoration:none;color:#fff;background:radial-gradient(circle at 90% 20%,rgba(255,255,255,.25),transparent 40%),linear-gradient(120deg,#115e59,#0f766e 50%,#334155);box-shadow:0 18px 40px -22px #0d9488;transition:transform .2s}
 .gcard:hover{transform:translateY(-2px)}
 .gk{font-size:13px;font-weight:700;opacity:.9}.gcard b{font-family:var(--disp);font-weight:400;font-size:clamp(24px,3vw,32px)}.gcard em{font-style:normal;font-weight:700;margin-top:4px}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
@@ -866,7 +866,7 @@ a.pav:hover{outline:2px solid var(--acc)}
 .whbox{position:relative;width:100%;max-width:480px;aspect-ratio:1}
 .whbox canvas{width:100%;height:100%;border-radius:50%;box-shadow:0 30px 60px -24px rgba(0,0,0,.7),0 0 0 8px var(--surf),0 0 0 10px var(--line)}
 .whptr{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid var(--ink);z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
-.whspin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;border:4px solid var(--bg);background:var(--grad);color:#fff;font-family:var(--disp);font-size:20px;cursor:pointer;box-shadow:0 10px 24px -8px rgba(255,59,92,.8);z-index:2}
+.whspin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;border:4px solid var(--bg);background:var(--grad);color:#fff;font-family:var(--disp);font-size:20px;cursor:pointer;box-shadow:0 10px 24px -8px rgba(13,148,136,.8);z-index:2}
 .whspin:disabled{opacity:.7;cursor:wait}
 .whpick{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 20px 40px -24px var(--c,#000);animation:rise .4s ease}
 .whpick .poster{border-radius:12px}
@@ -890,15 +890,15 @@ a.pav:hover{outline:2px solid var(--acc)}
 .pcard[hidden],.sec[hidden],.pmore[hidden]{display:none}
 .pcount{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-size:15px;font-weight:700;color:var(--mute);vertical-align:middle;margin-left:4px}
 .pmore{margin-top:14px}
-.pcard.hl{outline:3px solid var(--pc,#ff3b5c);outline-offset:3px;animation:hlpulse 1.4s ease 2}
-@keyframes hlpulse{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--pc,#ff3b5c) 28%,transparent)}}
+.pcard.hl{outline:3px solid var(--pc,#0d9488);outline-offset:3px;animation:hlpulse 1.4s ease 2}
+@keyframes hlpulse{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--pc,#0d9488) 28%,transparent)}}
 @media (prefers-reduced-motion:reduce){.pcard.hl{animation:none}}
 .presults{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:22px}
 .presults:empty{display:none}
 .pres{display:grid;gap:2px;padding:12px 16px;min-height:56px;border-radius:14px;background:var(--surf);border:1px solid var(--line);border-left:5px solid var(--pc);text-decoration:none;color:var(--ink)}
 .pres:hover{border-color:var(--pc)}
 .pres small{color:var(--mute);font-size:14px}
-.sp{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#7c5cff;border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:middle}
+.sp{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:#475569;border-radius:999px;padding:1px 8px;margin-left:8px;vertical-align:middle}
 .pwhits{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 -8px}
 .pwhit{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--pc);text-decoration:none;font-weight:700;font-size:14px;max-width:100%}
 .pwhit small{color:var(--mute);font-weight:500}
@@ -914,7 +914,7 @@ a.pav:hover{outline:2px solid var(--acc)}
 .alopt{border:1px solid var(--line);border-radius:12px;padding:8px 14px 10px;margin:0;display:grid;gap:2px}
 .alopt legend{font-weight:700;padding:0 4px}
 .alopt label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
-.wrapcard{display:grid;gap:4px;padding:22px 26px;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#ff3b5c,#ff7a3d 45%,#7c5cff);box-shadow:0 18px 40px -22px rgba(124,92,255,.8);transition:transform .15s}
+.wrapcard{display:grid;gap:4px;padding:22px 26px;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#0f766e,#0e7490 50%,#334155);box-shadow:0 18px 40px -22px rgba(51,65,85,.8);transition:transform .15s}
 .wrapcard:hover{transform:translateY(-2px)}
 .wrapcard .wck{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .wrapcard b{font-family:var(--disp);font-weight:400;font-size:clamp(24px,3vw,34px);line-height:1.1}
@@ -959,6 +959,34 @@ img.av{background:var(--surf2)}
 .pfp.sk span{width:70%;height:12px;background:var(--surf2);border-radius:6px}
 .note{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:70;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:700;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
 .note[hidden]{display:none}
+
+/* ================= profiles, friends, leaderboards ================= */
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px;border-radius:999px;background:var(--surf2);font-weight:700;font-size:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.pills .chip{min-height:34px;padding:4px 12px;font-size:14px;cursor:default}
+.phead2{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.phead2 > div{flex:1 1 240px}
+.tiles.mini{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles.mini div{background:var(--surf2);border:0;color:var(--ink)}
+.flist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.flist li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.flist li:first-child{border-top:0}
+.flist .linkrow{margin:0}
+.fwho{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-height:44px;min-width:0}
+.fwho b{overflow-wrap:anywhere}
+.tog{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tog > div{flex:1 1 220px}
+.tplus{font-family:var(--disp);font-size:26px;color:var(--acc)}
+.lbtabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.lb{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lb li{display:grid;grid-template-columns:36px minmax(0,1fr) auto auto auto;gap:12px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:8px 14px}
+.lb li.me{border-color:var(--acc)}
+.lbr{font-family:var(--disp);font-size:20px;text-align:center;color:var(--mute)}
+.lb li:nth-child(-n+3) .lbr{color:var(--acc)}
+.lbs{display:grid;justify-items:center;line-height:1.1}
+.lbs b{font-size:20px}.lbs small{font-size:12px;color:var(--mute)}
+.lbs.dim b{font-size:16px;color:var(--mute)}
+@media(max-width:600px){.tiles.mini{grid-template-columns:repeat(2,minmax(0,1fr))}.lb li{grid-template-columns:28px minmax(0,1fr) auto;padding:8px 10px}.lbs.dim{display:none}}
 /* ================= theme switch, a11y and phone fixes (Dec 2026) ================= */
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -990,7 +1018,7 @@ p .seeall{white-space:normal}
 .plus1{min-height:40px}
 @media(pointer:coarse){.sdots button{min-height:44px;padding:0 4px}}
 /* small red text: a deeper red in light mode so it stays readable (4.5:1+) */
-.seeall,.kicker,.linkbtn,.fb,.hint button,.lmall,.cwnote.hot,.srow .you,.side dd a,.skick-l{color:light-dark(#c8102e,var(--acc))!important}
+.seeall,.kicker,.linkbtn,.fb,.hint button,.lmall,.cwnote.hot,.srow .you,.side dd a,.skick-l{color:var(--acc)!important}
 @media(forced-colors:active){.chip[aria-pressed=true],.tabs button[aria-pressed=true]{outline:2px solid CanvasText}}
 </style>
 </head>
@@ -1026,7 +1054,7 @@ p .seeall{white-space:normal}
 
 <footer><div class="wrap fgrid">
  <div><a class="logo" href="#/">Anime<b>Scout</b></a><p>Find your next favourite anime by genre, mood or season — then track every episode.</p></div>
- <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a><a href="#/account">My account</a><a href="#/stats">My stats</a><a href="#/wrapped">Wrapped</a><a href="#/achievements">Achievements</a><a href="#/play">Play</a><a href="#/guess">Daily game</a><a href="#/wheel">Spin the wheel</a><a href="#/tiers">Tier list</a><a href="#/lists">My lists</a><a href="#/import">Import a list</a><a href="#/free">Free to watch</a><a href="#/powers">Power systems</a><a href="#/schedule">Schedule</a><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> ↗</a></nav>
+ <nav aria-label="Footer"><a href="#/season">This season</a><a href="#/top">Top 100</a><a href="#/top/gems">Hidden gems</a><a href="#/quiz">Find my anime</a><a href="#/vs/0/0">Anime vs anime</a><a href="#/watchlist">My watchlist</a><a href="#/account">My account</a><a href="#/stats">My stats</a><a href="#/wrapped">Wrapped</a><a href="#/achievements">Achievements</a><a href="#/play">Play</a><a href="#/guess">Guess the anime</a><a href="#/guess-character">Guess the character</a><a href="#/leaderboard">Leaderboards</a><a href="#/friends">Friends</a><a href="#/wheel">Spin the wheel</a><a href="#/tiers">Tier list</a><a href="#/lists">My lists</a><a href="#/import">Import a list</a><a href="#/free">Free to watch</a><a href="#/powers">Power systems</a><a href="#/schedule">Schedule</a><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> ↗</a></nav>
  <p class="fapp"><button class="installbtn btn ghost" hidden>Install AnimeScout as an app</button> <span>On iPhone: tap Share, then “Add to Home Screen”.</span></p>
  <p class="fsmall">Visits are counted anonymously with GoatCounter (no cookies, no personal data). Anime data, artwork and character info from <a href="https://anilist.co" rel="noopener">AniList</a>. AnimeScout is a fan-made discovery tool.</p>
 </div></footer>
@@ -2172,7 +2200,7 @@ const GCOL = {Action:'#ff3b5c', Adventure:'#ff8a3d', Comedy:'#ffc93d', Drama:'#b
   'Mahou Shoujo':'#ff7eb6', Mecha:'#5aa9e6', Music:'#2ec4b6', Mystery:'#6a7dff', Psychological:'#a259d9', Romance:'#ff6f91',
   'Sci-Fi':'#29b6f6', 'Slice of Life':'#5cc97b', Sports:'#ffa62b', Supernatural:'#9d6bff', Thriller:'#e65050'};
 const LIGHT_G = new Set(['Comedy', 'Adventure', 'Sports', 'Slice of Life', 'Music', 'Sci-Fi']);
-const gstyle = g => `--g:${GCOL[g] || '#ff3b5c'};--gi:${LIGHT_G.has(g) ? '#14110f' : '#fff'}`;
+const gstyle = g => `--g:${GCOL[g] || '#0d9488'};--gi:${LIGHT_G.has(g) ? '#14110f' : '#fff'}`;
 
 /* ---------- home spotlight carousel ---------- */
 const Q_SPOT = `query{Page(perPage:12){media(type:ANIME,isAdult:false,sort:[TRENDING_DESC],status_in:[RELEASING,FINISHED]){
@@ -2318,7 +2346,7 @@ async function renderStats() {
     <div class="scols">
       <section class="scard"><h3>Favourite genres</h3>${genres.length ? bars(genres, g => GCOL[g] || 'var(--acc)') : '<p class="hint">No genres yet.</p>'}</section>
       <section class="scard"><h3>Favourite decades</h3>${decades.length ? bars(decades, () => 'var(--grad)') : '<p class="hint">No data yet.</p>'}
-        <h3 style="margin-top:22px">Formats</h3>${bars(formats, () => '#7c5cff')}
+        <h3 style="margin-top:22px">Formats</h3>${bars(formats, () => '#475569')}
         ${studios.length ? `<h3 style="margin-top:22px">Top studios</h3><ol class="slist">${studios.map(s => `<li>${esc(s[0])} <span>${s[1]} show${s[1] > 1 ? 's' : ''}</span></li>`).join('')}</ol>` : ''}</section>
     </div>
     ${most.length ? `<section class="sec"><h2>Most watched</h2><div class="grid" style="margin-top:14px">${most.map(r => card(r.m, {note: `${r.e.p} episode${r.e.p > 1 ? 's' : ''} watched`})).join('')}</div></section>` : ''}
@@ -3272,7 +3300,7 @@ document.addEventListener('click', e => { const b = e.target.closest('.spoilcove
 function renderPowersHub() {
   document.title = 'Power systems — AnimeScout';
   const eyes = PW().flatMap(p => (p.eyes || []).map(e => ({...e, fr: p.franchise})));
-  app.innerHTML = `<section class="phero" style="--pc:#7c5cff"><div class="wrap">
+  app.innerHTML = `<section class="phero" style="--pc:#475569"><div class="wrap">
       <p class="kicker" style="margin:0">Power systems</p>
       <h1 class="pname">How anime powers work</h1>
       <p class="pintro">Stands, chakra, Quirks, Nen, cursed energy and more — the rules, the types, the eye powers and the power ladders, with the characters who use them. Big reveals stay hidden until you tap.</p>
@@ -3503,7 +3531,7 @@ function guessCard() {
   const t = gs.today, today = t && t.day === dayNum();
   const status = today && t.done ? (t.won ? `Solved in ${t.guesses.length}/6 — come back tomorrow` : 'Better luck tomorrow!') : today && t.guesses?.length ? `${6 - t.guesses.length} guesses left` : 'A new blurry cover every day';
   return `<section class="wrap sec"><a class="gcard" href="#/guess"><span class="gk">Daily game · puzzle #${puzzleNo(dayNum())}</span><b>Guess the anime</b><span>${esc(status)}${gs.stats.streak > 1 ? ` · ${gs.stats.streak}-day streak` : ''}</span><em>${today && t.done ? 'See results →' : 'Play now →'}</em></a>
-    <div class="minigames"><a href="#/wheel">Spin the wheel</a><a href="#/tiers">Tier list maker</a><a href="#/whoami">Which character are you?</a><a href="#/play">All games →</a></div></section>`;
+    <div class="minigames"><a href="#/guess-character">Guess the character</a><a href="#/wheel">Spin the wheel</a><a href="#/tiers">Tier list maker</a><a href="#/whoami">Which character are you?</a><a href="#/play">All games →</a></div></section>`;
 }
 
 /* ================= Read the manga ================= */
@@ -3609,12 +3637,14 @@ function renderPlay() {
   document.title = 'Play — AnimeScout';
   const t = gs.today, today = t && t.day === dayNum();
   const games = [
-    ['#/guess', 'Guess the anime', today && t.done ? (t.won ? `Solved today in ${t.guesses.length}/6` : 'Come back tomorrow') : `Daily puzzle #${puzzleNo(dayNum())}`, 'linear-gradient(120deg,#1fae62,#29b6f6 60%,#7c5cff)'],
-    ['#/wheel', 'Spin the wheel', "Can't decide? Let the wheel pick tonight's anime.", 'linear-gradient(120deg,#ff3b5c,#ff7a3d 60%,#ffc93d)'],
-    ['#/tiers', 'Tier list maker', 'Rank your anime from S to D and download the image.', 'linear-gradient(120deg,#7c5cff,#ff3b5c)'],
-    ['#/whoami', 'Which character are you?', '8 quick questions — meet your anime match.', 'linear-gradient(120deg,#ff6f91,#b06bff)'],
-    ['#/quiz', 'Find my anime', '5 questions, 3 personal picks.', 'linear-gradient(120deg,#29b6f6,#5a6cff)'],
-    ['#/vs/0/0', 'Anime vs anime', 'Compare two shows side by side.', 'linear-gradient(120deg,#ffa62b,#e65050)']
+    ['#/guess', 'Guess the anime', today && t.done ? (t.won ? `Solved today in ${t.guesses.length}/6` : 'Come back tomorrow') : `Daily puzzle #${puzzleNo(dayNum())}`, 'linear-gradient(120deg,#115e59,#0f766e)'],
+    ['#/guess-character', 'Guess the character', cgs.today?.day === dayNum() && cgs.today.done ? (cgs.today.won ? `Solved today in ${cgs.today.guesses.length}/6` : 'Come back tomorrow') : `Daily puzzle #${puzzleNo(dayNum())}`, 'linear-gradient(120deg,#0e7490,#334155)'],
+    ['#/leaderboard', 'Leaderboards', 'Daily streaks: you, your friends and everyone.', 'linear-gradient(120deg,#1e293b,#0f766e)'],
+    ['#/wheel', 'Spin the wheel', "Can't decide? Let the wheel pick tonight's anime.", 'linear-gradient(120deg,#0e7490,#0f766e)'],
+    ['#/tiers', 'Tier list maker', 'Rank your anime from S to D and download the image.', 'linear-gradient(120deg,#334155,#0f766e)'],
+    ['#/whoami', 'Which character are you?', '8 quick questions — meet your anime match.', 'linear-gradient(120deg,#475569,#0e7490)'],
+    ['#/quiz', 'Find my anime', '5 questions, 3 personal picks.', 'linear-gradient(120deg,#0f766e,#334155)'],
+    ['#/vs/0/0', 'Anime vs anime', 'Compare two shows side by side.', 'linear-gradient(120deg,#1e293b,#0e7490)']
   ];
   app.innerHTML = `<section class="wrap"><div class="bar" style="margin-top:34px"><h2>Play</h2><a class="btn ghost" href="#/achievements">Achievements</a></div>
     <p class="sub" style="margin:-6px 0 18px;color:var(--mute)">Games and tools for picking, ranking and testing your anime knowledge.</p>
@@ -3718,19 +3748,19 @@ async function tlDownload() {
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
   const imgs = new Map(); await Promise.all(tlAll().map(async id => imgs.set(id, await loadImg(tl.meta[id]?.img))));
   const draw = useImgs => {
-    x.fillStyle = '#0b0b10'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#0e1011'; x.fillRect(0, 0, W, H);
     x.fillStyle = '#ffffff'; x.font = 'bold 44px "Dela Gothic One", "Zen Kaku Gothic New", sans-serif'; x.textBaseline = 'middle';
     x.fillText((tl.title || 'My anime tier list').slice(0, 40), PAD, 58);
     let y = 110;
     tl.tiers.forEach((t, i) => {
       const h = rows[i] * (IH + GAP) + GAP;
-      x.fillStyle = '#16161e'; x.fillRect(PAD, y, W - PAD * 2, h);
+      x.fillStyle = '#171a1c'; x.fillRect(PAD, y, W - PAD * 2, h);
       x.fillStyle = t.c; x.fillRect(PAD, y, LAB, h);
       x.fillStyle = '#14110f'; x.font = 'bold 40px "Dela Gothic One", sans-serif'; x.textAlign = 'center'; x.fillText(t.l.slice(0, 6), PAD + LAB / 2, y + h / 2); x.textAlign = 'left';
       t.ids.forEach((id, k) => {
         const cx = PAD + LAB + GAP + (k % per) * (IW + GAP), cy = y + GAP + Math.floor(k / per) * (IH + GAP), im = useImgs && imgs.get(id), m = tl.meta[id] || {};
         if (im) { const r = Math.max(IW / im.width, IH / im.height), sw = IW / r, sh = IH / r; x.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, cx, cy, IW, IH); }
-        else { x.fillStyle = /^#[0-9a-f]{6}$/i.test(m.c || '') ? m.c : '#2a2a36'; x.fillRect(cx, cy, IW, IH); x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(cx, cy, IW, IH);
+        else { x.fillStyle = /^#[0-9a-f]{6}$/i.test(m.c || '') ? m.c : '#2b3134'; x.fillRect(cx, cy, IW, IH); x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(cx, cy, IW, IH);
           x.fillStyle = '#fff'; x.font = 'bold 13px sans-serif'; const words = (m.t || '').split(' '); let line = '', ly = cy + 20;
           words.forEach(w => { if (x.measureText(line + w).width > IW - 10) { x.fillText(line, cx + 5, ly); line = ''; ly += 16; } line += w + ' '; }); if (ly < cy + IH - 6) x.fillText(line, cx + 5, ly); }
       });
@@ -3806,8 +3836,8 @@ function drawWheel() {
     let t = titleOf(m); while (x.measureText(t).width > R - 110 && t.length > 4) t = t.slice(0, -2); if (t !== titleOf(m)) t = t.trimEnd() + '…';
     x.fillText(t, R - 24, 0); x.restore();
   });
-  if (!wh.items.length) { x.beginPath(); x.arc(C, C, R, 0, Math.PI * 2); x.fillStyle = '#22222c'; x.fill(); }
-  x.beginPath(); x.arc(C, C, 70, 0, Math.PI * 2); x.fillStyle = '#0b0b10'; x.fill();
+  if (!wh.items.length) { x.beginPath(); x.arc(C, C, R, 0, Math.PI * 2); x.fillStyle = '#222729'; x.fill(); }
+  x.beginPath(); x.arc(C, C, 70, 0, Math.PI * 2); x.fillStyle = '#0e1011'; x.fill();
 }
 function spinWheel() {
   if (wh.spinning || !wh.items.length) return;
@@ -4242,7 +4272,7 @@ async function wrapDownload(btn) {
     x.fillText(line.trim(), X, Y + n * lh);
   };
   const draw = useImgs => {
-    const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#ff3b5c'); g.addColorStop(.45, '#ff7a3d'); g.addColorStop(.75, '#7c5cff'); g.addColorStop(1, '#1b1240');
+    const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0f766e'); g.addColorStop(.45, '#0e7490'); g.addColorStop(.75, '#334155'); g.addColorStop(1, '#0b1214');
     x.fillStyle = g; x.fillRect(0, 0, W, H); x.fillStyle = 'rgba(11,11,16,.38)'; x.fillRect(0, 0, W, H);
     x.textBaseline = 'alphabetic'; x.fillStyle = '#fff';
     x.font = '700 30px "Zen Kaku Gothic New", sans-serif'; x.fillText(d.kicker.toUpperCase(), 70, 110);
@@ -4262,7 +4292,7 @@ async function wrapDownload(btn) {
       const cx = 70 + i * (cw + gap), cy = 958, im = useImgs && covers[i];
       x.save(); rr(cx, cy, cw, ch, 16); x.clip();
       if (im) { const s = Math.max(cw / im.width, ch / im.height), sw = cw / s, sh = ch / s; x.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, cx, cy, cw, ch); }
-      else { x.fillStyle = col(r.m.coverImage?.color) || '#2a2a36'; x.fillRect(cx, cy, cw, ch); x.fillStyle = 'rgba(0,0,0,.4)'; x.fillRect(cx, cy, cw, ch);
+      else { x.fillStyle = col(r.m.coverImage?.color) || '#2b3134'; x.fillRect(cx, cy, cw, ch); x.fillStyle = 'rgba(0,0,0,.4)'; x.fillRect(cx, cy, cw, ch);
         x.fillStyle = '#fff'; x.font = '700 20px "Zen Kaku Gothic New", sans-serif'; lines(titleOf(r.m), cx + 12, cy + 34, cw - 24, 24, 6); }
       x.restore();
     });
@@ -4359,19 +4389,22 @@ function avatarHTML(p, size = 40) {
 }
 async function loadProfile() {
   const uid = session?.user?.id; if (!uid) return null;
-  let rows = await supa(`/rest/v1/profiles?select=username,avatar&id=eq.${uid}`);
+  let rows;
+  try { rows = await supa(`/rest/v1/profiles?select=username,avatar,is_public,on_board&id=eq.${uid}`); socialReady = true; }
+  catch (e) { if (e.status !== 400) throw e; socialReady = false; rows = await supa(`/rest/v1/profiles?select=username,avatar&id=eq.${uid}`); }
   if (!rows?.length) {
     const want = session.user.meta?.username;
     try { rows = await supa('/rest/v1/profiles', {method: 'POST', headers: {Prefer: 'return=representation'}, body: {id: uid, username: USER_RE.test(want || '') ? want : null}}); }
     catch (e) { if (e.code === '23505') rows = await supa('/rest/v1/profiles', {method: 'POST', headers: {Prefer: 'return=representation'}, body: {id: uid, username: null}}); else throw e; }
   }
-  profile = {username: rows?.[0]?.username || null, avatar: rows?.[0]?.avatar || null};
+  const r0 = rows?.[0] || {};
+  profile = {username: r0.username || null, avatar: r0.avatar || null, is_public: !!r0.is_public, on_board: r0.on_board !== false};
   jset(PROF_KEY, profile); paintAcctBtn();
   return profile;
 }
 async function saveProfile(patch) {
   const rows = await supa(`/rest/v1/profiles?id=eq.${session.user.id}`, {method: 'PATCH', headers: {Prefer: 'return=representation'}, body: patch});
-  profile = {...profile, ...(rows?.[0] ? {username: rows[0].username, avatar: rows[0].avatar} : patch)};
+  profile = {...profile, ...patch, ...(rows?.[0] ? {username: rows[0].username, avatar: rows[0].avatar} : {})};
   jset(PROF_KEY, profile); paintAcctBtn();
 }
 function paintAcctBtn() {
@@ -4418,6 +4451,7 @@ function mergeData(a, b) {
   }
   if (both(FL_KEY)) { const x = P(a, FL_KEY, {}), y = P(b, FL_KEY, {}); out[FL_KEY] = JSON.stringify({...y, ...x, pw: [...new Set([...(y.pw || []), ...(x.pw || [])])], imported: !!(x.imported || y.imported), owl: !!(x.owl || y.owl)}); }
   if (both(A_KEY)) out[A_KEY] = JSON.stringify([...new Set([...P(b, A_KEY, []), ...P(a, A_KEY, [])])]);
+  if (both(CG_KEY)) out[CG_KEY] = (P(b, CG_KEY, {}).stats?.played || 0) > (P(a, CG_KEY, {}).stats?.played || 0) ? b[CG_KEY] : a[CG_KEY];
   if (both(G_KEY)) out[G_KEY] = (P(b, G_KEY, {}).stats?.played || 0) > (P(a, G_KEY, {}).stats?.played || 0) ? b[G_KEY] : a[G_KEY];
   return out;
 }
@@ -4435,6 +4469,7 @@ async function push({keepalive = false} = {}) {
     paintSyncStatus();
   })();
   try { await pushing; } finally { pushing = null; }
+  publishPublic().catch(() => {});
 }
 /* fetch the account's saves; reloads the page if they changed what's on screen */
 async function pull({reload = true} = {}) {
@@ -4511,6 +4546,12 @@ async function renderAccount(sub) {
       ${p.username ? '' : `<form class="aform" id="unForm" style="margin-top:18px"><label for="unIn">Pick a username</label><p class="hint" style="margin:0 0 6px">3–20 letters, numbers or _.</p>
         <div class="alrow"><input id="unIn" class="code" required maxlength="20" autocomplete="username" pattern="[A-Za-z0-9_]{3,20}"><button class="btn">Save</button></div><p class="hint" id="unMsg" role="status"></p></form>`}
     </div>
+    ${socialReady ? `<div class="acard"><h2>Profile &amp; friends</h2>
+      <label class="toggle"><input type="checkbox" id="pubOn" ${p.is_public ? 'checked' : ''}> Public profile</label>
+      <p class="hint" style="margin:0 0 10px 30px">Anyone with your link can see your picture, what you're watching, finished shows and S-tier picks. Friends can always see them.</p>
+      <label class="toggle"><input type="checkbox" id="boardOn" ${p.on_board !== false ? 'checked' : ''}> Show me on the Everyone leaderboard</label>
+      <div class="linkrow">${p.username ? `<a class="btn ghost" href="#/u/${encodeURIComponent(p.username)}">View my profile</a>` : ''}<a class="btn ghost" href="#/friends">Friends</a><a class="btn ghost" href="#/leaderboard">Leaderboards</a></div>
+      <p class="hint" id="pubMsg" role="status"></p></div>` : ''}
     <div class="acard"><h2>Sync</h2><p class="hint" id="syncStatus" role="status"></p>
       <p class="hint">Your watchlist, lists, game stats, achievements, tier list and Wrapped history are saved to your account and follow you to any device you sign in on.</p>
       <div class="linkrow"><button class="btn ghost" id="syncNow">Sync now</button><button class="btn ghost" id="signOut">Sign out</button></div></div>
@@ -4519,6 +4560,9 @@ async function renderAccount(sub) {
       <form class="aform" id="delForm"><label for="delIn">Type <b>DELETE</b> to confirm</label><div class="alrow"><input id="delIn" class="code" autocomplete="off"><button class="btn danger">Delete account</button></div><p class="hint" id="delMsg" role="status"></p></form></details>
   </section>`;
   paintSyncStatus();
+  [['pubOn', 'is_public'], ['boardOn', 'on_board']].forEach(([elId, col]) => { const c = document.getElementById(elId); if (!c) return;
+    c.onchange = async () => { const m = document.getElementById('pubMsg'); c.disabled = true;
+      try { await saveProfile({[col]: c.checked}); await publishPublic(true); m.textContent = 'Saved.'; } catch (er) { c.checked = !c.checked; m.textContent = niceAuthError(er); } c.disabled = false; }; });
   document.getElementById('syncNow').onclick = async e => { const b = e.currentTarget; b.disabled = true; b.textContent = 'Syncing…'; try { await pull(); b.textContent = 'Synced'; } catch (er) { b.textContent = 'Sync now'; note(niceAuthError(er)); } b.disabled = false; setTimeout(() => { if (b.isConnected) b.textContent = 'Sync now'; }, 2000); };
   document.getElementById('signOut').onclick = async () => {
     try { if (syncSt.dirty) await push(); } catch {}
@@ -4652,7 +4696,311 @@ function acctBoot() {
   acctReady = true;
   paintAcctBtn();
   try { const n = sessionStorage.getItem('animescout.note'); if (n) { sessionStorage.removeItem('animescout.note'); setTimeout(() => note(n), 400); } } catch {}
-  if (session && acctOn()) { setTimeout(() => { loadProfile().catch(() => {}); pull().catch(() => {}); }, 1200); }
+  if (session && acctOn()) { setTimeout(() => { loadProfile().then(() => publishPublic()).catch(() => {}); pull().catch(() => {}); }, 1200); }
+}
+
+/* ================= Guess the character (daily) =================
+   Same idea as Guess the anime: a blurred character picture that gets clearer with each guess.
+   Stats live in animescout.cguess.v1 (same shape as the anime game, so leaderboards work the same way). */
+const CG_KEY = 'animescout.cguess.v1';
+let cgs = {stats: {played: 0, wins: 0, streak: 0, max: 0, dist: [0, 0, 0, 0, 0, 0], last: -1, lastWin: -1}, today: null};
+try { const x = JSON.parse(localStorage.getItem(CG_KEY)); if (x?.stats) cgs = {stats: {...cgs.stats, ...x.stats}, today: x.today || null}; } catch {}
+const saveCgs = () => { try { localStorage.setItem(CG_KEY, JSON.stringify(cgs)); } catch {} };
+const Q_CPOOL = `query($page:Int){Page(page:$page,perPage:50){characters(sort:[FAVOURITES_DESC]){id name{full alternative} image{large} gender
+  media(perPage:4,sort:[POPULARITY_DESC],type:ANIME){nodes{id title{romaji english} genres seasonYear format}}}}}`;
+const Q_CFIND = `query($q:String){Page(perPage:7){characters(search:$q,sort:[SEARCH_MATCH,FAVOURITES_DESC]){id name{full} media(perPage:1,sort:[POPULARITY_DESC]){nodes{id title{romaji english}}}}}}`;
+const CBLUR = [30, 22, 15, 9, 4, 0];
+const cg = {day: 0, practice: false, ans: null, guesses: [], done: false, won: false};
+async function pickChar(seed) {
+  const d = await gql(Q_CPOOL, {page: (seed % 4) + 1});
+  const pool = (d.Page.characters || []).filter(c => c.image?.large && !/default/.test(c.image.large) && c.media?.nodes?.length).sort((a, b) => a.id - b.id);
+  return pool.length ? pool[(seed * 37 + 11) % pool.length] : null;
+}
+async function renderCharGuess(practice) {
+  document.title = 'Guess the character — AnimeScout';
+  app.innerHTML = `<section class="wrap guess"><p class="msg">Loading today's character…</p></section>`;
+  cg.practice = !!practice; cg.day = dayNum();
+  const seed = practice ? Math.floor(Math.random() * 100000) : cg.day * 7 + 3;
+  try { cg.ans = await pickChar(seed); } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load the puzzle (${esc(e.message)}).</p></div>`; return; }
+  if (!location.hash.startsWith('#/guess-character')) return;
+  if (!cg.ans) { app.innerHTML = `<div class="wrap"><p class="msg">No puzzle today. Try again later.</p></div>`; return; }
+  const t = cgs.today;
+  if (!practice && t && t.day === cg.day && t.id === cg.ans.id) { cg.guesses = t.guesses || []; cg.done = !!t.done; cg.won = !!t.won; }
+  else { cg.guesses = []; cg.done = false; cg.won = false; }
+  paintCharGuess();
+}
+function cgHints() {
+  const a = cg.ans, n = cg.guesses.length + (cg.done ? 6 : 0), show = a.media.nodes[0], nm = a.name.full || '';
+  const list = [
+    ['Genres', (show.genres || []).slice(0, 3).join(', ') || '—'],
+    ['Gender', a.gender || 'Not listed'],
+    ['First anime', [show.seasonYear, FMT[show.format]].filter(Boolean).join(' · ') || '—'],
+    ['Anime', titleOf(show)],
+    ['Name starts with', `“${nm[0] || '?'}” · ${nm.split(/\s+/).length} word${nm.split(/\s+/).length > 1 ? 's' : ''}`]
+  ];
+  return list.map(([k, v], i) => i < n ? `<li><b>${k}</b><span>${esc(String(v))}</span></li>` : `<li class="locked"><b>${k}</b><span>Unlocks after ${i + 1} guess${i ? 'es' : ''}</span></li>`).join('');
+}
+function paintCharGuess() {
+  const a = cg.ans, tries = cg.guesses.length, s = cgs.stats, no = puzzleNo(cg.day), show = a.media.nodes[0];
+  const blur = cg.done ? 0 : CBLUR[Math.min(tries, 5)];
+  const sq = cg.guesses.map(x => x.ok ? '🟩' : x.close ? '🟨' : '🟥').join('');
+  app.innerHTML = `<section class="wrap guess">
+    <div class="bar" style="margin-top:30px"><h2>Guess the character</h2><span class="gno">${cg.practice ? 'Practice round' : `Daily puzzle #${no}`}</span></div>
+    <div class="ggrid">
+      <div class="gimg ${cg.done ? 'open' : ''}"><img src="${esc(a.image.large)}" alt="${cg.done ? esc(a.name.full) : 'Blurred character picture'}" style="filter:blur(${blur}px)">
+        ${cg.done ? '' : `<span class="gblur">${tries ? `Clearer after each guess · ${6 - tries} left` : 'Who is this? Guess the character!'}</span>`}</div>
+      <div>
+        <div class="gtries">${Array.from({length: 6}, (_, i) => { const x = cg.guesses[i]; return `<i class="${x ? (x.ok ? 'ok' : x.close ? 'close' : 'no') : ''}"></i>`; }).join('')}</div>
+        ${cg.done ? `<div class="gresult ${cg.won ? 'win' : 'lose'}">
+            <p class="kicker" style="margin:0">${cg.won ? `You got it in ${tries}!` : 'Out of guesses'}</p>
+            <h3><a href="#/character/${Number(a.id)}">${esc(a.name.full)}</a></h3>
+            <p>from <a href="#/anime/${Number(show.id)}">${esc(titleOf(show))}</a></p>
+            <div class="linkrow">${cg.practice ? '' : '<button class="btn" id="cgShare">Share result</button>'}<button class="btn ghost" id="cgPractice">Play a practice round</button><a class="btn ghost" href="#/leaderboard/character">Leaderboard</a></div>
+            ${cg.practice ? '' : '<p class="hint" id="cgNext"></p>'}
+          </div>` : `
+          <form class="gform" id="cgForm" autocomplete="off"><label class="label" for="cgIn">Your guess</label>
+            <div class="gin"><input class="pickq" id="cgIn" type="search" placeholder="Start typing a character's name…"><div class="sugg" id="cgSugg" role="listbox"></div></div>
+            <div class="linkrow"><button type="button" class="btn ghost" id="cgSkip">Skip (reveal more)</button></div></form>`}
+        <ul class="ghints">${cgHints()}</ul>
+        ${tries ? `<ol class="gprev">${cg.guesses.map(x => `<li class="${x.ok ? 'ok' : x.close ? 'close' : 'no'}">${x.ok ? '✓' : x.close ? '≈' : '✗'} ${esc(x.t)}${x.close && !x.ok ? ' <small>right anime!</small>' : ''}</li>`).join('')}</ol>` : ''}
+      </div>
+    </div>
+    ${cg.practice ? '' : `<section class="gstats"><h3>Your stats</h3>
+      <div class="tiles gt"><div><b>${s.played}</b><span>played</span></div><div><b>${s.played ? Math.round(s.wins / s.played * 100) : 0}%</b><span>won</span></div><div><b>${curStreak(s)}</b><span>current streak</span></div><div><b>${s.max}</b><span>best streak</span></div></div>
+      <div class="gdist">${s.dist.map((n, i) => `<div class="bar1"><span class="bl">${i + 1}</span><span class="bt"><i style="width:${Math.max(4, Math.round(n / Math.max(1, ...s.dist) * 100))}%;background:var(--grad)"></i></span><span class="bn">${n}</span></div>`).join('')}</div>
+      <p class="hint">${session ? 'Your streak shows on the <a href="#/leaderboard/character">leaderboard</a>.' : '<a href="#/account">Sign in</a> to put your streak on the leaderboard.'} Also try <a href="#/guess">Guess the anime</a>.</p></section>`}
+  </section>`;
+  if (cg.done) {
+    document.getElementById('cgPractice').onclick = () => renderCharGuess(true);
+    const sh = document.getElementById('cgShare');
+    if (sh) sh.onclick = e => copyText(`AnimeScout Guess the character #${no} ${cg.won ? tries : 'X'}/6\n${sq}\nhttps://sot-animescout.com/#/guess-character`, e.currentTarget);
+    const nx = document.getElementById('cgNext');
+    if (nx) { const tick = () => { if (!nx.isConnected) return clearInterval(tm); const now = new Date(), next = new Date(now); next.setHours(24, 0, 0, 0); const sec = Math.floor((next - now) / 1000); nx.textContent = `Next character in ${Math.floor(sec / 3600)}h ${Math.floor(sec % 3600 / 60)}m.`; }; const tm = setInterval(tick, 30000); tick(); }
+    return;
+  }
+  const inp = document.getElementById('cgIn'), box = document.getElementById('cgSugg');
+  let timer, tok = 0;
+  inp.oninput = () => {
+    clearTimeout(timer); const q = inp.value.trim();
+    if (q.length < 2) { box.innerHTML = ''; return; }
+    timer = setTimeout(async () => {
+      const my = ++tok;
+      try { const d = await gql(Q_CFIND, {q}); if (my !== tok) return;
+        box.innerHTML = d.Page.characters.map(c => { const sh = c.media?.nodes?.[0]; return `<button type="button" class="sg" data-cpick="${Number(c.id)}" data-ct="${esc(c.name.full)}" data-cs="${Number(sh?.id) || 0}"><span class="ph"></span><span><b>${esc(c.name.full)}</b><small>${esc(sh ? titleOf(sh) : '')}</small></span></button>`; }).join('') || '<p class="hint" style="padding:8px">No matches.</p>';
+      } catch { box.innerHTML = ''; }
+    }, 300);
+  };
+  const pick = b => submitCharGuess(Number(b.dataset.cpick), b.dataset.ct, Number(b.dataset.cs));
+  box.onclick = e => { const b = e.target.closest('[data-cpick]'); if (b) pick(b); };
+  document.getElementById('cgForm').onsubmit = e => { e.preventDefault(); const b = box.querySelector('[data-cpick]'); if (b) pick(b); };
+  document.getElementById('cgSkip').onclick = () => submitCharGuess(0, 'Skipped', 0);
+  inp.focus({preventScroll: true});
+}
+function submitCharGuess(id, t, showId) {
+  const a = cg.ans;
+  const ok = id === a.id || (id && norm(t) === norm(a.name.full));
+  const close = !ok && !!showId && a.media.nodes.some(m => m.id === showId);   // right anime, wrong character: a hint, not a win
+  cg.guesses.push({id, t, ok, close});
+  if (ok || cg.guesses.length >= 6) {
+    cg.done = true; cg.won = ok;
+    if (!cg.practice) {
+      const s = cgs.stats;
+      if (s.last !== cg.day) {
+        s.played++; s.last = cg.day;
+        if (ok) { s.wins++; s.dist[cg.guesses.length - 1]++; s.streak = s.lastWin === cg.day - 1 ? s.streak + 1 : 1; s.lastWin = cg.day; s.max = Math.max(s.max, s.streak); }
+        else s.streak = 0;
+      }
+    }
+  }
+  if (!cg.practice) { cgs.today = {day: cg.day, id: a.id, guesses: cg.guesses, done: cg.done, won: cg.won}; saveCgs(); }
+  paintCharGuess();
+}
+const curStreak = s => s.lastWin >= dayNum() - 1 ? s.streak || 0 : 0;
+
+/* ================= Public profiles, friends, Watch Together, leaderboards ================= */
+const PUB_KEY = 'animescout.pub.v1';
+NO_SYNC.add(PUB_KEY);
+let socialReady = true;   // false if the database hasn't had the social setup snippet yet
+const rpc = (fn, body) => supa(`/rest/v1/rpc/${fn}`, {method: 'POST', body, auth: !!session});
+const pubItem = e => ({id: Number(e.id), t: titleOf(e).slice(0, 90), c: e.coverImage?.large || '', ...(e.p ? {p: e.p} : {}), ...(e.episodes ? {e: e.episodes} : {})});
+function buildPublic() {
+  const by = s => watchlist.filter(e => e.s === s);
+  const done = by('completed');
+  const counts = new Map();
+  watchlist.filter(e => e.s !== 'plan' && e.s !== 'dropped').forEach(e => (e.genres || []).forEach(g => counts.set(g, (counts.get(g) || 0) + 1)));
+  const genres = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 5).map(x => x[0]);
+  const y = new Date().getFullYear(), yr = wrapCompute(new Date(y, 0, 1).getTime(), new Date(y + 1, 0, 1).getTime());
+  const tierS = (tl?.tiers?.[0]?.ids || []).slice(0, 12).map(id => ({id: Number(id), t: String(tl.meta?.[id]?.t || '').slice(0, 90), c: tl.meta?.[id]?.img || ''}));
+  return {v: 1, watching: by('watching').slice(0, 40).map(pubItem), plan: by('plan').slice(0, 300).map(pubItem), done: done.slice(0, 800).map(e => Number(e.id)),
+    doneN: done.length, recent: done.slice(0, 12).map(pubItem), genres, persona: PERSONA[genres[0]] || 'Anime Explorer',
+    tier: {title: String(tl?.title || '').slice(0, 60), s: tierS, sLabel: tl?.tiers?.[0]?.l || 'S'},
+    year: {y, eps: [...yr.per.values()].reduce((a, r) => a + r.eps, 0), done: [...yr.per.values()].filter(r => r.done).length}};
+}
+function buildStats() {
+  const one = s => ({streak: curStreak(s), max: s.max || 0, wins: s.wins || 0, played: s.played || 0, lastWin: s.lastWin});
+  return {anime: one(gs.stats), character: one(cgs.stats)};
+}
+let pubLast = jget(PUB_KEY, '');
+async function publishPublic(force) {
+  if (!session || !acctOn() || !socialReady || !profile?.username) return;
+  const body = {public_data: buildPublic(), stats: buildStats()};
+  const sig = JSON.stringify(body).length + ':' + JSON.stringify(body).split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 0);
+  if (!force && sig === pubLast) return;
+  try { await supa(`/rest/v1/profiles?id=eq.${session.user.id}`, {method: 'PATCH', body}); pubLast = sig; jset(PUB_KEY, sig); }
+  catch (e) { if (/column|schema cache/i.test(e.message)) socialReady = false; }
+}
+const needSignIn = what => `<section class="wrap acct"><div class="acard"><h1>${esc(what)}</h1><p class="hint">Sign in to use this. It's free and keeps your watchlist on every device too.</p>
+  <div class="linkrow"><a class="btn" href="#/account">Create an account</a><a class="btn ghost" href="#/account/signin">Sign in</a></div></div></section>`;
+const notReady = () => `<section class="wrap acct"><div class="acard"><h1>Almost ready</h1><p class="hint">Friends and profiles need one more setup step in the database. If you run this site, paste <b>beta/supabase-social.sql</b> into the Supabase SQL Editor and run it.</p></div></section>`;
+const pubCard = (x, note) => card({id: x.id, title: {english: x.t}, coverImage: {large: x.c}}, {note});
+const profLink = u => `#/u/${encodeURIComponent(u)}`;
+
+/* ---------- profile page: #/u/<username> ---------- */
+async function renderProfilePage(name) {
+  document.title = `${name} — AnimeScout`;
+  if (!acctOn()) { app.innerHTML = `<div class="wrap"><p class="msg">Profiles are coming soon.</p></div>`; return; }
+  app.innerHTML = `<section class="wrap acct"><div class="acard"><p class="msg" style="padding:30px 0">Loading profile…</p></div></section>`;
+  let p;
+  try { p = (await rpc('get_profile', {name}))?.[0]; }
+  catch (e) { app.innerHTML = /function|schema cache/i.test(e.message) ? notReady() : `<div class="wrap"><p class="msg">Couldn't load this profile (${esc(niceAuthError(e))}).</p></div>`; return; }
+  if (!location.hash.startsWith('#/u/')) return;
+  if (!p) { app.innerHTML = `<section class="wrap acct"><div class="acard"><h1>No one called “${esc(name)}”</h1><p class="hint">Check the spelling of the username.</p><div class="linkrow"><a class="btn ghost" href="#/friends">Find friends</a></div></div></section>`; return; }
+  const d = p.public_data, s = p.stats || {}, rel = p.relation;
+  const action = rel === 'self' ? `<a class="btn ghost" href="#/account">Edit my profile</a>`
+    : rel === 'friend' ? `<a class="btn" href="#/together/${encodeURIComponent(p.username)}">Watch together</a>`
+    : rel === 'requested' ? `<span class="pill">Friend request sent</span>`
+    : rel === 'incoming' ? `<button class="btn" id="pAccept">Accept friend request</button>`
+    : session ? `<button class="btn" id="pAdd">Add friend</button>` : `<a class="btn ghost" href="#/account">Sign in to add as a friend</a>`;
+  const streaks = ['anime', 'character'].map(k => s[k]?.streak ? `<span class="pill">🔥 ${Number(s[k].streak)}-day ${k === 'anime' ? 'Guess the anime' : 'Guess the character'} streak</span>` : '').join('');
+  app.innerHTML = `<section class="wrap prof">
+    <div class="acard phead2">${avatarHTML(p, 104)}<div><h1>${esc(p.username)}</h1>
+      ${d ? `<p class="hint" style="margin:2px 0 8px">${esc(d.persona || '')}${d.doneN ? ` · ${Number(d.doneN)} anime finished` : ''}</p>` : ''}
+      <div class="pills">${streaks}${d?.genres?.length ? d.genres.slice(0, 3).map(g => `<span class="chip" style="${gstyle(g)}"><i></i>${esc(g)}</span>`).join('') : ''}</div>
+      <div class="linkrow">${action}${d && (p.is_public || rel === 'self') ? '<button class="btn ghost" id="pShare">Copy profile link</button>' : ''}</div><p class="hint" id="pMsg" role="status"></p></div></div>
+    ${!d ? `<div class="acard"><h2>This profile is private</h2><p class="hint">${esc(p.username)} only shares their anime with friends.${rel === 'none' && session ? ' Send a friend request to see it.' : ''}</p></div>` : `
+      ${rel === 'self' && !p.is_public ? '<p class="hint" style="margin-top:16px">Only you and your friends can see this page. Turn on “Public profile” in <a href="#/account">your account</a> to share it with anyone.</p>' : ''}
+      ${d.watching?.length ? `<section class="sec"><h2>Watching now</h2><div class="rail">${d.watching.map(x => pubCard(x, x.p ? `Episode ${x.p}${x.e ? ` of ${x.e}` : ''}` : 'Just started')).join('')}</div></section>` : ''}
+      ${d.tier?.s?.length ? `<section class="sec"><h2>${esc(d.tier.sLabel || 'S')} tier${d.tier.title ? ` · ${esc(d.tier.title)}` : ''}</h2><div class="rail">${d.tier.s.map(x => pubCard(x, `${d.tier.sLabel || 'S'} tier`)).join('')}</div></section>` : ''}
+      ${d.recent?.length ? `<section class="sec"><h2>Recently finished</h2><div class="rail">${d.recent.map(x => pubCard(x, 'Finished')).join('')}</div></section>` : ''}
+      ${d.year?.eps ? `<div class="acard"><h2>${Number(d.year.y)} so far</h2><div class="tiles mini"><div><b>${Number(d.year.eps)}</b><span>episodes</span></div><div><b>${Number(d.year.done)}</b><span>finished</span></div><div><b>${Number(s.anime?.max || 0)}</b><span>best anime streak</span></div><div><b>${Number(s.character?.max || 0)}</b><span>best character streak</span></div></div></div>` : ''}
+      ${!d.watching?.length && !d.recent?.length && !d.tier?.s?.length ? '<p class="msg">Nothing shared yet.</p>' : ''}`}
+  </section>`;
+  const msg = document.getElementById('pMsg');
+  const add = document.getElementById('pAdd'); if (add) add.onclick = async () => { add.disabled = true; try { await sendFriendRequest(p); msg.textContent = 'Friend request sent.'; add.outerHTML = '<span class="pill">Friend request sent</span>'; } catch (e) { msg.textContent = niceAuthError(e); add.disabled = false; } };
+  const acc = document.getElementById('pAccept'); if (acc) acc.onclick = async () => { try { await acceptFriend(p.id); renderProfilePage(name); } catch (e) { msg.textContent = niceAuthError(e); } };
+  const sh = document.getElementById('pShare'); if (sh) sh.onclick = e => copyText(`${location.origin}${location.pathname}${profLink(p.username)}`, e.currentTarget);
+}
+
+/* ---------- friends: #/friends ---------- */
+async function friendRows() {
+  const rows = await supa('/rest/v1/friendships?select=requester,addressee,status,created_at') || [];
+  const me = session.user.id, other = r => r.requester === me ? r.addressee : r.requester;
+  const ids = [...new Set(rows.map(other))];
+  const cards = ids.length ? await rpc('user_cards', {ids}) : [];
+  const byId = new Map((cards || []).map(c => [c.id, c]));
+  return rows.map(r => ({...r, other: other(r), card: byId.get(other(r)) || {username: '(deleted)'}, incoming: r.addressee === me})).filter(r => r.card.username);
+}
+async function sendFriendRequest(target) {
+  const me = session.user.id;
+  if (target.id === me) throw new Error("That's you!");
+  const existing = (await friendRows()).find(r => r.other === target.id);
+  if (existing?.status === 'accepted') throw new Error(`You're already friends with ${target.username}.`);
+  if (existing?.incoming) return acceptFriend(target.id);
+  if (existing) throw new Error('Friend request already sent.');
+  await supa('/rest/v1/friendships', {method: 'POST', body: {requester: me, addressee: target.id}});
+}
+const acceptFriend = id => supa(`/rest/v1/friendships?requester=eq.${id}&addressee=eq.${session.user.id}`, {method: 'PATCH', body: {status: 'accepted'}});
+const removeFriend = id => supa(`/rest/v1/friendships?or=(and(requester.eq.${id},addressee.eq.${session.user.id}),and(requester.eq.${session.user.id},addressee.eq.${id}))`, {method: 'DELETE'});
+async function renderFriends() {
+  document.title = 'Friends — AnimeScout';
+  if (!acctOn()) { app.innerHTML = `<div class="wrap"><p class="msg">Friends are coming soon.</p></div>`; return; }
+  if (!session) { app.innerHTML = needSignIn('Friends'); return; }
+  app.innerHTML = `<section class="wrap acct"><div class="acard"><p class="msg" style="padding:30px 0">Loading friends…</p></div></section>`;
+  let rows;
+  try { rows = await friendRows(); } catch (e) { app.innerHTML = /function|schema cache|relation|does not exist/i.test(e.message) ? notReady() : `<div class="wrap"><p class="msg">Couldn't load friends (${esc(niceAuthError(e))}).</p></div>`; return; }
+  if (!location.hash.startsWith('#/friends')) return;
+  const inc = rows.filter(r => r.status === 'pending' && r.incoming), out = rows.filter(r => r.status === 'pending' && !r.incoming), fr = rows.filter(r => r.status === 'accepted');
+  const who = r => `<a class="fwho" href="${profLink(r.card.username)}">${avatarHTML(r.card, 48)}<b>${esc(r.card.username)}</b></a>`;
+  app.innerHTML = `<section class="wrap acct">
+    <div class="bar" style="margin-top:34px"><h2>Friends</h2><a class="btn ghost" href="#/leaderboard">Leaderboards</a></div>
+    <div class="acard"><h2>Add a friend</h2><form class="aform" id="fAdd"><label for="fName">Their AnimeScout username</label>
+      <div class="alrow"><input id="fName" class="code" autocomplete="off" autocapitalize="off" maxlength="20" required><button class="btn">Send request</button></div><p class="hint" id="fMsg" role="status"></p></form>
+      ${profile?.username ? `<p class="hint">Your username is <b>${esc(profile.username)}</b>. Share it so friends can add you.</p>` : ''}</div>
+    ${inc.length ? `<div class="acard"><h2>Friend requests</h2><ul class="flist">${inc.map(r => `<li>${who(r)}<div class="linkrow"><button class="btn" data-acc="${esc(r.other)}">Accept</button><button class="btn ghost" data-rm="${esc(r.other)}">Decline</button></div></li>`).join('')}</ul></div>` : ''}
+    <div class="acard"><h2>Your friends${fr.length ? ` (${fr.length})` : ''}</h2>${fr.length ? `<ul class="flist">${fr.map(r => `<li>${who(r)}<div class="linkrow"><a class="btn" href="#/together/${encodeURIComponent(r.card.username)}">Watch together</a><button class="btn ghost" data-rm="${esc(r.other)}" data-confirm="1">Remove</button></div></li>`).join('')}</ul>`
+      : '<p class="hint">No friends yet. Add someone by their username above.</p>'}</div>
+    ${out.length ? `<div class="acard"><h2>Sent requests</h2><ul class="flist">${out.map(r => `<li>${who(r)}<div class="linkrow"><span class="pill">Waiting</span><button class="btn ghost" data-rm="${esc(r.other)}">Cancel</button></div></li>`).join('')}</ul></div>` : ''}
+  </section>`;
+  const msg = document.getElementById('fMsg');
+  document.getElementById('fAdd').onsubmit = async e => {
+    e.preventDefault(); const v = document.getElementById('fName').value.trim().replace(/^@/, '');
+    if (!USER_RE.test(v)) { msg.textContent = 'Usernames are 3–20 letters, numbers or _.'; return; }
+    msg.textContent = 'Looking…';
+    try { const t = (await rpc('find_user', {name: v}))?.[0]; if (!t) { msg.textContent = `No one called “${v}”. Check the spelling.`; return; } await sendFriendRequest(t); renderFriends(); }
+    catch (er) { msg.textContent = niceAuthError(er); }
+  };
+  app.querySelectorAll('[data-acc]').forEach(b => b.onclick = async () => { b.disabled = true; try { await acceptFriend(b.dataset.acc); renderFriends(); } catch (er) { note(niceAuthError(er)); b.disabled = false; } });
+  app.querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => {
+    if (b.dataset.confirm && b.dataset.confirm !== 'go') { b.dataset.confirm = 'go'; b.textContent = 'Tap again to remove'; return; }
+    b.disabled = true; try { await removeFriend(b.dataset.rm); renderFriends(); } catch (er) { note(niceAuthError(er)); b.disabled = false; }
+  });
+}
+
+/* ---------- Watch together: #/together/<username> ---------- */
+async function renderTogether(name) {
+  document.title = `Watch together with ${name} — AnimeScout`;
+  if (!acctOn()) { app.innerHTML = `<div class="wrap"><p class="msg">Coming soon.</p></div>`; return; }
+  app.innerHTML = `<section class="wrap"><p class="msg">Comparing your lists…</p></section>`;
+  let p;
+  try { p = (await rpc('get_profile', {name}))?.[0]; } catch (e) { app.innerHTML = /function|schema cache/i.test(e.message) ? notReady() : `<div class="wrap"><p class="msg">Couldn't load (${esc(niceAuthError(e))}).</p></div>`; return; }
+  if (!location.hash.startsWith('#/together/')) return;
+  if (!p?.public_data) { app.innerHTML = `<section class="wrap acct"><div class="acard"><h1>Can't compare yet</h1><p class="hint">${p ? `${esc(p.username)}'s list is private. Once you're friends, you can watch together.` : `No one called “${esc(name)}”.`}</p><div class="linkrow"><a class="btn" href="#/friends">Friends</a></div></div></section>`; return; }
+  const them = p.public_data, mine = buildPublic();
+  const myAll = new Map(watchlist.map(e => [Number(e.id), e])), theirPlan = new Map((them.plan || []).map(x => [x.id, x])), theirDone = new Set(them.done || []);
+  const both = mine.plan.filter(x => theirPlan.has(x.id));
+  const theyLoved = mine.plan.filter(x => theirDone.has(x.id));
+  const youSaw = (them.plan || []).filter(x => myAll.get(x.id)?.s === 'completed');
+  const bothWatching = mine.watching.filter(x => (them.watching || []).some(y => y.id === x.id));
+  const shared = (mine.genres || []).filter(g => (them.genres || []).includes(g));
+  const pickGenres = (shared.length ? shared : [...(mine.genres || []).slice(0, 1), ...(them.genres || []).slice(0, 1)]).slice(0, 2);
+  const sec = (title, sub, list, note) => list.length ? `<section class="sec"><h2>${title}</h2><p class="sub">${sub}</p><div class="rail">${list.slice(0, 24).map(x => pubCard(x, note)).join('')}</div></section>` : '';
+  app.innerHTML = `<section class="wrap">
+    <div class="tog acard">${avatarHTML(profile, 64)}<span class="tplus">+</span>${avatarHTML(p, 64)}<div><h1>You &amp; ${esc(p.username)}</h1>
+      <p class="hint" style="margin:2px 0 0">${shared.length ? `You both love ${esc(shared.slice(0, 3).join(', '))}.` : 'Here is what lines up between your lists.'}</p></div></div>
+    ${sec('You both want to watch', 'On both of your Plan to watch lists: perfect for watching together.', both, 'You both planned this')}
+    ${sec('Watching right now, both of you', 'Compare where you are.', bothWatching, 'You both are watching')}
+    ${sec(`${esc(p.username)} finished these`, 'They are on your list, so ask them if they are worth it.', theyLoved, `${p.username} finished it`)}
+    ${sec(`You finished these`, `They are on ${esc(p.username)}'s list, so you can recommend them.`, youSaw, 'You finished it')}
+    <section class="sec"><h2>Picks for you both</h2><p class="sub">${pickGenres.length ? `Top-rated ${esc(pickGenres.join(' + '))} anime neither of you has saved.` : 'Popular anime neither of you has saved.'}</p><div class="rail" id="togPicks">${skeletons(6)}</div></section>
+    ${!both.length && !theyLoved.length && !youSaw.length && !bothWatching.length ? '<p class="hint">No overlap yet. Add some shows to your Plan to watch and check back.</p>' : ''}
+  </section>`;
+  try {
+    const seen = new Set([...myAll.keys(), ...theirPlan.keys(), ...theirDone, ...(them.watching || []).map(x => x.id)]);
+    const d = await gql(Q_BROWSE, {genres: pickGenres.length ? pickGenres : null, sort: ['SCORE_DESC'], formats: ['TV', 'MOVIE', 'ONA'], status: ['FINISHED', 'RELEASING'], popMin: 20000, page: 1, perPage: 40});
+    const el = document.getElementById('togPicks');
+    if (el) el.innerHTML = d.Page.media.filter(m => !seen.has(m.id) && !hasRel(m, 'PREQUEL')).slice(0, 12).map(m => card(m)).join('') || '<p class="hint">You two have seen everything!</p>';
+  } catch { const el = document.getElementById('togPicks'); if (el) el.innerHTML = '<p class="hint">Couldn\'t load picks right now.</p>'; }
+}
+
+/* ---------- leaderboards: #/leaderboard/<anime|character>/<all|friends> ---------- */
+async function renderLeaderboard(kind, scope) {
+  kind = kind === 'character' ? 'character' : 'anime'; scope = scope === 'friends' ? 'friends' : 'all';
+  document.title = 'Leaderboards — AnimeScout';
+  const tabs = `<div class="tabs" role="group" aria-label="Game" style="display:inline-flex"><a class="tablink" href="#/leaderboard/anime/${scope}" aria-pressed="${kind === 'anime'}">Guess the anime</a><a class="tablink" href="#/leaderboard/character/${scope}" aria-pressed="${kind === 'character'}">Guess the character</a></div>
+    <div class="tabs" role="group" aria-label="Who" style="display:inline-flex"><a class="tablink" href="#/leaderboard/${kind}/all" aria-pressed="${scope === 'all'}">Everyone</a><a class="tablink" href="#/leaderboard/${kind}/friends" aria-pressed="${scope === 'friends'}">Friends</a></div>`;
+  app.innerHTML = `<section class="wrap"><div class="bar" style="margin-top:34px"><h2>Leaderboards</h2><a class="btn" href="#/${kind === 'anime' ? 'guess' : 'guess-character'}">Play today's puzzle</a></div><div class="lbtabs">${tabs}</div><div id="lbBody"><p class="msg">Loading…</p></div></section>`;
+  const body = document.getElementById('lbBody');
+  if (!acctOn()) { body.innerHTML = '<p class="msg">Leaderboards are coming soon.</p>'; return; }
+  if (scope === 'friends' && !session) { body.innerHTML = '<p class="msg"><a href="#/account">Sign in</a> to compare streaks with your friends.</p>'; return; }
+  if (session) await publishPublic().catch(() => {});
+  let rows;
+  try { rows = await rpc('leaderboard', {kind, scope}); } catch (e) { body.innerHTML = /function|schema cache/i.test(e.message) ? notReady() : `<p class="msg">Couldn't load the leaderboard (${esc(niceAuthError(e))}).</p>`; return; }
+  if (!body.isConnected) return;
+  body.innerHTML = rows?.length ? `<ol class="lb">${rows.map((r, i) => `<li class="${r.me ? 'me' : ''}"><span class="lbr">${i + 1}</span>
+      <a class="fwho" href="${profLink(r.username)}">${avatarHTML(r, 40)}<b>${esc(r.username)}${r.me ? ' <small>(you)</small>' : ''}</b></a>
+      <span class="lbs"><b>${Number(r.streak)}</b><small>day streak</small></span><span class="lbs dim"><b>${Number(r.best)}</b><small>best</small></span><span class="lbs dim"><b>${Number(r.wins)}</b><small>wins</small></span></li>`).join('')}</ol>`
+    : `<p class="msg">${scope === 'friends' ? 'No streaks among your friends yet. Play today and invite them!' : 'No one is on the board yet. Solve today\'s puzzle and be first!'}</p>`;
+  body.insertAdjacentHTML('beforeend', `<p class="hint">Streaks count consecutive days solved. ${session ? 'You can hide yourself from the Everyone board in <a href="#/account">your account</a>.' : '<a href="#/account">Sign in</a> to appear here.'}</p>`);
 }
 
 function route() {
@@ -4661,7 +5009,7 @@ function route() {
   const qi = h.indexOf('?');
   if (qi >= 0 && BROWSE_KINDS.includes(h.slice(0, qi).split('/')[0])) { qs = h.slice(qi + 1); h = h.slice(0, qi); }
   const [kind, ...rest] = h.split('/');
-  const navKey = kind === 'import' ? 'lists' : ['play', 'guess', 'quiz', 'vs', 'tiers', 'wheel', 'whoami'].includes(kind) ? 'play' : ['lists', 'season', 'schedule', 'free', 'top', 'powers'].includes(kind) ? kind : kind ? '-' : '';
+  const navKey = kind === 'import' ? 'lists' : ['play', 'guess', 'quiz', 'vs', 'tiers', 'wheel', 'whoami', 'guess-character', 'leaderboard'].includes(kind) ? 'play' : ['lists', 'season', 'schedule', 'free', 'top', 'powers'].includes(kind) ? kind : kind ? '-' : '';
   document.querySelectorAll('[data-nav]').forEach(a => a.setAttribute('aria-current', a.dataset.nav === navKey ? 'page' : 'false'));
   const arg = decodeURIComponent(rest.join('/') || '');
   if (kind === 'moved') { app.innerHTML = '<div class="wrap"><p class="msg">Bringing over your saved anime…</p></div>'; if (!window.__asMoving) location.hash = '#/'; return; }
@@ -4678,6 +5026,11 @@ function route() {
   if (kind === 'guess') { window.scrollTo(0, 0); return renderGuess(false); }
   if (kind === 'achievements') { window.scrollTo(0, 0); return renderAchievements(); }
   if (kind === 'powers') { window.scrollTo(0, 0); return rest[0] ? renderPower(rest[0], rest[1]) : renderPowersHub(); }
+  if (kind === 'guess-character') { window.scrollTo(0, 0); return renderCharGuess(false); }
+  if (kind === 'u' && rest[0]) { window.scrollTo(0, 0); return renderProfilePage(decodeURIComponent(rest[0])); }
+  if (kind === 'friends') { window.scrollTo(0, 0); return renderFriends(); }
+  if (kind === 'together' && rest[0]) { window.scrollTo(0, 0); return renderTogether(decodeURIComponent(rest[0])); }
+  if (kind === 'leaderboard') { window.scrollTo(0, 0); return renderLeaderboard(rest[0], rest[1]); }
   if (kind === 'account') { window.scrollTo(0, 0); return renderAccount(rest[0]); }
   if (kind === 'wrapped') { window.scrollTo(0, 0); return renderWrapped(rest[0], rest[1]); }
   if (kind === 'order' && /^\d+$/.test(rest[0] || '')) { window.scrollTo(0, 0); return renderOrder(Number(rest[0])); }
@@ -4722,7 +5075,7 @@ window.addEventListener('hashchange', () => { closeTrailer(); route(); setTimeou
   function applyTheme() {
     if (theme === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', theme);
     const light = theme === 'light' || (theme === 'auto' && mq?.matches);
-    if (meta) meta.content = light ? '#f6f5fa' : '#0b0b10';
+    if (meta) meta.content = light ? '#f4f6f6' : '#0e1011';
     const next = ORDER[(ORDER.indexOf(theme) + 1) % ORDER.length];
     btn.innerHTML = ICON[theme];
     btn.setAttribute('aria-label', `Colour theme: ${NAME[theme]}. Switch to ${NAME[next].split(' (')[0]}`);
