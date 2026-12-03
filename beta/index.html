@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AnimeScout — Find Anime by Genre</title>
 <meta name="description" content="Find anime suggestions by genre, with synopses, main characters, artwork, every season and related shows.">
 <meta name="theme-color" content="#0e1011">
@@ -366,7 +366,7 @@ body{background:
 .slide.sk::before{display:none}
 .scontent{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:48px;align-items:end;padding-block:70px 86px;width:100%}
 .stext{color:#fff;max-width:640px}
-.skick{margin:0;font-weight:700;font-size:15px;color:#ff8aa0}
+.skick{margin:0;font-weight:700;font-size:15px;color:#5eead4}
 .stitle{font-family:var(--disp);font-weight:400;font-size:clamp(32px,5vw,62px);line-height:1.02;margin:8px 0 14px;text-wrap:balance;text-shadow:0 4px 30px rgba(0,0,0,.5)}
 .smeta{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 14px;padding:0}
 .smeta li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:500;white-space:nowrap}
@@ -687,7 +687,7 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
 .atext h3{font-family:var(--disp);font-weight:400;font-size:clamp(26px,3.4vw,38px);line-height:1.08;margin:6px 0 10px}
 .atext h3 a{text-decoration:none}
 .awhy{margin:0;color:rgba(255,255,255,.9)}
-.aotd .kicker{color:#ff8aa0}
+.aotd .kicker{color:var(--acc)}
 .aotd .heart{position:static;width:46px;height:46px}
 .bdays .bday{flex:0 0 130px;scroll-snap-align:start;text-align:center;text-decoration:none;display:grid;justify-items:center;gap:2px}
 .bimg{width:110px;height:110px;border-radius:50%;padding:4px;background:conic-gradient(from 0deg,#14b8a6,#94a3b8,#0e7490,#cbd5e1,#14b8a6)}
@@ -979,6 +979,64 @@ img.av{background:var(--surf2)}
 .rx button span{font-weight:700;font-size:13px}
 .adm p{margin:0 0 4px}
 @media(max-width:600px){.scorebtns{grid-template-columns:repeat(5,minmax(0,1fr))}.fitem{grid-template-columns:40px minmax(0,1fr);padding:10px 12px}.fcover{display:none}}
+
+/* ================= Dec 2026 look: bottom bar, home chapters, cinematic anime pages ================= */
+#app{position:relative}
+.tabbar,.sheet{display:none}
+@media(max-width:760px){
+ .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:65;padding:4px 6px calc(4px + env(safe-area-inset-bottom));
+   background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+ .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;border:0;background:none;color:var(--mute);font:inherit;font-size:11px;font-weight:700;text-decoration:none;cursor:pointer;border-radius:14px;position:relative}
+ .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+ .tabbar [aria-current=page],.tabbar [aria-expanded=true],.tabbar .on{color:var(--acc)}
+ .tabbar [aria-current=page]::before,.tabbar [aria-expanded=true]::before,.tabbar .on::before{content:"";position:absolute;top:2px;width:44px;height:30px;border-radius:999px;background:color-mix(in srgb,var(--acc) 15%,transparent)}
+ .tabbar [aria-current=page] svg{transform:translateY(-1px)}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .top .nav{display:none}
+ .top .search{display:none}
+ body.homeish .top .search,body.sopen .top .search{display:flex}
+ .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+ .note{bottom:calc(84px + env(safe-area-inset-bottom))}
+ .betabar{bottom:calc(76px + env(safe-area-inset-bottom))}
+ .sheet{display:block;position:fixed;inset:0;z-index:64;background:rgba(0,0,0,.45)}
+ .sheet[hidden]{display:none}
+ .sheetbox{position:absolute;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;background:var(--surf);border-radius:24px 24px 0 0;padding:14px 16px calc(84px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px -20px rgba(0,0,0,.5);animation:sheetup .22s ease}
+ .sheethead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+ .sheethead h2{margin:0;font-family:var(--disp);font-weight:400;font-size:24px}
+ .sheetx{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surf2);color:var(--ink);font-size:22px;cursor:pointer}
+ .sheetgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .sheetgrid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;padding:12px 6px;border-radius:16px;background:var(--surf2);color:var(--ink);text-decoration:none;font-weight:700;font-size:13px;text-align:center}
+ .sheetgrid svg{width:26px;height:26px;fill:none;stroke:var(--acc);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ body.sheetopen{overflow:hidden}
+}
+@keyframes sheetup{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.chap{padding-top:clamp(56px,8vw,92px)}
+.chap::before{content:"";display:block;height:2px;width:72px;border-radius:2px;background:var(--grad);margin-bottom:16px}
+.chapk{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.chaph{font-family:var(--disp);font-weight:400;font-size:clamp(30px,4.2vw,46px);line-height:1.06;margin:6px 0 0}
+.chap + .sec,.chap + .wrap + .sec{padding-top:22px}
+.moodhead{font-size:20px;margin:40px 0 12px}
+.moodpills{display:flex;flex-wrap:wrap;gap:8px}
+.dhead{min-height:clamp(420px,62vh,640px)}
+.dhead .banner img{animation:drift 32s ease-in-out infinite alternate;transform-origin:60% 40%}
+.dhead .banner.blur img{animation:none}
+@keyframes drift{from{transform:scale(1.03)}to{transform:scale(1.13) translate(-1.5%,-1%)}}
+@media(min-width:761px){.dhead .banner::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 78%,transparent) 0%,color-mix(in srgb,var(--bg) 25%,transparent) 45%,transparent 70%)}}
+.banner::after{z-index:1}
+.dhead>.wrap{position:relative;z-index:2}
+.dglow{position:absolute;left:0;right:0;top:clamp(330px,52vh,560px);height:min(1200px,180vh);overflow:hidden;pointer-events:none;z-index:0;opacity:.32;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 38%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 38%,transparent 100%)}
+.dglow img{width:100%;height:100%;object-fit:cover;filter:blur(90px) saturate(1.6);transform:scale(1.3)}
+:root[data-theme=light] .dglow{opacity:.22}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .dglow{opacity:.22}}
+.dglow ~ .wrap{position:relative;z-index:1}
+@media(min-width:761px){.dtop{grid-template-columns:260px minmax(0,1fr);gap:42px}}
+.dtop .cover{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 34px 70px -18px color-mix(in srgb,var(--c,#000) 85%,#000),0 0 70px -6px rgba(45,212,191,.38);transition:transform .3s}
+.dtop .cover:hover{transform:translateY(-4px) rotate(-.6deg)}
+.char{grid-template-columns:88px minmax(0,1fr);align-items:center;padding:12px 14px 12px 0}
+.char img{width:72px;height:72px;min-height:0;border-radius:50%;margin-left:14px;object-fit:cover;object-position:center top;box-shadow:0 0 0 3px var(--surf),0 0 0 5px color-mix(in srgb,var(--acc) 60%,transparent)}
+.char div{padding:0}
+@media(prefers-reduced-motion:reduce){.dhead .banner img{animation:none}.sheetbox{animation:none}}
 /* ================= beta additions ================= */
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -1046,6 +1104,18 @@ p .seeall{white-space:normal}
 
 <div class="betabar" id="betaBar" role="note"><a href="https://sot-animescout.com/" title="Open the live site">Beta preview — changes waiting for your OK<span class="bl">&nbsp;· Open live site</span></a><button type="button" id="betaHide" aria-label="Hide beta banner">×</button></div>
 
+<nav class="tabbar" id="tabbar" aria-label="Main">
+ <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+ <button type="button" id="tabSearch" data-tab="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></button>
+ <a href="#/watchlist" data-tab="watchlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.5 5 6.8 5c2 0 3.4 1.1 4.2 2.4.8-1.3 2.2-2.4 4.2-2.4 3.3 0 5.2 3.3 3.8 6.4-2 4.2-9 8.6-9 8.6z"/></svg><span>Watchlist</span></a>
+ <a href="#/play" data-tab="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.8" cy="13.8" r=".6"/></svg><span>Play</span></a>
+ <button type="button" id="tabMore" data-tab="more" aria-expanded="false" aria-controls="moreSheet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>More</span></button>
+</nav>
+<div class="sheet" id="moreSheet" hidden><div class="sheetbox" role="dialog" aria-modal="true" aria-labelledby="moreTitle">
+ <div class="sheethead"><h2 id="moreTitle">More</h2><button type="button" class="sheetx" id="moreClose" aria-label="Close menu">×</button></div>
+ <div class="sheetgrid"><a href="#/season"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>This season</span></a><a href="#/schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Schedule</span></a><a href="#/free"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5S10.5 4 8 4.5 7 8.5 12 8.5zm0 0s1.5-4.5 4-4 1 4-4 4z"/></svg><span>Free to watch</span></a><a href="#/top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3M8 20h8M9.5 17h5"/></svg><span>Top 100</span></a><a href="#/powers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg><span>Power systems</span></a><a href="#/lists"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span>My lists</span></a><a href="#/friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.5-3.6 3.2-5.5 6.5-5.5s6 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.6.2 4.2 1.9 4.5 4.5"/></svg><span>Friends</span></a><a href="#/leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="5"/><path d="M8.5 11 6 3h4l2 5 2-5h4l-2.5 8"/></svg><span>Leaderboards</span></a><a href="#/wrapped"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.9 4.6 2.4 6.1 7 7-4.6.9-6.1 2.4-7 7-.9-4.6-2.4-6.1-7-7 4.6-.9 6.1-2.4 7-7z"/></svg><span>Wrapped</span></a><a href="#/stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>My stats</span></a><a href="#/achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/></svg><span>Achievements</span></a><a href="#/quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r=".8"/><circle cx="15.5" cy="15.5" r=".8"/><circle cx="12" cy="12" r=".8"/></svg><span>Find my anime</span></a><a href="#/import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span>Import a list</span></a><a href="#/account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.2 3.8-6.5 8-6.5s7.4 2.3 8 6.5"/></svg><span>My account</span></a></div>
+ <button class="installbtn btn ghost" hidden style="margin-top:14px;width:100%;justify-content:center">Install AnimeScout as an app</button>
+</div></div>
 <main id="app"><p class="msg">Loading…</p></main>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -1431,11 +1501,12 @@ async function renderBrowse() {
     <div class="chips" id="chips">${genres ? genreChips() : '<span class="msg" style="padding:0">Loading genres…</span>'}</div>
   </section>
   ${isHome ? homeSections() : ''}
+  ${isHome ? chapHTML('Everything', 'Browse all anime') : ''}
   <section class="wrap" id="browseTop">
     ${st.search ? pwHitsHTML(st.search) : ''}
     ${st.mood ? `<p class="sub" style="margin:24px 0 -14px">${esc(MOODS[st.mood].d)} <a href="#/">All moods</a></p>` : ''}
     <div class="bar">
-      <h2>${heading}</h2>
+      <h2 ${isHome ? 'class="sr"' : ''}>${heading}</h2>
       <div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center">
         ${st.search ? '' : `<label class="toggle"><input type="checkbox" id="firstOnly" ${st.firstOnly ? 'checked' : ''}> First seasons only</label>`}
         ${st.search ? '' : `<div class="tabs" role="group" aria-label="Sort">${SORTS.map(([v, l]) => `<button data-sort="${v}" aria-pressed="${st.sort === v}">${l}</button>`).join('')}</div>`}
@@ -1619,6 +1690,7 @@ async function renderDetail(id) {
   const back = st.mood ? `#/mood/${st.mood}` : st.search ? `#/search/${encodeURIComponent(st.search)}` : st.genres.length ? '#/genre/' + st.genres.map(encodeURIComponent).join('+') : '#/';
 
   app.innerHTML = `
+  <div class="dglow" aria-hidden="true" style="--c:${col(m.coverImage?.color)}"><img src="${esc(m.coverImage?.extraLarge || m.coverImage?.large || '')}" alt=""></div>
   <section class="dhead" style="--c:${col(m.coverImage?.color)}">
     <div class="banner ${m.bannerImage ? '' : 'blur'}"><img src="${esc(m.bannerImage || m.coverImage?.extraLarge || m.coverImage?.large || '')}" alt=""></div>
     <div class="wrap dtop">
@@ -1703,6 +1775,7 @@ async function renderDetail(id) {
     </section>
   </div>`;
 
+  { const dg = app.querySelector('.dglow'), dh = app.querySelector('.dhead'); if (dg && dh) dg.style.top = dh.offsetHeight + 'px'; }
   known.set(Number(m.id), slim(m));
   const saved = wlGet(m.id);
   if (saved && m.episodes && saved.episodes !== m.episodes) { saved.episodes = m.episodes; saveWL(); }
@@ -1849,24 +1922,33 @@ modal.addEventListener('click', e => { if (e.target === modal) closeTrailer(); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTrailer(); });
 
 /* ---------- home: "For you" + mood rows ---------- */
+const chapHTML = (k, t) => `<div class="wrap chap"><p class="chapk">${k}</p><h2 class="chaph">${t}</h2></div>`;
 function homeSections() {
   const picks = watchlist.filter(x => x.s !== 'dropped').slice(0, 3);
   const fy = picks.map((m, i) => `<section class="wrap sec fy" id="fySec${i}" hidden>
       <div class="rowhead"><h2>Because you saved <em>${esc(titleOf(m))}</em></h2>${railNav('fy' + i)}</div>
       <div class="rail" id="fy${i}"></div></section>`).join('');
-  const moods = Object.entries(MOODS).map(([k, m]) => `<section class="wrap sec" id="moodSec-${k}">
-      <div class="rowhead"><h2>${esc(m.t)}</h2><a class="seeall" href="#/mood/${k}">See all →</a></div>
-      <p class="sub">${esc(m.d)}</p><div class="rail" id="mood-${k}" data-mood="${k}">${skeletons(6)}</div></section>`).join('');
+  const keys = Object.keys(MOODS);
+  const mood = k => `<section class="wrap sec" id="moodSec-${k}">
+      <div class="rowhead"><h2>${esc(MOODS[k].t)}</h2><a class="seeall" href="#/mood/${k}">See all →</a></div>
+      <p class="sub">${esc(MOODS[k].d)}</p><div class="rail" id="mood-${k}" data-mood="${k}">${skeletons(6)}</div></section>`;
   const cw = watchlist.some(x => x.s === 'watching') ? `<section class="wrap sec" id="cwSec"><div class="rowhead"><h2>Continue watching</h2><a class="seeall" href="#/watchlist/watching">All watching →</a></div><p class="sub">Tap +1 after each episode. New episodes are flagged automatically.</p><div class="rail cw" id="cwRail"></div></section>` : '';
+  const wc = wrapCardHTML();
+  const yours = cw || wc || picks.length ? chapHTML('Your anime', 'Pick up where you left off') + cw + wc + (picks.length ? `<div class="foryou"><div class="wrap"><p class="kicker">For you</p></div>${fy}</div>` : '') : '';
   const aotd = `<section class="wrap sec"><div id="aotd"><div class="aotd sk" style="min-height:260px"></div></div></section>`;
+  const free = `<section class="wrap sec" id="freeSec"><div class="rowhead"><h2>Free to watch</h2><a class="seeall" href="#/free">See all →</a></div>
+        <p class="sub">Official, legal free streams — some only work in certain countries.</p><div class="rail" id="freeRail" data-free="1">${skeletons(6)}</div></section>`;
+  const moods = `<div class="wrap"><h3 class="moodhead">Pick a mood</h3><div class="moodpills">${keys.map(k => `<a class="chip" href="#/mood/${k}">${esc(MOODS[k].t)}</a>`).join('')}</div></div>`
+    + keys.slice(0, 2).map(mood).join('') + `<div id="moreMoods" hidden>${keys.slice(2).map(mood).join('')}</div>`
+    + `<div class="wrap"><button class="btn ghost" id="moreMoodsBtn" aria-expanded="false" aria-controls="moreMoods" style="margin-top:18px">Show ${keys.length - 2} more moods</button></div>`;
+  const tip = picks.length ? '' : `<div class="wrap"><p class="hint" style="margin:14px 0 0">Tip: tap the heart on shows you like, and we'll suggest picks just for you.</p></div>`;
   const bd = `<section class="wrap sec" id="bdSec"><div class="rowhead"><h2>Birthdays today</h2>${railNav('bdays')}</div><p class="sub">Characters celebrating today. Tap one to meet them.</p><div class="rail bdays" id="bdays"></div></section>`;
-  return cw + wrapCardHTML() + aotd + guessCard() + (picks.length ? `<div class="foryou"><div class="wrap"><p class="kicker">For you</p></div>${fy}</div>`
-      : `<div class="wrap"><p class="hint" style="margin:6px 0 0">Tip: tap the heart on shows you like, and we'll suggest picks just for you here.</p></div>`)
-    + bd + `<section class="wrap sec" id="freeSec"><div class="rowhead"><h2>Free to watch</h2><a class="seeall" href="#/free">See all →</a></div>
-        <p class="sub">Official, legal free streams — some only work in certain countries.</p><div class="rail" id="freeRail" data-free="1">${skeletons(6)}</div></section>`
-    + `<div class="wrap"><h2 class="bighead" style="margin-top:34px">Pick a mood</h2></div>${moods}`;
+  return yours + chapHTML('Discover', 'Something new tonight') + tip + aotd + free + moods + chapHTML('Play', 'Daily games &amp; fun') + guessCard() + bd;
 }
+
 async function loadHome() {
+  const mb = document.getElementById('moreMoodsBtn'), mm = document.getElementById('moreMoods');
+  if (mb) mb.onclick = () => { mm.hidden = !mm.hidden; mb.setAttribute('aria-expanded', !mm.hidden); mb.textContent = mm.hidden ? `Show ${mm.querySelectorAll('[data-mood]').length} more moods` : 'Show fewer moods'; };
   const watching = watchlist.filter(x => x.s === 'watching');
   if (watching.length) { paintCW(); loadAiring(watching.map(x => x.id)).then(paintCW); }
   // anime of the day, birthdays and "For you" now load only when you scroll close to them
@@ -5217,6 +5299,35 @@ async function renderAdmin() {
   });
 }
 
+/* ---------- phone bottom bar ---------- */
+{
+  const sheet = document.getElementById('moreSheet'), moreBtn = document.getElementById('tabMore');
+  let lastFocus = null;
+  const closeSheet = () => { if (sheet.hidden) return; sheet.hidden = true; moreBtn.setAttribute('aria-expanded', 'false'); document.body.classList.remove('sheetopen'); lastFocus?.focus?.({preventScroll: true}); };
+  moreBtn.onclick = () => {
+    if (!sheet.hidden) return closeSheet();
+    lastFocus = document.activeElement; sheet.hidden = false; moreBtn.setAttribute('aria-expanded', 'true'); document.body.classList.add('sheetopen');
+    sheet.querySelector('a')?.focus({preventScroll: true});
+  };
+  document.getElementById('moreClose').onclick = closeSheet;
+  sheet.addEventListener('click', e => { if (e.target === sheet || e.target.closest('a')) closeSheet(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+  window.addEventListener('hashchange', closeSheet);
+  document.getElementById('tabSearch').onclick = () => {
+    document.body.classList.add('sopen'); window.scrollTo({top: 0, behavior: reducedMotion() ? 'auto' : 'smooth'});
+    const q = document.getElementById('q'); setTimeout(() => q.focus(), 60);
+  };
+  document.getElementById('q').addEventListener('blur', () => setTimeout(() => { if (!document.getElementById('q').value.trim()) document.body.classList.remove('sopen'); }, 200));
+}
+function paintTabbar(kind, navKey) {
+  const homeish = !kind || BROWSE_KINDS.includes(kind);
+  document.body.classList.toggle('homeish', homeish);
+  document.body.classList.remove('sopen');
+  const cur = homeish ? 'home' : kind === 'watchlist' ? 'watchlist' : navKey === 'play' ? 'play' : '';
+  document.querySelectorAll('#tabbar [data-tab]').forEach(t => { if (t.tagName === 'A') t.setAttribute('aria-current', t.dataset.tab === cur ? 'page' : 'false'); });
+  document.getElementById('tabMore').classList.toggle('on', !cur && ['season', 'schedule', 'free', 'top', 'powers', 'lists', 'friends', 'wrapped', 'stats', 'achievements', 'import', 'account'].includes(kind));
+}
+
 function route() {
   if (acctOn() && /(^#|[#&/])(access_token|error_description)=/.test(location.hash)) return acctFromLink();
   let h = location.hash.replace(/^#\/?/, ''), qs = '';
@@ -5225,6 +5336,7 @@ function route() {
   const [kind, ...rest] = h.split('/');
   const navKey = kind === 'import' ? 'lists' : ['play', 'guess', 'quiz', 'vs', 'tiers', 'wheel', 'whoami', 'guess-character', 'leaderboard'].includes(kind) ? 'play' : ['lists', 'season', 'schedule', 'free', 'top', 'powers'].includes(kind) ? kind : kind ? '-' : '';
   document.querySelectorAll('[data-nav]').forEach(a => a.setAttribute('aria-current', a.dataset.nav === navKey ? 'page' : 'false'));
+  paintTabbar(kind, navKey);
   const arg = decodeURIComponent(rest.join('/') || '');
   if (kind === 'anime' && /^\d+$/.test(arg)) return renderDetail(Number(arg));
   if (kind === 'watchlist') { window.scrollTo(0, 0); return renderWatchlist(); }
