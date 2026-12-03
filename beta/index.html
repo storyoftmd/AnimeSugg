@@ -5646,6 +5646,7 @@ async function runDescribe(text) {
     sort: p.best ? ['SCORE_DESC'] : p.gem ? ['SCORE_DESC'] : ['POPULARITY_DESC'], minScore: p.best ? 74 : p.gem ? 69 : null, popMax: p.gem ? 60000 : null};
   if (p.len === 'short') { v.formats = ['TV', 'TV_SHORT', 'ONA']; v.epMax = 14; } else if (p.len === 'long') { v.formats = ['TV', 'ONA']; v.epMin = 49; } else if (p.len === 'movie') v.formats = ['MOVIE']; else v.formats = ['TV', 'TV_SHORT', 'MOVIE', 'ONA', 'OVA'];
   if (p.era === 'new') v.after = 20191231; else if (p.era === 'old') v.before = 20050101; else if (p.era) { v.after = Number(p.era) * 10000 - 1; v.before = (Number(p.era) + 10) * 10000; }
+  Object.keys(v).forEach(k => { if (v[k] == null) delete v[k]; }); // AniList errors (500) when a filter is sent as null
   try {
     const d = await gql(Q_DESC, v);
     if (!box.isConnected) return;
