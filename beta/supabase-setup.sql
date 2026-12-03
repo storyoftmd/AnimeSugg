@@ -17,6 +17,11 @@ create table if not exists public.user_data (
   updated_at timestamptz not null default now()
 );
 
+-- newer Supabase projects don't give signed-in users access to new tables automatically
+grant usage on schema public to anon, authenticated;
+grant select, insert, update on public.profiles to authenticated;
+grant select, insert, update on public.user_data to authenticated;
+
 alter table public.profiles enable row level security;
 alter table public.user_data enable row level security;
 
