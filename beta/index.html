@@ -80,7 +80,7 @@ button,input,select{font:inherit;color:inherit}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--line);background:var(--surf);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:15px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;transition:background .15s,border-color .15s}
 .chip:hover{border-color:var(--acc)}
-.chip[aria-pressed=true]{background:var(--acc-bg);border-color:var(--acc-bg);color:var(--acc-ink)}
+.chip[aria-pressed=true],.chip[aria-current=true]{background:var(--acc-bg);border-color:var(--acc-bg);color:var(--acc-ink)}
 
 /* controls */
 .bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:28px 0 18px}
@@ -325,8 +325,8 @@ body{background:
 .chip{gap:8px;background:var(--surf);box-shadow:0 1px 4px rgba(0,0,0,.05)}
 .chip i{width:9px;height:9px;border-radius:50%;background:var(--g,var(--acc));flex:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--g,var(--acc)) 22%,transparent)}
 .chip:hover{border-color:var(--g,var(--acc));transform:translateY(-1px)}
-.chip[aria-pressed=true]{background:var(--g,var(--acc-bg));border-color:var(--g,var(--acc-bg));color:var(--gi,#fff)}
-.chip[aria-pressed=true] i{background:currentColor;box-shadow:none}
+.chip[aria-pressed=true],.chip[aria-current=true]{background:var(--g,var(--acc-bg));border-color:var(--g,var(--acc-bg));color:var(--gi,#fff)}
+.chip[aria-pressed=true] i,.chip[aria-current=true] i{background:currentColor;box-shadow:none}
 .chip{transition:background .15s,border-color .15s,transform .15s}
 
 /* poster cards */
@@ -660,11 +660,11 @@ footer{margin-top:80px;background:var(--surf);border-top:1px solid var(--line);p
 .epb{display:flex;gap:8px;align-items:center;padding:8px 10px}
 .epb p{margin:0;flex:1;font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .epchk{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surf2);color:var(--mute);font-weight:800;cursor:pointer}
-.epchk[aria-pressed=true]{background:#2fbf71;border-color:#2fbf71;color:#fff}
+.epchk[aria-pressed=true]{background:#15803d;border-color:#15803d;color:#fff}
 .ep.seen .epimg img{opacity:.55}
 .epnums{display:flex;flex-wrap:wrap;gap:6px}
 .epn2{width:46px;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--surf);font-weight:700;cursor:pointer}
-.epn2.seen{background:#2fbf71;border-color:#2fbf71;color:#fff}
+.epn2.seen{background:#15803d;border-color:#15803d;color:#fff}
 .epn2.future{opacity:.4;cursor:not-allowed}
 .order{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .ord{display:grid;grid-template-columns:40px 56px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surf);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:14px;padding:10px 14px}
@@ -783,7 +783,7 @@ a.pav:hover{outline:2px solid var(--acc)}
 .ach{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start;background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
 .ach.ok{border-color:color-mix(in srgb,#ffc93d 45%,var(--line));box-shadow:0 12px 26px -18px #ffc93d}
 .ach h3{margin:2px 0;font-size:17px}.ach p{margin:0 0 8px;color:var(--mute);font-size:14px}
-.ach .adone{color:#2fbf71;font-weight:700;margin:0}.ach .aprog{font-size:13px;margin:4px 0 0}
+.ach .adone{color:light-dark(#15803d,#4ade80);font-weight:700;margin:0}.ach .aprog{font-size:13px;margin:4px 0 0}
 .atier{font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;color:#14110f}
 .atier.t1{background:#e0a36a}.atier.t2{background:#cfd6e0}.atier.t3{background:#ffd23f}
 .medal{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 8px 18px -8px rgba(0,0,0,.5)}
@@ -797,6 +797,8 @@ a.pav:hover{outline:2px solid var(--acc)}
 @media(max-width:720px){.ggrid{grid-template-columns:minmax(0,1fr)}.gimg{max-width:300px;margin:0 auto;width:100%}.mcard{grid-template-columns:70px minmax(0,1fr)}.mcard .poster{width:70px}}
 /* play hub, tiers, wheel, whoami */
 .playgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.playh{margin:26px 0 12px;font-family:var(--disp);font-weight:400;font-size:24px}.playh small{font-family:inherit;font-size:14px;color:var(--mute);margin-left:8px;font-weight:700}
+@media(max-width:600px){.playgrid{grid-template-columns:1fr 1fr;gap:10px}.playgrid .playcard{min-height:150px;padding:14px;border-radius:18px;min-width:0}.playgrid .playcard b{font-size:16px;line-height:1.12}.playgrid .playcard span{font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.playgrid .playcard em{font-size:13px}.playgrid .playcard .pci{width:24px;height:24px}.playh small{display:block;margin:2px 0 0}}
 .playcard{display:grid;gap:4px;align-content:end;min-height:170px;padding:22px;border-radius:22px;color:#fff;text-decoration:none;box-shadow:0 18px 36px -22px rgba(0,0,0,.8);transition:transform .2s}
 .playcard:hover{transform:translateY(-3px) rotate(-.4deg)}
 .playcard b{font-family:var(--disp);font-weight:400;font-size:26px;line-height:1.08}.playcard span{opacity:.92}.playcard em{font-style:normal;font-weight:700;margin-top:6px}
@@ -1477,7 +1479,7 @@ p .seeall{white-space:normal}
 @media(pointer:coarse){.sdots button{min-height:44px;padding:0 4px}}
 /* small red text: a deeper red in light mode so it stays readable (4.5:1+) */
 .seeall,.kicker,.linkbtn,.fb,.hint button,.lmall,.cwnote.hot,.srow .you,.side dd a,.skick-l{color:var(--acc)!important}
-@media(forced-colors:active){.chip[aria-pressed=true],.tabs button[aria-pressed=true]{outline:2px solid CanvasText}}
+@media(forced-colors:active){.chip[aria-pressed=true],.chip[aria-current=true],.tabs button[aria-pressed=true]{outline:2px solid CanvasText}}
 </style>
 </head>
 <body>
@@ -1954,11 +1956,11 @@ async function renderBrowse() {
 }
 function genreChips() {
   const href = list => (list.length ? '#/genre/' + list.map(encodeURIComponent).join('+') : '#/') + searchQS();
-  return `<a class="chip" href="#/" aria-pressed="${!st.genres.length && !st.search && !st.mood}">${st.genres.length ? 'Clear all' : 'All'}</a>` +
+  return `<a class="chip" href="#/" aria-current="${!st.genres.length && !st.search && !st.mood}">${st.genres.length ? 'Clear all' : 'All'}</a>` +
     genres.map(g => {
       const on = st.genres.includes(g);
       const next = on ? st.genres.filter(x => x !== g) : [...st.genres, g].slice(-4);
-      return `<a class="chip" href="${href(next)}" aria-pressed="${on}" style="${gstyle(g)}"><i></i>${esc(g)}</a>`;
+      return `<a class="chip" href="${href(next)}" aria-current="${on}" style="${gstyle(g)}"><i></i>${esc(g)}</a>`;
     }).join('');
 }
 async function loadBrowse(reset) {
@@ -4162,7 +4164,7 @@ function renderPlay() {
   ];
   app.innerHTML = `<section class="wrap"><div class="bar" style="margin-top:34px"><h2>Play</h2><a class="btn ghost" href="#/achievements">Achievements</a></div>
     <p class="sub" style="margin:-6px 0 18px;color:var(--mute)">Games and tools for picking, ranking and testing your anime knowledge.</p>
-    <div class="playgrid">${games.map(([h, n, d, bg]) => `<a class="playcard" href="${h}" style="background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.25),transparent 45%),${bg}">${PICON[h] || ''}<b>${esc(n)}</b><span>${esc(d)}</span><em>Play <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>`).join('')}</div>
+    ${[['Daily', 'New every day', ['#/guess', '#/guess-character', '#/cards', '#/bracket', '#/advent']], ['Collect &amp; play', 'Grow, swipe and show off', ['#/match', '#/stand', '#/whoami', '#/secrets', '#/leaderboard']], ['Tools', 'Pick, rank and compare', ['#/quiz', '#/wheel', '#/tiers', '#/vs/0/0']]].map(([gt, gs2, hs]) => { const list = hs.map(h => games.find(g => g[0] === h)).filter(Boolean); return list.length ? `<h2 class="playh">${gt} <small>${gs2}</small></h2><div class="playgrid">${list.map(([h, n, d, bg]) => `<a class="playcard" href="${h}" style="background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.25),transparent 45%),${bg}">${PICON[h] || ''}<b>${esc(n)}</b><span>${esc(d)}</span><em>Play <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>`).join('')}</div>` : ''; }).join('')}
     <div class="fbrow"><p>Found a bug or have an idea for a new game?</p><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></section>`;
 }
 
