@@ -1396,6 +1396,22 @@ body.disco{animation:disco .4s steps(4) 5}
 .hemos{display:flex;gap:6px}
 .hemo{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surf);font-size:22px;cursor:pointer;transition:transform .12s}
 .hemo:hover{transform:scale(1.12)}
+
+/* ---- today's quests ---- */
+.quests{display:flex;gap:18px;align-items:center;margin-top:22px;padding:16px 20px;border-radius:22px;background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 14%,var(--surf)),var(--surf) 60%);border:1px solid var(--line)}
+.quests.alldone{background:linear-gradient(120deg,color-mix(in srgb,#fbbf24 18%,var(--surf)),var(--surf) 60%)}
+.qpet{width:96px;height:96px;flex:none;border:0;background:none;padding:0;cursor:pointer}
+.qbody{flex:1;min-width:0}
+.qhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.qhead h2{margin:0;font-family:var(--disp);font-weight:400;font-size:22px}
+.qcount{font-weight:800;color:var(--acc);font-size:14px}
+.qbar{height:8px;border-radius:4px;background:var(--surf2);overflow:hidden;margin:8px 0 10px}.qbar i{display:block;height:100%;background:var(--grad);border-radius:4px;transition:width .6s}
+.qlist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.q{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surf);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.q:hover{border-color:var(--acc)}
+.qtick{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;color:#fff;flex:none}
+.q.ok{color:var(--mute)}.q.ok .qtick{background:var(--acc-bg);border-color:var(--acc-bg)}
+.qnote{margin:10px 0 0;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.quests{flex-direction:column;align-items:stretch;gap:6px;padding:14px}.qpet{width:72px;height:72px;position:absolute;right:20px;margin-top:-6px}.quests{position:relative}.qhead{padding-right:70px}.qlist{display:grid}.q{width:100%}}
 /* ================= beta additions ================= */
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -1860,7 +1876,7 @@ async function renderBrowse() {
     <p class="label">Browse by genre <span style="font-weight:400">· tap several to combine</span></p>
     <div class="chips" id="chips">${genres ? genreChips() : '<span class="msg" style="padding:0">Loading genres…</span>'}</div>
   </section>
-  ${isHome ? homeSections() : ''}
+  ${isHome ? questsHTML() + homeSections() : ''}
   ${isHome ? chapHTML('Everything', 'Browse all anime') : ''}
   <section class="wrap" id="browseTop">
     ${st.search ? pwHitsHTML(st.search) : ''}
@@ -4037,7 +4053,14 @@ const ACH = [
   {id: 'owl', t: 'Night owl', d: 'Log an episode between midnight and 4 a.m.', tier: 1, f: () => [flags.owl ? 1 : 0, 1]},
   {id: 'cards25', t: 'Card collector', d: 'Collect 25 different character cards', tier: 2, f: () => [Object.keys(jget('animescout.cards.v1', {c: {}}).c || {}).length, 25]},
   {id: 'secrets6', t: 'Secret hunter', d: 'Find 6 hidden secrets', tier: 2, f: () => [(jget('animescout.secrets.v1', []) || []).length, 6]},
-  {id: 'advent10', t: 'Winter spirit', d: 'Open 10 doors in the winter calendar', tier: 1, f: () => [(jget('animescout.advent.v1', {}).open || []).length, 10]}
+  {id: 'advent10', t: 'Winter spirit', d: 'Open 10 doors in the winter calendar', tier: 1, f: () => [(jget('animescout.advent.v1', {}).open || []).length, 10]},
+  {id: 'epic3', t: 'Shiny hunter', d: 'Pull 3 Epic or Legendary cards', tier: 2, f: () => [Object.values(jget('animescout.cards.v1', {c: {}}).c || {}).filter(x => x.r === 'E' || x.r === 'L').length, 3]},
+  {id: 'legend1', t: 'Legendary!', d: 'Pull a Legendary card', tier: 3, f: () => [Object.values(jget('animescout.cards.v1', {c: {}}).c || {}).some(x => x.r === 'L') ? 1 : 0, 1]},
+  {id: 'hatch', t: 'It hatched!', d: 'Hatch your dragon egg (level 4)', tier: 1, f: () => [Math.min(petLevel(), 4), 4]},
+  {id: 'dragon', t: 'Dragon tamer', d: 'Raise your dragon to full size (level 11)', tier: 3, f: () => [Math.min(petLevel(), 11), 11]},
+  {id: 'vote3', t: 'Voice of the people', d: 'Vote in 3 bracket battle matches', tier: 1, f: () => [jget('animescout.pet.v1', {}).votes || 0, 3]},
+  {id: 'hype5', t: 'Hype train', d: 'Mark 5 hype moments', tier: 1, f: () => [jget('animescout.pet.v1', {}).hypes || 0, 5]},
+  {id: 'stand', t: 'Awakened', d: 'Awaken your own power in the Stand generator', tier: 1, f: () => [jget('animescout.stand.v1', null) ? 1 : 0, 1]}
 ];
 const TIER = ['', 'Bronze', 'Silver', 'Gold'];
 function achCtx(info) {
@@ -6219,7 +6242,7 @@ async function doPull() {
   let c; try { c = await rollCard(cs.grand ? 3 : 0); } catch (e) { paintPack(); const m2 = document.getElementById('pullMsg'); if (m2) m2.textContent = `Couldn't open the pack (${e.message}).`; return; }
   if (cs.day !== dayNum()) cs.day = dayNum(); else cs.bonus = Math.max(0, (cs.bonus || 0) - 1);
   delete cs.grand; cs.pulls = (cs.pulls || 0) + 1; cs.pity = RI(c.r) >= 3 ? 0 : (cs.pity || 0) + 1;
-  c.isNew = addCard(c); saveCs();
+  c.isNew = addCard(c); saveCs(); questCheck();
   if (c.r === 'L') findSecret('lucky');
   paintPack(c); paintBinder(); queueAch();
 }
@@ -6315,7 +6338,7 @@ async function openDoor(n, btn) {
       box.innerHTML = `<div class="prize gem"><div style="width:170px;flex:none">${card(m, {note: 'Hidden gem'})}</div><div><h2>Day ${n}: ${esc(titleOf(m))}</h2><p>${esc(desc.length > 260 ? desc.slice(0, 257) + '…' : desc)}</p><a class="btn ghost" href="#/anime/${Number(m.id)}">See the anime ${ARROW}</a></div></div>`;
     } catch { box.innerHTML = `<div class="prize"><h2>Day ${n}</h2><p class="hint">Couldn't load today's gem. Tap the door again in a moment.</p></div>`; }
   }
-  if (first) { petSay(`Door ${n} open! ❄`, 'hop'); queueAch(); }
+  if (first) { petSay(`Door ${n} open! ❄`, 'hop'); queueAch(); questCheck(); }
   box.scrollIntoView({block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth'});
 }
 function paintSnow() {
@@ -6400,7 +6423,7 @@ function paintStandResult(s, fresh) {
     <div class="linkrow" style="margin-top:20px"><button class="btn" id="sgSave">Save image</button><button class="btn ghost" id="sgAgain">Awaken a new power</button></div><p class="hint" id="sgMsg" role="status"></p></div></section>`;
   document.getElementById('sgAgain').onclick = () => { sg.step = 0; sg.ans = []; sg.fresh = true; renderStand(); };
   document.getElementById('sgSave').onclick = () => saveStandImage(s);
-  if (fresh) { bigText('ゴゴゴゴ', 'gogo'); petSay(`「${s.n}」… so cool!`, 'jump'); }
+  if (fresh) { bigText('ゴゴゴゴ', 'gogo'); petSay(`「${s.n}」… so cool!`, 'jump'); queueAch(); }
 }
 function wrapLines(ctx, text, max) { const words = text.split(' '), out = []; let line = ''; for (const w of words) { const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > max && line) { out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; }
 async function saveStandImage(s) {
@@ -6520,7 +6543,7 @@ const PET_OUTFITS = [['', 'None', 1], ['scarf', 'Winter scarf', 0], ['headband',
 function petXP() {
   const eps = watchlist.reduce((a, e) => a + (e.p || 0), 0), done = watchlist.filter(e => e.s === 'completed').length;
   const secrets = (jget(FK.sec, []) || []).length;
-  return eps * 2 + done * 15 + Object.keys(myRatings || {}).length * 5 + (cs.pulls || 0) * 4 + (adv.open?.length || 0) * 6 + secrets * 10 + (gs.stats.wins || 0) * 5 + (cgs?.stats?.wins || 0) * 5 + watchlist.length;
+  return eps * 2 + done * 15 + Object.keys(myRatings || {}).length * 5 + (cs.pulls || 0) * 4 + (adv.open?.length || 0) * 6 + secrets * 10 + (gs.stats.wins || 0) * 5 + (cgs?.stats?.wins || 0) * 5 + watchlist.length + (pet.qdays || 0) * 20;
 }
 const lvlOf = xp => Math.floor((Math.sqrt(1 + 8 * xp / 25) - 1) / 2) + 1, xpFor = l => 25 * (l - 1) * l / 2;
 const outfitOK = ([id, , lv], lvl) => !id || (lv ? lvl >= lv : pet.unlocked.includes(id));
@@ -6596,11 +6619,14 @@ let petLast = {eps: watchlist.reduce((a, e) => a + (e.p || 0), 0), done: watchli
     if (this !== localStorage || applying) return;
     if (k === 'animescout.watchlist.v1') setTimeout(() => {
       const eps = watchlist.reduce((a, e) => a + (e.p || 0), 0), done = watchlist.filter(e => e.s === 'completed').length;
-      if (done > petLast.done) petSay(['You finished a show!! 🎉', 'Another one done! Legend.', 'Credits rolled! What\'s next?'][rnd(3)], 'jump');
+      if (done > petLast.done && done % 10 === 0) { petSay(`That's ${done} finished shows! Your shelf is looking amazing! 🔥`, 'jump'); confetti(60); }
+      else if (done > petLast.done) petSay(['You finished a show!! 🎉', 'Another one done! Legend.', 'Credits rolled! What\'s next?'][rnd(3)], 'jump');
       else if (eps > petLast.eps) petSay(['Episode logged! +2 XP', 'One more episode down!', 'Ooh, what happened?'][rnd(3)], 'hop');
+      if (eps > petLast.eps) { pet.epDay = dayNum(); savePet(); setTimeout(questCheck, 100); }
       petLast = {eps, done}; petCheckLevel();
     }, 50);
     else if (k === RT_KEY || k === FK.cards || k === FK.adv || k === FK.sec) setTimeout(petCheckLevel, 60);
+    else if (k === 'animescout.guess.v1' || k === 'animescout.cguess.v1') setTimeout(questCheck, 60);
   };
 }
 
@@ -6728,7 +6754,7 @@ function paintBracket(T, imgs, votes, cur, w, err) {
     if (!session) { location.hash = '#/account/signin'; return; }
     const m = Number(b.dataset.m), p = Number(b.dataset.p), msg = document.getElementById('brMsg');
     b.classList.add('pop');
-    try { await rpc('bracket_vote', {m, p}); const fresh = (await rpc('bracket_results', {w})) || []; paintBracket(T, imgs, fresh, cur, w, ''); petSay('Vote counted! 🗳', 'hop'); }
+    try { await rpc('bracket_vote', {m, p}); pet.votes = (pet.votes || 0) + 1; pet.voteDay = dayNum(); savePet(); questCheck(); queueAch(); const fresh = (await rpc('bracket_results', {w})) || []; paintBracket(T, imgs, fresh, cur, w, ''); petSay('Vote counted! 🗳', 'hop'); }
     catch (er) { if (msg) msg.textContent = er.message; }
   };
   document.getElementById('brTree').innerHTML = `<div class="brcols">${rounds.map((rd, r) => `<div class="brcol"><h3>${BR_ROUNDS[r]}</h3>${rd.map(([a, b], m) => {
@@ -6774,7 +6800,7 @@ async function loadHype(m) {
       const msg = document.getElementById('hypeMsg');
       if (!session) { msg.innerHTML = '<a href="#/account/signin">Sign in</a> to add your moments.'; return; }
       const s = Math.max(0, Math.min(dur, (Number(document.getElementById('hMin').value) || 0) * 60 + (Number(document.getElementById('hSec').value) || 0)));
-      try { await rpc('hype_add', {aid, e: ep, s: s - s % 30, emo: b.dataset.emo}); heat[ep] = (heat[ep] || 0) + 1; petSay(b.dataset.emo === 'cry' ? 'I cried too… 😭' : 'That part was INSANE!', 'hop'); draw(); }
+      try { await rpc('hype_add', {aid, e: ep, s: s - s % 30, emo: b.dataset.emo}); pet.hypes = (pet.hypes || 0) + 1; savePet(); queueAch(); heat[ep] = (heat[ep] || 0) + 1; petSay(b.dataset.emo === 'cry' ? 'I cried too… 😭' : 'That part was INSANE!', 'hop'); draw(); }
       catch (er) { msg.textContent = er.message; }
     };
   };
@@ -6800,6 +6826,37 @@ function funProfileHTML(d) {
   if (d.cards?.length) h += `<section class="sec"><div class="rowhead"><h2>Card binder</h2><span class="hint" style="margin:0">${Number(d.cardsN) || d.cards.length} cards collected</span></div><div class="binder mini">${d.cards.map(x => `<a href="#/character/${Number(x.id)}">${cardFace({...x, r: RAR.some(r => r.k === x.r) ? x.r : 'C', img: safeImg(x.img) ? x.img : ''})}</a>`).join('')}</div></section>`;
   if (d.stand?.n && Array.isArray(d.stand.st)) h += `<section class="sec manga-mini"><h2>Their power</h2>${standCard({...d.stand, st: d.stand.st.map(v => Math.max(0, Math.min(4, Number(v) || 0))), who: d.stand.who || ''})}</section>`;
   return h;
+}
+
+
+/* ================= Today's quests (home) ================= */
+function questList() {
+  const d = dayNum(), date = new Date().getDate();
+  const q = [
+    ['pull', 'Open your card pack', '#/cards', cs.day === d],
+    ['guess', 'Guess the anime', '#/guess', gs.today?.day === d && gs.today.done],
+    ['cguess', 'Guess the character', '#/guess-character', cgs.today?.day === d && cgs.today.done],
+    ['ep', 'Log an episode', '#/watchlist', pet.epDay === d]
+  ];
+  q.push(isDec() && date <= 25 ? ['door', `Open calendar door ${date}`, '#/advent', adv.open.includes(date)] : ['vote', 'Vote in the bracket', '#/bracket', pet.voteDay === d]);
+  return q;
+}
+function questCheck() {
+  const q = questList(), done = q.filter(x => x[3]).length, d = dayNum();
+  if (done === q.length && pet.qlast !== d) {
+    pet.qstreak = pet.qlast === d - 1 ? (pet.qstreak || 0) + 1 : 1; pet.qlast = d; pet.qdays = (pet.qdays || 0) + 1; savePet();
+    setTimeout(() => { confetti(90); petSay(`All quests done! +20 XP${pet.qstreak > 1 ? ` · ${pet.qstreak}-day streak 🔥` : ''}`, 'jump'); petCheckLevel(); }, 600);
+  }
+  const el = document.getElementById('quests'); if (el) el.outerHTML = questsHTML();
+}
+function questsHTML() {
+  const q = questList(), done = q.filter(x => x[3]).length, all = done === q.length, lvl = petLevel();
+  return `<section class="wrap" id="quests"><div class="quests ${all ? 'alldone' : ''}">
+    <button type="button" class="qpet" aria-label="Open ${esc(pet.name)}'s menu" onclick="document.getElementById('petBtn')?.click()">${petSVG({outfit: pet.outfit, lvl, face: all ? 'happy' : ''})}</button>
+    <div class="qbody"><div class="qhead"><h2>Today's quests</h2><span class="qcount">${done}/${q.length}${pet.qstreak > 1 && pet.qlast >= dayNum() - 1 ? ` · ${pet.qstreak}-day streak 🔥` : ''}</span></div>
+      <div class="qbar" aria-hidden="true"><i style="width:${done / q.length * 100}%"></i></div>
+      <ul class="qlist">${q.map(([id, t, href, ok]) => `<li><a class="q ${ok ? 'ok' : ''}" href="${href}"><span class="qtick" aria-hidden="true">${ok ? '✓' : ''}</span>${esc(t)}<span class="sr">${ok ? ' (done)' : ''}</span></a></li>`).join('')}</ul>
+      <p class="qnote">${all ? `${esc(pet.name)} is stuffed! Come back tomorrow for new quests.` : `Finish all ${q.length} to feed ${esc(pet.name)} +20 XP.`}</p></div></div></section>`;
 }
 
 function route() {
@@ -6923,6 +6980,9 @@ saveWL();
 acctBoot();
 route();
 paintSnow(); petCheckLevel(); setTimeout(claimGifts, 2500);
+if (!pet.hidden && pet.greet !== dayNum()) setTimeout(() => { const h = new Date().getHours(), st = petStage(petLevel());
+  pet.greet = dayNum(); savePet();
+  petSay(st === 'egg' ? '*wobble wobble*' : st === 'crack' ? '*crack*… almost out!' : `${h < 5 ? 'Up late? Same.' : h < 12 ? 'Good morning!' : h < 18 ? 'Hey, welcome back!' : 'Good evening!'}${pullsReady() ? ' Your card pull is ready.' : ''}`, 'hop'); }, 2200);
 }
 </script>
 </body>
