@@ -1413,6 +1413,12 @@ body.disco{animation:disco .4s steps(4) 5}
 .qnote{margin:10px 0 0;font-size:13px;color:var(--mute)}
 @media(max-width:600px){.quests{flex-direction:column;align-items:stretch;gap:6px;padding:14px}.qpet{width:72px;height:72px;position:absolute;right:20px;margin-top:-6px}.quests{position:relative}.qhead{padding-right:70px}.qlist{display:grid}.q{width:100%}}
 
+.swaprow{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:14px;border-radius:18px;background:var(--surf);border:1px solid var(--line);margin-bottom:10px}
+.swcards{display:flex;align-items:center;gap:10px}.swc1{width:96px}.swarrow{font-size:24px;color:var(--acc)}
+.swaprow p{margin:0 0 8px}.swaprow.out .swc1{width:72px}
+.tcact{display:flex;gap:12px}
+.swpick{border:0;padding:0;background:none;cursor:pointer;border-radius:14px}.swpick:hover,.swpick:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#swapDlg{width:min(560px,94vw)}
 /* ---- AnimeScout Match ---- */
 .deckwrap{max-width:400px;margin:0 auto}
 .deck{position:relative;aspect-ratio:3/4.3;margin:8px 0 18px}
@@ -6218,6 +6224,57 @@ async function claimGifts() {
     if (got?.length) { saveCs(); if (location.hash.startsWith('#/cards')) paintBinder(); }
   } catch {}
 }
+
+/* ---------- card swaps with friends ---------- */
+const cardJSON = (id, x) => ({id: Number(id), n: x.n, img: x.img, a: x.a, aid: x.aid, r: x.r, f: x.f});
+const cleanCard = c => ({id: Number(c.id), n: String(c.n || '').slice(0, 60), img: safeImg(c.img) ? c.img : '', a: String(c.a || '').slice(0, 80), aid: Number(c.aid) || 0, r: RAR.some(r => r.k === c.r) ? c.r : 'C', f: Number(c.f) || 0});
+async function loadSwaps() {
+  const box = document.getElementById('swapBox'); if (!box || !session || !acctOn()) return;
+  let got = [], inbox = [];
+  try { got = (await rpc('trade_collect', {})) || []; inbox = (await rpc('trade_inbox', {})) || []; }
+  catch (e) { box.innerHTML = /function|schema|404/i.test(e.message) ? '<p class="hint">Card swaps turn on once the site owner runs supabase-trades.sql.</p>' : ''; return; }
+  got.forEach(g => { if (!g.card?.id) return; addCard(cleanCard(g.card), g.accepted ? g.other : null); funToast(g.accepted ? `${g.other} accepted! You got ${g.card.n}` : `${g.other} said no thanks. ${g.card.n} is back in your binder`, 'Card swap', '#/cards', g.accepted ? '🔁' : '↩'); });
+  if (got.length) { saveCs(); paintBinder(); }
+  const inc = inbox.filter(x => x.incoming), out = inbox.filter(x => !x.incoming);
+  box.innerHTML = !inc.length && !out.length ? '<p class="hint">No swaps waiting. Tap “Swap” under a spare card to offer one to a friend.</p>'
+    : `${inc.map(t => { const mine = cs.c[t.want_id]; return `<div class="swaprow"><div class="swcards"><div class="swc1">${cardFace(cleanCard(t.give))}</div><span class="swarrow" aria-hidden="true">⇄</span><div class="swc1">${mine ? cardFace({...mine, x: 1}) : '<span class="hint">You no longer have this card</span>'}</div></div>
+        <div><p><b>${esc(t.other)}</b> offers <b>${esc(t.give.n)}</b> for your <b>${esc(mine?.n || 'card')}</b>.</p><div class="linkrow" style="margin:0">${mine ? `<button class="btn" data-swyes="${t.id}" data-want="${t.want_id}">Swap</button>` : ''}<button class="btn ghost" data-swno="${t.id}">No thanks</button></div></div></div>`; }).join('')}
+      ${out.map(t => `<div class="swaprow out"><div class="swc1">${cardFace(cleanCard(t.give))}</div><div><p>Waiting for <b>${esc(t.other)}</b> to answer your offer of <b>${esc(t.give.n)}</b>.</p><button class="linkbtn" data-swcancel="${t.id}">Cancel offer</button></div></div>`).join('')}`;
+  box.onclick = async e => {
+    const y = e.target.closest('[data-swyes]'), n = e.target.closest('[data-swno]'), c = e.target.closest('[data-swcancel]'); if (!y && !n && !c) return;
+    try {
+      if (y) { const wid = Number(y.dataset.want), mine = cs.c[wid]; if (!mine) return;
+        const give = await rpc('trade_answer', {tid: Number(y.dataset.swyes), ok: true, mine: cardJSON(wid, mine)});
+        mine.x = (mine.x || 1) - 1; if (mine.x <= 0) delete cs.c[wid];
+        if (give?.id) addCard(cleanCard(give), 'a swap'); saveCs(); confetti(50); petSay('Swap complete! 🔁', 'jump'); }
+      if (n) await rpc('trade_answer', {tid: Number(n.dataset.swno), ok: false, mine: null});
+      if (c) { const back = await rpc('trade_cancel', {tid: Number(c.dataset.swcancel)}); const card = Array.isArray(back) ? back[0] : back; if (card?.id) { addCard(cleanCard(card)); saveCs(); } }
+      paintBinder(); paintPack(); loadSwaps();
+    } catch (er) { funToast(er.message, 'Card swap', null, '⚠'); }
+  };
+}
+async function openSwap(id) {
+  const dlg = document.getElementById('swapDlg'), x = cs.c[id]; if (!dlg || !x) return;
+  const body = document.getElementById('swapBody');
+  body.innerHTML = `<p class="hint">Offer your spare <b>${esc(x.n)}</b>. Pick a friend, then pick one of their spares.</p><p class="hint">Loading friends…</p>`;
+  dlg.showModal();
+  let fr = []; try { fr = (await friendRows()).filter(r => r.status === 'accepted'); } catch {}
+  if (!fr.length) { body.innerHTML = `<p class="hint">Add friends first, then you can swap cards with them.</p><a class="btn" href="#/friends/manage">Add friends</a>`; return; }
+  body.innerHTML = `<p class="hint">Offer your spare <b>${esc(x.n)}</b> to:</p><div class="chips" id="swFriends">${fr.map(r => `<button type="button" class="chip" data-swf="${esc(r.card.username)}">${esc(r.card.username)}</button>`).join('')}</div><div id="swTheirs"></div><p class="hint" id="swMsg" role="status"></p>`;
+  document.getElementById('swFriends').onclick = async e => {
+    const b = e.target.closest('[data-swf]'); if (!b) return; const name = b.dataset.swf;
+    document.querySelectorAll('[data-swf]').forEach(z => z.classList.toggle('on', z === b));
+    const th = document.getElementById('swTheirs'); th.innerHTML = '<p class="hint">Looking at their binder…</p>';
+    let spares = []; try { spares = ((await rpc('get_profile', {name}))?.[0]?.public_data?.spares || []).map(cleanCard).filter(c => c.id && c.id !== id); } catch {}
+    th.innerHTML = spares.length ? `<p class="hint">Their spare cards. Tap the one you want:</p><div class="binder mini">${spares.map(c => `<button type="button" class="swpick" data-swwant="${c.id}">${cardFace({...c, x: 1})}</button>`).join('')}</div>`
+      : `<p class="hint">${esc(name)} has no spare cards to swap right now.</p>`;
+    th.onclick = async ev => { const w = ev.target.closest('[data-swwant]'); if (!w) return; const msg = document.getElementById('swMsg'); msg.textContent = 'Sending offer…';
+      try { await rpc('trade_offer', {to_name: name, give: cardJSON(id, x), want_id: Number(w.dataset.swwant)});
+        cs.c[id].x = Math.max(1, (cs.c[id].x || 1) - 1); saveCs(); dlg.close(); paintBinder(); loadSwaps(); funToast(`Offer sent to ${name}`, 'Card swap', null, '🔁'); }
+      catch (er) { msg.textContent = /function|schema/i.test(er.message) ? 'Card swaps need one more database step (the site owner runs supabase-trades.sql).' : er.message; } };
+  };
+}
+
 function renderCards() {
   document.title = 'Card pulls — AnimeScout';
   app.innerHTML = `<section class="wrap cardsroom">
@@ -6227,11 +6284,13 @@ function renderCards() {
     <div class="rowhead" style="margin-top:34px"><h2>Your binder</h2><span class="hint" id="binderSum" style="margin:0"></span></div>
     <div class="chips" id="binderFilter" style="margin:10px 0 16px"></div>
     <div class="binder" id="binder"></div>
+    ${session && profile?.username ? '<div class="rowhead" style="margin-top:34px"><h2>Swaps</h2></div><div id="swapBox"><p class="hint">Checking for swaps…</p></div>' : ''}
+    <dialog class="gdlg" id="swapDlg"><h3>Swap a card</h3><div id="swapBody"></div><div class="linkrow"><button class="btn ghost" type="button" onclick="this.closest('dialog').close()">Close</button></div></dialog>
     <dialog class="gdlg" id="giftDlg"><form method="dialog" id="giftForm"><h3>Gift a copy</h3><p class="hint" id="giftWhat"></p>
       <label class="sr" for="giftTo">Friend's username</label><input id="giftTo" class="pickq" placeholder="Friend's username" autocomplete="off" required>
       <p class="hint" id="giftMsg" role="status"></p><div class="linkrow"><button class="btn" value="send">Send</button><button class="btn ghost" value="cancel" formnovalidate>Cancel</button></div></form></dialog>
   </section>`;
-  paintPack(); paintBinder(); claimGifts(); tiltCards(app.querySelector('.cardsroom'));
+  paintPack(); paintBinder(); claimGifts(); loadSwaps(); tiltCards(app.querySelector('.cardsroom'));
 }
 function paintPack(card) {
   const z = document.getElementById('packZone'); if (!z) return;
@@ -6278,9 +6337,9 @@ function paintBinder() {
   const list = all.filter(x => !f || x.r === f).sort((a, b) => RI(b.r) - RI(a.r) || (b.f || 0) - (a.f || 0));
   const canGift = !!(session && profile?.username);
   el.innerHTML = list.length ? list.map(x => `<div class="tcw"><a href="#/character/${x.id}" aria-label="${esc(x.n)}, ${RAR[RI(x.r)].n}${x.x > 1 ? `, ${x.x} copies` : ''}">${cardFace(x)}</a>
-      ${x.g ? `<small class="hint">Gift from ${esc(x.g)}</small>` : ''}${x.x > 1 && canGift ? `<button type="button" class="linkbtn" data-gift="${x.id}">Gift a copy</button>` : ''}</div>`).join('')
+      ${x.g ? `<small class="hint">Gift from ${esc(x.g)}</small>` : ''}${x.x > 1 && canGift ? `<span class="tcact"><button type="button" class="linkbtn" data-swap="${x.id}">Swap</button><button type="button" class="linkbtn" data-gift="${x.id}">Gift</button></span>` : ''}</div>`).join('')
     : `<div class="sempty"><p class="hint">${all.length ? 'No cards of that rarity yet.' : 'Your binder is empty. Open your first pack above!'}</p></div>`;
-  el.onclick = e => { const b = e.target.closest('[data-gift]'); if (!b) return; openGift(Number(b.dataset.gift)); };
+  el.onclick = e => { const b = e.target.closest('[data-gift]'), w = e.target.closest('[data-swap]'); if (b) openGift(Number(b.dataset.gift)); if (w) openSwap(Number(w.dataset.swap)); };
 }
 function openGift(id) {
   const dlg = document.getElementById('giftDlg'), x = cs.c[id]; if (!dlg || !x) return;
@@ -6841,7 +6900,8 @@ function funTiles() {
 }
 function funPublic() {
   const top = cardList().sort((a, b) => RI(b.r) - RI(a.r) || (b.f || 0) - (a.f || 0)).slice(0, 8).map(x => ({id: x.id, n: x.n, img: safeImg(x.img) ? x.img : '', a: x.a, r: x.r}));
-  return {cards: top, cardsN: Object.keys(cs.c).length, stand: standRes ? {n: standRes.n, ab: standRes.ab, form: standRes.form, weak: standRes.weak, st: standRes.st, who: standRes.who} : null};
+  const spares = cardList().filter(x => (x.x || 1) > 1).slice(0, 40).map(x => ({id: x.id, n: x.n, img: safeImg(x.img) ? x.img : '', a: x.a, r: x.r, aid: x.aid}));
+  return {cards: top, spares, cardsN: Object.keys(cs.c).length, stand: standRes ? {n: standRes.n, ab: standRes.ab, form: standRes.form, weak: standRes.weak, st: standRes.st, who: standRes.who} : null};
 }
 function funProfileHTML(d) {
   let h = '';
