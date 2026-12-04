@@ -1,0 +1,8 @@
+name: Debug fun queries 2
+on: {push: {branches: [debug-fun2]}}
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/dbg.js
