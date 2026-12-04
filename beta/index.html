@@ -6246,7 +6246,7 @@ const saveAdv = () => { try { localStorage.setItem(FK.adv, JSON.stringify(adv));
 const isDec = () => new Date().getMonth() === 11;
 function advDayType(d) { return d === 25 ? 'grand' : [5, 12, 19].includes(d) ? 'badge' : d % 4 === 3 ? 'pull' : 'gem'; }
 const ADV_BADGES = {5: ['scarf', 'Winter scarf'], 12: ['earmuffs', 'Fluffy earmuffs'], 19: ['snowcap', 'Snow cap'], 25: ['santa', 'Holiday hat']};
-const Q_GEM = `query($p:Int){Page(page:$p,perPage:20){media(type:ANIME,isAdult:false,sort:[SCORE_DESC],popularity_lesser:70000,averageScore_greater:74,format_in:[TV,MOVIE,ONA]){${CARD} description(asHtml:false)}}}`;
+const Q_GEM = `query($p:Int){Page(page:$p,perPage:30){media(type:ANIME,isAdult:false,sort:[SCORE_DESC],popularity_lesser:70000,popularity_greater:4000,averageScore_greater:74,format_in:[TV],episodes_greater:5){${CARD} description(asHtml:false) relations{edges{relationType(version:2) node{type}}}}}}`;
 function advSync() { const y = new Date().getFullYear(); if (adv.y !== y) { adv = {...adv, y, open: []}; saveAdv(); } }
 function adventBanner() {
   if (!isDec()) return '';
@@ -6296,7 +6296,7 @@ async function openDoor(n, btn) {
   if (type === 'gem') {
     box.innerHTML = `<div class="prize"><h2>Day ${n}: a hidden gem</h2><div class="grid" style="max-width:220px">${skeletons(1)}</div></div>`;
     try {
-      const yr = new Date().getFullYear(), dd = await gql(Q_GEM, {p: 1 + (n * 7 + yr) % 8}), list = dd.Page.media; if (!list.length) throw new Error('none');
+      const yr = new Date().getFullYear(), dd = await gql(Q_GEM, {p: 1 + (n * 7 + yr) % 6}), list = dd.Page.media.filter(x => !hasRel(x, 'PREQUEL') && !hasRel(x, 'PARENT')); if (!list.length) throw new Error('none');
       const m = list[(n * 13) % list.length], desc = String(m.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
       if (!box.isConnected) return;
       box.innerHTML = `<div class="prize gem"><div style="width:170px;flex:none">${card(m, {note: 'Hidden gem'})}</div><div><h2>Day ${n}: ${esc(titleOf(m))}</h2><p>${esc(desc.length > 260 ? desc.slice(0, 257) + '…' : desc)}</p><a class="btn ghost" href="#/anime/${Number(m.id)}">See the anime ${ARROW}</a></div></div>`;
@@ -6579,11 +6579,11 @@ function renderSecrets() {
 }
 
 /* ================= Weekly bracket battles ================= */
-const BR_THEMES = [
-  {t: 'Best anime villain', k: 'char', e: ['Dio Brando', 'Ryomen Sukuna', 'Sousuke Aizen', 'Frieza', 'Madara Uchiha', 'Griffith', 'Meruem', 'Johan Liebert', 'Muzan Kibutsuji', 'Makima', 'Esdeath', 'Yoshikage Kira', 'Shougo Makishima', 'Hisoka Morow', 'Light Yagami', 'All For One']},
-  {t: 'Best anime opening', k: 'anime', e: ['Shingeki no Kyojin', 'Cowboy Bebop', 'Tokyo Ghoul', 'Shin Seiki Evangelion', 'Fullmetal Alchemist: Brotherhood', 'Jujutsu Kaisen', 'Chainsaw Man', 'Naruto: Shippuuden', 'Death Note', 'Haikyuu!!', 'Kimetsu no Yaiba', 'Oshi no Ko', 'SPY×FAMILY', 'Mob Psycho 100', 'One Punch Man', 'Bleach']},
-  {t: 'Best main character', k: 'char', e: ['Monkey D. Luffy', 'Naruto Uzumaki', 'Goku Son', 'Edward Elric', 'Gon Freecss', 'Eren Yeager', 'Tanjirou Kamado', 'Yuuji Itadori', 'Denji', 'Saitama', 'Spike Spiegel', 'Lelouch Lamperouge', 'Ichigo Kurosaki', 'Izuku Midoriya', 'Frieren', 'Anya Forger']},
-  {t: 'Best action anime', k: 'anime', e: ['Hunter x Hunter (2011)', 'One Piece', 'Jujutsu Kaisen', 'Kimetsu no Yaiba', 'Shingeki no Kyojin', 'Fullmetal Alchemist: Brotherhood', 'Mob Psycho 100', 'Vinland Saga', 'Chainsaw Man', 'Bleach: Sennen Kessen-hen', 'Gurren Lagann', 'Solo Leveling', 'Dandadan', 'Fate/Zero', 'Cyberpunk: Edgerunners', 'Kaijuu 8-gou']}
+const BR_THEMES = [ // [AniList id, name] — ids checked against AniList on 4 Dec 2026
+  {t: 'Best anime villain', k: 'char', e: [[4004, 'Dio Brando'], [133701, 'Sukuna'], [1086, 'Sousuke Aizen'], [3694, 'Frieza'], [53901, 'Madara Uchiha'], [424, 'Griffith'], [23277, 'Meruem'], [719, 'Johan Liebert'], [129132, 'Muzan Kibutsuji'], [137080, 'Makima'], [65239, 'Esdeath'], [12055, 'Yoshikage Kira'], [69725, 'Shougo Makishima'], [31, 'Hisoka Morow'], [80, 'Light Yagami'], [125956, 'All For One']]},
+  {t: 'Best anime opening', k: 'anime', e: [[16498, 'Attack on Titan'], [1, 'Cowboy Bebop'], [20605, 'Tokyo Ghoul'], [30, 'Neon Genesis Evangelion'], [5114, 'Fullmetal Alchemist: Brotherhood'], [113415, 'Jujutsu Kaisen'], [127230, 'Chainsaw Man'], [1735, 'Naruto: Shippuden'], [1535, 'Death Note'], [20464, 'Haikyu!!'], [101922, 'Demon Slayer'], [150672, 'Oshi no Ko'], [140960, 'Spy x Family'], [21507, 'Mob Psycho 100'], [21087, 'One-Punch Man'], [269, 'Bleach']]},
+  {t: 'Best main character', k: 'char', e: [[40, 'Monkey D. Luffy'], [17, 'Naruto Uzumaki'], [246, 'Goku'], [11, 'Edward Elric'], [30, 'Gon Freecss'], [40882, 'Eren Yeager'], [126071, 'Tanjiro Kamado'], [127212, 'Yuji Itadori'], [130102, 'Denji'], [73935, 'Saitama'], [1, 'Spike Spiegel'], [417, 'Lelouch Lamperouge'], [5, 'Ichigo Kurosaki'], [89028, 'Izuku Midoriya'], [176754, 'Frieren'], [138100, 'Anya Forger']]},
+  {t: 'Best action anime', k: 'anime', e: [[11061, 'Hunter x Hunter'], [21, 'One Piece'], [113415, 'Jujutsu Kaisen'], [101922, 'Demon Slayer'], [16498, 'Attack on Titan'], [5114, 'Fullmetal Alchemist: Brotherhood'], [21507, 'Mob Psycho 100'], [101348, 'Vinland Saga'], [127230, 'Chainsaw Man'], [116674, 'Bleach: Thousand-Year Blood War'], [2001, 'Gurren Lagann'], [151807, 'Solo Leveling'], [171018, 'Dandadan'], [10087, 'Fate/Zero'], [120377, 'Cyberpunk: Edgerunners'], [153288, 'Kaiju No. 8']]}
 ];
 const BR_EPOCH = Date.UTC(2026, 10, 30), BR_ROUNDS = ['Round of 16', 'Quarter-finals', 'Semi-finals', 'Final'];
 function brNow() { const now = Date.now(), w = Math.floor((now - BR_EPOCH) / 6048e5), dow = (new Date(now).getUTCDay() + 6) % 7; return {w, r: [0, 0, 1, 1, 2, 3, 4][dow], end: BR_EPOCH + (w + 1) * 6048e5}; }
@@ -6602,11 +6602,12 @@ function brBuild(theme, votes, cur) {
 }
 function brWinner(pair, r, m, v, cur) { if (r >= cur || pair[0] == null || pair[1] == null) return null; const a = v(r, m, 0), b = v(r, m, 1); return a === b ? Math.min(pair[0], pair[1]) : a > b ? pair[0] : pair[1]; }
 async function brImages(theme) {
-  const key = 'animescout.brimg.' + strHash(theme.e.join('|')); try { const c = JSON.parse(sessionStorage.getItem(key)); if (c) return c; } catch {}
-  const f = theme.k === 'char' ? 'Character(search:$) {id name{full} image{large}}' : 'Media(search:$,type:ANIME,isAdult:false) {id title{romaji english} coverImage{large color}}';
-  const q = 'query{' + theme.e.map((s, i) => `e${i}:${f.replace('$', JSON.stringify(s))}`).join(' ') + '}';
-  const d = await gql(q, {}, 3, true) || {}, out = theme.e.map((s, i) => { const x = d['e' + i]; if (!x) return {n: s};
-    return theme.k === 'char' ? {n: x.name?.full || s, img: x.image?.large, href: `#/character/${x.id}`} : {n: titleOf(x) || s, img: x.coverImage?.large, href: `#/anime/${x.id}`}; });
+  const ids = theme.e.map(x => x[0]).filter(Boolean), key = 'animescout.brimg.' + strHash(ids.join('|'));
+  try { const c = JSON.parse(sessionStorage.getItem(key)); if (c) return c; } catch {}
+  const q = theme.k === 'char' ? `query($ids:[Int]){Page(perPage:20){characters(id_in:$ids){id name{full} image{large}}}}` : `query($ids:[Int]){Page(perPage:20){media(id_in:$ids,type:ANIME){id title{romaji english} coverImage{large color}}}}`;
+  const d = await gql(q, {ids}), got = new Map((theme.k === 'char' ? d.Page.characters : d.Page.media).map(x => [x.id, x]));
+  const out = theme.e.map(([id, n]) => { const x = got.get(id); if (!x) return {n};
+    return theme.k === 'char' ? {n, img: x.image?.large, href: `#/character/${x.id}`} : {n, img: x.coverImage?.large, href: `#/anime/${x.id}`}; });
   try { sessionStorage.setItem(key, JSON.stringify(out)); } catch {}
   return out;
 }
@@ -6619,7 +6620,7 @@ async function renderBracket() {
     <p class="sub" style="margin:-4px 0 16px" id="brSub">${cur > 3 ? 'Voting is closed. A new battle starts Monday.' : `${BR_ROUNDS[cur]} · voting closes in ${fmtLeft(brRoundEnd(w, cur) - Date.now())}`}</p>
     <div id="brNow"><div class="grid">${skeletons(4)}</div></div><h2 style="margin-top:34px">The whole bracket</h2><div class="brtree" id="brTree"></div>
     <p class="hint" style="margin-top:18px">New theme every Monday. Round of 16 runs Monday–Tuesday, quarter-finals Wednesday–Thursday, semis Friday, final Saturday, and the champion is crowned Sunday (UTC). Ties go to the higher seed.</p></section>`;
-  let imgs = T.e.map(n => ({n})), votes = [], err = '';
+  let imgs = T.e.map(([, n]) => ({n})), votes = [], err = '';
   try { imgs = await brImages(T); } catch {}
   try { votes = (await rpc('bracket_results', {w})) || []; } catch (e) { err = e.message; }
   if (!document.getElementById('brNow')) return;
@@ -6627,7 +6628,7 @@ async function renderBracket() {
 }
 function paintBracket(T, imgs, votes, cur, w, err) {
   const {rounds, champ, v} = brBuild(T, votes, cur);
-  const ent = i => i == null ? {n: 'TBD'} : imgs[i] || {n: T.e[i]};
+  const ent = i => i == null ? {n: 'TBD'} : imgs[i] || {n: T.e[i][1]};
   const nowBox = document.getElementById('brNow');
   const pct = (a, b) => a + b ? Math.round(a / (a + b) * 100) : 50;
   if (err && /function|schema|404/i.test(err)) nowBox.innerHTML = `<p class="msg">Voting opens once the site owner runs <b>supabase-fun.sql</b>. You can still look at the bracket below.</p>`;
