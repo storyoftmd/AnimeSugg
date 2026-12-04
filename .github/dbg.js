@@ -14,3 +14,4 @@ const note=(t,m)=>console.log(`::notice title=${t}::${String(m).replace(/\n/g,' 
   note(T.t+' '+st,(j.errors?'ERR '+JSON.stringify(j.errors).slice(0,200)+' || ':'')+T.e.map((s,i)=>{const x=d['e'+i];return s+'=>'+(x?(x.name?.full||x.title?.english||x.title?.romaji):'NULL');}).join(' ; '));
  }
 })();
+// 1796345374
