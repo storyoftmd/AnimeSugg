@@ -1,6 +1,6 @@
 // AnimeScout service worker: makes the site installable and lets it open offline.
 // Pages are fetched fresh from the network first; the saved copy is only used when offline.
-const CACHE = 'animescout-v11';
+const CACHE = 'animescout-v12';
 const SHELL = ['./', 'index.html', 'powers-data.js', 'icon.svg', 'icon-192.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
