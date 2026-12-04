@@ -1310,7 +1310,20 @@ body.disco{animation:disco .4s steps(4) 5}
 @media(max-width:760px){.pet{bottom:calc(80px + env(safe-area-inset-bottom))}}
 .pbtn{width:66px;height:66px;border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3));animation:petbob 3s ease-in-out infinite}
 .pet.small .pbtn{width:52px;height:52px}
-.petsvg{width:100%;height:100%;overflow:visible}.petsvg .pl{fill:none;stroke:#0e1011;stroke-width:2.4;stroke-linecap:round}.petsvg .peyes{fill:#0e1011;animation:blink 5s infinite;transform-origin:50px 51px}
+.petsvg{width:100%;height:100%;overflow:visible}.petsvg .pl{fill:none;stroke:#1f1b2e;stroke-width:2.2;stroke-linecap:round}.petsvg .peyes{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+.petsvg .pflame{opacity:0;transform-box:fill-box;transform-origin:left center}
+.pet.jump .petsvg .pflame,.pet.hop .petsvg .pflame,.ppgrown .pflame,.prizepet .pflame{opacity:1;animation:fire .5s ease-in-out infinite alternate}
+@keyframes fire{to{transform:scale(1.15,.9)}}
+.petsvg .pwob{transform-box:fill-box;transform-origin:50% 100%;animation:wob 3.2s ease-in-out infinite}.petsvg .pwob2{transform-box:fill-box;transform-origin:50% 100%;animation:wob 1s ease-in-out infinite}
+@keyframes wob{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-7deg)}86%{transform:rotate(6deg)}94%{transform:rotate(-3deg)}}
+.ppstage{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--acc)}
+.ppcols{display:grid;gap:8px;position:relative}
+.ppgrown{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mute)}.ppgrown svg{width:56px;height:56px;flex:none}
+.pptabs{display:flex;flex-wrap:wrap;gap:4px}.pptabs .chip{min-height:32px;padding:4px 10px;font-size:12px}
+.ppsw{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sw{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--sw);cursor:pointer;padding:0}.sw.on{outline:3px solid var(--acc);outline-offset:2px}
+.swc{position:relative;width:28px;height:28px;border-radius:50%;overflow:hidden;border:2px dashed var(--mute);cursor:pointer;background:conic-gradient(#f43f5e,#facc15,#4ade80,#22d3ee,#a78bfa,#f43f5e)}
+.swc input{position:absolute;inset:-6px;opacity:0;cursor:pointer}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
 @keyframes petbob{50%{transform:translateY(-5px)}}
 .pbtn:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:50%}
@@ -1320,7 +1333,7 @@ body.disco{animation:disco .4s steps(4) 5}
 @keyframes dizzy{to{transform:rotate(720deg)}}
 .pbubble{position:absolute;right:58px;bottom:58px;margin:0;max-width:220px;padding:8px 12px;border-radius:14px 14px 4px 14px;background:var(--surf);border:1px solid var(--line);box-shadow:0 10px 24px -12px rgba(0,0,0,.5);font-size:14px;font-weight:700;opacity:0;transform:translateY(6px);transition:.2s;pointer-events:none;width:max-content}
 .pet.talk .pbubble{opacity:1;transform:none}
-.ppanel{position:absolute;right:0;bottom:76px;width:min(330px,calc(100vw - 32px));padding:16px;border-radius:18px;background:var(--surf);border:1px solid var(--line);box-shadow:0 24px 50px -18px rgba(0,0,0,.6)}
+.ppanel{position:absolute;right:0;bottom:76px;width:min(340px,calc(100vw - 32px));max-height:calc(100vh - 190px);overflow:auto;padding:16px;border-radius:18px;background:var(--surf);border:1px solid var(--line);box-shadow:0 24px 50px -18px rgba(0,0,0,.6)}
 .pphead{display:flex;gap:12px;align-items:center}.ppav{width:64px;flex:none}.pphead>div:last-child{flex:1}
 .ppname{width:100%;font:inherit;font-family:var(--disp);font-size:20px;border:0;border-bottom:1px dashed var(--line);background:none;color:var(--ink);padding:2px 0}
 .ppsay{margin:12px 0;font-size:14px;color:var(--mute)}
@@ -1331,7 +1344,7 @@ body.disco{animation:disco .4s steps(4) 5}
 .peeker{position:fixed;left:0;top:45%;z-index:70;display:flex;align-items:center;gap:6px;pointer-events:none;animation:peek 2.6s ease forwards}
 .peeker svg{width:80px;transform:rotate(25deg)}.peeker span{padding:6px 12px;border-radius:12px;background:var(--surf);border:1px solid var(--line);font-weight:800}
 @keyframes peek{0%{transform:translateX(-120%)}20%,75%{transform:translateX(-10px)}100%{transform:translateX(-120%)}}
-@media (prefers-reduced-motion:reduce){.pbtn,.pet.hop .pbtn,.pet.jump .pbtn,.pet.dizzy .pbtn,.petsvg .peyes,.pack.ready .packart,.fc-back,.r-E .tc-foil,.r-L .tc-foil{animation:none}.flipcard>span,.dfront{transition:none}.tc-in{transform:none}.peeker{animation:none;display:none}.bigfx{animation:none;opacity:0}body.disco,body.powerup #app{animation:none}}
+@media (prefers-reduced-motion:reduce){.petsvg .pwob,.petsvg .pwob2,.petsvg .pflame,.pbtn,.pet.hop .pbtn,.pet.jump .pbtn,.pet.dizzy .pbtn,.petsvg .peyes,.pack.ready .packart,.fc-back,.r-E .tc-foil,.r-L .tc-foil{animation:none}.flipcard>span,.dfront{transition:none}.tc-in{transform:none}.peeker{animation:none;display:none}.bigfx{animation:none;opacity:0}body.disco,body.powerup #app{animation:none}}
 @media print{.pet,.snow{display:none}}
 
 /* ---- secrets ---- */
@@ -6291,7 +6304,7 @@ async function openDoor(n, btn) {
   if (type === 'badge' || type === 'grand') {
     const [id, name] = ADV_BADGES[n];
     if (first) { petUnlock(id); }
-    if (type === 'badge') box.innerHTML = `<div class="prize"><h2>Day ${n}: ${esc(name)}</h2><p class="hint">A new outfit for your companion. Tap them in the corner to try it on.</p><div class="prizepet">${petSVG({outfit: id, lvl: 4})}</div></div>`;
+    if (type === 'badge') box.innerHTML = `<div class="prize"><h2>Day ${n}: ${esc(name)}</h2><p class="hint">A new outfit for your companion. Tap them in the corner to try it on.</p><div class="prizepet">${petSVG({outfit: id, stage: 'young', face: 'happy'})}</div></div>`;
   }
   if (type === 'gem') {
     box.innerHTML = `<div class="prize"><h2>Day ${n}: a hidden gem</h2><div class="grid" style="max-width:220px">${skeletons(1)}</div></div>`;
@@ -6418,11 +6431,92 @@ async function saveStandImage(s) {
   }, 'image/png');
 }
 
-/* ================= Companion: Tomo the little wisp ================= */
-let pet = {name: 'Tomo', outfit: '', hidden: false, lvl: 0, unlocked: []};
+/* ================= Companion: a mini dragon that hatches and grows ================= */
+const PET_DEF_COL = {b: '#2dd4bf', y: '#fde68a', w: '#0f766e', f: '#fb923c', e: '#f59e0b'};
+const PET_PARTS = [['b', 'Body'], ['y', 'Belly & horns'], ['w', 'Wings'], ['f', 'Flame'], ['e', 'Eyes']];
+const PET_SWATCH = {
+  b: ['#2dd4bf', '#38bdf8', '#a78bfa', '#f472b6', '#f87171', '#fb923c', '#facc15', '#4ade80', '#94a3b8', '#1f2937'],
+  y: ['#fde68a', '#fef3c7', '#fbcfe8', '#ddd6fe', '#bae6fd', '#bbf7d0', '#fed7aa', '#e2e8f0', '#fca5a5', '#fcd34d'],
+  w: ['#0f766e', '#1d4ed8', '#6d28d9', '#be185d', '#b91c1c', '#c2410c', '#a16207', '#15803d', '#334155', '#0e1011'],
+  f: ['#fb923c', '#f43f5e', '#facc15', '#22d3ee', '#a78bfa', '#4ade80', '#f472b6', '#ffffff', '#3b82f6', '#e879f9'],
+  e: ['#f59e0b', '#22d3ee', '#a78bfa', '#f43f5e', '#4ade80', '#3b82f6', '#f472b6', '#facc15', '#94a3b8', '#fb923c']
+};
+const petStage = l => l <= 2 ? 'egg' : l === 3 ? 'crack' : l <= 6 ? 'hatch' : l <= 10 ? 'young' : 'adult';
+const PET_STAGE_NAME = {egg: 'Egg', crack: 'Hatching…', hatch: 'Hatchling', young: 'Young dragon', adult: 'Grown dragon'};
+const PET_NEXT = {egg: 'starts to crack at level 3', crack: 'hatches at level 4', hatch: 'grows wings at level 7', young: 'fully grown at level 11', adult: 'fully grown!'};
+function shade(hex, amt) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return hex;
+  const n = parseInt(m[1], 16), f = c => Math.round(amt < 0 ? c * (1 + amt) : c + (255 - c) * amt);
+  return '#' + [n >> 16, n >> 8 & 255, n & 255].map(c => f(c).toString(16).padStart(2, '0')).join('');
+}
+const safeCol = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : null;
+function petCols(col) { const c = {...PET_DEF_COL}; for (const k in c) c[k] = safeCol(col?.[k]) || c[k]; return c; }
+const OUT = '#1f1b2e';
+function petSVG({outfit = '', lvl = 1, face = '', col, stage} = {}) {
+  const c = petCols(col ?? pet.col), st = stage || petStage(lvl), o = outfit;
+  const ln = `stroke="${OUT}" stroke-width="2.2" stroke-linejoin="round"`;
+  const eyesBig = (y = 42) => face === 'sleep' ? `<path d="M33 ${y + 1}q6 4 12 0M55 ${y + 1}q6 4 12 0" class="pl"/>` : face === 'dizzy' ? `<path d="M34 ${y - 5}l9 9M43 ${y - 5}l-9 9M57 ${y - 5}l9 9M66 ${y - 5}l-9 9" class="pl"/>` : face === 'happy' ? `<path d="M33 ${y + 2}q6-7 12 0M55 ${y + 2}q6-7 12 0" class="pl"/>`
+    : `<g class="peyes"><ellipse cx="39" cy="${y}" rx="6.2" ry="7.6" fill="${OUT}"/><ellipse cx="61" cy="${y}" rx="6.2" ry="7.6" fill="${OUT}"/><ellipse cx="39" cy="${y + 2.6}" rx="4.6" ry="4.6" fill="${c.e}"/><ellipse cx="61" cy="${y + 2.6}" rx="4.6" ry="4.6" fill="${c.e}"/>
+       <circle cx="41.2" cy="${y - 2.6}" r="2.4" fill="#fff"/><circle cx="63.2" cy="${y - 2.6}" r="2.4" fill="#fff"/><circle cx="37" cy="${y + 3.4}" r="1.1" fill="#fff"/><circle cx="59" cy="${y + 3.4}" r="1.1" fill="#fff"/></g>`;
+  const flame = (x, y, s = 1, cls = '') => `<g class="${cls}" transform="translate(${x} ${y}) scale(${s})"><path d="M0 0C6-3 8-11 15-13C12-7 17-5 22-7C17 1 9 5 0 3Z" fill="${c.f}" ${ln} stroke-width="1.6"/><path d="M3 1C8-1 10-6 14-8C13-4 15-3 18-4C14 1 9 2 3 1Z" fill="${shade(c.f, .55)}"/></g>`;
+  // accessories, nudged to sit on each body shape
+  const ACC = {
+    scarf: '<path d="M27 70q23 10 46 0v8q-23 10-46 0z" fill="#e11d48"/><path d="M60 76l5 16 7-3-4-15z" fill="#be123c"/><path d="M33 72v8M41 74v8M49 75v8M57 74v8M65 72v8" stroke="#fff" stroke-width="2" opacity=".55"/>',
+    headband: '<path d="M26 40q24-9 48 0v7q-24-9-48 0z" fill="#334155"/><rect x="43" y="36" width="14" height="8" rx="2" fill="#cbd5e1"/><path d="M74 42l12-4-3 9z" fill="#334155"/>',
+    wizard: '<path d="M30 33 52 -6 71 33z" fill="#4c1d95"/><ellipse cx="50" cy="33" rx="27" ry="6" fill="#5b21b6"/><circle cx="54" cy="14" r="2.5" fill="#fde047"/><circle cx="45" cy="24" r="1.8" fill="#fde047"/>',
+    shades: '<path d="M31 46h16l-2 8h-12zM53 46h16l-2 8h-12z" fill="#0e1011"/><path d="M47 48h6" stroke="#0e1011" stroke-width="2.5"/>',
+    crown: '<path d="M35 31l4-13 7 8 4-11 4 11 7-8 4 13z" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/><circle cx="50" cy="25" r="2.4" fill="#e11d48"/>',
+    earmuffs: '<path d="M26 46q0-30 24-30t24 30" fill="none" stroke="#f472b6" stroke-width="4"/><circle cx="25" cy="50" r="8" fill="#fbcfe8"/><circle cx="75" cy="50" r="8" fill="#fbcfe8"/>',
+    snowcap: '<path d="M28 38q22-30 44 0z" fill="#0e7490"/><rect x="26" y="34" width="48" height="7" rx="3.5" fill="#e2e8f0"/><circle cx="50" cy="10" r="6" fill="#e2e8f0"/>',
+    santa: '<path d="M28 37q14-32 40-22l12 14-6 3-8-9q-10 4-14 14z" fill="#dc2626"/><rect x="25" y="33" width="46" height="7" rx="3.5" fill="#f8fafc"/><circle cx="78" cy="31" r="5" fill="#f8fafc"/>'
+  };
+  const hat = ['wizard', 'snowcap', 'santa'].includes(o);
+  const accAt = (dy, scl = 1) => ACC[o] ? `<g transform="translate(50 ${50 + dy}) scale(${scl}) translate(-50 -50)">${ACC[o]}</g>` : '';
+  let body = '';
+  if (st === 'egg' || st === 'crack') {
+    const wob = st === 'crack' ? 'pwob2' : 'pwob';
+    body = `<g class="${wob}"><ellipse cx="50" cy="58" rx="27" ry="33" fill="#fdf6e3" ${ln}/>
+      <path d="M24 60q7-6 13 0t13 0 13 0 13 0" fill="none" stroke="${c.b}" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="38" cy="38" r="5" fill="${c.b}"/><circle cx="60" cy="33" r="3.4" fill="${c.b}"/><circle cx="64" cy="76" r="5.5" fill="${c.b}"/><circle cx="40" cy="80" r="3.6" fill="${c.y}" stroke="${shade(c.y, -.3)}" stroke-width="1"/><circle cx="68" cy="48" r="2.6" fill="${c.y}" stroke="${shade(c.y, -.3)}" stroke-width="1"/>
+      <ellipse cx="38" cy="44" rx="6" ry="10" fill="#fff" opacity=".55" transform="rotate(20 38 44)"/>
+      ${st === 'crack' ? `<path d="M26 49l7-5 6 7 6-8 6 8 6-7 6 6 7-5 6 5" fill="none" ${ln}/><path d="M33 47l6 6 6-6 6 6 6-6 6 5-2 6h-26z" fill="${OUT}"/>${face === 'sleep' ? '' : `<circle cx="43" cy="53" r="2.3" fill="${c.e}" class="peyes"/><circle cx="57" cy="53" r="2.3" fill="${c.e}" class="peyes"/>`}` : ''}
+      ${face === 'sleep' ? '<text x="70" y="22" font-size="12" font-weight="800" fill="currentColor">z</text>' : ''}
+      ${accAt(-12)}</g>`;
+  } else {
+    const adult = st === 'adult', young = st === 'young', hatch = st === 'hatch';
+    const wing = (sx) => `<g transform="translate(50 0) scale(${sx} 1) translate(-50 0)"><g transform="translate(36 64) scale(${adult ? 1.1 : .86}) rotate(${adult ? 10 : 12}) translate(-36 -64)">
+      <path d="M37 64Q22 40 2 30Q7 40 8 49Q14 49 18 55Q24 55 28 62Z" fill="${c.w}" ${ln}/><path d="M36 62 8 49M36 62 18 55M33 52 4 32" stroke="${shade(c.w, .4)}" stroke-width="1.5" fill="none" stroke-linecap="round"/></g></g>`;
+    const tailEnd = adult ? flame(90, 56, .8) : `<path d="M86 52l9-1-3 8z" fill="${c.w}" ${ln} stroke-width="1.6"/>`;
+    body = `${!hatch ? wing(1) + wing(-1) : ''}
+      <path d="M64 86c14 4 24-2 24-14 0-6 2-10 5-12" fill="none" stroke="${OUT}" stroke-width="${hatch ? 8.5 : 10}" stroke-linecap="round"/><path d="M64 86c14 4 24-2 24-14 0-6 2-10 5-12" fill="none" stroke="${c.b}" stroke-width="${hatch ? 4.5 : 6}" stroke-linecap="round"/>${hatch ? '' : tailEnd}
+      <ellipse cx="50" cy="${hatch ? 78 : 76}" rx="${hatch ? 17 : 20}" ry="${hatch ? 15 : 18}" fill="${c.b}" ${ln}/>
+      <ellipse cx="50" cy="${hatch ? 81 : 79}" rx="${hatch ? 10 : 12}" ry="${hatch ? 10 : 12.5}" fill="${c.y}"/>
+      <path d="M43 ${hatch ? 77 : 74}q7 2.5 14 0M42 ${hatch ? 82 : 79.5}q8 2.5 16 0M43 ${hatch ? 87 : 85}q7 2.5 14 0" fill="none" stroke="${shade(c.y, -.25)}" stroke-width="1.4"/>
+      ${hatch ? `<ellipse cx="33" cy="70" rx="5" ry="3.5" fill="${c.w}" ${ln} stroke-width="1.6" transform="rotate(-30 33 70)"/><ellipse cx="67" cy="70" rx="5" ry="3.5" fill="${c.w}" ${ln} stroke-width="1.6" transform="rotate(30 67 70)"/>` : ''}
+      <ellipse cx="33" cy="77" rx="4.5" ry="6" fill="${c.b}" ${ln} stroke-width="1.8" transform="rotate(25 33 77)"/><ellipse cx="67" cy="77" rx="4.5" ry="6" fill="${c.b}" ${ln} stroke-width="1.8" transform="rotate(-25 67 77)"/>
+      <ellipse cx="40" cy="92" rx="7.5" ry="4.5" fill="${c.b}" ${ln} stroke-width="1.8"/><ellipse cx="60" cy="92" rx="7.5" ry="4.5" fill="${c.b}" ${ln} stroke-width="1.8"/>
+      ${!hat ? (hatch ? `<circle cx="36" cy="26" r="3.6" fill="${c.y}" ${ln} stroke-width="1.6"/><circle cx="64" cy="26" r="3.6" fill="${c.y}" ${ln} stroke-width="1.6"/>`
+        : `<path d="M35 29Q27 17 30 ${adult ? 4 : 9}Q35 17 42 25Z" fill="${c.y}" ${ln} stroke-width="1.8"/><path d="M65 29Q73 17 70 ${adult ? 4 : 9}Q65 17 58 25Z" fill="${c.y}" ${ln} stroke-width="1.8"/>`) : ''}
+      ${adult && !hat ? `<path d="M45 24l5-7 5 7" fill="${c.w}" ${ln} stroke-width="1.6"/>` : ''}
+      <ellipse cx="50" cy="44" rx="25" ry="21" fill="${c.b}" ${ln}/>
+      <path d="M27 40q-6-2-8 3 5 1 8 2zM73 40q6-2 8 3-5 1-8 2z" fill="${c.w}" ${ln} stroke-width="1.5"/>
+      <ellipse cx="50" cy="54" rx="14" ry="8.5" fill="${shade(c.b, .35)}"/>
+      <ellipse cx="45.5" cy="51.5" rx="1.4" ry="1" fill="${OUT}"/><ellipse cx="54.5" cy="51.5" rx="1.4" ry="1" fill="${OUT}"/>
+      ${eyesBig(41)}
+      <ellipse cx="29" cy="50" rx="4.5" ry="2.6" fill="#f9a8d4" opacity=".7"/><ellipse cx="71" cy="50" rx="4.5" ry="2.6" fill="#f9a8d4" opacity=".7"/>
+      <path d="${face === 'happy' || face === 'dizzy' ? 'M44 57q6 7 12 0' : 'M45 57.5q2.5 2.5 5 0 2.5 2.5 5 0'}" class="pl"/><path d="M52.6 58.6l1.2 2.6 1.2-2.6z" fill="#fff" stroke="${OUT}" stroke-width=".8"/>
+      ${hatch && !hat && !ACC[o] ? `<path d="M27 32Q27 9 50 9T73 32l-5-5-5 6-6-7-6 7-6-7-6 7-5-6z" fill="#fdf6e3" ${ln} stroke-width="1.8"/><circle cx="42" cy="17" r="3" fill="${c.b}"/><circle cx="60" cy="20" r="2.2" fill="${c.b}"/>` : ''}
+      ${o === 'shades' ? accAt(-5, 1.15) : o === 'scarf' ? accAt(-6, .95) : accAt(-8)}
+      ${flame(57, 58, 1, 'pflame')}`;
+  }
+  const sz = {egg: .96, crack: .98, hatch: .92, young: 1, adult: 1.08}[st];
+  return `<svg class="petsvg st-${st}" viewBox="-10 -14 120 120" aria-hidden="true"><g transform="translate(50 92) scale(${sz}) translate(-50 -92)">${body}</g></svg>`;
+}
+
+let pet = {name: 'Tomo', outfit: '', hidden: false, lvl: 0, unlocked: [], col: null};
 try { const x = JSON.parse(localStorage.getItem(FK.pet)); if (x) pet = {...pet, ...x}; } catch {}
 const savePet = () => { try { localStorage.setItem(FK.pet, JSON.stringify(pet)); } catch {} };
-const PET_OUTFITS = [['', 'None', 1], ['scarf', 'Winter scarf', 0], ['headband', 'Headband', 4], ['wizard', 'Wizard hat', 6], ['shades', 'Cool shades', 8], ['crown', 'Crown', 10], ['earmuffs', 'Fluffy earmuffs', 0], ['snowcap', 'Snow cap', 0], ['santa', 'Holiday hat', 0]];
+const PET_OUTFITS = [['', 'None', 1], ['scarf', 'Winter scarf', 0], ['headband', 'Headband', 5], ['wizard', 'Wizard hat', 7], ['shades', 'Cool shades', 9], ['crown', 'Crown', 11], ['earmuffs', 'Fluffy earmuffs', 0], ['snowcap', 'Snow cap', 0], ['santa', 'Holiday hat', 0]];
 function petXP() {
   const eps = watchlist.reduce((a, e) => a + (e.p || 0), 0), done = watchlist.filter(e => e.s === 'completed').length;
   const secrets = (jget(FK.sec, []) || []).length;
@@ -6430,28 +6524,7 @@ function petXP() {
 }
 const lvlOf = xp => Math.floor((Math.sqrt(1 + 8 * xp / 25) - 1) / 2) + 1, xpFor = l => 25 * (l - 1) * l / 2;
 const outfitOK = ([id, , lv], lvl) => !id || (lv ? lvl >= lv : pet.unlocked.includes(id));
-function petSVG({outfit = '', lvl = 1, face = ''} = {}) {
-  const big = lvl >= 10, o = outfit;
-  const eyes = face === 'sleep' ? '<path d="M37 52q4 3 8 0M55 52q4 3 8 0" class="pl"/>' : face === 'dizzy' ? '<path d="M37 48l7 7M44 48l-7 7M56 48l7 7M63 48l-7 7" class="pl"/>' : face === 'happy' ? '<path d="M37 53q4-5 8 0M55 53q4-5 8 0" class="pl"/>'
-    : '<g class="peyes"><ellipse cx="41" cy="51" rx="3.6" ry="5"/><ellipse cx="59" cy="51" rx="3.6" ry="5"/><circle cx="42.3" cy="49" r="1.3" fill="#fff"/><circle cx="60.3" cy="49" r="1.3" fill="#fff"/></g>';
-  const acc = {
-    scarf: '<path d="M27 70q23 10 46 0v8q-23 10-46 0z" fill="#e11d48"/><path d="M60 76l5 16 7-3-4-15z" fill="#be123c"/><path d="M33 72v8M41 74v8M49 75v8M57 74v8M65 72v8" stroke="#fff" stroke-width="2" opacity=".55"/>',
-    headband: '<path d="M26 40q24-9 48 0v7q-24-9-48 0z" fill="#334155"/><rect x="43" y="36" width="14" height="8" rx="2" fill="#cbd5e1"/><path d="M74 42l12-4-3 9z" fill="#334155"/>',
-    wizard: '<path d="M30 33 52 -6 71 33z" fill="#4c1d95"/><ellipse cx="50" cy="33" rx="27" ry="6" fill="#5b21b6"/><circle cx="54" cy="14" r="2.5" fill="#fde047"/><circle cx="45" cy="24" r="1.8" fill="#fde047"/>',
-    shades: '<path d="M32 46h15l-2 8h-11zM53 46h15l-2 8h-11z" fill="#0e1011"/><path d="M47 48h6" stroke="#0e1011" stroke-width="2.5"/>',
-    crown: '<path d="M33 30l5-14 7 9 5-12 5 12 7-9 5 14z" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/><circle cx="50" cy="24" r="2.4" fill="#e11d48"/>',
-    earmuffs: '<path d="M27 46q0-30 23-30t23 30" fill="none" stroke="#f472b6" stroke-width="4"/><circle cx="26" cy="50" r="8" fill="#fbcfe8"/><circle cx="74" cy="50" r="8" fill="#fbcfe8"/>',
-    snowcap: '<path d="M28 38q22-30 44 0z" fill="#0e7490"/><rect x="26" y="34" width="48" height="7" rx="3.5" fill="#e2e8f0"/><circle cx="50" cy="10" r="6" fill="#e2e8f0"/>',
-    santa: '<path d="M28 37q14-32 40-22l12 14-6 3-8-9q-10 4-14 14z" fill="#dc2626"/><rect x="25" y="33" width="46" height="8" rx="4" fill="#f8fafc"/><circle cx="78" cy="31" r="5" fill="#f8fafc"/>'
-  }[o] || '';
-  return `<svg class="petsvg ${big ? 'elder' : ''}" viewBox="-6 -10 112 112" aria-hidden="true"><defs><radialGradient id="pg" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#99f6e4"/><stop offset=".55" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0f766e"/></radialGradient></defs>
-    ${big ? '<path class="ptail2" d="M70 30q20-10 18-30-6 14-22 18z" fill="#5eead4" opacity=".8"/>' : ''}
-    <path class="pbody" d="M50 8c4 10 14 14 20 24 6 9 8 18 8 28 0 17-12 28-28 28S22 77 22 60c0-12 5-21 12-29 6-7 13-12 16-23z" fill="url(#pg)"/>
-    <path d="M50 8c-3 8-1 14 4 17" fill="none" stroke="#ccfbf1" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-    ${eyes}<ellipse cx="34" cy="61" rx="5" ry="3" fill="#f9a8d4" opacity=".7"/><ellipse cx="66" cy="61" rx="5" ry="3" fill="#f9a8d4" opacity=".7"/>
-    <path d="${face === 'happy' || face === 'dizzy' ? 'M45 62q5 6 10 0' : 'M46 62q4 3 8 0'}" class="pl"/>${acc}</svg>`;
-}
-let petEl = null, petBubbleT = 0, petClicks = [], petIdleT = 0;
+let petEl = null, petBubbleT = 0, petClicks = [], petIdleT = 0, petPart = 'b';
 function petLevel() { return lvlOf(petXP()); }
 function paintPet(face) {
   if (pet.hidden) { petEl?.remove(); petEl = null; return; }
@@ -6460,13 +6533,13 @@ function paintPet(face) {
     petEl.innerHTML = `<p class="pbubble" id="petBubble" role="status" aria-live="polite"></p><button type="button" class="pbtn" id="petBtn" aria-haspopup="dialog" aria-expanded="false"></button><div class="ppanel" id="petPanel" role="dialog" aria-label="Your companion" hidden></div>`;
     document.body.appendChild(petEl);
     document.getElementById('petBtn').onclick = petClick;
-    document.addEventListener('click', e => { const p = document.getElementById('petPanel'); if (p && !p.hidden && !petEl.contains(e.target)) togglePetPanel(false); });
+    document.addEventListener('click', e => { const p = document.getElementById('petPanel'); if (p && !p.hidden && e.target.isConnected && !petEl.contains(e.target)) togglePetPanel(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') togglePetPanel(false); });
   }
   const lvl = petLevel();
   const b = document.getElementById('petBtn');
-  b.innerHTML = petSVG({outfit: pet.outfit, lvl, face}); b.setAttribute('aria-label', `${pet.name}, your companion, level ${lvl}. Open menu`);
-  petEl.classList.toggle('small', lvl < 3);
+  b.innerHTML = petSVG({outfit: pet.outfit, lvl, face}); b.setAttribute('aria-label', `${pet.name}, your dragon (${PET_STAGE_NAME[petStage(lvl)].toLowerCase()}), level ${lvl}. Open menu`);
+  petEl.classList.toggle('small', false);
 }
 function petClick() {
   const now = Date.now(); petClicks = petClicks.filter(t => now - t < 3000); petClicks.push(now);
@@ -6478,12 +6551,22 @@ function togglePetPanel(force) {
   const open = force ?? p.hidden; p.hidden = !open; b.setAttribute('aria-expanded', open);
   if (!open) return;
   const xp = petXP(), lvl = lvlOf(xp), lo = xpFor(lvl), hi = xpFor(lvl + 1);
-  const tips = [pullsReady() ? 'Your daily card pull is ready!' : '', isDec() ? 'The winter calendar has a new door today.' : '', 'Forgot a title? Try Describe it.', 'I heard there\'s a secret code… ↑ ↑ ↓ ↓…', 'Vote in this week\'s bracket!', 'Log episodes and I\'ll grow bigger.', 'Have you awakened your power yet?'].filter(Boolean);
+  const tips = [pullsReady() ? 'Your daily card pull is ready!' : '', isDec() ? 'The winter calendar has a new door today.' : '', 'Forgot a title? Try Describe it.', 'I heard there\'s a secret code… ↑ ↑ ↓ ↓…', 'Vote in this week\'s bracket!', 'Log episodes and I\'ll grow into a big dragon.', 'Have you awakened your power yet?'].filter(Boolean);
   p.innerHTML = `<div class="pphead"><div class="ppav">${petSVG({outfit: pet.outfit, lvl, face: 'happy'})}</div><div><label class="sr" for="petName">Companion name</label><input id="petName" class="ppname" maxlength="16" value="${esc(pet.name)}">
     <p class="hint" style="margin:0">Level ${lvl} · ${xp - lo}/${hi - lo} XP</p><div class="pbar"><i style="width:${Math.round((xp - lo) / (hi - lo) * 100)}%"></i></div></div></div>
+    <p class="ppstage">${PET_STAGE_NAME[petStage(lvl)]} · ${PET_NEXT[petStage(lvl)]}</p>
     <p class="ppsay">“${esc(tips[rnd(tips.length)])}”</p>
-    <h3 class="pph">Outfits</h3><div class="ppout">${PET_OUTFITS.map(of => { const ok = outfitOK(of, lvl); return `<button type="button" class="ppo ${pet.outfit === of[0] ? 'on' : ''}" data-of="${of[0]}" ${ok ? '' : 'disabled'} title="${esc(of[1])}${ok ? '' : of[2] ? ` (level ${of[2]})` : ' (find it in the winter calendar)'}" aria-label="${esc(of[1])}${ok ? '' : ', locked'}">${petSVG({outfit: of[0], lvl: 4})}</button>`; }).join('')}</div>
+    <h3 class="pph">Colours</h3><div class="ppcols">${petStage(lvl) !== 'adult' ? `<div class="ppgrown">${petSVG({stage: 'adult', face: 'happy'})}<small>How ${esc(pet.name)} will look fully grown with these colours</small></div>` : ''}
+      <div class="pptabs" role="group" aria-label="Part to colour">${PET_PARTS.map(([k, l]) => `<button type="button" class="chip ${petPart === k ? 'on' : ''}" data-part="${k}" aria-pressed="${petPart === k}">${l}</button>`).join('')}</div>
+      <div class="ppsw">${PET_SWATCH[petPart].map(h => `<button type="button" class="sw ${petCols(pet.col)[petPart] === h ? 'on' : ''}" data-sw="${h}" style="--sw:${h}" aria-label="${h}"></button>`).join('')}<label class="swc" title="Any colour"><span class="sr">Pick any colour</span><input type="color" id="petAny" value="${petCols(pet.col)[petPart]}"></label></div>
+      <button type="button" class="linkbtn" id="petReset">Reset colours</button></div>
+    <h3 class="pph">Outfits</h3><div class="ppout">${PET_OUTFITS.map(of => { const ok = outfitOK(of, lvl); return `<button type="button" class="ppo ${pet.outfit === of[0] ? 'on' : ''}" data-of="${of[0]}" ${ok ? '' : 'disabled'} title="${esc(of[1])}${ok ? '' : of[2] ? ` (level ${of[2]})` : ' (find it in the winter calendar)'}" aria-label="${esc(of[1])}${ok ? '' : ', locked'}">${petSVG({outfit: of[0], stage: 'young'})}</button>`; }).join('')}</div>
     <div class="linkrow" style="margin:12px 0 0"><button type="button" class="btn ghost" id="petPat">Pat</button><a class="btn ghost" href="#/secrets">Secrets</a><button type="button" class="linkbtn" id="petHide">Hide ${esc(pet.name)}</button></div>`;
+  p.querySelector('.pptabs').onclick = e => { const b = e.target.closest('[data-part]'); if (b) { petPart = b.dataset.part; togglePetPanel(true); } };
+  const setCol = h => { pet.col = {...petCols(pet.col), [petPart]: h}; savePet(); paintPet('happy'); togglePetPanel(true); };
+  p.querySelector('.ppsw').onclick = e => { const b = e.target.closest('[data-sw]'); if (b) setCol(b.dataset.sw); };
+  document.getElementById('petAny').onchange = e => { if (safeCol(e.target.value)) setCol(e.target.value.toLowerCase()); };
+  document.getElementById('petReset').onclick = () => { pet.col = null; savePet(); paintPet('happy'); togglePetPanel(true); };
   document.getElementById('petName').onchange = e => { pet.name = e.target.value.trim().slice(0, 16) || 'Tomo'; savePet(); paintPet(); };
   p.querySelector('.ppout').onclick = e => { const o = e.target.closest('[data-of]'); if (!o || o.disabled) return; pet.outfit = o.dataset.of; savePet(); paintPet('happy'); togglePetPanel(true); };
   document.getElementById('petPat').onclick = () => { togglePetPanel(false); paintPet('happy'); petSay('Hehe ♥', 'hop'); setTimeout(() => paintPet(), 1600); };
@@ -6498,7 +6581,9 @@ function petSay(text, move) {
 function petUnlock(id) { if (!pet.unlocked.includes(id)) { pet.unlocked.push(id); savePet(); } }
 function petCheckLevel() {
   const l = petLevel();
-  if (pet.lvl && l > pet.lvl) { setTimeout(() => { petSay(`Level up! I'm level ${l} now!`, 'jump'); const un = PET_OUTFITS.find(o => o[2] === l); if (un) funToast(`${un[1]} unlocked for ${pet.name}`, `${pet.name} reached level ${l}`, null, '✨'); }, 900); }
+  if (pet.lvl && l > pet.lvl && petStage(l) !== petStage(pet.lvl)) { const sg = petStage(l); setTimeout(() => { if (sg === 'hatch') { bigText('It hatched!', 'notice'); confetti(110); }
+      petSay({crack: 'Crack… crack… something\u2019s moving in there!', hatch: `Hi! I'm ${pet.name}, your dragon!`, young: 'Look, I grew wings!', adult: 'I\u2019m a fully grown dragon now! 🔥'}[sg] || `Level ${l}!`, 'jump'); }, 900); }
+  else if (pet.lvl && l > pet.lvl) { setTimeout(() => { petSay(`Level up! I'm level ${l} now!`, 'jump'); const un = PET_OUTFITS.find(o => o[2] === l); if (un) funToast(`${un[1]} unlocked for ${pet.name}`, `${pet.name} reached level ${l}`, null, '✨'); }, 900); }
   if (l !== pet.lvl) { pet.lvl = l; savePet(); }
   paintPet();
 }
@@ -6571,7 +6656,7 @@ function renderSecrets() {
   let lastY = scrollY, lastT = performance.now(), peeked = 0, userT = 0;
   ['wheel', 'touchmove'].forEach(ev => addEventListener(ev, () => { userT = performance.now(); }, {passive: true}));
   addEventListener('scroll', () => { const now = performance.now(), dt = now - lastT; if (dt > 40) { const v = Math.abs(scrollY - lastY) / dt * 1000; lastY = scrollY; lastT = now;
-    if (v > 7000 && dt < 400 && now - userT < 300 && now - peeked > 20000) { peeked = now; const p = document.createElement('div'); p.className = 'peeker'; p.setAttribute('aria-hidden', 'true'); p.innerHTML = petSVG({outfit: pet.outfit, lvl: 4}) + '<span>Whoa, slow down!</span>'; document.body.appendChild(p); setTimeout(() => p.remove(), 2600); findSecret('scroll'); } } }, {passive: true});
+    if (v > 7000 && dt < 400 && now - userT < 300 && now - peeked > 20000) { peeked = now; const p = document.createElement('div'); p.className = 'peeker'; p.setAttribute('aria-hidden', 'true'); p.innerHTML = petSVG({outfit: pet.outfit, stage: petStage(petLevel()) === 'egg' || petStage(petLevel()) === 'crack' ? 'hatch' : petStage(petLevel())}) + '<span>Whoa, slow down!</span>'; document.body.appendChild(p); setTimeout(() => p.remove(), 2600); findSecret('scroll'); } } }, {passive: true});
   const h = new Date().getHours(); if (h < 4) setTimeout(() => findSecret('midnight'), 3000);
   const idle = () => { clearTimeout(petIdleT); if (document.getElementById('petBtn')?.dataset.sleep) { delete document.getElementById('petBtn').dataset.sleep; paintPet(); }
     petIdleT = setTimeout(() => { if (/^#?\/?$/.test(location.hash) && petEl && !pet.hidden) { paintPet('sleep'); document.getElementById('petBtn').dataset.sleep = 1; petSay('zZz…'); findSecret('sleep'); } }, 60000); };
