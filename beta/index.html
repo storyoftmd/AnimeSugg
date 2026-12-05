@@ -29,7 +29,7 @@
 <meta name="twitter:image" content="https://sot-animescout.com/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400..800&family=Dela+Gothic+One&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: late-night anime TV guide — energetic, poster-like, but tidy and easy to scan.
@@ -197,7 +197,7 @@ button,input,select{font:inherit;color:inherit}
 .sec[hidden]{display:none}
 .rail .cardw{flex:0 0 160px;scroll-snap-align:start}
 .tablink{display:inline-flex;align-items:center;padding:8px 14px;min-height:38px;border-radius:999px;text-decoration:none;font-weight:500}
-.tablink[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tablink[aria-pressed=true],.tablink[aria-current=true]{background:var(--ink);color:var(--bg)}
 @media(max-width:600px){.rail .cardw{flex-basis:132px}.rowhead .railnav{display:none}}
 
 /* tracker, panels, quiz, versus, ranks */
@@ -424,7 +424,7 @@ body{background:
 
 /* lists, panels, ranks */
 .tabs{background:var(--surf);border:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.04)}
-.tabs button[aria-pressed=true],.tablink[aria-pressed=true]{background:var(--grad);color:#fff}
+.tabs button[aria-pressed=true],.tablink[aria-pressed=true],.tablink[aria-current=true]{background:var(--grad);color:#fff}
 .filters select{background-color:var(--surf);box-shadow:0 1px 4px rgba(0,0,0,.05)}
 .rank{border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
 .rank:not(.sk):hover{transform:translateX(4px);box-shadow:0 10px 24px -14px rgba(0,0,0,.4)}
@@ -1424,11 +1424,11 @@ body.disco{animation:disco .4s steps(4) 5}
 /* ---- AnimeScout Match ---- */
 .deckwrap{max-width:400px;margin:0 auto}
 .deck{position:relative;aspect-ratio:3/4.3;margin:8px 0 18px}
-.mcard{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:var(--surf2);box-shadow:0 22px 40px -22px rgba(0,0,0,.7);transform:translateY(calc(var(--i,0) * 12px)) scale(calc(1 - var(--i,0) * .05));transition:transform .25s;touch-action:pan-y;user-select:none;--yes:0;--no:0}
-.mcard.top{cursor:grab}.mcard.drag{transition:none;cursor:grabbing}
-.mcard img{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.mcard.sk{animation:shimmer 1.4s infinite}
-.mcard.empty{display:grid;place-content:center;text-align:center;padding:20px;background:var(--surf);border:1px dashed var(--line)}
+.mtc{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:var(--surf2);box-shadow:0 22px 40px -22px rgba(0,0,0,.7);transform:translateY(calc(var(--i,0) * 12px)) scale(calc(1 - var(--i,0) * .05));transition:transform .25s;touch-action:pan-y;user-select:none;--yes:0;--no:0}
+.mtc.top{cursor:grab}.mtc.drag{transition:none;cursor:grabbing}
+.mtc img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.mtc.sk{animation:shimmer 1.4s infinite}
+.mtc.empty{display:grid;place-content:center;text-align:center;padding:20px;background:var(--surf);border:1px dashed var(--line)}
 .minfo{position:absolute;inset:auto 0 0;padding:70px 18px 16px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6) 30%,rgba(0,0,0,.92))}
 .minfo h2{margin:0;font-family:var(--disp);font-weight:400;font-size:24px;line-height:1.1}
 .mmeta,.mgen{margin:4px 0 0;font-size:13px;font-weight:700;opacity:.9}.mgen{color:#5eead4}
@@ -1548,6 +1548,62 @@ p .seeall{white-space:normal}
 /* small red text: a deeper red in light mode so it stays readable (4.5:1+) */
 .seeall,.kicker,.linkbtn,.fb,.hint button,.lmall,.cwnote.hot,.srow .you,.side dd a,.skick-l{color:var(--acc)!important}
 @media(forced-colors:active){.chip[aria-pressed=true],.chip[aria-current=true],.tabs button[aria-pressed=true]{outline:2px solid CanvasText}}
+
+/* ================= Editorial look (Dec 2026): bold type, sharp edges, ink outlines ================= */
+:root{--bg:light-dark(#ffffff,#0b0b0c);--surf:light-dark(#f6f6f3,#151516);--surf2:light-dark(#ecece8,#1f1f21);--line:light-dark(#d6d6d0,#333336);
+ --ink:light-dark(#0b0b0c,#f3f3ef);--mute:light-dark(#4a4a4e,#a9a9a4);--rule:light-dark(#0b0b0c,#d9d9d3);--off:light-dark(#0b0b0c,#0f766e);
+ --r:4px;--disp:"Bricolage Grotesque","Dela Gothic One",system-ui,sans-serif;--body:"Plus Jakarta Sans","Zen Kaku Gothic New",system-ui,sans-serif}
+body{font-family:var(--body);font-size:16px;letter-spacing:-.005em}
+.cnt,.pcount{font-family:var(--body)}.acard h1,.advbanner b,.atext h3,.bar h2,.bigfx,.champ h2,.chaph,.daytabs span,.denme h2,.dfront b,.dhero h1,.dtop h1,.fc-back b,.gcard b,.ghead h1,.gresult h3,.hero h1,.hexchart .hg,.lbr,.lgpts,.lgrank,.lgteam h2,.logo,.lvl,.manga .pcard h3,.manga .spoilcover,.minfo h2,.minitile b,.ord .on,.pack h2,.packart b,.pbanner b,.pk-body h3,.playcard b,.playh,.pname,.ppname,.prize h2,.pwcard b,.qh,.qhead h2,.rank .rn,.rules li::before,.sbody h3,.sec h2,.sheethead h2,.shf-shead h1,.sname,.stamp,.stime,.stitle,.take blockquote,.tiles b,.tllab,.tltitle,.tplus,.vs,.vsmark,.whpick h3,.whspin,.wp,.wrapcard b,.pgtitle,.ascore,moods{font-weight:800;letter-spacing:-.035em}
+.logo,.bighead{font-weight:800;letter-spacing:-.04em}
+.pill{border-radius:4px}
+h1,h2,h3{letter-spacing:-.03em}
+.ghead h1,.chaph{font-size:clamp(36px,5.4vw,64px);line-height:.98}
+.ghead h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--acc);-webkit-text-fill-color:var(--acc)}
+.sec h2,.bar h2,.rowhead h2{font-size:clamp(24px,2.6vw,32px)}.acard,.ach,.acov img,.addbox .sugg,.alcovers img,.alimp,.alopt,.aotd,.atier,.badge,.banopt,.betabar,.bfacts div,.brc,.brc .ph,.brc img,.brm,.brslot,.btn,.champ,.champ img,.char,.chip,.chk,.cmp,.code,.daytabs a,.dform .btn,.dform textarea,.dmaybe .sgi,.door:focus-visible,.door>span,.drop,.dtop .cover,.dtrack .track,.dvisit,.epn,.facts li,.fbrow,.fc-back,.fcover img,.filters select,.fitem,.ftag,.gblur,.gcard,.gdlg,.ghints li,.gimg,.gin .sugg,.gprev li,.gresult,.gstats,.hchart,.hep,.hypeadd input,.imp textarea,.installbtn,.ladder li,.lb li,.lbar,.lcard,.lgc .ph,.lgc img,.lgcta,.lgopt,.lgopt img,.lgtable li,.lgteam,.litem,.litem .poster,.lmnew input,.lmrow,.mcard,.mcard .poster,.minigames a,.minitile,.nav a,.newlist input,.note,.okind,.ord,.ord .poster,.packart,.pav,.pbanner,.pbubble,.pcard,.peek,.peek.sheet,.person,.pickq,.pill,.pimg,.pinnone,.pjump a,.pk-cover,.pk-genres span,.playcard,.playgrid .playcard,.plus1,.poster,.ppanel,.ppo,.pres,.prize,.psearch input,.pwcard,.pwhit,.pwico,.q,.quizcard,.rank .poster,.rev,.revform textarea,.rscore,.rules li,.rv,.rx button,.scard,.score,.scorebtns button,.scover img,.search,.search button,.search input,.season .tag,.secret,.sg,.sgi,.sgi .ph,.sgi img,.sgi.all,.sheetbox,.sheetgrid a,.shf-sempty,.shf-slabel span,.shf-srate,.side,.smeta li,.sp,.srow,.srow .poster,.srowchk,.srowchk .tag,.stamp,.suggest,.swaprow,.swpick,.tabbar .on::before,.tabbar [aria-current=page]::before,.tabbar [aria-expanded=true]::before,.tabbar a,.tabbar button,.tablink,.tabs,.tabs button,.take,.takeform textarea,.tc,.tc-in,.tiles div,.tips,.tlabin,.tlboard,.tli,.tllab,.tlpool,.tlzone,.toast,.tsel,.tv,.vrole .inset,.whimg,.whome,.whpick,.whpick .poster,.wl .n,.wlink,.wmonths a,.wmonths span,.wrapcard,.wrapped,.advbanner,.pack,.denme,.lgstatus,.takeform,.quests,.eprail .ep,friends,.pill,order{border-radius:4px}
+/* header + nav */
+.top{background:var(--bg);backdrop-filter:none;border-bottom:2px solid var(--rule)}
+.nav a{font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.07em}
+#q,.top input[type=search]{border:2px solid var(--rule);border-radius:4px 0 0 4px}
+#searchForm button,.top form button{border-radius:0 4px 4px 0;box-shadow:none}
+#tabbar{background:var(--bg);backdrop-filter:none;border-top:2px solid var(--rule)}
+/* buttons */
+.btn{border-radius:4px;background:var(--ink);color:var(--bg);box-shadow:4px 4px 0 var(--acc-bg);text-transform:uppercase;letter-spacing:.05em;font-weight:800;font-size:14px;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--acc-bg);filter:none}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--acc-bg)}
+.btn.ghost{background:var(--bg);color:var(--ink);border:2px solid var(--rule);box-shadow:none}
+.btn.ghost:hover{box-shadow:4px 4px 0 var(--acc-bg)}
+.btn.danger{background:#b91c1c;color:#fff;box-shadow:4px 4px 0 var(--ink)}
+.btn.glass{background:rgba(0,0,0,.45);color:#fff;border:2px solid #fff;box-shadow:none}
+.btn[disabled],.btn:disabled{box-shadow:none;opacity:.6;transform:none}
+.linkbtn{font-weight:800}
+/* chips, tabs, inputs */
+.chip{border-radius:4px;border:1.5px solid var(--rule);box-shadow:none;font-weight:700}
+.chip:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--rule)}
+.tabs{border-radius:4px;border:2px solid var(--rule);box-shadow:none}.tabs button{border-radius:2px;font-weight:800}
+.tsel,.pickq,.filters select,textarea,input[type=text],input[type=email],input[type=password],input[type=search],input[type=number]{border-radius:4px;border:1.5px solid var(--rule)}
+/* posters */
+.poster{border-radius:4px;box-shadow:none;outline:1.5px solid var(--rule);outline-offset:-1.5px}
+.cardw:hover .poster,.card:focus-visible .poster{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--acc-bg)}
+.card h3{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;font-size:15px}
+.score{border-radius:2px!important}.acard,.minitile,.quests,.pack,.take,.brm,.dvisit,.secret,.lgteam,.prize,.hchart,.swaprow,.lgtable li,.pcard,.rules li,.ladder li,.pres,.ach,.litem,.fitem,.lcard,.aotd,.champ,.denme,.takeform,.lgcta,.fbrow,.gstats,.gresult,.dform,.lb li,.mtc,.secret{border:2px solid var(--rule)!important;box-shadow:none;border-radius:4px}
+.minitile:hover,.lgtable li.me{box-shadow:5px 5px 0 var(--acc-bg)}
+.minitile{background:var(--bg)}
+/* bold feature blocks keep their colour, get a hard shadow */
+.gcard,.wrapcard,.advbanner,.quizcard,.playcard,.pbanner,.pwcard,.packart{border-radius:4px!important;border:2px solid var(--rule);box-shadow:6px 6px 0 var(--off)!important}
+.gcard:hover,.wrapcard:hover,.advbanner:hover,.quizcard:hover,.playcard:hover,.pbanner:hover,.pwcard:hover{transform:translate(-2px,-2px)!important;box-shadow:8px 8px 0 var(--off)!important}
+/* overlays */
+.toast,.pbubble,.ppanel,.peek,.sheetbox,.gdlg,dialog{border-radius:4px;border:2px solid var(--rule);box-shadow:6px 6px 0 var(--off)}
+.pbubble{box-shadow:3px 3px 0 var(--off)}
+/* chapters + kickers */
+.chap::before{width:100%;height:2px;border-radius:0;background:var(--rule)}
+.chapk,.kicker,.mtk,.wck,.skick,.gk,.pfr,.lgstatus{letter-spacing:.16em;text-transform:uppercase}
+.chapk{color:var(--ink)}
+.lgstatus{border-radius:2px;font-size:12px}
+footer{border-top:2px solid var(--rule)}
+.lgstatus{color:var(--ink);border:1.5px solid var(--rule)}
+:root{--gold:light-dark(#8a6100,#ffd23f)}
+.spot .btn:not(.glass){background:#fff;color:#0b0b0c;box-shadow:4px 4px 0 var(--acc-bg)}
 </style>
 </head>
 <body>
@@ -1821,8 +1877,8 @@ function renderWatchlist() {
       ${watchlist.length ? `<div class="linkrow" style="margin:0"><a class="btn" href="#/stats">See my stats</a><a class="btn ghost" href="#/lists">My lists</a><a class="btn ghost" href="#/">Find more anime</a></div>` : ''}</div>
     ${watchlist.length ? `<p class="sub" style="margin:-8px 0 16px;color:var(--mute)">${count('completed')} completed · ${count('watching')} watching · ${eps.toLocaleString()} episodes watched</p>
     <div class="tabs wtabs" role="group" aria-label="Filter by status">
-      <a class="tablink" href="#/watchlist" aria-pressed="${!wlTab}">All ${watchlist.length}</a>
-      ${STATUSES.map(([v, l]) => `<a class="tablink" href="#/watchlist/${v}" aria-pressed="${wlTab === v}">${l} ${count(v)}</a>`).join('')}
+      <a class="tablink" href="#/watchlist" aria-current="${!wlTab}">All ${watchlist.length}</a>
+      ${STATUSES.map(([v, l]) => `<a class="tablink" href="#/watchlist/${v}" aria-current="${wlTab === v}">${l} ${count(v)}</a>`).join('')}
     </div>
     ${list.length ? `<div class="grid">${list.map(m => card(m, {track: true, badge: newBadge(m)})).join('')}</div>` : `<p class="msg">Nothing marked “${esc(SLABEL[wlTab])}” yet.</p>`}`
       : `<p class="msg">Your watchlist is empty. Tap the heart on any anime to save it here, then mark it Watching, Completed or Dropped as you go.<br><br><a class="btn" href="#/">Browse anime</a></p>`}
@@ -2492,8 +2548,8 @@ async function renderSeason(next) {
     <div class="bar" style="margin-top:34px">
       <h2>${next ? 'Coming next' : 'Airing now'}: ${seasonName(view.season)} ${view.year}</h2>
       <div class="tabs" role="group" aria-label="Season">
-        <a class="tablink" href="#/season" aria-pressed="${!next}">Airing now</a>
-        <a class="tablink" href="#/season/next" aria-pressed="${next}">Next season</a>
+        <a class="tablink" href="#/season" aria-current="${!next}">Airing now</a>
+        <a class="tablink" href="#/season/next" aria-current="${next}">Next season</a>
       </div>
     </div>
     <p class="sub" style="color:var(--mute);margin:-6px 0 20px">${next
@@ -2708,9 +2764,9 @@ function renderTop(kind, year) {
     <div class="bar" style="margin-top:34px">
       <h2>Top 100: ${esc(T.t)}${tp.kind === 'year' ? ' ' + tp.year : ''}</h2>
       <div class="tabs" role="group" aria-label="Lists">
-        <a class="tablink" href="#/top" aria-pressed="${tp.kind === 'all'}">All-time</a>
-        <a class="tablink" href="#/top/gems" aria-pressed="${tp.kind === 'gems'}">Hidden gems</a>
-        <a class="tablink" href="#/top/year/${thisYear}" aria-pressed="${tp.kind === 'year'}">By year</a>
+        <a class="tablink" href="#/top" aria-current="${tp.kind === 'all'}">All-time</a>
+        <a class="tablink" href="#/top/gems" aria-current="${tp.kind === 'gems'}">Hidden gems</a>
+        <a class="tablink" href="#/top/year/${thisYear}" aria-current="${tp.kind === 'year'}">By year</a>
       </div>
     </div>
     <div class="filters">
@@ -4339,14 +4395,14 @@ async function tlDownload() {
   const imgs = new Map(); await Promise.all(tlAll().map(async id => imgs.set(id, await loadImg(tl.meta[id]?.img))));
   const draw = useImgs => {
     x.fillStyle = '#0e1011'; x.fillRect(0, 0, W, H);
-    x.fillStyle = '#ffffff'; x.font = 'bold 44px "Dela Gothic One", "Zen Kaku Gothic New", sans-serif'; x.textBaseline = 'middle';
+    x.fillStyle = '#ffffff'; x.font = '800 44px "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif'; x.textBaseline = 'middle';
     x.fillText((tl.title || 'My anime tier list').slice(0, 40), PAD, 58);
     let y = 110;
     tl.tiers.forEach((t, i) => {
       const h = rows[i] * (IH + GAP) + GAP;
       x.fillStyle = '#171a1c'; x.fillRect(PAD, y, W - PAD * 2, h);
       x.fillStyle = t.c; x.fillRect(PAD, y, LAB, h);
-      x.fillStyle = '#14110f'; x.font = 'bold 40px "Dela Gothic One", sans-serif'; x.textAlign = 'center'; x.fillText(t.l.slice(0, 6), PAD + LAB / 2, y + h / 2); x.textAlign = 'left';
+      x.fillStyle = '#14110f'; x.font = '800 40px "Bricolage Grotesque", sans-serif'; x.textAlign = 'center'; x.fillText(t.l.slice(0, 6), PAD + LAB / 2, y + h / 2); x.textAlign = 'left';
       t.ids.forEach((id, k) => {
         const cx = PAD + LAB + GAP + (k % per) * (IW + GAP), cy = y + GAP + Math.floor(k / per) * (IH + GAP), im = useImgs && imgs.get(id), m = tl.meta[id] || {};
         if (im) { const r = Math.max(IW / im.width, IH / im.height), sw = IW / r, sh = IH / r; x.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, cx, cy, IW, IH); }
@@ -4356,7 +4412,7 @@ async function tlDownload() {
       });
       y += h + 10;
     });
-    x.fillStyle = '#a7a5b4'; x.font = '18px "Zen Kaku Gothic New", sans-serif'; x.fillText('Made with AnimeScout · sot-animescout.com', PAD, H - 30);
+    x.fillStyle = '#a7a5b4'; x.font = '18px "Plus Jakarta Sans", sans-serif'; x.fillText('Made with AnimeScout · sot-animescout.com', PAD, H - 30);
   };
   draw(true);
   let blob = await new Promise(res => { try { cv.toBlob(res, 'image/png'); } catch { res(null); } });
@@ -4422,7 +4478,7 @@ function drawWheel() {
     x.strokeStyle = 'rgba(0,0,0,.25)'; x.lineWidth = 3; x.stroke();
     x.save(); x.translate(C, C); x.rotate((a0 + a1) / 2); x.textAlign = 'right'; x.textBaseline = 'middle';
     x.fillStyle = ['#ffc93d', '#5cc97b', '#2ec4b6', '#ffa62b'].includes(WCOL[i % WCOL.length]) ? '#14110f' : '#fff';
-    x.font = `bold ${n > 8 ? 24 : 28}px "Zen Kaku Gothic New", sans-serif`;
+    x.font = `bold ${n > 8 ? 24 : 28}px "Plus Jakarta Sans", sans-serif`;
     let t = titleOf(m); while (x.measureText(t).width > R - 110 && t.length > 4) t = t.slice(0, -2); if (t !== titleOf(m)) t = t.trimEnd() + '…';
     x.fillText(t, R - 24, 0); x.restore();
   });
@@ -4779,7 +4835,7 @@ async function renderWrapped(yArg, mArg) {
   const cur = month == null ? yr : wrapCompute(new Date(year, month, 1).getTime(), new Date(year, month + 1, 1).getTime());
   const maxM = Math.max(1, ...yr.monthEps), lastM = year === now.getFullYear() ? now.getMonth() : 11;
   const nav = `<div class="bar" style="margin-top:34px"><h2>AnimeScout Wrapped</h2><div class="linkrow" style="margin:0"><a class="btn ghost" href="#/stats">All-time stats</a></div></div>
-    <nav class="wyears" aria-label="Year">${wrapYears().map(y => `<a class="tablink" href="#/wrapped/${y}" aria-pressed="${y === year && month == null}">${y}</a>`).join('')}</nav>
+    <nav class="wyears" aria-label="Year">${wrapYears().map(y => `<a class="tablink" href="#/wrapped/${y}" aria-current="${y === year && month == null}">${y}</a>`).join('')}</nav>
     <nav class="wmonths" aria-label="Monthly recaps for ${year}">${MONTHS_LONG.map((m, i) => i > lastM ? `<span aria-hidden="true"><i style="height:0"></i>${m.slice(0, 3)}</span>`
       : `<a href="#/wrapped/${year}/${i + 1}" aria-current="${month === i ? 'page' : 'false'}" aria-label="${m} recap: ${yr.monthEps[i]} episodes"><i style="height:${Math.round(yr.monthEps[i] / maxM * 70)}px"></i>${m.slice(0, 3)}</a>`).join('')}</nav>`;
   app.innerHTML = `<section class="wrap">${nav}<div class="wrapped sk" style="min-height:300px"></div></section>`;
@@ -4866,28 +4922,28 @@ async function wrapDownload(btn) {
     const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0f766e'); g.addColorStop(.45, '#0e7490'); g.addColorStop(.75, '#334155'); g.addColorStop(1, '#0b1214');
     x.fillStyle = g; x.fillRect(0, 0, W, H); x.fillStyle = 'rgba(11,11,16,.38)'; x.fillRect(0, 0, W, H);
     x.textBaseline = 'alphabetic'; x.fillStyle = '#fff';
-    x.font = '700 30px "Zen Kaku Gothic New", sans-serif'; x.fillText(d.kicker.toUpperCase(), 70, 110);
-    x.font = '600 30px "Zen Kaku Gothic New", sans-serif'; x.globalAlpha = .85; x.fillText('My anime personality', 70, 180); x.globalAlpha = 1;
-    x.font = '72px "Dela Gothic One", sans-serif'; lines(d.persona, 70, 262, W - 140, 82);
+    x.font = '700 30px "Plus Jakarta Sans", sans-serif'; x.fillText(d.kicker.toUpperCase(), 70, 110);
+    x.font = '600 30px "Plus Jakarta Sans", sans-serif'; x.globalAlpha = .85; x.fillText('My anime personality', 70, 180); x.globalAlpha = 1;
+    x.font = '800 72px "Bricolage Grotesque", sans-serif'; lines(d.persona, 70, 262, W - 140, 82);
     [[d.eps.toLocaleString(), 'episodes watched'], [d.hrs.toLocaleString(), 'hours'], [String(d.done), 'shows completed'], [String(d.streak), 'day streak']].forEach(([v, l], i) => {
       const tx = 70 + (i % 2) * 480, ty = 370 + Math.floor(i / 2) * 186;
       x.fillStyle = 'rgba(255,255,255,.16)'; rr(tx, ty, 460, 166, 26); x.fill();
-      x.fillStyle = '#fff'; x.font = '62px "Dela Gothic One", sans-serif'; x.fillText(v, tx + 30, ty + 90);
-      x.font = '600 28px "Zen Kaku Gothic New", sans-serif'; x.fillText(l, tx + 30, ty + 136);
+      x.fillStyle = '#fff'; x.font = '800 62px "Bricolage Grotesque", sans-serif'; x.fillText(v, tx + 30, ty + 90);
+      x.font = '600 28px "Plus Jakarta Sans", sans-serif'; x.fillText(l, tx + 30, ty + 136);
     });
-    x.font = '700 28px "Zen Kaku Gothic New", sans-serif'; x.globalAlpha = .85; x.fillText('TOP GENRES', 70, 800); x.globalAlpha = 1;
-    x.font = '700 38px "Zen Kaku Gothic New", sans-serif'; lines(d.genres.join(' · ') || '—', 70, 850, W - 140, 46, 1);
-    x.font = '700 28px "Zen Kaku Gothic New", sans-serif'; x.globalAlpha = .85; x.fillText('MOST WATCHED', 70, 930); x.globalAlpha = 1;
+    x.font = '700 28px "Plus Jakarta Sans", sans-serif'; x.globalAlpha = .85; x.fillText('TOP GENRES', 70, 800); x.globalAlpha = 1;
+    x.font = '700 38px "Plus Jakarta Sans", sans-serif'; lines(d.genres.join(' · ') || '—', 70, 850, W - 140, 46, 1);
+    x.font = '700 28px "Plus Jakarta Sans", sans-serif'; x.globalAlpha = .85; x.fillText('MOST WATCHED', 70, 930); x.globalAlpha = 1;
     const cw = 172, ch = 244, gap = 16;
     d.top.forEach((r, i) => {
       const cx = 70 + i * (cw + gap), cy = 958, im = useImgs && covers[i];
       x.save(); rr(cx, cy, cw, ch, 16); x.clip();
       if (im) { const s = Math.max(cw / im.width, ch / im.height), sw = cw / s, sh = ch / s; x.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, cx, cy, cw, ch); }
       else { x.fillStyle = col(r.m.coverImage?.color) || '#2b3134'; x.fillRect(cx, cy, cw, ch); x.fillStyle = 'rgba(0,0,0,.4)'; x.fillRect(cx, cy, cw, ch);
-        x.fillStyle = '#fff'; x.font = '700 20px "Zen Kaku Gothic New", sans-serif'; lines(titleOf(r.m), cx + 12, cy + 34, cw - 24, 24, 6); }
+        x.fillStyle = '#fff'; x.font = '700 20px "Plus Jakarta Sans", sans-serif'; lines(titleOf(r.m), cx + 12, cy + 34, cw - 24, 24, 6); }
       x.restore();
     });
-    x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '600 26px "Zen Kaku Gothic New", sans-serif'; x.fillText('Made with AnimeScout · sot-animescout.com', 70, 1290);
+    x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '600 26px "Plus Jakarta Sans", sans-serif'; x.fillText('Made with AnimeScout · sot-animescout.com', 70, 1290);
   };
   const toBlob = () => new Promise(res => { try { cv.toBlob(res, 'image/png'); } catch { res(null); } });
   draw(true);
@@ -5183,7 +5239,7 @@ function renderSignIn(mode) {
   app.innerHTML = `<section class="wrap acct"><div class="acard">
     <h1>${reset ? 'Reset your password' : up ? 'Create your account' : 'Welcome back'}</h1>
     <p class="hint" style="margin:0 0 14px">${reset ? 'We\'ll email you a link to set a new password.' : 'Keep your watchlist, lists, streaks and achievements on every device, and pick an anime profile picture.'}</p>
-    ${reset ? '' : `<div class="tabs" role="group" aria-label="Account" style="margin-bottom:16px;display:inline-flex"><a class="tablink" href="#/account" aria-pressed="${up}">Create account</a><a class="tablink" href="#/account/signin" aria-pressed="${!up}">Sign in</a></div>`}
+    ${reset ? '' : `<div class="tabs" role="group" aria-label="Account" style="margin-bottom:16px;display:inline-flex"><a class="tablink" href="#/account" aria-current="${up}">Create account</a><a class="tablink" href="#/account/signin" aria-current="${!up}">Sign in</a></div>`}
     <form class="aform" id="aForm" novalidate>
       ${up ? `<label for="aUser">Username</label><input id="aUser" class="code" autocomplete="username" maxlength="20" required placeholder="3–20 letters, numbers or _">` : ''}
       <label for="aEmail">Email</label><input id="aEmail" class="code" type="email" autocomplete="email" required>
@@ -5599,8 +5655,8 @@ async function renderTogether(name) {
 async function renderLeaderboard(kind, scope) {
   kind = kind === 'character' ? 'character' : 'anime'; scope = scope === 'friends' ? 'friends' : 'all';
   document.title = 'Leaderboards — AnimeScout';
-  const tabs = `<div class="tabs" role="group" aria-label="Game" style="display:inline-flex"><a class="tablink" href="#/leaderboard/anime/${scope}" aria-pressed="${kind === 'anime'}">Guess the anime</a><a class="tablink" href="#/leaderboard/character/${scope}" aria-pressed="${kind === 'character'}">Guess the character</a></div>
-    <div class="tabs" role="group" aria-label="Who" style="display:inline-flex"><a class="tablink" href="#/leaderboard/${kind}/all" aria-pressed="${scope === 'all'}">Everyone</a><a class="tablink" href="#/leaderboard/${kind}/friends" aria-pressed="${scope === 'friends'}">Friends</a></div>`;
+  const tabs = `<div class="tabs" role="group" aria-label="Game" style="display:inline-flex"><a class="tablink" href="#/leaderboard/anime/${scope}" aria-current="${kind === 'anime'}">Guess the anime</a><a class="tablink" href="#/leaderboard/character/${scope}" aria-current="${kind === 'character'}">Guess the character</a></div>
+    <div class="tabs" role="group" aria-label="Who" style="display:inline-flex"><a class="tablink" href="#/leaderboard/${kind}/all" aria-current="${scope === 'all'}">Everyone</a><a class="tablink" href="#/leaderboard/${kind}/friends" aria-current="${scope === 'friends'}">Friends</a></div>`;
   app.innerHTML = `<section class="wrap"><div class="bar" style="margin-top:34px"><h2>Leaderboards</h2><a class="btn" href="#/${kind === 'anime' ? 'guess' : 'guess-character'}">Play today's puzzle</a></div><div class="lbtabs">${tabs}</div><div id="lbBody"><p class="msg">Loading…</p></div></section>`;
   const body = document.getElementById('lbBody');
   if (!acctOn()) { body.innerHTML = '<p class="msg">Leaderboards are coming soon.</p>'; return; }
@@ -5760,7 +5816,7 @@ function feedItemHTML(a) {
       <div class="rx" role="group" aria-label="Reactions">${REACTS.map(([k, e]) => `<button type="button" data-rx="${k}" aria-pressed="${mine.has(k)}" aria-label="${k}${counts[k] ? `, ${counts[k]}` : ''}">${e}${counts[k] ? ` <span>${Number(counts[k])}</span>` : ''}</button>`).join('')}</div></div>
     ${safeImg(a.cover) && a.anime_id ? `<a class="fcover" href="#/anime/${Number(a.anime_id)}" tabindex="-1" aria-hidden="true"><img src="${esc(a.cover)}" alt="" loading="lazy" decoding="async" width="52" height="74"></a>` : ''}</li>`;
 }
-const friendsTabs = cur => `<div class="tabs" role="group" aria-label="Friends" style="display:inline-flex;margin-bottom:16px"><a class="tablink" href="#/friends" aria-pressed="${cur === 'feed'}">Activity</a><a class="tablink" href="#/friends/manage" aria-pressed="${cur === 'manage'}">Friends</a></div>`;
+const friendsTabs = cur => `<div class="tabs" role="group" aria-label="Friends" style="display:inline-flex;margin-bottom:16px"><a class="tablink" href="#/friends" aria-current="${cur === 'feed'}">Activity</a><a class="tablink" href="#/friends/manage" aria-current="${cur === 'manage'}">Friends</a></div>`;
 async function renderFeed() {
   document.title = 'Friends activity — AnimeScout';
   if (!acctOn()) { app.innerHTML = `<div class="wrap"><p class="msg">Coming soon.</p></div>`; return; }
@@ -6595,16 +6651,16 @@ async function saveStandImage(s) {
   x.fillStyle = 'rgba(15,118,110,.28)'; for (let yy = 0; yy < H; yy += 18) for (let xx = (yy / 18) % 2 ? 9 : 0; xx < W; xx += 18) { x.beginPath(); x.arc(xx, yy, 2.6, 0, 7); x.fill(); }
   x.save(); x.translate(860, 260); x.strokeStyle = 'rgba(14,16,17,.12)'; x.lineWidth = 3; for (let a = 0; a < 360; a += 6) { x.rotate(6 * Math.PI / 180); x.beginPath(); x.moveTo(220, 0); x.lineTo(1400, 0); x.stroke(); } x.restore();
   x.fillStyle = '#fff'; x.strokeStyle = '#0e1011'; x.lineWidth = 10; x.fillRect(60, 60, W - 120, H - 120); x.strokeRect(60, 60, W - 120, H - 120);
-  x.fillStyle = '#0e1011'; x.font = '700 34px "Zen Kaku Gothic New", sans-serif'; x.fillText(`${s.who ? s.who + '’s power' : 'MY POWER'} · ${s.form}`.toUpperCase(), 110, 150);
+  x.fillStyle = '#0e1011'; x.font = '700 34px "Plus Jakarta Sans", sans-serif'; x.fillText(`${s.who ? s.who + '’s power' : 'MY POWER'} · ${s.form}`.toUpperCase(), 110, 150);
   x.font = '96px "Dela Gothic One", sans-serif'; let fs = 96; while (x.measureText(`「${s.n}」`).width > W - 220 && fs > 50) { fs -= 4; x.font = `${fs}px "Dela Gothic One", sans-serif`; }
   x.fillStyle = '#0f766e'; x.fillText(`「${s.n}」`, 116, 266); x.fillStyle = '#0e1011'; x.fillText(`「${s.n}」`, 110, 260);
   x.font = '64px "Dela Gothic One", sans-serif'; x.fillStyle = 'rgba(15,118,110,.25)'; x.save(); x.translate(800, 150); x.rotate(-.12); x.fillText('ゴゴゴ', 0, 0); x.restore();
   const cx = W / 2, cy = 590, R = 200;
   for (let k = 4; k >= 0; k--) { x.beginPath(); hexPoints(Array(6).fill(k), cx, cy, R).forEach(([px, py], i) => i ? x.lineTo(px, py) : x.moveTo(px, py)); x.closePath(); x.strokeStyle = 'rgba(14,16,17,.35)'; x.lineWidth = 2; x.stroke(); }
   x.beginPath(); hexPoints(s.st, cx, cy, R).forEach(([px, py], i) => i ? x.lineTo(px, py) : x.moveTo(px, py)); x.closePath(); x.fillStyle = 'rgba(15,118,110,.55)'; x.fill(); x.strokeStyle = '#0f766e'; x.lineWidth = 6; x.stroke();
-  x.textAlign = 'center'; hexPoints(Array(6).fill(5.7), cx, cy, R).forEach(([px, py], i) => { x.fillStyle = '#0e1011'; x.font = '700 28px "Zen Kaku Gothic New", sans-serif'; x.fillText(STATS[i], px, py - 6); x.font = '44px "Dela Gothic One", sans-serif'; x.fillStyle = '#0f766e'; x.fillText(GRADE[s.st[i]], px, py + 40); });
+  x.textAlign = 'center'; hexPoints(Array(6).fill(5.7), cx, cy, R).forEach(([px, py], i) => { x.fillStyle = '#0e1011'; x.font = '700 28px "Plus Jakarta Sans", sans-serif'; x.fillText(STATS[i], px, py - 6); x.font = '44px "Dela Gothic One", sans-serif'; x.fillStyle = '#0f766e'; x.fillText(GRADE[s.st[i]], px, py + 40); });
   x.textAlign = 'left'; let y = 935;
-  for (const [h, t] of [['ABILITY', s.ab], ['WEAKNESS', s.weak]]) { x.fillStyle = '#0f766e'; x.font = '30px "Dela Gothic One", sans-serif'; x.fillText(h, 110, y); y += 44; x.fillStyle = '#0e1011'; x.font = '500 32px "Zen Kaku Gothic New", sans-serif'; for (const l of wrapLines(x, t, W - 220)) { x.fillText(l, 110, y); y += 42; } y += 22; }
+  for (const [h, t] of [['ABILITY', s.ab], ['WEAKNESS', s.weak]]) { x.fillStyle = '#0f766e'; x.font = '30px "Dela Gothic One", sans-serif'; x.fillText(h, 110, y); y += 44; x.fillStyle = '#0e1011'; x.font = '500 32px "Plus Jakarta Sans", sans-serif'; for (const l of wrapLines(x, t, W - 220)) { x.fillText(l, 110, y); y += 42; } y += 22; }
   x.fillStyle = '#0e1011'; x.fillRect(60, H - 130, W - 120, 70); x.fillStyle = '#fff'; x.font = '30px "Dela Gothic One", sans-serif'; x.fillText('AnimeScout · sot-animescout.com/#/stand', 110, H - 83);
   const msg = document.getElementById('sgMsg');
   c.toBlob(async b => {
@@ -7023,7 +7079,7 @@ function renderMatch() {
   document.title = 'AnimeScout Match — AnimeScout';
   app.innerHTML = `<section class="wrap matchroom"><div class="bar" style="margin-top:26px"><div><p class="chapk">AnimeScout Match</p><h1 class="pgtitle">Swipe to find your next show</h1></div><a class="btn ghost" href="#/watchlist">My watchlist</a></div>
     <p class="sub" style="margin:-4px 0 14px">Swipe right (or ♥) to save it to your watchlist, left (or ✕) to pass. Already watched it? Tap “Seen it”.${session ? ' If a friend wants to watch it too, it’s a match!' : ''}</p>
-    <div class="deckwrap"><div class="deck" id="deck" aria-live="polite"><div class="mcard sk"></div></div>
+    <div class="deckwrap"><div class="deck" id="deck" aria-live="polite"><div class="mtc sk"></div></div>
       <div class="mbtns"><button type="button" class="mb nope" id="mNope" aria-label="Pass">✕</button><button type="button" class="mb seen" id="mSeen">Seen it</button><button type="button" class="mb like" id="mLike" aria-label="Want to watch">♥</button></div>
       <p class="hint" id="mStat" style="text-align:center">${mt.likes ? `${mt.likes} saved from Match so far.` : 'Tip: use the ← and → keys on a keyboard.'}</p></div></section>`;
   document.getElementById('mNope').onclick = () => swipe(-1);
@@ -7033,14 +7089,14 @@ function renderMatch() {
 }
 function paintDeck() {
   const el = document.getElementById('deck'); if (!el) return;
-  if (!deck.length) { el.innerHTML = '<div class="mcard empty"><p><b>That’s everything for now!</b></p><p class="hint">Come back later for more.</p></div>'; return; }
+  if (!deck.length) { el.innerHTML = '<div class="mtc empty"><p><b>That’s everything for now!</b></p><p class="hint">Come back later for more.</p></div>'; return; }
   el.innerHTML = deck.slice(0, 3).reverse().map((m, i, arr) => { const top = i === arr.length - 1, syn = String(m.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-    return `<article class="mcard ${top ? 'top' : ''}" style="--i:${arr.length - 1 - i};--c:${col(m.coverImage?.color)}" ${top ? `aria-label="${esc(titleOf(m))}"` : 'aria-hidden="true"'}>
+    return `<article class="mtc ${top ? 'top' : ''}" style="--i:${arr.length - 1 - i};--c:${col(m.coverImage?.color)}" ${top ? `aria-label="${esc(titleOf(m))}"` : 'aria-hidden="true"'}>
       <img src="${esc(m.coverImage.extraLarge || m.coverImage.large)}" alt="" draggable="false"><span class="stamp yes">WANT</span><span class="stamp no">NOPE</span>
       <div class="minfo"><h2>${esc(titleOf(m))}</h2><p class="mmeta">${[m.averageScore ? `★ ${m.averageScore}%` : '', m.seasonYear, FMT[m.format] || m.format, m.episodes ? `${m.episodes} eps` : ''].filter(Boolean).map(esc).join(' · ')}</p>
         <p class="mgen">${(m.genres || []).slice(0, 3).map(esc).join(' · ')}</p><p class="msyn">${esc(syn.length > 170 ? syn.slice(0, 167) + '…' : syn)}</p>
         <a class="mmore" href="#/anime/${Number(m.id)}">More about it</a></div></article>`; }).join('');
-  const top = el.querySelector('.mcard.top'); if (top) drag(top);
+  const top = el.querySelector('.mtc.top'); if (top) drag(top);
 }
 function drag(card) {
   if (reducedMotion() && !matchMedia('(pointer:coarse)').matches) return;
@@ -7052,7 +7108,7 @@ function drag(card) {
 }
 async function swipe(dir) {
   if (matchBusy || !deck.length) return; matchBusy = true;
-  const m = deck[0], id = Number(m.id), card = document.querySelector('.mcard.top');
+  const m = deck[0], id = Number(m.id), card = document.querySelector('.mtc.top');
   if (card) { card.style.transition = 'transform .35s ease, opacity .35s'; card.style.transform = dir ? `translate(${dir * 140}%, -20px) rotate(${dir * 22}deg)` : 'translateY(-120%) scale(.9)'; card.style.opacity = '0'; card.style.setProperty(dir > 0 ? '--yes' : '--no', dir ? 1 : 0); }
   if (dir > 0) { known.set(id, slim(m)); setStatus(id, 'plan'); mt.likes++; } else if (dir < 0) mt.skip.push(id); else mt.seen.push(id);
   saveMt(); deck.shift();
@@ -7060,7 +7116,7 @@ async function swipe(dir) {
   if (dir > 0) { const fw = await loadFriendWants(), who = fw.get(id);
     if (who?.length) { bigText(`It's a match! 💞`, 'notice'); funToast(`You and ${who.slice(0, 2).join(' & ')} both want ${titleOf(m)}`, 'AnimeScout Match', `#/together/${encodeURIComponent(who[0])}`, '💞'); petSay('A match!! Watch it together!', 'jump'); }
     else if (mt.likes % 10 === 0) petSay(`${mt.likes} shows saved! Your watchlist is growing!`, 'hop'); }
-  setTimeout(async () => { matchBusy = false; paintDeck(); if (deck.length < 4) { try { await fillDeck(); if (!document.querySelector('.mcard.top')) paintDeck(); } catch {} } }, 320);
+  setTimeout(async () => { matchBusy = false; paintDeck(); if (deck.length < 4) { try { await fillDeck(); if (!document.querySelector('.mtc.top')) paintDeck(); } catch {} } }, 320);
 }
 document.addEventListener('keydown', e => { if (!location.hash.startsWith('#/match') || /input|textarea|select/i.test(e.target.tagName)) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); swipe(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); swipe(-1); } if (e.key === 'ArrowDown') { e.preventDefault(); swipe(0); } });
@@ -7101,7 +7157,7 @@ async function renderLeague(which) {
   const board = async () => {
     const el = document.getElementById('lgBoard'); if (!el) return;
     try { teams = (await rpc('league_board', {s: L.key, scope})) || []; err = ''; } catch (e) { err = e.message; teams = []; }
-    if (err) { el.innerHTML = /function|schema|404/i.test(err) ? '<p class="msg">The league opens once the site owner runs <b>supabase-more.sql</b>.</p>' : `<p class="msg">${esc(err)}</p>`; return; }
+    if (err) { el.innerHTML = /function|schema|404/i.test(err) ? '<p class="msg">The league opens once the site owner runs <b>supabase-more.sql</b>.</p>' : `<p class="msg">${esc(niceAuthError({message: err}))}</p>`; return; }
     if (!teams.length) { el.innerHTML = `<p class="hint">${scope === 'friends' ? 'No teams from you or your friends yet.' : 'No teams yet. Be the first!'}</p>`; paintMine(null, new Map()); return; }
     let live = new Map(); try { live = await lgNow(teams.flatMap(t => (t.picks || []).map(p => p.id))); } catch {}
     const rows = teams.map(t => ({...t, pts: (t.picks || []).reduce((a, p) => a + (started ? showPts(p, live.get(Number(p.id))).total : 0), 0)})).sort((a, b) => b.pts - a.pts);
@@ -7247,7 +7303,7 @@ async function renderTakes() {
 async function loadTakes() {
   const el = document.getElementById('takes'); if (!el) return;
   let rows = []; try { rows = (await rpc('takes_list', {mode: takesState.mode, lim: 40})) || []; }
-  catch (e) { el.innerHTML = `<li class="msg">${/function|schema|404/i.test(e.message) ? 'Hot takes open once the site owner runs <b>supabase-more.sql</b>.' : esc(e.message)}</li>`; return; }
+  catch (e) { el.innerHTML = `<li class="msg">${/function|schema|404/i.test(e.message) ? 'Hot takes open once the site owner runs <b>supabase-more.sql</b>.' : esc(niceAuthError(e))}</li>`; return; }
   el.innerHTML = rows.length ? rows.map(takeHTML).join('') : `<li class="hint">${takesState.mode === 'spicy' ? 'Takes need 3 votes before they count as divisive.' : 'No takes yet. Post the first one!'}</li>`;
 }
 function takeHTML(t) {
