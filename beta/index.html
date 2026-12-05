@@ -1549,6 +1549,85 @@ p .seeall{white-space:normal}
 .seeall,.kicker,.linkbtn,.fb,.hint button,.lmall,.cwnote.hot,.srow .you,.side dd a,.skick-l{color:var(--acc)!important}
 @media(forced-colors:active){.chip[aria-pressed=true],.chip[aria-current=true],.tabs button[aria-pressed=true]{outline:2px solid CanvasText}}
 
+
+/* ---- empty-state dragon + expeditions ---- */
+.emptypet{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:18px;border:2px dashed var(--line);border-radius:4px;background:var(--surf);margin:12px 0}
+.eppet{width:110px;height:110px;flex:none}.epsay{margin:0;font-family:var(--disp);font-size:22px;letter-spacing:-.02em}
+.emptypet>div:last-child{flex:1 1 220px}
+.pet.away .pbtn{opacity:.35;filter:grayscale(.6)}.pet.away::after{content:"🧭";position:absolute;right:-2px;bottom:-2px;font-size:20px}
+.pet.isback::after{content:"!";position:absolute;right:0;top:0;width:22px;height:22px;border-radius:50%;background:#e11d48;color:#fff;font-weight:900;display:grid;place-items:center;font-size:14px;animation:hop .8s ease infinite}
+.ppexp{margin:6px 0 0;font-size:13px;font-weight:700}.ppexp a{color:var(--acc)}
+.expgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.expcard{position:relative;overflow:hidden;padding:18px;border-radius:4px;border:2px solid var(--rule);color:#fff;background:var(--cbg);box-shadow:6px 6px 0 var(--off)}
+.expcard h3{margin:0;font-family:var(--disp);font-size:24px}.expcard p{margin:6px 0;opacity:.92;max-width:30ch}
+.expcard .cprop{position:absolute;right:12px;top:8px;font-size:44px;opacity:.85}
+.expout{font-size:13px;font-weight:800}
+.exptimes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.exptimes .btn.ghost{background:rgba(0,0,0,.3);color:#fff;border-color:#fff;min-height:40px;padding:8px 14px}
+.expaway{position:relative;display:flex;gap:18px;align-items:center;padding:22px;border:2px solid var(--rule);border-radius:4px;color:#fff;background:var(--cbg,var(--surf));box-shadow:6px 6px 0 var(--off)}
+.expaway.back{color:var(--ink);background:var(--surf)}.expaway h2{margin:0 0 6px;font-family:var(--disp)}.expaway p{margin:0 0 10px}
+.expaway>.cprop{font-size:64px}
+.comic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.cpanel{position:relative;border:2.5px solid var(--rule);border-radius:3px;background:var(--cbg);color:#fff;padding:10px 10px 12px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+  background-image:radial-gradient(circle,rgba(255,255,255,.18) 1.2px,transparent 1.7px),var(--cbg);background-size:9px 9px,auto}
+.cpanel:nth-child(2){transform:rotate(-.6deg)}.cpanel:nth-child(3){transform:rotate(.5deg)}
+.cpanel .cprop{position:absolute;right:8px;top:6px;font-size:34px}
+.cpet{width:96px;height:96px;margin:0 auto 6px}
+.cpanel p{margin:0;background:#fff;color:#0b0b0c;border:2px solid #0b0b0c;border-radius:3px;padding:6px 8px;font-size:13px;font-weight:700;line-height:1.35}
+.cloot{margin:12px 0 0;font-weight:700}
+.explog{margin:8px 0;border:2px solid var(--rule);border-radius:4px;padding:10px 14px;background:var(--surf)}.explog summary{cursor:pointer;font-weight:800}
+@media(max-width:640px){.comic{grid-template-columns:1fr}.cpanel{min-height:0;flex-direction:row;align-items:center;gap:10px}.cpet{width:72px;height:72px;margin:0;flex:none}.cpanel:nth-child(n){transform:none}}
+
+/* ---- boss raid + predictions ---- */
+.raidstage{display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding:22px;border:2px solid var(--rule);border-radius:4px;background:radial-gradient(circle at 20% 60%,rgba(239,68,68,.18),transparent 55%),var(--surf);box-shadow:6px 6px 0 var(--off)}
+.boss{width:220px;flex:none;animation:bossbob 3s ease-in-out infinite}.boss.ko{animation:none;transform:rotate(-12deg) translateY(14px);filter:grayscale(.8)}
+.bosssvg{width:100%;height:auto}.bosssvg.hurt{animation:hurt .5s ease 2}
+@keyframes bossbob{50%{transform:translateY(-6px)}}@keyframes hurt{25%{transform:translateX(-8px);filter:brightness(2)}75%{transform:translateX(8px)}}
+.raidinfo{flex:1 1 300px}
+.hpbar{height:22px;border:2px solid var(--rule);border-radius:2px;background:var(--surf2);overflow:hidden;margin:10px 0 6px}.hpbar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#dc2626 0 18px,#b91c1c 18px 20px);transition:width .8s}
+.hpbar.dead i{width:0!important}
+.hptext{margin:4px 0;font-weight:600}.hitpop{color:#dc2626;font-weight:900;animation:hop .6s ease 2}
+.raidcols{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;margin-top:26px}@media(max-width:760px){.raidcols{grid-template-columns:1fr}}
+.raidacts,.raidtop{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.raidacts li{display:flex;gap:12px;align-items:center;padding:8px 12px;border:1.5px solid var(--rule);border-radius:4px}.raidacts b{font-family:var(--disp);font-size:20px;min-width:36px;color:#dc2626}.raidacts small{color:var(--mute)}
+.raidtop li{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-bottom:1.5px solid var(--line)}.raidtop a{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700}
+.capsule{display:flex;gap:12px;align-items:center;padding:12px 16px;border:2px solid var(--rule);border-radius:4px;background:var(--surf);margin-bottom:10px}.caplock{font-size:28px}
+.predform{display:flex;gap:8px;flex-wrap:wrap}.predform input{flex:1 1 260px;min-height:44px;padding:8px 12px;font:inherit;background:var(--bg);color:var(--ink)}
+.preds{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.preds li{padding:12px 14px;border:2px solid var(--rule);border-radius:4px;background:var(--surf)}.preds p{margin:0 0 4px;font-weight:700}
+.called{color:#15803d}.pvote{display:flex;gap:8px;margin-top:8px}.pvote button{min-height:40px;padding:6px 12px;border:1.5px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.pvote [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+/* ---- emoji puzzle, duels, festival ---- */
+.emclue{font-size:clamp(52px,10vw,92px);letter-spacing:.08em;text-align:center;padding:26px 10px;margin:8px 0 14px;border:2px solid var(--rule);border-radius:4px;background:var(--surf);box-shadow:6px 6px 0 var(--off)}
+.emtries{display:flex;gap:6px;justify-content:center;margin-bottom:12px}.emtries i{width:34px;height:10px;border:1.5px solid var(--rule);border-radius:2px}.emtries i.no{background:#475569}.emtries i.ok{background:#16a34a}
+.emhints{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}.emhints li{padding:8px 12px;border-left:4px solid #ca8a04;background:var(--surf);font-weight:600}
+.emg{display:inline-block;padding:2px 8px;margin:2px;border:1.5px solid var(--rule);border-radius:3px;text-decoration:line-through}.emg.ok{text-decoration:none;background:#16a34a;color:#fff}
+.emdone{padding:16px;border:2px solid var(--rule);border-radius:4px;background:var(--surf)}.emdone.win{box-shadow:6px 6px 0 #16a34a}
+.emans{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);margin-bottom:8px}.emans img{width:64px;border:1.5px solid var(--rule)}.emans b{display:block;font-family:var(--disp);font-size:24px}.emans small{color:var(--mute);font-weight:700}
+.flip svg{transform:scaleX(-1)}
+.arena{display:flex;align-items:center;justify-content:center;gap:16px;padding:20px;border:2px solid var(--rule);border-radius:4px;background:radial-gradient(circle at 50% 100%,rgba(15,118,110,.25),transparent 60%),var(--surf);box-shadow:6px 6px 0 var(--off)}
+.fighter{flex:1;max-width:240px;display:grid;justify-items:center;gap:4px;text-align:center}.fighter small{color:var(--mute);font-weight:700}
+.fpet{width:150px;height:150px}.fpet.lunge{animation:lunge .45s ease}.fpet.hit{animation:hurt .45s ease .2s}
+@keyframes lunge{50%{transform:translateX(30px) scale(1.06)}}
+.dhp{width:100%;height:12px;border:1.5px solid var(--rule);border-radius:2px;background:var(--surf2);overflow:hidden}.dhp i{display:block;height:100%;background:#16a34a;transition:width .4s}
+.dlog{list-style:none;margin:12px 0;padding:10px 14px;border:2px solid var(--rule);border-radius:4px;background:var(--bg);font-weight:600;min-height:110px;display:grid;gap:4px}
+.dlog li:last-child{color:var(--acc)}
+@media(max-width:560px){.fpet{width:110px;height:110px}.arena{gap:6px;padding:12px}}
+.festbanner{display:grid;gap:4px;padding:22px 26px;border-radius:4px;text-decoration:none;color:#fff;background:radial-gradient(circle at 85% 30%,rgba(251,191,36,.45),transparent 40%),linear-gradient(120deg,#7f1d1d,#b91c1c 50%,#0b0b0c);border:2px solid var(--rule);box-shadow:6px 6px 0 var(--off)}
+.festbanner .wck{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.festbanner b{font-family:var(--disp);font-size:clamp(24px,3vw,34px)}.festbanner em{font-style:normal;font-weight:800}
+.festroom{position:relative;overflow:hidden;min-height:80vh;background:radial-gradient(1000px 500px at 50% -10%,rgba(185,28,28,.25),transparent 70%)}
+.fwcanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.festin{position:relative;z-index:1}
+.festcols{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}@media(max-width:760px){.festcols{grid-template-columns:1fr}}
+.omikuji,.lanterns{padding:18px;border:2px solid var(--rule);border-radius:4px;background:var(--surf)}
+.fbox{font-size:90px;text-align:center;padding:10px 0;animation:wob 2.4s ease-in-out infinite}
+.fslip{padding:18px;border:2px solid #b91c1c;border-radius:2px;background:#fffbeb;color:#0b0b0c;text-align:center;box-shadow:5px 5px 0 #b91c1c}
+.fkanji{display:block;font-family:"Dela Gothic One",var(--disp);font-size:56px;color:#b91c1c;line-height:1.1}.fslip b{font-family:var(--disp);font-size:26px}.fslip p{margin:6px 0 0}.fbonus{font-weight:800}
+.lsky{position:relative;height:260px;margin-top:12px;border:2px solid var(--rule);border-radius:4px;background:linear-gradient(#0b1026,#1e1b4b);overflow:hidden}
+.lantern{position:absolute;left:var(--x);bottom:-80px;width:130px;padding:10px 8px;border-radius:14px 14px 22px 22px;background:linear-gradient(#fbbf24,#f97316);color:#3b0d0d;text-align:center;box-shadow:0 0 24px rgba(251,191,36,.7);animation:lfloat 16s linear infinite;animation-delay:var(--d)}
+.lantern b{display:block;font-size:12px;line-height:1.25}.lantern small{font-size:10px;font-weight:800;opacity:.8}
+@keyframes lfloat{0%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-200px) rotate(3deg)}100%{transform:translateY(-400px) rotate(-3deg);opacity:0}}
+.festpet{display:flex;gap:14px;align-items:center;margin:22px 0}.festpet svg{width:110px;height:110px}.festpet p{font-weight:700}
+.pwish{margin:0 0 8px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.lantern{animation:none;bottom:20px}.fbox{animation:none}.fpet.lunge,.fpet.hit{animation:none}}
 /* ================= Editorial look (Dec 2026): bold type, sharp edges, ink outlines ================= */
 :root{--bg:light-dark(#ffffff,#0b0b0c);--surf:light-dark(#f6f6f3,#151516);--surf2:light-dark(#ecece8,#1f1f21);--line:light-dark(#d6d6d0,#333336);
  --ink:light-dark(#0b0b0c,#f3f3ef);--mute:light-dark(#4a4a4e,#a9a9a4);--rule:light-dark(#0b0b0c,#d9d9d3);--off:light-dark(#0b0b0c,#0f766e);
@@ -1651,7 +1730,7 @@ footer{border-top:2px solid var(--rule)}
 
 <footer><div class="wrap fgrid">
  <div><a class="logo" href="#/">Anime<b>Scout</b></a><p>Find your next favourite anime by genre, mood or season — then track every episode.</p></div>
- <nav class="fnav" aria-label="Footer"><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Discover</h2><ul><li><a href="#/season">This season</a></li><li><a href="#/top">Top 100</a></li><li><a href="#/top/gems">Hidden gems</a></li><li><a href="#/free">Free to watch</a></li><li><a href="#/schedule">Schedule</a></li><li><a href="#/powers">Power systems</a></li><li><a href="#/describe">Describe it</a></li><li><a href="#/quiz">Find my anime</a></li><li><a href="#/vs/0/0">Anime vs anime</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.5 5 6.8 5c2 0 3.4 1.1 4.2 2.4.8-1.3 2.2-2.4 4.2-2.4 3.3 0 5.2 3.3 3.8 6.4-2 4.2-9 8.6-9 8.6z"/></svg>Your anime</h2><ul><li><a href="#/watchlist">My watchlist</a></li><li><a href="#/lists">My lists</a></li><li><a href="#/import">Import a list</a></li><li><a href="#/shelf">My shelf</a></li><li><a href="#/stats">My stats</a></li><li><a href="#/wrapped">Wrapped</a></li><li><a href="#/achievements">Achievements</a></li><li><a href="#/account">My account</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.8" cy="13.8" r=".6"/></svg>Play</h2><ul><li><a href="#/play">All games</a></li><li><a href="#/guess">Guess the anime</a></li><li><a href="#/guess-character">Guess the character</a></li><li><a href="#/leaderboard">Leaderboards</a></li><li><a href="#/wheel">Spin the wheel</a></li><li><a href="#/tiers">Tier list</a></li><li><a href="#/league">Fantasy league</a></li><li><a href="#/takes">Hot takes</a></li><li><a href="#/dragons">Dragon den</a></li><li><a href="#/match">AnimeScout Match</a></li><li><a href="#/cards">Card pulls</a></li><li><a href="#/bracket">Bracket battle</a></li><li><a href="#/stand">Stand generator</a></li><li><a href="#/advent">Winter calendar</a></li><li><a href="#/secrets">Secrets</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.5-3.6 3.2-5.5 6.5-5.5s6 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.6.2 4.2 1.9 4.5 4.5"/></svg>Community</h2><ul><li><a href="#/friends">Friends activity</a></li><li><a href="#/friends/manage">Add friends</a></li><li><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></nav>
+ <nav class="fnav" aria-label="Footer"><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Discover</h2><ul><li><a href="#/season">This season</a></li><li><a href="#/top">Top 100</a></li><li><a href="#/top/gems">Hidden gems</a></li><li><a href="#/free">Free to watch</a></li><li><a href="#/schedule">Schedule</a></li><li><a href="#/powers">Power systems</a></li><li><a href="#/describe">Describe it</a></li><li><a href="#/quiz">Find my anime</a></li><li><a href="#/vs/0/0">Anime vs anime</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.5 5 6.8 5c2 0 3.4 1.1 4.2 2.4.8-1.3 2.2-2.4 4.2-2.4 3.3 0 5.2 3.3 3.8 6.4-2 4.2-9 8.6-9 8.6z"/></svg>Your anime</h2><ul><li><a href="#/watchlist">My watchlist</a></li><li><a href="#/lists">My lists</a></li><li><a href="#/import">Import a list</a></li><li><a href="#/shelf">My shelf</a></li><li><a href="#/stats">My stats</a></li><li><a href="#/wrapped">Wrapped</a></li><li><a href="#/achievements">Achievements</a></li><li><a href="#/account">My account</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.8" cy="13.8" r=".6"/></svg>Play</h2><ul><li><a href="#/play">All games</a></li><li><a href="#/guess">Guess the anime</a></li><li><a href="#/guess-character">Guess the character</a></li><li><a href="#/leaderboard">Leaderboards</a></li><li><a href="#/wheel">Spin the wheel</a></li><li><a href="#/tiers">Tier list</a></li><li><a href="#/emoji">Emoji puzzle</a></li><li><a href="#/raid">Boss raid</a></li><li><a href="#/duels">Dragon duels</a></li><li><a href="#/expeditions">Dragon expeditions</a></li><li><a href="#/league">Fantasy league</a></li><li><a href="#/takes">Hot takes</a></li><li><a href="#/dragons">Dragon den</a></li><li><a href="#/match">AnimeScout Match</a></li><li><a href="#/cards">Card pulls</a></li><li><a href="#/bracket">Bracket battle</a></li><li><a href="#/stand">Stand generator</a></li><li><a href="#/advent">Winter calendar</a></li><li><a href="#/secrets">Secrets</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.5-3.6 3.2-5.5 6.5-5.5s6 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.6.2 4.2 1.9 4.5 4.5"/></svg>Community</h2><ul><li><a href="#/friends">Friends activity</a></li><li><a href="#/friends/manage">Add friends</a></li><li><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></nav>
  <p class="fapp"><button class="installbtn btn ghost" hidden>Install AnimeScout as an app</button> <span>On iPhone: tap Share, then “Add to Home Screen”.</span></p>
  <p class="fsmall">Beta preview: visits here are not counted. On the live site, visits are counted anonymously with GoatCounter (no cookies, no personal data). Anime data, artwork and character info from <a href="https://anilist.co" rel="noopener">AniList</a>. AnimeScout is a fan-made discovery tool.</p>
 </div></footer>
@@ -1707,7 +1786,7 @@ const Q_BROWSE = `query($page:Int,$perPage:Int=36,$genres:[String],$sort:[MediaS
 const Q_DETAIL = `query($id:Int){Media(id:$id,type:ANIME){
   id title{romaji english native} description(asHtml:false) synonyms
   coverImage{extraLarge large color} bannerImage genres averageScore popularity
-  episodes duration status format season seasonYear source
+  episodes duration status format season seasonYear source endDate{year month day}
   studios(isMain:true){nodes{id name}} siteUrl trailer{id site} nextAiringEpisode{episode airingAt}
   externalLinks{site url type color language}
   streamingEpisodes{title thumbnail url site}
@@ -1881,7 +1960,7 @@ function renderWatchlist() {
       ${STATUSES.map(([v, l]) => `<a class="tablink" href="#/watchlist/${v}" aria-current="${wlTab === v}">${l} ${count(v)}</a>`).join('')}
     </div>
     ${list.length ? `<div class="grid">${list.map(m => card(m, {track: true, badge: newBadge(m)})).join('')}</div>` : `<p class="msg">Nothing marked “${esc(SLABEL[wlTab])}” yet.</p>`}`
-      : `<p class="msg">Your watchlist is empty. Tap the heart on any anime to save it here, then mark it Watching, Completed or Dropped as you go.<br><br><a class="btn" href="#/">Browse anime</a></p>`}
+      : emptyPet('Feed me some shows!', 'Your watchlist is empty. Tap the heart on any anime to save it here, then mark it Watching, Completed or Dropped as you go. Every episode you log helps me grow.', '<a class="btn" href="#/">Browse anime</a><a class="btn ghost" href="#/match">Try AnimeScout Match</a>')}
 
     <section class="panel">
       <h3>Back up, move or share your list</h3>
@@ -2298,6 +2377,7 @@ async function renderDetail(id) {
     ${mangaHTML(m)}
     ${reviewsShell()}
     ${hypeShell(m)}
+    ${predictShell(m)}
     <section class="sec">
       <h2>More like this</h2>
       <p class="sub" id="recSub">${recs.length ? 'Recommended by fans who watched this.' : ''}</p>
@@ -2315,6 +2395,7 @@ async function renderDetail(id) {
   epMedia = m; paintEpisodes(m); loadMangaLinks();
   whenNear(document.getElementById('revSec'), () => loadReviews(m), '600px 0px');
   whenNear(document.getElementById('hypeSec'), () => loadHype(m), '600px 0px');
+  whenNear(document.getElementById('predSec'), () => loadPredict(m), '600px 0px');
   const tb = document.getElementById('trailerBtn');
   if (tb) tb.onclick = () => openTrailer(m.trailer, titleOf(m));
   const sm = document.getElementById('synMore');
@@ -2475,7 +2556,7 @@ function homeSections() {
     + `<div class="wrap"><button class="btn ghost" id="moreMoodsBtn" aria-expanded="false" aria-controls="moreMoods" style="margin-top:18px">Show ${keys.length - 2} more moods</button></div>`;
   const tip = picks.length ? '' : `<div class="wrap"><p class="hint" style="margin:14px 0 0">Tip: tap the heart on shows you like, and we'll suggest picks just for you.</p></div>`;
   const bd = `<section class="wrap sec" id="bdSec"><div class="rowhead"><h2>Birthdays today</h2>${railNav('bdays')}</div><p class="sub">Characters celebrating today. Tap one to meet them.</p><div class="rail bdays" id="bdays"></div></section>`;
-  return yours + adventBanner() + chapHTML('Discover', 'Something new tonight') + tip + aotd + free + moods + chapHTML('Play', 'Daily games &amp; fun') + guessCard() + funTiles() + bd;
+  return yours + festBanner() + adventBanner() + chapHTML('Discover', 'Something new tonight') + tip + aotd + free + moods + chapHTML('Play', 'Daily games &amp; fun') + guessCard() + funTiles() + bd;
 }
 
 async function loadHome() {
@@ -3314,7 +3395,7 @@ function renderLists() {
       ${lists.map(l => { const d = listDone(l); return `<a class="lcard" href="#/lists/${esc(l.id)}"><div class="lcov">${covers(l).map(m => `<img src="${esc(m.coverImage?.large || '')}" alt="">`).join('') || '<span class="lempty">Empty list</span>'}</div>
         <div class="lbody"><h3>${esc(l.name)}</h3><p>${l.items.length} anime · ${d} completed</p><div class="pbar"><i style="width:${l.items.length ? Math.round(d / l.items.length * 100) : 0}%"></i></div></div></a>`; }).join('')}
     </div>
-    ${lists.length ? '' : `<p class="msg">No lists yet. Create one, or import a list you already have.</p>`}
+    ${lists.length ? '' : emptyPet('No lists yet', 'Make lists like “Comfort shows” or “Watch with friends”, or import a list you already have.')}
     <section class="panel"><h3>Move your lists to another device</h3>
       <p class="hint" style="margin-top:0">Lists are saved in this browser. Copy this code and paste it on the Import page on your other phone or computer (your watchlist has its own code on the Watchlist page).</p>
       ${lists.length ? `<div class="row"><input class="code" readonly value="${esc(encodeLists())}" aria-label="Your lists code" id="listsCode"><button class="btn" id="copyLists">Copy lists code</button></div>` : '<p class="hint">Create a list first.</p>'}
@@ -4264,6 +4345,11 @@ function renderPlay() {
   document.title = 'Play — AnimeScout';
   const t = gs.today, today = t && t.day === dayNum();
   const PICON = {"#/guess": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.8" cy="13.8" r=".6"/></svg>`, "#/guess-character": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.2 3.8-6.5 8-6.5s7.4 2.3 8 6.5"/><path d="M17.5 3.5l1 1.5 1.5 1-1.5 1-1 1.5-1-1.5-1.5-1 1.5-1z"/></svg>`, "#/leaderboard": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="5"/><path d="M8.5 11 6 3h4l2 5 2-5h4l-2.5 8"/></svg>`, "#/wheel": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18"/></svg>`, "#/tiers": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><rect x="3" y="10" width="13" height="4" rx="1.5"/><rect x="3" y="16" width="8" height="4" rx="1.5"/></svg>`, "#/whoami": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9.5 8.5h.01M14.5 8.5h.01M10 11.5c1.2 1 2.8 1 4 0"/><path d="M5 21c1-3 3.8-4.5 7-4.5s6 1.5 7 4.5"/></svg>`, "#/quiz": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>`, "#/vs/0/0": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg>`,
+    "#/emoji": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c2 2 5 2 7 0"/><circle cx="9" cy="10" r=".8"/><circle cx="15" cy="10" r=".8"/></svg>`,
+    "#/duels": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l9 9M20 4l-9 9M7 14l-3 3 3 3 3-3M17 14l3 3-3 3-3-3"/></svg>`,
+    "#/festival": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.5"/></svg>`,
+    "#/raid": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 14 10M14 10l2-6 4 4-6 2M7 13l4 4M5 21l-2-2"/></svg>`,
+    "#/expeditions": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>`,
     "#/league": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3M8 20h8M9.5 17h5"/></svg>`,
     "#/dragons": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18c0-5 3-9 7-9s7 4 7 9M9 9 6 4l4 3M15 9l3-5-4 3M3 13l3-2M21 13l-3-2"/><circle cx="10" cy="13" r=".8"/><circle cx="14" cy="13" r=".8"/></svg>`,
     "#/takes": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 1-3 0 2 1 3 2 3 0-3-1-5 1-8z"/><path d="M6 20h12"/></svg>`,
@@ -4282,6 +4368,11 @@ function renderPlay() {
     ['#/whoami', 'Which character are you?', '8 quick questions — meet your anime match.', 'linear-gradient(120deg,#475569,#0e7490)'],
     ['#/quiz', 'Find my anime', '5 questions, 3 personal picks.', 'linear-gradient(120deg,#0f766e,#334155)'],
     ['#/vs/0/0', 'Anime vs anime', 'Compare two shows side by side.', 'linear-gradient(120deg,#1e293b,#0e7490)'],
+    ...(festOn() || festPreview() ? [['#/festival', 'New Year festival', festOn() ? 'Draw today\u2019s fortune and light a lantern.' : 'Preview: opens 31 December.', 'linear-gradient(120deg,#b91c1c,#b45309 55%,#0b0b0c)']] : []),
+    ['#/emoji', 'Emoji puzzle', `Daily puzzle #${puzzleNo(dayNum())}: guess the anime from emoji.`, 'linear-gradient(120deg,#a16207,#0f766e)'],
+    ['#/duels', 'Dragon duels', 'Battle rivals and friends\u2019 dragons for XP.', 'linear-gradient(120deg,#0b0b0c,#be123c)'],
+    ['#/raid', 'Boss raid', `This week: ${BOSSES[((brNow().w % 4) + 4) % 4].n}. Every action hits it!`, 'linear-gradient(120deg,#7f1d1d,#0b0b0c)'],
+    ['#/expeditions', 'Dragon expeditions', expNow() ? (expBack() ? 'Your dragon is back with loot!' : 'Your dragon is out exploring.') : 'Send your dragon on an adventure.', 'linear-gradient(120deg,#4c1d95,#0e7490)'],
     ['#/league', 'Fantasy league', `${leagueSeason().name}: draft 5 shows, beat your friends.`, 'linear-gradient(120deg,#1e3a8a,#0f766e)'],
     ['#/dragons', 'Dragon den', 'Visit friends\u2019 dragons and give them snacks.', 'linear-gradient(120deg,#0f766e,#b45309)'],
     ['#/takes', 'Hot takes', 'Agree or disagree? Post your spiciest opinion.', 'linear-gradient(120deg,#b91c1c,#7c2d12 60%,#334155)'],
@@ -4294,7 +4385,7 @@ function renderPlay() {
   ];
   app.innerHTML = `<section class="wrap"><div class="bar" style="margin-top:34px"><h2>Play</h2><a class="btn ghost" href="#/achievements">Achievements</a></div>
     <p class="sub" style="margin:-6px 0 18px;color:var(--mute)">Games and tools for picking, ranking and testing your anime knowledge.</p>
-    ${[['Daily', 'New every day', ['#/guess', '#/guess-character', '#/cards', '#/bracket', '#/advent']], ['Collect &amp; play', 'Grow, swipe and show off', ['#/league', '#/takes', '#/dragons', '#/match', '#/stand', '#/whoami', '#/secrets', '#/leaderboard']], ['Tools', 'Pick, rank and compare', ['#/quiz', '#/wheel', '#/tiers', '#/vs/0/0']]].map(([gt, gs2, hs]) => { const list = hs.map(h => games.find(g => g[0] === h)).filter(Boolean); return list.length ? `<h2 class="playh">${gt} <small>${gs2}</small></h2><div class="playgrid">${list.map(([h, n, d, bg]) => `<a class="playcard" href="${h}" style="background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.25),transparent 45%),${bg}">${PICON[h] || ''}<b>${esc(n)}</b><span>${esc(d)}</span><em>Play <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>`).join('')}</div>` : ''; }).join('')}
+    ${[['Daily', 'New every day', ['#/festival', '#/guess', '#/guess-character', '#/emoji', '#/cards', '#/raid', '#/bracket', '#/advent']], ['Collect &amp; play', 'Grow, swipe and show off', ['#/league', '#/takes', '#/expeditions', '#/duels', '#/dragons', '#/match', '#/stand', '#/whoami', '#/secrets', '#/leaderboard']], ['Tools', 'Pick, rank and compare', ['#/quiz', '#/wheel', '#/tiers', '#/vs/0/0']]].map(([gt, gs2, hs]) => { const list = hs.map(h => games.find(g => g[0] === h)).filter(Boolean); return list.length ? `<h2 class="playh">${gt} <small>${gs2}</small></h2><div class="playgrid">${list.map(([h, n, d, bg]) => `<a class="playcard" href="${h}" style="background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.25),transparent 45%),${bg}">${PICON[h] || ''}<b>${esc(n)}</b><span>${esc(d)}</span><em>Play <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>`).join('')}</div>` : ''; }).join('')}
     <div class="fbrow"><p>Found a bug or have an idea for a new game?</p><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></section>`;
 }
 
@@ -5536,7 +5627,7 @@ async function renderProfilePage(name) {
   const streaks = ['anime', 'character'].map(k => s[k]?.streak ? `<span class="pill"><svg class="ico fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.4 2.4-5.4 3.6-7.9.5 1.6 1.4 2.6 2.4 3.1-.2-2.9 1-5.4 3.4-7 .2 2.6 1.4 4.3 2.7 5.9 1.3 1.6 2.4 3.3 2.4 5.9 0 3.6-2.6 6.2-8 6.2z"/></svg> ${Number(s[k].streak)}-day ${k === 'anime' ? 'Guess the anime' : 'Guess the character'} streak</span>` : '').join('');
   app.innerHTML = `<section class="wrap prof">
     <div class="acard phead2 ${g.cls}" ${g.style}>${avatarHTML(p, 104)}<div class="pmainh"><h1>${esc(p.username)}</h1>
-      ${d ? `<p class="hint" style="margin:2px 0 8px">${esc(d.persona || '')}${d.doneN ? ` · ${Number(d.doneN)} anime finished` : ''}</p>` : ''}
+      ${d ? `<p class="hint" style="margin:2px 0 8px">${esc(d.persona || '')}${d.doneN ? ` · ${Number(d.doneN)} anime finished` : ''}</p>` : ''}${d?.wish ? `<p class="pwish">🏮 ${esc(String(d.wish).slice(0, 60))}</p>` : ''}
       <div class="pills">${streaks}${d?.genres?.length ? d.genres.slice(0, 3).map(g => `<span class="chip" style="${gstyle(g)}"><i></i>${esc(g)}</span>`).join('') : ''}</div>
       <div class="linkrow">${action}${d && (p.is_public || rel === 'self') ? '<button class="btn ghost" id="pShare">Copy profile link</button>' : ''}</div><p class="hint" id="pMsg" role="status"></p>${session && rel !== 'self' && community ? reportHTML('profile', p.id) : ''}</div>${g.side}</div>${g.banTitle}
     ${!d ? `<div class="acard"><h2>This profile is private</h2><p class="hint">${esc(p.username)} only shares their anime with friends.${rel === 'none' && session ? ' Send a friend request to see it.' : ''}</p></div>` : `
@@ -6152,7 +6243,7 @@ function renderShelf() {
     <div class="wrap"><div class="shf-shelf" id="shelf"></div></div></section>`;
   const draw = () => {
     const items = sortShelf(myShelfItems(shelfState.show), shelfState.sort), el = document.getElementById('shelf');
-    if (!items.length) { el.innerHTML = `<div class="shf-sempty"><p><b>${shelfState.show === 'completed' ? 'Your shelf is empty' : 'Nothing here yet'}</b></p><p class="hint">Mark shows as Completed in your watchlist and they'll appear here as boxes, ready to show off.</p><div class="linkrow" style="justify-content:center"><a class="btn" href="#/watchlist">My watchlist</a><a class="btn ghost" href="#/import">Import a list</a></div></div>`; return; }
+    if (!items.length) { el.innerHTML = emptyPet(shelfState.show === 'completed' ? 'This shelf looks lonely!' : 'Nothing here yet', 'Mark shows as Completed in your watchlist and they\u2019ll appear here as boxes, ready to show off.', '<a class="btn" href="#/watchlist">My watchlist</a><a class="btn ghost" href="#/import">Import a list</a>'); return; }
     layShelf(el, items, shelfState.sort);
   };
   const save = () => { try { localStorage.setItem('animescout.shelfview.v1', JSON.stringify(shelfState)); } catch {} };
@@ -6460,7 +6551,7 @@ async function doPull() {
   let c; try { c = await rollCard(cs.grand ? 3 : 0); } catch (e) { paintPack(); const m2 = document.getElementById('pullMsg'); if (m2) m2.textContent = `Couldn't open the pack (${e.message}).`; return; }
   if (cs.day !== dayNum()) cs.day = dayNum(); else cs.bonus = Math.max(0, (cs.bonus || 0) - 1);
   delete cs.grand; cs.pulls = (cs.pulls || 0) + 1; cs.pity = RI(c.r) >= 3 ? 0 : (cs.pity || 0) + 1;
-  c.isNew = addCard(c); saveCs(); questCheck();
+  c.isNew = addCard(c); saveCs(); questCheck(); raidHit('pull');
   if (c.r === 'L') findSecret('lucky');
   paintPack(c); paintBinder(); queueAch();
 }
@@ -6475,7 +6566,7 @@ function paintBinder() {
   const canGift = !!(session && profile?.username);
   el.innerHTML = list.length ? list.map(x => `<div class="tcw"><a href="#/character/${x.id}" aria-label="${esc(x.n)}, ${RAR[RI(x.r)].n}${x.x > 1 ? `, ${x.x} copies` : ''}">${cardFace(x)}</a>
       ${x.g ? `<small class="hint">Gift from ${esc(x.g)}</small>` : ''}${x.x > 1 && canGift ? `<span class="tcact"><button type="button" class="linkbtn" data-swap="${x.id}">Swap</button><button type="button" class="linkbtn" data-gift="${x.id}">Gift</button></span>` : ''}</div>`).join('')
-    : `<div class="sempty"><p class="hint">${all.length ? 'No cards of that rarity yet.' : 'Your binder is empty. Open your first pack above!'}</p></div>`;
+    : all.length ? '<div class="sempty"><p class="hint">No cards of that rarity yet.</p></div>' : emptyPet('Let\u2019s open your first pack!', 'Your binder is empty. Tap “Open pack” above, then come back every day for a new pull.');
   el.onclick = e => { const b = e.target.closest('[data-gift]'), w = e.target.closest('[data-swap]'); if (b) openGift(Number(b.dataset.gift)); if (w) openSwap(Number(w.dataset.swap)); };
 }
 function openGift(id) {
@@ -6709,7 +6800,14 @@ function petSVG({outfit = '', lvl = 1, face = '', col, stage} = {}) {
     crown: '<path d="M35 31l4-13 7 8 4-11 4 11 7-8 4 13z" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/><circle cx="50" cy="25" r="2.4" fill="#e11d48"/>',
     earmuffs: '<path d="M26 46q0-30 24-30t24 30" fill="none" stroke="#f472b6" stroke-width="4"/><circle cx="25" cy="50" r="8" fill="#fbcfe8"/><circle cx="75" cy="50" r="8" fill="#fbcfe8"/>',
     snowcap: '<path d="M28 38q22-30 44 0z" fill="#0e7490"/><rect x="26" y="34" width="48" height="7" rx="3.5" fill="#e2e8f0"/><circle cx="50" cy="10" r="6" fill="#e2e8f0"/>',
-    santa: '<path d="M28 37q14-32 40-22l12 14-6 3-8-9q-10 4-14 14z" fill="#dc2626"/><rect x="25" y="33" width="46" height="7" rx="3.5" fill="#f8fafc"/><circle cx="78" cy="31" r="5" fill="#f8fafc"/>'
+    santa: '<path d="M28 37q14-32 40-22l12 14-6 3-8-9q-10 4-14 14z" fill="#dc2626"/><rect x="25" y="33" width="46" height="7" rx="3.5" fill="#f8fafc"/><circle cx="78" cy="31" r="5" fill="#f8fafc"/>',
+    goggles: '<path d="M26 41q24-8 48 0" stroke="#78350f" stroke-width="4" fill="none"/><circle cx="40" cy="36" r="7" fill="#fde68a" stroke="#78350f" stroke-width="3"/><circle cx="60" cy="36" r="7" fill="#fde68a" stroke="#78350f" stroke-width="3"/><circle cx="38" cy="34" r="2" fill="#fff"/><circle cx="58" cy="34" r="2" fill="#fff"/>',
+    visor: '<path d="M29 45h42v8q-21 6-42 0z" fill="#22d3ee" fill-opacity=".7" stroke="#0e1011" stroke-width="2"/><path d="M33 47h12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+    ribbon: '<path d="M50 29l-15-10v19zM50 29l15-10v19z" fill="#f43f5e" stroke="#1f1b2e" stroke-width="1.6"/><circle cx="50" cy="29" r="4.5" fill="#be123c" stroke="#1f1b2e" stroke-width="1.4"/>',
+    astro: '<circle cx="50" cy="50" r="31" fill="#bae6fd" fill-opacity=".25" stroke="#e0f2fe" stroke-width="2.5"/><path d="M32 38q6-9 15-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
+    flower: '<path d="M28 36q22-10 44 0" stroke="#15803d" stroke-width="3" fill="none"/><circle cx="31" cy="35" r="4.5" fill="#f9a8d4"/><circle cx="40" cy="31" r="4.5" fill="#fde047"/><circle cx="50" cy="29.5" r="4.5" fill="#c4b5fd"/><circle cx="60" cy="31" r="4.5" fill="#f9a8d4"/><circle cx="69" cy="35" r="4.5" fill="#fde047"/>',
+    newyear: '<path d="M26 41q24-11 48 0v7q-24-11-48 0z" fill="#fff" stroke="#1f1b2e" stroke-width="1.4"/><circle cx="50" cy="39" r="5" fill="#dc2626"/><path d="M74 44l8-6M74 44l9 2" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>',
+    bandana: '<path d="M27 39q23-15 46 0v6q-23-11-46 0z" fill="#dc2626" stroke="#1f1b2e" stroke-width="1.4"/><circle cx="40" cy="38" r="1.6" fill="#fff"/><circle cx="56" cy="37" r="1.6" fill="#fff"/><path d="M73 42l10 3-7 5z" fill="#dc2626" stroke="#1f1b2e" stroke-width="1.2"/>'
   };
   const hat = ['wizard', 'snowcap', 'santa'].includes(o);
   const accAt = (dy, scl = 1) => ACC[o] ? `<g transform="translate(50 ${50 + dy}) scale(${scl}) translate(-50 -50)">${ACC[o]}</g>` : '';
@@ -6747,7 +6845,7 @@ function petSVG({outfit = '', lvl = 1, face = '', col, stage} = {}) {
       <ellipse cx="29" cy="50" rx="4.5" ry="2.6" fill="#f9a8d4" opacity=".7"/><ellipse cx="71" cy="50" rx="4.5" ry="2.6" fill="#f9a8d4" opacity=".7"/>
       <path d="${face === 'happy' || face === 'dizzy' ? 'M44 57q6 7 12 0' : 'M45 57.5q2.5 2.5 5 0 2.5 2.5 5 0'}" class="pl"/><path d="M52.6 58.6l1.2 2.6 1.2-2.6z" fill="#fff" stroke="${OUT}" stroke-width=".8"/>
       ${hatch && !hat && !ACC[o] ? `<path d="M27 32Q27 9 50 9T73 32l-5-5-5 6-6-7-6 7-6-7-6 7-5-6z" fill="#fdf6e3" ${ln} stroke-width="1.8"/><circle cx="42" cy="17" r="3" fill="${c.b}"/><circle cx="60" cy="20" r="2.2" fill="${c.b}"/>` : ''}
-      ${o === 'shades' ? accAt(-5, 1.15) : o === 'scarf' ? accAt(-6, .95) : accAt(-8)}
+      ${o === 'shades' || o === 'visor' ? accAt(-5, 1.15) : o === 'scarf' ? accAt(-6, .95) : accAt(-8)}
       ${flame(57, 58, 1, 'pflame')}`;
   }
   const sz = {egg: .96, crack: .98, hatch: .92, young: 1, adult: 1.08}[st];
@@ -6761,7 +6859,7 @@ const PET_OUTFITS = [['', 'None', 1], ['scarf', 'Winter scarf', 0], ['headband',
 function petXP() {
   const eps = watchlist.reduce((a, e) => a + (e.p || 0), 0), done = watchlist.filter(e => e.s === 'completed').length;
   const secrets = (jget(FK.sec, []) || []).length;
-  return eps * 2 + done * 15 + Object.keys(myRatings || {}).length * 5 + (cs.pulls || 0) * 4 + (adv.open?.length || 0) * 6 + secrets * 10 + (gs.stats.wins || 0) * 5 + (cgs?.stats?.wins || 0) * 5 + watchlist.length + (pet.qdays || 0) * 20 + ((pet.snG || 0) + (pet.snR || 0)) * 3;
+  return eps * 2 + done * 15 + Object.keys(myRatings || {}).length * 5 + (cs.pulls || 0) * 4 + (adv.open?.length || 0) * 6 + secrets * 10 + (gs.stats.wins || 0) * 5 + (cgs?.stats?.wins || 0) * 5 + watchlist.length + (pet.qdays || 0) * 20 + ((pet.snG || 0) + (pet.snR || 0)) * 3 + (pet.expXP || 0) + (pet.duelXP || 0) + (pet.raidXP || 0) + (pet.festXP || 0);
 }
 const lvlOf = xp => Math.floor((Math.sqrt(1 + 8 * xp / 25) - 1) / 2) + 1, xpFor = l => 25 * (l - 1) * l / 2;
 const outfitOK = ([id, , lv], lvl) => !id || (lv ? lvl >= lv : pet.unlocked.includes(id));
@@ -6781,6 +6879,7 @@ function paintPet(face) {
   const b = document.getElementById('petBtn');
   b.innerHTML = petSVG({outfit: pet.outfit, lvl, face}); b.setAttribute('aria-label', `${pet.name}, your dragon (${PET_STAGE_NAME[petStage(lvl)].toLowerCase()}), level ${lvl}. Open menu`);
   petEl.classList.toggle('small', false);
+  petEl.classList.toggle('away', !!expNow() && !expBack()); petEl.classList.toggle('isback', expBack());
 }
 function petClick() {
   const now = Date.now(); petClicks = petClicks.filter(t => now - t < 3000); petClicks.push(now);
@@ -6796,13 +6895,14 @@ function togglePetPanel(force) {
   p.innerHTML = `<div class="pphead"><div class="ppav">${petSVG({outfit: pet.outfit, lvl, face: 'happy'})}</div><div><label class="sr" for="petName">Companion name</label><input id="petName" class="ppname" maxlength="16" value="${esc(pet.name)}">
     <p class="hint" style="margin:0">Level ${lvl} · ${xp - lo}/${hi - lo} XP</p><div class="pbar"><i style="width:${Math.round((xp - lo) / (hi - lo) * 100)}%"></i></div></div></div>
     <p class="ppstage">${PET_STAGE_NAME[petStage(lvl)]} · ${PET_NEXT[petStage(lvl)]}</p>
+    ${expNow() ? `<p class="ppexp"><a href="#/expeditions">${expBack() ? `🎒 ${esc(pet.name)} is back from an expedition! Hear the story →` : `🧭 Exploring the ${esc(EXPS.find(x => x.id === pet.exp.dest)?.n.toLowerCase() || 'world')}, back in ${fmtLeft(pet.exp.end - Date.now())}`}</a></p>` : ''}
     <p class="ppsay">“${esc(tips[rnd(tips.length)])}”</p>
     <h3 class="pph">Colours</h3><div class="ppcols">${petStage(lvl) !== 'adult' ? `<div class="ppgrown">${petSVG({stage: 'adult', face: 'happy'})}<small>How ${esc(pet.name)} will look fully grown with these colours</small></div>` : ''}
       <div class="pptabs" role="group" aria-label="Part to colour">${PET_PARTS.map(([k, l]) => `<button type="button" class="chip ${petPart === k ? 'on' : ''}" data-part="${k}" aria-pressed="${petPart === k}">${l}</button>`).join('')}</div>
       <div class="ppsw">${PET_SWATCH[petPart].map(h => `<button type="button" class="sw ${petCols(pet.col)[petPart] === h ? 'on' : ''}" data-sw="${h}" style="--sw:${h}" aria-label="${h}"></button>`).join('')}<label class="swc" title="Any colour"><span class="sr">Pick any colour</span><input type="color" id="petAny" value="${petCols(pet.col)[petPart]}"></label></div>
       <button type="button" class="linkbtn" id="petReset">Reset colours</button></div>
     <h3 class="pph">Outfits</h3><div class="ppout">${PET_OUTFITS.map(of => { const ok = outfitOK(of, lvl); return `<button type="button" class="ppo ${pet.outfit === of[0] ? 'on' : ''}" data-of="${of[0]}" ${ok ? '' : 'disabled'} title="${esc(of[1])}${ok ? '' : of[2] ? ` (level ${of[2]})` : ' (find it in the winter calendar)'}" aria-label="${esc(of[1])}${ok ? '' : ', locked'}">${petSVG({outfit: of[0], stage: 'young'})}</button>`; }).join('')}</div>
-    <div class="linkrow" style="margin:12px 0 0"><button type="button" class="btn ghost" id="petPat">Pat</button><a class="btn ghost" href="#/dragons">Dragon den</a><a class="btn ghost" href="#/secrets">Secrets</a><button type="button" class="linkbtn" id="petHide">Hide ${esc(pet.name)}</button></div>`;
+    <div class="linkrow" style="margin:12px 0 0"><button type="button" class="btn ghost" id="petPat">Pat</button><a class="btn ghost" href="#/expeditions">Expeditions</a><a class="btn ghost" href="#/dragons">Dragon den</a><a class="btn ghost" href="#/secrets">Secrets</a><button type="button" class="linkbtn" id="petHide">Hide ${esc(pet.name)}</button></div>`;
   p.querySelector('.pptabs').onclick = e => { const b = e.target.closest('[data-part]'); if (b) { petPart = b.dataset.part; togglePetPanel(true); } };
   const setCol = h => { pet.col = {...petCols(pet.col), [petPart]: h}; savePet(); paintPet('happy'); togglePetPanel(true); };
   p.querySelector('.ppsw').onclick = e => { const b = e.target.closest('[data-sw]'); if (b) setCol(b.dataset.sw); };
@@ -6840,7 +6940,7 @@ let petLast = {eps: watchlist.reduce((a, e) => a + (e.p || 0), 0), done: watchli
       if (done > petLast.done && done % 10 === 0) { petSay(`That's ${done} finished shows! Your shelf is looking amazing! 🔥`, 'jump'); confetti(60); }
       else if (done > petLast.done) petSay(['You finished a show!! 🎉', 'Another one done! Legend.', 'Credits rolled! What\'s next?'][rnd(3)], 'jump');
       else if (eps > petLast.eps) petSay(['Episode logged! +2 XP', 'One more episode down!', 'Ooh, what happened?'][rnd(3)], 'hop');
-      if (eps > petLast.eps) { pet.epDay = dayNum(); savePet(); setTimeout(questCheck, 100); }
+      if (eps > petLast.eps) { pet.epDay = dayNum(); savePet(); setTimeout(questCheck, 100); raidHit('episode'); }
       petLast = {eps, done}; petCheckLevel();
     }, 50);
     else if (k === RT_KEY || k === FK.cards || k === FK.adv || k === FK.sec) setTimeout(petCheckLevel, 60);
@@ -6972,7 +7072,7 @@ function paintBracket(T, imgs, votes, cur, w, err) {
     if (!session) { location.hash = '#/account/signin'; return; }
     const m = Number(b.dataset.m), p = Number(b.dataset.p), msg = document.getElementById('brMsg');
     b.classList.add('pop');
-    try { await rpc('bracket_vote', {m, p}); pet.votes = (pet.votes || 0) + 1; pet.voteDay = dayNum(); savePet(); questCheck(); queueAch(); const fresh = (await rpc('bracket_results', {w})) || []; paintBracket(T, imgs, fresh, cur, w, ''); petSay('Vote counted! 🗳', 'hop'); }
+    try { await rpc('bracket_vote', {m, p}); pet.votes = (pet.votes || 0) + 1; pet.voteDay = dayNum(); savePet(); questCheck(); raidHit('vote'); queueAch(); const fresh = (await rpc('bracket_results', {w})) || []; paintBracket(T, imgs, fresh, cur, w, ''); petSay('Vote counted! 🗳', 'hop'); }
     catch (er) { if (msg) msg.textContent = er.message; }
   };
   document.getElementById('brTree').innerHTML = `<div class="brcols">${rounds.map((rd, r) => `<div class="brcol"><h3>${BR_ROUNDS[r]}</h3>${rd.map(([a, b], m) => {
@@ -7031,6 +7131,7 @@ function funTiles() {
   return `<div class="wrap"><div class="minitiles">
     <a class="minitile mt-cards" href="#/cards"><span class="mtk">Daily card pull</span><b>${n ? `${n} pull${n > 1 ? 's' : ''} ready!` : 'Come back tomorrow'}</b><span>${Object.keys(cs.c).length} card${Object.keys(cs.c).length === 1 ? '' : 's'} in your binder</span></a>
     ${bracketTile()}
+    <a class="minitile" href="#/raid"><span class="mtk">Boss raid</span><b>Beat ${esc(BOSSES[((brNow().w % 4) + 4) % 4].n)}</b><span>Everything you do this week hits it</span></a>
     <a class="minitile mt-stand" href="#/stand"><span class="mtk">Stand generator</span><b>${s ? `「${esc(s.n)}」` : 'Awaken your power'}</b><span>${s ? 'Your power card is ready to share' : '6 questions, one original power'}</span></a>
     <a class="minitile" href="#/secrets"><span class="mtk">Secrets</span><b>${secretsFound.length}/${SECRETS.length} found</b><span>Easter eggs are hiding everywhere</span></a>
   </div></div>`;
@@ -7225,7 +7326,7 @@ async function renderDragons() {
   app.innerHTML = `<section class="wrap denroom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Dragon den</p><h1 class="pgtitle">Visit the dragons</h1></div><a class="btn ghost" href="#/play">All games</a></div>
     <div class="denme"><div class="denpet">${petSVG({outfit: pet.outfit, lvl, face: 'happy'})}</div><div><h2>${esc(pet.name)}</h2><p class="hint" style="margin:0">${PET_STAGE_NAME[st]} · level ${lvl}</p>
       <p id="denSnacks" class="hint">${session ? 'Checking snacks…' : '<a href="#/account/signin">Sign in</a> to visit friends’ dragons and get snacks for yours.'}</p>
-      <div class="linkrow" style="margin:0"><button type="button" class="btn ghost" onclick="document.getElementById('petBtn')?.click()">Change colours</button></div></div></div>
+      <div class="linkrow" style="margin:0"><button type="button" class="btn ghost" onclick="document.getElementById('petBtn')?.click()">Change colours</button><a class="btn ghost" href="#/duels">Duels</a><a class="btn ghost" href="#/expeditions">Expeditions</a></div></div></div>
     ${session ? '<h2 style="margin-top:30px">Your friends’ dragons</h2><p class="sub">Give each one a snack once a day. You both get +3 XP.</p><div class="dgrid" id="denFriends"><p class="hint">Loading…</p></div>' : ''}
     <h2 style="margin-top:30px">Biggest dragons</h2><p class="sub">The highest-level dragons on public profiles.</p><div class="dgrid" id="denTop"><p class="hint">Loading…</p></div></section>`;
   const s = await loadSnacks(true), fedSet = new Set(s?.i_fed_today || []);
@@ -7248,7 +7349,7 @@ let look = jget(LOOK_KEY, {}) || {};
 const Q_BANNERS = `query($ids:[Int]){Page(perPage:50){media(id_in:$ids,type:ANIME){id title{romaji english} bannerImage coverImage{large color}}}}`;
 function lookPublic() {
   const pin = look.pin && cs.c[look.pin] ? {id: Number(look.pin), ...cleanCard({id: look.pin, ...cs.c[look.pin]})} : null;
-  return {banner: look.banner && safeImg(look.banner.img) ? {id: Number(look.banner.id), img: look.banner.img, t: String(look.banner.t || '').slice(0, 80)} : null, pin, badges: (achSeen || []).slice(0, 60), secretsN: secretsFound.length, dragon: dragonPublic()};
+  return {banner: look.banner && safeImg(look.banner.img) ? {id: Number(look.banner.id), img: look.banner.img, t: String(look.banner.t || '').slice(0, 80)} : null, pin, badges: (achSeen || []).slice(0, 60), secretsN: secretsFound.length, dragon: dragonPublic(), wish: String(jget('animescout.fest.v1', {})?.wish || '').slice(0, 60)};
 }
 function glowHead(p, d) {
   if (!d) return '';
@@ -7318,9 +7419,334 @@ document.addEventListener('click', async e => {
   const v = e.target.closest('[data-tv]'), del = e.target.closest('[data-tdel]'); if (!v && !del) return;
   const li = e.target.closest('[data-tid]'); if (!li) return; const tid = Number(li.dataset.tid);
   if (!session) { location.hash = '#/account/signin'; return; }
-  try { if (v) { await rpc('take_vote', {tid, ag: v.dataset.tv === '1'}); pet.takeVotes = (pet.takeVotes || 0) + 1; savePet(); } else await rpc('take_delete', {tid}); loadTakes(); }
+  try { if (v) { await rpc('take_vote', {tid, ag: v.dataset.tv === '1'}); pet.takeVotes = (pet.takeVotes || 0) + 1; savePet(); raidHit('take'); } else await rpc('take_delete', {tid}); loadTakes(); }
   catch (er) { funToast(er.message, 'Hot takes', null, '⚠'); }
 });
+
+/* ================= Your dragon in empty places ================= */
+function emptyPet(title, text, actions = '') {
+  return `<div class="emptypet"><div class="eppet">${petSVG({outfit: pet.outfit, lvl: petLevel(), face: 'happy'})}</div>
+    <div><p class="epsay"><b>${title}</b></p><p class="hint" style="margin:4px 0 12px">${text}</p>${actions ? `<div class="linkrow" style="margin:0">${actions}</div>` : ''}</div></div>`;
+}
+
+/* ================= Dragon expeditions ================= */
+const EXPS = [
+  {id: 'isekai', n: 'Isekai portal', d: 'A glowing door to another world. Who knows what’s on the other side?', bg: 'linear-gradient(160deg,#4c1d95,#0e7490)', prop: '🌀', out: ['goggles', 'Adventurer goggles'],
+    p2: ['got reincarnated as a vending machine for about ten minutes.', 'was crowned hero of a village that had never seen a dragon.', 'out-negotiated a demon lord over a bowl of stew.'],
+    p3: ['found the way home with a pocket full of loot.', 'waved goodbye to its new party and hopped back through the portal.']},
+  {id: 'mecha', n: 'Mecha hangar', d: 'Giant robots, big red buttons, and nobody watching the controls.', bg: 'linear-gradient(160deg,#334155,#b45309)', prop: '🤖', out: ['visor', 'Pilot visor'],
+    p2: ['climbed into a cockpit and pressed the big red button. Then EVERYTHING happened.', 'helped the engineers by sitting very still on the wrench they needed.', 'synced 400% with a robot named Unit-Zero. Probably a record.'],
+    p3: ['came home with oil on its nose.', 'left before anyone noticed the robot was missing an arm.']},
+  {id: 'school', n: 'Haunted school', d: 'Empty classrooms, flickering lights, and the seventh school mystery.', bg: 'linear-gradient(160deg,#1e1b4b,#7f1d1d)', prop: '👻', out: ['ribbon', 'Spooky ribbon'],
+    p2: ['made friends with the ghost in the music room. It plays a mean piano.', 'solved the mystery of the moving anatomy model. (It was the janitor.)', 'joined the occult club for one very strange afternoon.'],
+    p3: ['flew home before the bell rang at midnight.', 'promised to visit the ghost again next week.']},
+  {id: 'space', n: 'Space station', d: 'Zero gravity, a bounty board, and a jazz bar near the airlock.', bg: 'linear-gradient(160deg,#0b1026,#1d4ed8)', prop: '🚀', out: ['astro', 'Astro helmet'],
+    p2: ['floated upside down for three hours and loved every second.', 'caught a space bounty by sneezing at exactly the right moment.', 'learned that flames work very differently in zero gravity.'],
+    p3: ['rode a cargo ship back to Earth.', 'came home starry-eyed and slightly floaty.']},
+  {id: 'onsen', n: 'Hot spring inn', d: 'Steam, snow, and the best milk in a glass bottle.', bg: 'linear-gradient(160deg,#0f766e,#f472b6)', prop: '♨️', out: ['flower', 'Flower crown'],
+    p2: ['soaked in the outdoor bath while snow fell. Pure bliss.', 'won a ping-pong tournament against three very serious grandpas.', 'ate eleven steamed buns and regrets nothing.'],
+    p3: ['came home extremely relaxed.', 'brought back a souvenir towel and a sleepy smile.']},
+  {id: 'pirate', n: 'Pirate cove', d: 'Treasure maps, sea shanties, and a ship that’s mostly holes.', bg: 'linear-gradient(160deg,#0c4a6e,#a16207)', prop: '🏴‍☠️', out: ['bandana', 'Pirate bandana'],
+    p2: ['dug up a treasure chest full of... more treasure maps.', 'became first mate after winning a staring contest with a parrot.', 'sang sea shanties until the whole crew joined in.'],
+    p3: ['sailed home on the evening tide.', 'came home with sand in every scale.']}
+];
+const EXP_TIMES = [[1, '1 hour'], [3, '3 hours'], [8, '8 hours']];
+EXPS.forEach(e => { if (!PET_OUTFITS.some(o => o[0] === e.out[0])) PET_OUTFITS.push([e.out[0], e.out[1], 0]); });
+if (!PET_OUTFITS.some(o => o[0] === 'newyear')) PET_OUTFITS.push(['newyear', 'Festival headband', 0]);
+const expNow = () => pet.exp && pet.exp.end ? pet.exp : null;
+const expBack = () => { const e = expNow(); return !!e && Date.now() >= e.end; };
+function expLoot(e) {
+  const r = seeded(e.start), hrs = e.h, D = EXPS.find(x => x.id === e.dest) || EXPS[0];
+  const xp = Math.round(hrs * 12 + r() * hrs * 6), pull = r() < (hrs === 8 ? .9 : hrs === 3 ? .45 : .15), outfit = !pet.unlocked.includes(D.out[0]) && r() < (hrs === 8 ? .55 : hrs === 3 ? .3 : .12);
+  return {xp, pull, outfit: outfit ? D.out[0] : '', story: [`${pet.name} stepped through into the ${D.n.toLowerCase()}.`, `${pet.name} ${D.p2[Math.floor(r() * D.p2.length)]}`, `${pet.name} ${D.p3[Math.floor(r() * D.p3.length)]}`]};
+}
+function expStart(dest, h) {
+  if (expNow()) return;
+  pet.exp = {dest, h, start: Date.now(), end: Date.now() + h * 36e5}; savePet(); paintPet();
+  petSay(`Off to the ${EXPS.find(x => x.id === dest).n.toLowerCase()}! Back in ${h} hour${h > 1 ? 's' : ''}.`, 'jump');
+}
+function expCollect() {
+  const e = expNow(); if (!e || Date.now() < e.end) return null;
+  const L = expLoot(e);
+  pet.expXP = (pet.expXP || 0) + L.xp; if (L.outfit) petUnlock(L.outfit);
+  if (L.pull) { cs.bonus = (cs.bonus || 0) + 1; saveCs(); }
+  pet.expLog = [{...L, dest: e.dest, h: e.h, at: Date.now()}, ...(pet.expLog || [])].slice(0, 8);
+  pet.exp = null; pet.expN = (pet.expN || 0) + 1; savePet(); petCheckLevel(); raidHit('expedition');
+  return {...L, dest: e.dest};
+}
+function comicHTML(entry) {
+  const D = EXPS.find(x => x.id === entry.dest) || EXPS[0];
+  const faces = ['', 'happy', 'happy'];
+  return `<div class="comic">${entry.story.map((t, i) => `<div class="cpanel" style="--cbg:${D.bg}"><span class="cprop" aria-hidden="true">${i === 1 ? D.prop : i === 2 ? '🎒' : '✨'}</span>
+    <div class="cpet">${petSVG({outfit: i === 2 && entry.outfit ? entry.outfit : pet.outfit, lvl: petLevel(), face: faces[i]})}</div><p>${esc(t)}</p></div>`).join('')}</div>
+    <p class="cloot">Loot: <b>+${entry.xp} XP</b>${entry.pull ? ' · <b>a bonus card pull</b>' : ''}${entry.outfit ? ` · <b>new outfit: ${esc(D.out[1])}</b>` : ''}</p>`;
+}
+function renderExpeditions() {
+  document.title = 'Dragon expeditions — AnimeScout';
+  const lvl = petLevel(), st = petStage(lvl), e = expNow();
+  const canGo = !['egg', 'crack'].includes(st);
+  let body;
+  if (e && Date.now() < e.end) {
+    const D = EXPS.find(x => x.id === e.dest);
+    body = `<div class="expaway" style="--cbg:${D.bg}"><span class="cprop" aria-hidden="true">${D.prop}</span><div><p class="chapk" style="color:#fff">On an expedition</p><h2>${esc(pet.name)} is exploring the ${esc(D.n.toLowerCase())}</h2>
+      <p>Back in <b id="expLeft">${fmtLeft(e.end - Date.now())}</b>. Come back then to hear the story and collect the loot.</p></div></div>`;
+  } else if (e) body = `<div class="expaway back"><div class="eppet">${petSVG({outfit: pet.outfit, lvl, face: 'happy'})}</div><div><h2>${esc(pet.name)} is back!</h2><p>Tap to hear what happened and collect the loot.</p><button class="btn" id="expGet">Hear the story</button></div></div>`;
+  else if (!canGo) body = emptyPet('Eggs can’t go exploring yet!', `${esc(pet.name)} needs to hatch first (level 4). Log episodes and finish shows to help it grow.`, '<a class="btn" href="#/watchlist">My watchlist</a>');
+  else body = `<p class="sub">Pick a destination and how long ${esc(pet.name)} should stay. Longer trips bring better loot: more XP, bonus card pulls and outfits you can only find there.</p>
+    <div class="expgrid">${EXPS.map(x => `<article class="expcard" style="--cbg:${x.bg}"><span class="cprop" aria-hidden="true">${x.prop}</span><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>
+      <p class="expout">${pet.unlocked.includes(x.out[0]) ? '✓ ' : ''}Rare find: ${esc(x.out[1])}</p><div class="exptimes">${EXP_TIMES.map(([h, l]) => `<button type="button" class="btn ghost" data-exp="${x.id}" data-h="${h}">${l}</button>`).join('')}</div></article>`).join('')}</div>`;
+  const log = (pet.expLog || []);
+  app.innerHTML = `<section class="wrap exproom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Dragon expeditions</p><h1 class="pgtitle">Send ${esc(pet.name)} exploring</h1></div><a class="btn ghost" href="#/dragons">Dragon den</a></div>
+    <div id="expBody">${body}</div><div id="expStory"></div>
+    ${log.length ? `<h2 style="margin-top:34px">Past adventures</h2>${log.map(l => `<details class="explog"><summary>${esc((EXPS.find(x => x.id === l.dest) || EXPS[0]).n)} · ${l.h} hour${l.h > 1 ? 's' : ''} · ${esc(timeAgo(new Date(l.at).toISOString()))}</summary>${comicHTML(l)}</details>`).join('')}` : ''}</section>`;
+  app.querySelectorAll('[data-exp]').forEach(b => b.onclick = () => { expStart(b.dataset.exp, Number(b.dataset.h)); renderExpeditions(); });
+  const g = document.getElementById('expGet');
+  if (g) g.onclick = () => { const L = expCollect(); if (!L) return; renderExpeditions(); document.getElementById('expStory').innerHTML = `<h2>The story</h2>${comicHTML(L)}`; if (L.outfit) confetti(80); petSay(L.outfit ? 'Look what I found! A new outfit!' : 'What a trip!', 'jump'); };
+  if (e && Date.now() < e.end) { const t = setInterval(() => { const el = document.getElementById('expLeft'); if (!el) return clearInterval(t); if (Date.now() >= e.end) { clearInterval(t); renderExpeditions(); } else el.textContent = fmtLeft(e.end - Date.now()); }, 30000); }
+}
+
+/* ================= Weekly boss raid ================= */
+const BOSSES = [
+  {n: 'Gorrath', t: 'the Tower-Eater Kaiju', c: '#16a34a', c2: '#14532d', eye: '#facc15', horns: 3},
+  {n: 'Valzor', t: 'the Demon King of Mondays', c: '#7c3aed', c2: '#3b0764', eye: '#f43f5e', horns: 2},
+  {n: 'Unit-Zero', t: 'the Runaway Mecha', c: '#64748b', c2: '#1e293b', eye: '#22d3ee', horns: 1},
+  {n: 'Kurohime', t: 'the Nine-Tailed Shadow', c: '#be123c', c2: '#4c0519', eye: '#fde047', horns: 2}
+];
+const RAID_ACTS = [['episode', 'Log an episode', 5, 8], ['quests', 'Finish all of today’s quests', 40, 1], ['pull', 'Open your daily card pack', 8, 1], ['vote', 'Vote in the bracket battle', 5, 5], ['take', 'Vote on hot takes', 2, 10],
+  ['expedition', 'Bring your dragon home from an expedition', 15, 3], ['duel', 'Win a dragon duel', 6, 5], ['predict', 'Seal a prediction capsule', 8, 3], ['emoji', 'Solve the emoji puzzle', 10, 1]];
+const raidHP = heroes => 1500 + 350 * Math.max(1, heroes);
+function bossSVG(B, hurt) {
+  const hr = Array.from({length: B.horns}, (_, i) => { const x = 100 + (i - (B.horns - 1) / 2) * 42; return `<path d="M${x - 12} 62 L${x} ${20 + (i % 2) * 8} L${x + 12} 62Z" fill="#f5f5f4" stroke="#0b0b0c" stroke-width="4" stroke-linejoin="round"/>`; }).join('');
+  return `<svg class="bosssvg ${hurt ? 'hurt' : ''}" viewBox="0 0 200 200" aria-hidden="true">${hr}
+    <path d="M30 190 C20 120 40 60 100 56 C160 60 180 120 170 190Z" fill="${B.c}" stroke="#0b0b0c" stroke-width="5"/>
+    <path d="M50 190 C46 150 60 120 100 118 C140 120 154 150 150 190Z" fill="${B.c2}" opacity=".55"/>
+    <path d="M30 150 L12 140 L28 128 M170 150 L188 140 L172 128" stroke="#0b0b0c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M62 96 L88 106 L64 114Z M138 96 L112 106 L136 114Z" fill="${B.eye}" stroke="#0b0b0c" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M70 140 Q100 162 130 140 L124 150 L116 142 L108 152 L100 143 L92 152 L84 142 L76 150Z" fill="#0b0b0c"/>
+    <circle cx="60" cy="80" r="5" fill="#fff" opacity=".35"/></svg>`;
+}
+let raidLast = null;
+async function raidHit(kind) {
+  if (!session || !acctOn()) return;
+  try { const d = await rpc('raid_hit', {k: kind}); if (d > 0) { raidLast = {kind, d, at: Date.now()}; if (location.hash.startsWith('#/raid')) renderRaid(true); else if (Math.random() < .5) petSay(`Hit the boss for ${d} damage! ⚔`, 'hop'); } } catch {}
+}
+async function renderRaid(hurt) {
+  document.title = 'Boss raid — AnimeScout';
+  const {w} = brNow(), B = BOSSES[((w % BOSSES.length) + BOSSES.length) % BOSSES.length], end = BR_EPOCH + (w + 1) * 6048e5;
+  app.innerHTML = `<section class="wrap raidroom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Weekly boss raid</p><h1 class="pgtitle">${esc(B.n)}, ${esc(B.t)}</h1></div><a class="btn ghost" href="#/play">All games</a></div>
+    <div class="raidstage" id="raidStage"><div class="boss">${bossSVG(B, hurt)}</div><div class="raidinfo"><p class="hint" style="margin:0">Everything everyone does on AnimeScout this week hits the boss. Beat it before Sunday ends (UTC) and everyone who helped gets a reward.</p>
+      <div id="raidHP"><p class="hint">Checking the boss’s health…</p></div></div></div>
+    <div class="raidcols"><section><h2>How to hit it</h2><ul class="raidacts">${RAID_ACTS.map(([k, l, d, c]) => `<li><b>${d}</b><span>${esc(l)}${c > 1 ? ` <small>(up to ${c}× a day)</small>` : ' <small>(once a day)</small>'}</span></li>`).join('')}</ul></section>
+      <section><h2>Top heroes</h2><ol class="raidtop" id="raidTop"><li class="hint">Loading…</li></ol></section></div></section>`;
+  let st; try { st = (await rpc('raid_status', {w}))?.[0]; } catch (e) { const el = document.getElementById('raidHP'); if (el) el.innerHTML = /function|schema|404/i.test(e.message) ? '<p class="msg">The raid starts once the site owner runs <b>supabase-events.sql</b>.</p>' : `<p class="msg">${esc(niceAuthError(e))}</p>`; return; }
+  const el = document.getElementById('raidHP'); if (!el || !st) return;
+  const hp = raidHP(st.heroes), left = Math.max(0, hp - st.total), dead = left === 0;
+  el.innerHTML = `<div class="hpbar ${dead ? 'dead' : ''}" role="img" aria-label="Boss health ${left} of ${hp}"><i style="width:${(left / hp * 100).toFixed(1)}%"></i></div>
+    <p class="hptext"><b>${left.toLocaleString()}</b> / ${hp.toLocaleString()} HP · ${st.heroes} hero${st.heroes === 1 ? '' : 'es'} so far · ${dead ? 'DEFEATED!' : `${fmtLeft(end - Date.now())} left`}</p>
+    <p class="hptext">${session ? `Your damage this week: <b>${st.mine}</b>${raidLast && Date.now() - raidLast.at < 8000 ? ` <span class="hitpop">+${raidLast.d}!</span>` : ''}` : '<a href="#/account/signin">Sign in</a> to join the fight.'}</p>
+    ${dead && st.mine > 0 ? (pet.raidClaim === w ? '<p class="hint">Reward collected. See you next week!</p>' : '<button class="btn" id="raidClaim">Collect your reward</button>') : ''}`;
+  if (dead) document.querySelector('.boss')?.classList.add('ko');
+  document.getElementById('raidClaim')?.addEventListener('click', () => { pet.raidClaim = w; pet.raidXP = (pet.raidXP || 0) + 50; savePet(); cs.bonus = (cs.bonus || 0) + 1; saveCs(); confetti(120); petSay('We beat the boss! +50 XP and a bonus card pull!', 'jump'); petCheckLevel(); renderRaid(); });
+  const top = Array.isArray(st.top) ? st.top : [];
+  document.getElementById('raidTop').innerHTML = top.length ? top.map(t => `<li><a href="${profLink(t.u)}">${avatarHTML({username: t.u, avatar: t.a}, 30)} ${esc(t.u)}</a><b>${Number(t.d)}</b></li>`).join('') : '<li class="hint">No hits yet. Be the first hero!</li>';
+}
+
+/* ================= Prediction capsules (anime pages, for shows still airing) ================= */
+function revealDate(m) {
+  if (m.status !== 'RELEASING') return null;
+  if (m.endDate?.year && m.endDate?.month && m.endDate?.day) { const d = Date.UTC(m.endDate.year, m.endDate.month - 1, m.endDate.day + 1); if (d > Date.now() + 864e5) return d; }
+  const nx = m.nextAiringEpisode; if (!nx?.airingAt) return null;
+  const left = m.episodes ? Math.max(0, m.episodes - nx.episode) : 11;
+  return Math.max(nx.airingAt * 1000 + left * 6048e5 + 864e5, Date.now() + 2 * 864e5);
+}
+const predictShell = m => revealDate(m) ? `<section class="sec" id="predSec"><h2>Prediction capsules</h2><p class="sub">How do you think it ends? Seal your prediction now. Every capsule opens after the finale, and then everyone votes on who called it.</p><div id="predBox"><p class="hint">Loading…</p></div></section>` : '';
+async function loadPredict(m) {
+  const box = document.getElementById('predBox'); if (!box) return;
+  const reveal = revealDate(m), aid = Number(m.id), when = new Date(reveal).toLocaleDateString(undefined, {month: 'long', day: 'numeric', year: 'numeric'});
+  let rows = [], cnt = 0;
+  try { [rows, cnt] = await Promise.all([rpc('predict_list', {aid}), rpc('predict_count', {aid})]); rows = rows || []; }
+  catch (e) { box.innerHTML = /function|schema|404/i.test(e.message) ? '<p class="hint">Prediction capsules open once the site owner runs supabase-events.sql.</p>' : ''; return; }
+  const mine = rows.find(r => r.mine), opened = rows.filter(r => r.revealed);
+  box.innerHTML = `<div class="capsule"><span class="caplock" aria-hidden="true">🔒</span><div><b>${Number(cnt) || 0} prediction${cnt === 1 ? '' : 's'} sealed</b><p class="hint" style="margin:2px 0 0">Capsules open around ${esc(when)}.</p></div></div>
+    ${session ? `<form class="predform" id="predForm"><label class="sr" for="predIn">Your prediction</label><input id="predIn" maxlength="120" placeholder="e.g. The rival turns out to be the hero’s brother" value="${esc(mine?.body || '')}">
+      <button class="btn">${mine ? 'Update my capsule' : 'Seal it'}</button></form><p class="hint" id="predMsg" role="status">${mine ? 'Only you can see your prediction until the capsules open.' : 'Spoiler-free: nobody sees your prediction until the finale.'}</p>` : '<p class="hint"><a href="#/account/signin">Sign in</a> to seal your own prediction.</p>'}
+    ${opened.length ? `<h3>Opened capsules</h3><ul class="preds">${opened.map(r => `<li data-pid="${Number(r.id)}"><p>“${esc(r.body)}”</p><small>${esc(r.username)}${r.yes >= 3 && r.yes > r.no * 2 ? ' · <b class="called">Called it!</b>' : ''}</small>
+      <div class="pvote"><button type="button" data-pv="1" aria-pressed="${r.my_vote === true}">✓ Called it (${r.yes})</button><button type="button" data-pv="0" aria-pressed="${r.my_vote === false}">✗ Nope (${r.no})</button></div></li>`).join('')}</ul>` : ''}`;
+  const f = document.getElementById('predForm');
+  if (f) f.onsubmit = async e => { e.preventDefault(); const v = document.getElementById('predIn').value.trim(), msg = document.getElementById('predMsg');
+    try { await rpc('predict_add', {aid, b: v, reveal: new Date(reveal).toISOString()}); msg.textContent = 'Sealed! 🔒 It opens after the finale.'; if (!mine) raidHit('predict'); petSay('Ooh, bold prediction!', 'hop'); setTimeout(() => loadPredict(m), 900); }
+    catch (er) { msg.textContent = er.message; } };
+  box.querySelector('.preds')?.addEventListener('click', async e => { const b = e.target.closest('[data-pv]'); if (!b) return; if (!session) { location.hash = '#/account/signin'; return; }
+    try { await rpc('predict_vote', {pid: Number(b.closest('[data-pid]').dataset.pid), ok: b.dataset.pv === '1'}); loadPredict(m); } catch (er) { funToast(er.message, 'Predictions', null, '⚠'); } });
+}
+
+/* ================= Emoji puzzle (daily) ================= */
+const EMOJI_PUZ = [ // [AniList id, emoji clue]; ids checked against AniList, Dec 2026
+  [1535, '📓✍️💀🍎'], [16498, '🧱👹🗡️🪽'], [21, '🏴‍☠️👒🍖🌊'], [5114, '⚗️🦾👦🛡️'], [1, '🤠🚀🎷🐕'], [20605, '☕👁️🦴🎭'], [127230, '🪚😈🐶🍞'], [1735, '🍥🦊🍜🍃'],
+  [20464, '🏐🐦‍⬛🦉🏆'], [101922, '🗡️👹🎋👧'], [150672, '⭐👁️🎤👶'], [140960, '🕵️🔫👧🥜'], [21507, '💯🔮🥦🏃'], [21087, '👊🧑‍🦲😐🛒'], [269, '🍓⚔️👻⚫'], [11061, '🎣🃏🧒⚡'],
+  [101348, '⚓🪓❄️👑'], [2001, '🌀🕶️⛏️🚀'], [151807, '📈🗡️🌑🎮'], [171018, '👽👻👓🏮'], [10087, '🏆⚔️👑🧙'], [120377, '🌃🦾🌙💊'], [153288, '🦖🧹8️⃣🪖'], [113415, '👆😈🏫🥋'],
+  [154587, '🧝‍♀️🪄⏳🌸'], [9253, '📱🍌⏪🥼'], [1575, '👁️♟️🎭🍕'], [11757, '🎮⚔️🔒🖤'], [21355, '🔁💀🧝‍♀️👗'], [21202, '💥💧🧙‍♀️🐸'], [21519, '☄️🔄👫🎀'], [199, '🐉👧🛁🐷'],
+  [21459, '🦸‍♂️👊🏫🥦'], [20, '🍥🦊🍜📜'], [813, '🐉⭐☁️💥'], [20665, '🎹🎻🌸😢'], [21827, '✉️🦾💜⌨️'], [101759, '🏠👹🔢🏃'], [97986, '🕳️🤖👧⬇️'], [105333, '🪨🧪🔬🌏'],
+  [137822, '⚽🔒🔵👑'], [130003, '🎸😰📦🌸'], [97940, '♣️📖😤🗡️'], [4224, '🐯🐉🥢❤️']
+];
+const EK = 'animescout.emoji.v1';
+let em = {stats: {played: 0, wins: 0, streak: 0, max: 0, lastWin: -1}, today: null};
+try { const x = JSON.parse(localStorage.getItem(EK)); if (x?.stats) em = {stats: {...em.stats, ...x.stats}, today: x.today || null}; } catch {}
+const saveEm = () => { try { localStorage.setItem(EK, JSON.stringify(em)); } catch {} };
+const emNo = () => puzzleNo(dayNum());
+function emPuzzle(day) { const order = EMOJI_PUZ.map((_, i) => i), r = seeded(9137); for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; } return EMOJI_PUZ[order[((day - G_DAY1) % order.length + order.length) % order.length]]; }
+const Q_EANS = `query($id:Int){Media(id:$id,type:ANIME){id title{romaji english} seasonYear genres format coverImage{large color}}}`;
+const normT = t => String(t || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+async function renderEmoji() {
+  document.title = 'Emoji puzzle — AnimeScout';
+  const d = dayNum(), [aid, clue] = emPuzzle(d);
+  if (em.today?.day !== d) { em.today = {day: d, guesses: [], done: false, won: false}; saveEm(); }
+  const t = em.today, left = 5 - t.guesses.length;
+  let ans = null; try { ans = (await gql(Q_EANS, {id: aid})).Media; } catch {}
+  const hints = ans ? [`It first aired in ${ans.seasonYear || 'an unknown year'}.`, `Genres: ${(ans.genres || []).slice(0, 3).join(', ')}.`, `The title starts with “${titleOf(ans).slice(0, 1)}”.`, `It has ${titleOf(ans).split(/\s+/).length} word${titleOf(ans).split(/\s+/).length > 1 ? 's' : ''} in its English title.`] : [];
+  const shown = hints.slice(0, t.done ? 4 : t.guesses.length);
+  app.innerHTML = `<section class="wrap emroom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Daily emoji puzzle · #${emNo()}</p><h1 class="pgtitle">Which anime is this?</h1></div><a class="btn ghost" href="#/play">All games</a></div>
+    <div class="emclue" role="img" aria-label="Emoji clue: ${clue}">${clue}</div>
+    <div class="emtries" role="img" aria-label="${left} guesses left">${Array.from({length: 5}, (_, i) => `<i class="${i < t.guesses.length ? (t.won && i === t.guesses.length - 1 ? 'ok' : 'no') : ''}"></i>`).join('')}</div>
+    ${shown.length ? `<ul class="emhints">${shown.map(h => `<li>💡 ${esc(h)}</li>`).join('')}</ul>` : ''}
+    ${t.guesses.length ? `<p class="hint">Your guesses: ${t.guesses.map(g => `<span class="emg ${normT(g) && t.won && g === t.guesses[t.guesses.length - 1] ? 'ok' : ''}">${esc(g)}</span>`).join(' ')}</p>` : ''}
+    ${t.done ? `<div class="emdone ${t.won ? 'win' : ''}">${ans ? `<a href="#/anime/${aid}" class="emans">${ans.coverImage?.large ? `<img src="${esc(ans.coverImage.large)}" alt="">` : ''}<span><small>${t.won ? `Solved in ${t.guesses.length}/5!` : 'The answer was'}</small><b>${esc(titleOf(ans))}</b></span></a>` : ''}
+        <p>${em.stats.streak > 1 ? `🔥 ${em.stats.streak}-day streak · ` : ''}${em.stats.wins} solved of ${em.stats.played}</p><div class="linkrow" style="margin:0"><button class="btn" id="emShare">Share result</button></div><p class="hint" id="emMsg" role="status">A new puzzle every day.</p></div>`
+      : `<div class="addbox" style="max-width:560px"><label class="sr" for="emIn">Type an anime title</label><input id="emIn" class="pickq" type="search" autocomplete="off" placeholder="Type an anime title…"><div class="sugg" id="emSugg"></div></div><p class="hint">${left} guess${left === 1 ? '' : 'es'} left. Each wrong guess reveals a hint.</p>`}</section>`;
+  if (t.done) { document.getElementById('emShare').onclick = e => { const txt = `AnimeScout Emoji #${emNo()} ${clue}\n${t.won ? `${t.guesses.length}/5` : 'X/5'} ${t.guesses.map((g, i) => t.won && i === t.guesses.length - 1 ? '🟩' : '⬛').join('')}\nsot-animescout.com/#/emoji`; copyText(txt, e.currentTarget); }; return; }
+  const inp = document.getElementById('emIn'), box = document.getElementById('emSugg'); let timer, tok = 0;
+  inp.oninput = () => { clearTimeout(timer); const q = inp.value.trim(); if (q.length < 2) { box.innerHTML = ''; return; }
+    timer = setTimeout(async () => { const my = ++tok; try { const r = await gql(Q_FIND, {q}); if (my !== tok) return;
+      box.innerHTML = r.Page.media.map(m => `<button class="sg" data-eg="${Number(m.id)}" data-t="${esc(titleOf(m))}" data-r="${esc(m.title?.romaji || '')}">${m.coverImage?.medium ? `<img src="${esc(m.coverImage.medium)}" alt="">` : '<span></span>'}<span><b>${esc(titleOf(m))}</b><small>${esc(metaLine(m))}</small></span></button>`).join(''); } catch { box.innerHTML = ''; } }, 280); };
+  inp.focus({preventScroll: true});
+  box.onclick = e => { const b = e.target.closest('[data-eg]'); if (!b) return;
+    const ok = Number(b.dataset.eg) === aid || (ans && [ans.title?.english, ans.title?.romaji].some(x => x && (normT(x) === normT(b.dataset.t) || normT(x) === normT(b.dataset.r))));
+    t.guesses.push(b.dataset.t);
+    if (ok || t.guesses.length >= 5) { t.done = true; t.won = !!ok; const s = em.stats; s.played++;
+      if (ok) { s.wins++; s.streak = s.lastWin === d - 1 ? s.streak + 1 : 1; s.lastWin = d; s.max = Math.max(s.max, s.streak); confetti(80); petSay(`You got it in ${t.guesses.length}!`, 'jump'); raidHit('emoji'); } else s.streak = 0; }
+    else petSay('Not quite! Here’s a hint.', 'hop');
+    saveEm(); queueAch(); renderEmoji(); };
+}
+
+/* ================= Dragon duels ================= */
+const DUEL_RIVALS = [
+  {name: 'Mochi', who: 'a wild dragon', d: -1, col: {b: '#f9a8d4', y: '#fef3c7', w: '#be185d', f: '#f472b6', e: '#3b82f6'}, outfit: 'flower'},
+  {name: 'Sir Scales', who: 'a travelling knight', d: 0, col: {b: '#94a3b8', y: '#e2e8f0', w: '#334155', f: '#22d3ee', e: '#22d3ee'}, outfit: 'headband'},
+  {name: 'Ember', who: 'a volcano dragon', d: 2, col: {b: '#f87171', y: '#fed7aa', w: '#b91c1c', f: '#facc15', e: '#facc15'}, outfit: 'bandana'},
+  {name: 'Old Ironjaw', who: 'the mountain champion', d: 5, col: {b: '#1f2937', y: '#fca5a5', w: '#0e1011', f: '#a78bfa', e: '#f43f5e'}, outfit: 'crown'}
+];
+const ELEM = c => { const m = /^#(..)(..)(..)$/.exec(c || ''); if (!m) return 'light'; const [r, g, b] = m.slice(1).map(x => parseInt(x, 16) / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b); if (mx - mn < .15) return 'light';
+  let h = mx === r ? ((g - b) / (mx - mn)) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4; h = (h * 60 + 360) % 360;
+  return h < 55 || h >= 330 ? 'fire' : h < 170 ? 'leaf' : h < 250 ? 'frost' : 'spark'; };
+const ELEM_NAME = {fire: '🔥 Fire', leaf: '🍃 Leaf', frost: '❄️ Frost', spark: '⚡ Spark', light: '✨ Light'};
+const BEATS = {fire: 'leaf', leaf: 'spark', spark: 'frost', frost: 'fire'};
+const duelStats = d => ({hp: 40 + d.lvl * 6, atk: 6 + d.lvl * 1.2, el: ELEM(d.col?.f)});
+let duel = null;
+async function renderDuels(foe) {
+  document.title = 'Dragon duels — AnimeScout';
+  const lvl = petLevel(), st = petStage(lvl), me = {name: pet.name, lvl, col: petCols(pet.col), outfit: pet.outfit};
+  if (['egg', 'crack'].includes(st)) { app.innerHTML = `<section class="wrap"><div class="bar" style="margin-top:30px"><div><p class="chapk">Dragon duels</p><h1 class="pgtitle">Train for battle</h1></div></div>${emptyPet('Eggs can’t duel yet!', `${esc(pet.name)} needs to hatch first (level 4).`, '<a class="btn" href="#/watchlist">My watchlist</a>')}</section>`; return; }
+  const today = dayNum(); if (pet.duelDay !== today) { pet.duelDay = today; pet.duelWins = 0; savePet(); }
+  app.innerHTML = `<section class="wrap duelroom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Dragon duels</p><h1 class="pgtitle">Pick an opponent</h1></div><a class="btn ghost" href="#/dragons">Dragon den</a></div>
+    <p class="sub">${esc(pet.name)} is a ${ELEM_NAME[duelStats(me).el]} dragon (from its flame colour). Fire beats Leaf, Leaf beats Spark, Spark beats Frost, Frost beats Fire. Wins give +12 XP (up to 5 a day; ${5 - (pet.duelWins || 0)} left today).</p>
+    <div id="duelArena"></div><h2>Rivals</h2><div class="dgrid" id="duelFoes"></div>${session ? '<h2 style="margin-top:24px">Friends’ dragons</h2><div class="dgrid" id="duelFriends"><p class="hint">Loading…</p></div>' : ''}</section>`;
+  const foeCard = (f, key) => `<div class="dvisit"><div class="dvpet flip">${petSVG({lvl: f.lvl, col: f.col, outfit: f.outfit})}</div><b>${esc(f.name)}</b><small>${esc(f.who || '')} · lv ${f.lvl} · ${ELEM_NAME[duelStats(f).el]}</small><button class="btn snack" data-duel="${esc(key)}">Duel</button></div>`;
+  const foes = {}; DUEL_RIVALS.forEach((r, i) => { foes['r' + i] = {...r, lvl: Math.max(4, lvl + r.d)}; });
+  document.getElementById('duelFoes').innerHTML = Object.entries(foes).map(([k, f]) => foeCard(f, k)).join('');
+  app.querySelector('.duelroom').addEventListener('click', e => { const b = e.target.closest('[data-duel]'); if (b && foes[b.dataset.duel]) startDuel(me, foes[b.dataset.duel]); });
+  if (session) {
+    let fr = []; try { fr = (await friendRows()).filter(r => r.status === 'accepted').slice(0, 16); } catch {}
+    const el = document.getElementById('duelFriends'), list = [];
+    for (const r of fr) { try { const pf = (await rpc('get_profile', {name: r.card.username}))?.[0]; const d = cleanDragon(pf?.public_data?.dragon); if (d && d.lvl >= 4) list.push({...d, who: `${r.card.username}’s dragon`}); } catch {} }
+    list.forEach((f, i) => { foes['f' + i] = f; });
+    if (el) el.innerHTML = list.length ? list.map((f, i) => foeCard(f, 'f' + i)).join('') : '<p class="hint">None of your friends’ dragons have hatched yet.</p>';
+  }
+  if (foe) { const f = Object.values(foes).find(x => normT(x.who).startsWith(normT(foe))); if (f) startDuel(me, f); }
+}
+function startDuel(me, foe) {
+  const A = duelStats(me), B = duelStats(foe);
+  duel = {me, foe, a: {...A, max: A.hp, guard: false}, b: {...B, max: B.hp, guard: false}, log: [`${foe.name} wants to duel!`], over: false};
+  paintDuel(); document.getElementById('duelArena').scrollIntoView({block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth'});
+}
+function hitDmg(att, def, move, attEl, defEl) {
+  const mult = (BEATS[attEl] === defEl ? 1.3 : BEATS[defEl] === attEl ? .8 : 1) * (move === 'burst' ? 1.8 : 1) * (def.guard ? .4 : 1);
+  return Math.max(1, Math.round(att.atk * mult * (.85 + Math.random() * .3)));
+}
+function duelTurn(move) {
+  if (!duel || duel.over) return;
+  const {a, b} = duel, L = duel.log;
+  const act = (who, tgt, mv, nm, tn) => {
+    if (mv === 'guard') { who.guard = true; const h = Math.round(who.max * .08); who.hp = Math.min(who.max, who.hp + h); L.push(`${nm} braces and recovers ${h} HP.`); return; }
+    who.guard = false;
+    if (mv === 'burst' && Math.random() > .72) { L.push(`${nm}'s flame burst misses!`); return; }
+    const d = hitDmg(who, tgt, mv, who.el, tgt.el); tgt.hp = Math.max(0, tgt.hp - d); tgt.guard = false;
+    L.push(`${nm} uses ${mv === 'burst' ? 'Flame burst' : 'Claw'} for ${d} damage${BEATS[who.el] === tgt.el ? ' (super effective!)' : ''}.`);
+  };
+  act(a, b, move, duel.me.name, duel.foe.name);
+  if (b.hp > 0) { const r = Math.random(), fm = b.hp < b.max * .3 && r < .35 ? 'guard' : r < .45 ? 'burst' : 'claw'; act(b, a, fm, duel.foe.name, duel.me.name); }
+  if (a.hp <= 0 || b.hp <= 0) { duel.over = true; const won = b.hp <= 0 && a.hp > 0;
+    L.push(won ? `${duel.foe.name} is out! ${duel.me.name} wins! 🏆` : `${duel.me.name} is out of energy. Train and try again!`);
+    if (won) { pet.duelW = (pet.duelW || 0) + 1; if ((pet.duelWins || 0) < 5) { pet.duelWins = (pet.duelWins || 0) + 1; pet.duelXP = (pet.duelXP || 0) + 12; L.push('+12 XP!'); } savePet(); confetti(60); raidHit('duel'); petCheckLevel(); } }
+  paintDuel(move);
+}
+function paintDuel(last) {
+  const el = document.getElementById('duelArena'); if (!el || !duel) return;
+  const bar = (x) => `<div class="dhp"><i style="width:${(x.hp / x.max * 100).toFixed(0)}%"></i></div><small>${x.hp} / ${x.max} HP${x.guard ? ' · 🛡' : ''}</small>`;
+  el.innerHTML = `<div class="arena"><div class="fighter"><div class="fpet ${last && last !== 'guard' ? 'lunge' : ''}">${petSVG({lvl: duel.me.lvl, col: duel.me.col, outfit: duel.me.outfit, face: duel.a.hp <= 0 ? 'dizzy' : last === 'burst' ? 'happy' : ''})}</div><b>${esc(duel.me.name)}</b>${bar(duel.a)}</div>
+      <span class="vs" aria-hidden="true">VS</span>
+      <div class="fighter"><div class="fpet flip ${last ? 'hit' : ''}">${petSVG({lvl: duel.foe.lvl, col: duel.foe.col, outfit: duel.foe.outfit, face: duel.b.hp <= 0 ? 'dizzy' : ''})}</div><b>${esc(duel.foe.name)}</b>${bar(duel.b)}</div></div>
+    <ol class="dlog" aria-live="polite">${duel.log.slice(-4).map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    <div class="linkrow">${duel.over ? '<button class="btn" id="dAgain">Duel someone else</button>' : `<button class="btn" data-mv="claw">Claw</button><button class="btn" data-mv="burst">Flame burst</button><button class="btn ghost" data-mv="guard">Guard</button>`}</div>`;
+  el.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => duelTurn(b.dataset.mv));
+  document.getElementById('dAgain')?.addEventListener('click', () => { duel = null; el.innerHTML = ''; window.scrollTo({top: 0}); });
+}
+
+/* ================= New Year festival (31 Dec – 7 Jan) ================= */
+const FEST_KEY = 'animescout.fest.v1';
+let fest = jget(FEST_KEY, {}) || {};
+const festOn = () => { const d = new Date(), m = d.getMonth(), day = d.getDate(); return (m === 11 && day === 31) || (m === 0 && day <= 7); };
+const festPreview = () => /\/beta\//.test(location.pathname) || location.protocol === 'file:';
+const FORTUNES = [['Great luck', '大吉', .10, 'Everything you watch today will be a banger.'], ['Good luck', '中吉', .20, 'A hidden gem is waiting for you this week.'], ['Small luck', '小吉', .25, 'Your next episode will end on a great cliffhanger.'],
+  ['Luck', '吉', .25, 'A friend will recommend you something perfect.'], ['Future luck', '末吉', .12, 'Patience: the slow-burn show pays off.'], ['Bad luck', '凶', .08, 'Avoid spoilers in the comments today!']];
+function festBanner() { if (!festOn()) return ''; return `<section class="wrap sec"><a class="festbanner" href="#/festival"><span class="wck">New Year festival</span><b>Draw today’s fortune 🎆</b><span>Fortune slips, wishing lanterns and a festival outfit for your dragon, until 7 January.</span><em>Join the festival ${ARROW}</em></a></section>`; }
+function fireworks(el) {
+  if (reducedMotion() || !el) return;
+  const c = document.createElement('canvas'); c.className = 'fwcanvas'; c.setAttribute('aria-hidden', 'true'); el.prepend(c);
+  const x = c.getContext('2d'); let W, H, parts = [], t = 0, alive = true;
+  const size = () => { W = c.width = el.clientWidth; H = c.height = el.clientHeight; }; size();
+  const COLS = ['#2dd4bf', '#fbbf24', '#f472b6', '#a78bfa', '#f87171', '#fff'];
+  const boom = () => { const cx = W * (.15 + Math.random() * .7), cy = H * (.15 + Math.random() * .4), col = COLS[rnd(COLS.length)];
+    for (let i = 0; i < 46; i++) { const a = i / 46 * Math.PI * 2, v = 1.2 + Math.random() * 2.4; parts.push({x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 60 + rnd(30), col}); } };
+  const step = () => { if (!alive || !c.isConnected) return; t++; if (t % 45 === 0) boom();
+    x.clearRect(0, 0, W, H); parts = parts.filter(p => p.life-- > 0);
+    parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .03; p.vx *= .985; x.globalAlpha = Math.min(1, p.life / 40); x.fillStyle = p.col; x.fillRect(p.x, p.y, 2.4, 2.4); });
+    requestAnimationFrame(step); };
+  boom(); step();
+}
+function renderFestival() {
+  document.title = 'New Year festival — AnimeScout';
+  const on = festOn(), d = dayNum();
+  if (!on && !festPreview()) { app.innerHTML = `<section class="wrap"><div class="bar" style="margin-top:30px"><div><p class="chapk">New Year festival</p><h1 class="pgtitle">See you on 31 December!</h1></div></div>${emptyPet('The festival hasn’t started yet', 'Fortune slips, wishing lanterns and a festival outfit for your dragon arrive on New Year’s Eve.')}</section>`; return; }
+  const drawn = fest.day === d ? fest.f : null, F = drawn != null ? FORTUNES[drawn] : null;
+  app.innerHTML = `<section class="festroom" id="festRoom"><div class="wrap festin"><div class="bar" style="margin-top:30px"><div><p class="chapk">New Year festival${on ? '' : ' · preview (goes live 31 Dec)'}</p><h1 class="pgtitle">Happy New Year! 🎍</h1></div><a class="btn ghost" href="#/play">All games</a></div>
+    <div class="festcols"><section class="omikuji"><h2>Today’s fortune</h2>
+      ${F ? `<div class="fslip"><span class="fkanji">${F[1]}</span><b>${esc(F[0])}</b><p>${esc(F[3])}</p>${drawn <= 1 ? '<p class="fbonus">🎁 Lucky! A bonus card pull is waiting in your packs.</p>' : drawn === 5 ? (fest.tied === d ? '<p class="fbonus">You tied it to the tree. The bad luck stays here! (+10 XP)</p>' : '<button class="btn ghost" id="fTie">Tie it to the tree</button>') : ''}</div><p class="hint">Come back tomorrow for a new fortune.</p>`
+        : `<div class="fbox"><span aria-hidden="true">🎋</span></div><button class="btn" id="fDraw">Shake the fortune box</button><p class="hint">One fortune a day during the festival. Great or Good luck gives a bonus card pull!</p>`}</section>
+      <section class="lanterns"><h2>Wishing lanterns</h2><p class="hint">Write a wish for the new year. Your friends see it floating here, and so does anyone who visits your profile.</p>
+        ${session ? `<form class="predform" id="wishForm"><label class="sr" for="wishIn">Your wish</label><input id="wishIn" maxlength="60" placeholder="e.g. Finish One Piece this year" value="${esc(fest.wish || '')}"><button class="btn">${fest.wish ? 'Update' : 'Light it'}</button></form>` : '<p class="hint"><a href="#/account/signin">Sign in</a> to light a lantern.</p>'}
+        <div class="lsky" id="lSky">${fest.wish ? `<span class="lantern" style="--x:12%;--d:0s"><b>${esc(fest.wish)}</b><small>You</small></span>` : ''}</div></section></div>
+    <div class="festpet">${petSVG({outfit: pet.unlocked.includes('newyear') ? 'newyear' : pet.outfit, lvl: petLevel(), face: 'happy'})}<p>${pet.unlocked.includes('newyear') ? `${esc(pet.name)} is wearing the festival headband!` : 'Draw your first fortune to unlock a festival headband for your dragon.'}</p></div></div></section>`;
+  fireworks(document.getElementById('festRoom'));
+  document.getElementById('fDraw')?.addEventListener('click', () => {
+    let v = Math.random(), i = 0; for (let acc = 0; i < FORTUNES.length; i++) { acc += FORTUNES[i][2]; if (v < acc) break; } i = Math.min(i, 5);
+    fest = {...fest, day: d, f: i}; if (i <= 1) { cs.bonus = (cs.bonus || 0) + 1; saveCs(); } if (!pet.unlocked.includes('newyear')) { petUnlock('newyear'); }
+    jset(FEST_KEY, fest); pet.festXP = (pet.festXP || 0) + 5; savePet(); raidHit('fortune'); if (i <= 1) confetti(100); petSay(i <= 1 ? 'GREAT LUCK! 🎉' : i === 5 ? 'Uh oh… tie it to the tree!' : 'A good year ahead!', 'jump'); renderFestival(); });
+  document.getElementById('fTie')?.addEventListener('click', () => { fest.tied = d; jset(FEST_KEY, fest); pet.festXP = (pet.festXP || 0) + 10; savePet(); petCheckLevel(); renderFestival(); });
+  document.getElementById('wishForm')?.addEventListener('submit', async e => { e.preventDefault(); const v = document.getElementById('wishIn').value.trim().slice(0, 60); fest.wish = v; jset(FEST_KEY, fest); await publishPublic(true); renderFestival(); });
+  if (session) (async () => { let fr = []; try { fr = (await friendRows()).filter(r => r.status === 'accepted').slice(0, 16); } catch {}
+    const sky = document.getElementById('lSky'); let i = 1;
+    for (const r of fr) { try { const w = (await rpc('get_profile', {name: r.card.username}))?.[0]?.public_data?.wish; if (w && sky?.isConnected) sky.insertAdjacentHTML('beforeend', `<span class="lantern" style="--x:${(12 + i * 23) % 84}%;--d:-${(i * 1.7).toFixed(1)}s"><b>${esc(String(w).slice(0, 60))}</b><small>${esc(r.card.username)}</small></span>`); i++; } catch {} } })();
+}
 
 /* ================= Today's quests (home) ================= */
 function questList() {
@@ -7338,6 +7764,7 @@ function questCheck() {
   const q = questList(), done = q.filter(x => x[3]).length, d = dayNum();
   if (done === q.length && pet.qlast !== d) {
     pet.qstreak = pet.qlast === d - 1 ? (pet.qstreak || 0) + 1 : 1; pet.qlast = d; pet.qdays = (pet.qdays || 0) + 1; savePet();
+    raidHit('quests');
     setTimeout(() => { confetti(90); petSay(`All quests done! +20 XP${pet.qstreak > 1 ? ` · ${pet.qstreak}-day streak 🔥` : ''}`, 'jump'); petCheckLevel(); }, 600);
   }
   const el = document.getElementById('quests'); if (el) el.outerHTML = questsHTML();
@@ -7360,7 +7787,7 @@ function route() {
   const qi = h.indexOf('?');
   if (qi >= 0 && BROWSE_KINDS.includes(h.slice(0, qi).split('/')[0])) { qs = h.slice(qi + 1); h = h.slice(0, qi); }
   const [kind, ...rest] = h.split('/');
-  const navKey = kind === 'import' ? 'lists' : ['play', 'guess', 'quiz', 'vs', 'tiers', 'wheel', 'whoami', 'guess-character', 'leaderboard', 'cards', 'advent', 'stand', 'secrets', 'bracket', 'match', 'league', 'dragons', 'takes'].includes(kind) ? 'play' : ['lists', 'season', 'schedule', 'free', 'top', 'powers'].includes(kind) ? kind : kind ? '-' : '';
+  const navKey = kind === 'import' ? 'lists' : ['play', 'guess', 'quiz', 'vs', 'tiers', 'wheel', 'whoami', 'guess-character', 'leaderboard', 'cards', 'advent', 'stand', 'secrets', 'bracket', 'match', 'league', 'dragons', 'takes', 'expeditions', 'raid', 'emoji', 'duels', 'festival'].includes(kind) ? 'play' : ['lists', 'season', 'schedule', 'free', 'top', 'powers'].includes(kind) ? kind : kind ? '-' : '';
   document.querySelectorAll('[data-nav]').forEach(a => a.setAttribute('aria-current', a.dataset.nav === navKey ? 'page' : 'false'));
   paintTabbar(kind, navKey);
   const arg = decodeURIComponent(rest.join('/') || '');
@@ -7386,6 +7813,11 @@ function route() {
   if (kind === 'match') { window.scrollTo(0, 0); return renderMatch(); }
   if (kind === 'league') { window.scrollTo(0, 0); return renderLeague(rest[0]); }
   if (kind === 'dragons') { window.scrollTo(0, 0); return renderDragons(); }
+  if (kind === 'expeditions') { window.scrollTo(0, 0); return renderExpeditions(); }
+  if (kind === 'raid') { window.scrollTo(0, 0); return renderRaid(); }
+  if (kind === 'emoji') { window.scrollTo(0, 0); return renderEmoji(); }
+  if (kind === 'duels') { window.scrollTo(0, 0); return renderDuels(rest[0] ? decodeURIComponent(rest[0]) : ''); }
+  if (kind === 'festival') { window.scrollTo(0, 0); return renderFestival(); }
   if (kind === 'takes') { window.scrollTo(0, 0); return renderTakes(); }
   if (kind === 'guess-character') { window.scrollTo(0, 0); return renderCharGuess(false); }
   if (kind === 'shelf') { window.scrollTo(0, 0); return renderShelf(); }
