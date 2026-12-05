@@ -1,0 +1,8 @@
+name: Debug check 3
+on: {push: {branches: [debug-chk3]}}
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/dbg.js
