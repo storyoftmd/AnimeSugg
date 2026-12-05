@@ -1,0 +1,3 @@
+const ids=[154587,9253,1575,11757,21355,21202,21519,199,21459,20,813,20665,21827,101759,97986,105333,137822,130003,97940,4224];
+(async()=>{const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({query:'query($ids:[Int]){Page(perPage:50){media(id_in:$ids,type:ANIME){id title{english romaji} seasonYear format}}}',variables:{ids}})});
+const j=await r.json();console.log('::notice title=ids::'+(j.errors?JSON.stringify(j.errors):j.data.Page.media.map(m=>m.id+'='+(m.title.english||m.title.romaji)+'/'+m.seasonYear+'/'+m.format).join(' ; ')));})();

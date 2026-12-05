@@ -1,0 +1,8 @@
+name: Debug ids 4
+on: {push: {branches: [debug-ids4]}}
+jobs:
+  q:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/dbg.js
