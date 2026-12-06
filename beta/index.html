@@ -1691,6 +1691,18 @@ footer{border-top:2px solid var(--rule)}
 .lgstatus{color:var(--ink);border:1.5px solid var(--rule)}
 :root{--gold:light-dark(#8a6100,#ffd23f)}
 .spot .btn:not(.glass){background:#fff;color:#0b0b0c;box-shadow:4px 4px 0 var(--acc-bg)}
+/* Sanji #11: touch targets of at least 44px on phones (visual style unchanged) */
+@media(pointer:coarse),(max-width:700px){
+.top .themebtn,.themebtn{width:44px;height:44px}
+.betabar a,.betabar button{min-height:44px;display:inline-flex;align-items:center}
+.betabar button{min-width:44px;justify-content:center}
+.dlink,.q,.chip,.tabs button,.sharebtn,.minigames a{min-height:44px}
+.q{display:inline-flex;align-items:center}
+.minigames a,.fnav a,.fsmall a,.nav a{display:inline-flex;align-items:center;min-height:44px}
+.fsmall a{padding:0 4px}
+.fgrid li a,.fgrid .fcol a,.fgrid nav a{display:inline-flex;align-items:center;min-height:44px}
+.sheetgrid a{min-height:84px}
+}
 </style>
 </head>
 <body>
