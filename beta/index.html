@@ -329,6 +329,14 @@ body{background:
 .chip[aria-pressed=true] i,.chip[aria-current=true] i{background:currentColor;box-shadow:none}
 .chip{transition:background .15s,border-color .15s,transform .15s}
 
+/* genre tiles on the browse page (Sanji) */
+#chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+#chips .chip{flex-direction:column;justify-content:center;gap:4px;min-height:72px;padding:10px 6px;border-radius:14px;border:2px solid color-mix(in srgb,var(--g,var(--line)) 55%,var(--line));background:color-mix(in srgb,var(--g,var(--acc)) 12%,var(--surf));text-align:center;font-weight:700;font-size:14px;line-height:1.15}
+#chips .chip i{display:none}
+#chips .chip .gico{font-size:22px;line-height:1}
+#chips .chip[aria-pressed=true],#chips .chip[aria-current=true]{background:var(--g,var(--acc-bg));border-color:var(--g,var(--acc-bg));box-shadow:0 6px 14px -6px var(--g,var(--acc))}
+@media(prefers-reduced-motion:reduce){#chips .chip{transition:none}}
+
 /* poster cards */
 .grid{gap:28px 20px}
 .poster{border-radius:16px;box-shadow:0 6px 16px -6px rgba(0,0,0,.35);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s}
@@ -2157,13 +2165,14 @@ async function renderBrowse() {
     loadSpotlight(); loadHome();
   } else loadBrowse(true);
 }
+const GENRE_ICON = {Action:'⚔️', Adventure:'🧭', Comedy:'😂', Drama:'🎭', Ecchi:'😳', Fantasy:'🧙', Horror:'👻', 'Mahou Shoujo':'✨', Mecha:'🤖', Music:'🎵', Mystery:'🔍', Psychological:'🧠', Romance:'💕', 'Sci-Fi':'🚀', 'Slice of Life':'☕', Sports:'⚽', Supernatural:'🌙', Thriller:'😱'};
 function genreChips() {
   const href = list => (list.length ? '#/genre/' + list.map(encodeURIComponent).join('+') : '#/') + searchQS();
   return `<a class="chip" href="#/" aria-current="${!st.genres.length && !st.search && !st.mood}">${st.genres.length ? 'Clear all' : 'All'}</a>` +
     genres.map(g => {
       const on = st.genres.includes(g);
       const next = on ? st.genres.filter(x => x !== g) : [...st.genres, g].slice(-4);
-      return `<a class="chip" href="${href(next)}" aria-current="${on}" style="${gstyle(g)}"><i></i>${esc(g)}</a>`;
+      return `<a class="chip" href="${href(next)}" aria-current="${on}" style="${gstyle(g)}"><i></i><span class="gico" aria-hidden="true">${GENRE_ICON[g] || '🎬'}</span>${esc(g)}</a>`;
     }).join('');
 }
 async function loadBrowse(reset) {
