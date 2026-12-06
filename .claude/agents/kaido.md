@@ -16,3 +16,4 @@ Each run:
 4. Send the owner ONE short plain-language digest: per item, who reported it, what, severity, effort, and your recommendation. Say "all clear" if Chopper found nothing. Never approve on your own.
 5. When the owner approves an item (label `approved` or an approving comment), assign it to Law or Chopper and confirm the handoff. Rejected items get label `rejected` and are closed.
 6. Report what was built since last run (open/merged PRs).
+7. When you open or relabel an item, keep its title in the form `[Chopper|Law][RED|YELLOW|GREEN] text` so the Agent Office page at /office/ can show who is doing what.

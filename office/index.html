@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AnimeScout Agent Office</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#14161d; --panel:#1d2130; --ink:#eef0f6; --mute:#9aa3bd; --line:#2f3650; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-family:"Press Start 2P", monospace; font-size: clamp(13px, 3.2vw, 20px); line-height:1.5; margin:0 0 6px; }
+  .sub { color:var(--mute); font-size:14px; margin:0 0 12px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; font-size:13px; }
+  .chip { display:inline-block; padding:4px 10px; border-radius:99px; border:1px solid var(--line); background:var(--panel); color:var(--ink); }
+  .chip.live { background:#10331f; border-color:#1f6b3f; color:#8ff0b3; }
+  .chip.demo { background:#3a2f12; border-color:#6b5518; color:#ffd479; }
+  .stage { position:relative; border:4px solid #0a0b10; border-radius:8px; overflow:hidden; background:#000; }
+  canvas { display:block; width:100%; height:auto; image-rendering: pixelated; image-rendering: crisp-edges; }
+  .bubble { position:absolute; transform:translate(-50%,-100%); background:#fffdf3; color:#1b1b24; border:2px solid #1b1b24;
+    padding:5px 7px; font-family:"Press Start 2P", monospace; font-size: clamp(5px, 1.1vw, 9px); line-height:1.5; width:max-content; max-width: 26%;
+    text-align:center; box-shadow: 2px 2px 0 rgba(0,0,0,.45); pointer-events:none; z-index:3; }
+  .bubble::after { content:""; position:absolute; left:50%; bottom:-7px; width:8px; height:8px; background:#fffdf3;
+    border-right:2px solid #1b1b24; border-bottom:2px solid #1b1b24; transform:translateX(-50%) rotate(45deg); }
+  .tag { position:absolute; transform:translate(-50%,0); font-family:"Press Start 2P", monospace; font-size: clamp(4px, .85vw, 7px);
+    color:#fff; background:rgba(0,0,0,.6); padding:2px 4px; border-radius:2px; white-space:nowrap; pointer-events:none; z-index:2; }
+  .room { position:absolute; top:1.2%; font-family:"Press Start 2P", monospace; font-size: clamp(4px, .9vw, 8px); color:#cdd3ea;
+    background:rgba(0,0,0,.45); padding:3px 5px; border-radius:2px; pointer-events:none; z-index:1; }
+  .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-top:16px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .card h2 { margin:0; font-size:17px; }
+  .role { color:var(--mute); font-size:13px; margin:2px 0 10px; }
+  .row { display:flex; align-items:flex-start; gap:8px; font-size:14px; line-height:1.4; }
+  .dot { width:10px; height:10px; border-radius:50%; flex:none; margin-top:4px; }
+  .meta { color:var(--mute); font-size:13px; margin-top:8px; line-height:1.45; }
+  .panel { margin-top:16px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .panel h3 { margin:0 0 10px; font-size:15px; }
+  .log { list-style:none; margin:0; padding:0; }
+  .log li { display:flex; flex-wrap:wrap; gap:8px; align-items:baseline; padding:8px 0; border-top:1px solid var(--line); font-size:14px; }
+  .log li:first-child { border-top:0; }
+  .log a { color:#9cc3ff; text-decoration:none; } .log a:hover { text-decoration:underline; }
+  .who { font-size:12px; font-weight:600; padding:1px 8px; border-radius:99px; background:#2b3350; }
+  .sev { font-size:12px; font-weight:700; padding:1px 8px; border-radius:99px; color:#10131b; }
+  .stt { color:var(--mute); font-size:12px; margin-left:auto; }
+  .legend { color:var(--mute); font-size:13px; line-height:1.7; }
+  .legend b { color:var(--ink); }
+  .empty { color:var(--mute); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AnimeScout Agent Office</h1>
+  <p class="sub">Kaido, Trafalgar Law and Tony Chopper at work on sot-animescout.com.</p>
+  <div class="bar">
+    <span class="chip" id="mode">Loading...</span>
+    <span class="chip" id="budget">Budget switch: ...</span>
+    <span class="chip" id="updated"></span>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="c" width="400" height="240" aria-label="Pixel office: a shared workshop floor and Kaido's private office"></canvas>
+    <div class="room" style="left:1%">WORKSHOP</div>
+    <div class="room" style="left:64%">KAIDO'S OFFICE</div>
+    <div id="overlays"></div>
+  </div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="panel">
+    <h3>What they're working on</h3>
+    <ul class="log" id="log"></ul>
+  </div>
+
+  <div class="panel legend">
+    <div><span class="sev" style="background:#5fd68a">GREEN</span> nothing too crazy &nbsp;
+      <span class="sev" style="background:#ffd166">YELLOW</span> keep an eye on it &nbsp;
+      <span class="sev" style="background:#ff6b6b">RED</span> urgent, check now</div>
+    <div style="margin-top:8px"><b>Shifts (Eastern time, Sun / Mon / Thu):</b> Chopper 6:10 AM, Law 6:40 AM, Kaido 7:52 AM.
+      Nothing goes live until you approve it and merge the pull request.</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var REPO = 'storyoftmd/AnimeSugg';
+  var API = 'https://api.github.com/repos/' + REPO;
+  var W = 400, H = 240;
+  var canvas = document.getElementById('c');
+  var ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+
+  var PLACES = {
+    deskChopper: {x:62,  y:180, label:'at his desk'},
+    deskLaw:     {x:168, y:180, label:'at his desk'},
+    deskKaido:   {x:330, y:184, label:'in his office'},
+    kboard:      {x:292, y:126, label:'at the map in his office'},
+    board:       {x:66,  y:124, label:'at the whiteboard'},
+    window:      {x:148, y:124, label:'by the window'},
+    cooler:      {x:212, y:146, label:'at the water cooler'},
+    plant:       {x:26,  y:146, label:'by the plant'},
+    doorOut:     {x:234, y:138, label:"outside Kaido's door"},
+    doorIn:      {x:268, y:138, label:'inside the door'}
+  };
+  function room(x){ return x >= 252 ? 'k' : 's'; }
+
+  var AGENTS = [
+    { id:'chopper', key:'Chopper', name:'Tony Chopper', title:'Site Doctor', home:'deskChopper', shift:{h:6,m:10},
+      x:62, y:186, speed:22, h:40, off:-10 },
+    { id:'kaido', key:'Kaido', name:'Kaido', title:'Gatekeeper', home:'deskKaido', shift:{h:7,m:52},
+      x:330, y:190, speed:18, h:58, off:0 },
+    { id:'law', key:'Law', name:'Trafalgar Law', title:'Strategist & Builder', home:'deskLaw', shift:{h:6,m:40},
+      x:168, y:186, speed:22, h:48, off:10 }
+  ];
+  var MOODS = { busy:{c:'#5fd68a', n:'Working'}, idle:{c:'#8b93ad', n:'Idle'}, wait:{c:'#ffd166', n:'Waiting'} };
+  var SEV_COL = { RED:'#ff6b6b', YELLOW:'#ffd166', GREEN:'#5fd68a' };
+
+  var mode = 'demo';
+  var data = null;     /* live data: {issues, pulls, budget} */
+  var budgetText = 'unknown';
+
+  /* ---------- helpers ---------- */
+  function short(s, n){ s = String(s || ''); n = n || 38; return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+  function parseTitle(t){
+    var m = /^\s*\[(Chopper|Law|Kaido)\]\s*(?:\[(RED|YELLOW|GREEN)\])?\s*(.*)$/i.exec(t || '');
+    if (!m) return { who:null, sev:null, text:t || '' };
+    var w = m[1].toLowerCase(); w = w.charAt(0).toUpperCase() + w.slice(1);
+    return { who:w, sev:m[2] ? m[2].toUpperCase() : null, text:m[3] };
+  }
+  function labels(i){ return (i.labels || []).map(function(l){ return String(l.name || '').toLowerCase(); }); }
+  function worst(list){
+    var rank = { RED:3, YELLOW:2, GREEN:1 }, w = null;
+    list.forEach(function(p){ if (p.sev && (!w || rank[p.sev] > rank[w])) w = p.sev; });
+    return w;
+  }
+  function ago(iso){
+    var s = (Date.now() - new Date(iso).getTime()) / 1000;
+    if (s < 3600) return Math.max(1, Math.round(s / 60)) + ' min ago';
+    if (s < 86400) return Math.round(s / 3600) + ' h ago';
+    return Math.round(s / 86400) + ' d ago';
+  }
+
+  /* ---------- shifts (Eastern / Bahamas) ---------- */
+  function nextShift(ag){
+    var tz = 'America/Nassau', now = new Date();
+    var fmt = new Intl.DateTimeFormat('en-US', { timeZone:tz, hour12:false, year:'numeric', month:'numeric', day:'numeric', hour:'numeric', minute:'numeric', weekday:'short' });
+    function parts(d){ var o = {}; fmt.formatToParts(d).forEach(function(p){ o[p.type] = p.value; }); return o; }
+    var p = parts(now);
+    var off = Date.UTC(+p.year, +p.month - 1, +p.day, (+p.hour) % 24, +p.minute) - Math.floor(now.getTime() / 60000) * 60000;
+    var days = { Sun:0, Mon:1, Thu:4 };
+    for (var i = 0; i < 9; i++) {
+      var base = Date.UTC(+p.year, +p.month - 1, +p.day + i, ag.shift.h, ag.shift.m) - off;
+      var d = new Date(base), q = parts(d);
+      if (days[q.weekday] !== undefined && base > now.getTime())
+        return q.weekday + ' ' + ag.shift.h + ':' + (ag.shift.m < 10 ? '0' : '') + ag.shift.m + ' AM';
+    }
+    return '';
+  }
+
+  /* ---------- what each agent is doing ---------- */
+  function demoStates(id){
+    var S = {
+      chopper:[
+        {t:'Testing search and page refresh...', p:'deskChopper', mood:'busy'},
+        {t:'Checking the sw.js cache...', p:'deskChopper', mood:'busy'},
+        {t:'Walking the site for broken links.', p:'window', mood:'busy'},
+        {t:"Reporting to Kaido.", p:'doorOut', mood:'busy'},
+        {t:'All clear. Taking a break.', p:'cooler', mood:'idle'}],
+      kaido:[
+        {t:'Reading the budget switch: OPEN.', p:'deskKaido', mood:'busy'},
+        {t:'Rating each report: RED, YELLOW or GREEN.', p:'kboard', mood:'busy'},
+        {t:'Writing your digest...', p:'deskKaido', mood:'busy'},
+        {t:'Waiting for your approval.', p:'deskKaido', mood:'wait'},
+        {t:'Relaying approved work to the team.', p:'deskLaw', mood:'busy'}],
+      law:[
+        {t:'Sketching a new activity idea.', p:'board', mood:'busy'},
+        {t:'Building in beta/...', p:'deskLaw', mood:'busy'},
+        {t:'What would make us stand out?', p:'window', mood:'busy'},
+        {t:'Sending ideas to Kaido.', p:'doorOut', mood:'busy'},
+        {t:'Idle. Waiting for approval.', p:'cooler', mood:'wait'}]
+    };
+    return S[id];
+  }
+
+  function liveStates(ag){
+    var issues = data.issues.filter(function(i){ return !i.pull_request; });
+    var open = issues.filter(function(i){ return i.state === 'open'; });
+    var mine = function(list){ return list.filter(function(i){ return parseTitle(i.title).who === ag.key; }); };
+    var prop = function(list){ return list.filter(function(i){ return labels(i).indexOf('proposed') >= 0; }); };
+    var appr = function(list){ return list.filter(function(i){ return labels(i).indexOf('approved') >= 0; }); };
+    var out = [];
+
+    if (ag.id === 'kaido') {
+      var P = prop(open).map(function(i){ var t = parseTitle(i.title); return { sev:t.sev, text:t.text, who:t.who }; });
+      var A = appr(open);
+      if (P.length) {
+        var w = worst(P);
+        out.push({ t:'Waiting for your approval: ' + P.length + ' item' + (P.length > 1 ? 's' : '') + (w ? ', worst ' + w : ''), p:'deskKaido', mood:'wait' });
+        out.push({ t:'Rating: ' + short(P[0].text, 34), p:'kboard', mood:'busy' });
+      }
+      if (A.length) out.push({ t:'Relaying ' + A.length + ' approved item' + (A.length > 1 ? 's' : '') + ' to the team', p:'deskLaw', mood:'busy' });
+      if (!out.length) {
+        out.push({ t:'Nothing to review. All quiet.', p:'deskKaido', mood:'idle' });
+        out.push({ t:'Checking the budget switch: ' + budgetText, p:'kboard', mood:'idle' });
+      }
+      return out;
+    }
+
+    var prefix = ag.id + '/';
+    var prs = data.pulls.filter(function(p){ return p.head && p.head.ref && p.head.ref.indexOf(prefix) === 0; });
+    var P2 = prop(mine(open)).map(function(i){ var t = parseTitle(i.title); return { sev:t.sev, text:t.text }; });
+    var A2 = appr(mine(open)).map(function(i){ return parseTitle(i.title).text; });
+    var verb = ag.id === 'law' ? 'Building: ' : 'Fixing: ';
+    if (prs.length) out.push({ t:verb + short(prs[0].title, 32) + ' (PR ready for you)', p:ag.home, mood:'wait' });
+    if (A2.length) out.push({ t:'Next up: ' + short(A2[0], 34), p:ag.home, mood:'busy' });
+    if (P2.length) {
+      var w2 = worst(P2);
+      out.push({ t:(ag.id === 'law' ? 'Pitched ' : 'Reported ') + P2.length + ' item' + (P2.length > 1 ? 's' : '') + ' to Kaido' + (w2 ? ' (' + w2 + ')' : ''), p:'doorOut', mood:'wait' });
+      out.push({ t:'Writing up: ' + short(P2[0].text, 32), p:ag.home, mood:'busy' });
+    }
+    if (!out.length) {
+      out.push({ t:ag.id === 'law' ? 'No ideas pending. Thinking...' : 'All clear. Nothing to fix.', p:ag.home, mood:'idle' });
+      out.push({ t:'Taking a break.', p:'cooler', mood:'idle' });
+    } else {
+      out.push({ t:ag.id === 'law' ? 'Thinking about what makes us stand out...' : 'Keeping an eye on the site...', p:ag.id === 'law' ? 'window' : 'board', mood:'busy' });
+    }
+    return out;
+  }
+
+  /* ---------- agent state machine ---------- */
+  var overlays = document.getElementById('overlays');
+  var cardsEl = document.getElementById('cards');
+  AGENTS.forEach(function(a, i){
+    a.states = demoStates(a.id); a.si = (i * 2) % a.states.length;
+    a.path = []; a.timer = 1 + i; a.frame = 0; a.dir = 1; a.walking = false;
+    a.bub = document.createElement('div'); a.bub.className = 'bubble'; overlays.appendChild(a.bub);
+    a.tag = document.createElement('div'); a.tag.className = 'tag'; a.tag.textContent = a.name; overlays.appendChild(a.tag);
+    var card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = '<h2></h2><div class="role"></div><div class="row"><span class="dot"></span><span class="st"></span></div><div class="meta"></div>';
+    card.querySelector('h2').textContent = a.name;
+    card.querySelector('.role').textContent = a.title;
+    cardsEl.appendChild(card); a.card = card;
+    setTarget(a, a.states[a.si].p);
+  });
+
+  function setTarget(a, key){
+    var P0 = PLACES[key], path = [];
+    var P = (key === a.home || key === 'kboard') ? P0 : { x:P0.x + a.off, y:P0.y, label:P0.label };
+    if (room(a.x) !== room(P.x)) {
+      if (room(a.x) === 's') { path.push(PLACES.doorOut, PLACES.doorIn); } else { path.push(PLACES.doorIn, PLACES.doorOut); }
+    }
+    path.push(P);
+    a.path = path; a.targetKey = key;
+  }
+  function nextState(a){
+    a.si = (a.si + 1) % a.states.length;
+    setTarget(a, a.states[a.si].p);
+    a.timer = 6 + Math.random() * 4;
+  }
+  function applyStates(){
+    AGENTS.forEach(function(a){
+      var list = mode === 'live' ? liveStates(a) : demoStates(a.id);
+      var cur = a.states[a.si] ? a.states[a.si].t : null;
+      a.states = list;
+      if (a.si >= list.length) a.si = 0;
+      if (!a.path.length && list[a.si].p !== a.targetKey) setTarget(a, list[a.si].p);
+    });
+  }
+
+  function update(dt){
+    AGENTS.forEach(function(a){
+      if (a.path.length) {
+        a.walking = true;
+        var tg = a.path[0], dx = tg.x - a.x, dy = tg.y - a.y, d = Math.sqrt(dx*dx + dy*dy);
+        if (d < 1.5) { a.path.shift(); }
+        else {
+          var step = Math.min(d, a.speed * dt);
+          a.x += dx / d * step; a.y += dy / d * step;
+          if (Math.abs(dx) > 0.4) a.dir = dx > 0 ? 1 : -1;
+          a.frame += dt * 8;
+        }
+      } else {
+        a.walking = false;
+        a.timer -= dt;
+        if (a.timer <= 0) nextState(a);
+      }
+    });
+  }
+
+  /* ---------- drawing ---------- */
+  function R(x, y, w, h, c){ ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), w, h); }
+
+  function drawRoom(){
+    /* shared workshop */
+    R(0, 0, 250, 84, '#2a3652'); R(0, 78, 250, 6, '#1d263b');
+    for (var y = 84; y < H; y += 12) for (var x = 0; x < 250; x += 12) R(x, y, 12, 12, ((x + y) / 12) % 2 ? '#6d5d4c' : '#74644f');
+    /* Kaido's office */
+    R(254, 0, 146, 84, '#3b2540'); R(254, 78, 146, 6, '#2a1a2e');
+    for (var yy = 84; yy < H; yy += 8) R(254, yy, 146, 8, (yy / 8) % 2 ? '#4a3342' : '#523a4a');
+    /* whiteboard */
+    R(24, 14, 84, 46, '#3b3f4d'); R(27, 17, 78, 40, '#f4f6fb');
+    R(33, 24, 34, 2, '#5b7bd9'); R(33, 31, 50, 2, '#d95b5b'); R(33, 38, 28, 2, '#3fae6a'); R(33, 45, 42, 2, '#5b7bd9');
+    R(86, 22, 12, 12, '#ffd166'); R(89, 25, 6, 6, '#fff3c4');
+    /* window */
+    R(122, 10, 56, 44, '#0f1626'); R(125, 13, 50, 38, '#8ec5ff'); R(125, 13, 50, 12, '#a9d6ff');
+    R(149, 13, 2, 38, '#0f1626'); R(125, 31, 50, 2, '#0f1626'); R(130, 18, 6, 6, '#fff1a8');
+    /* plant */
+    R(18, 124, 14, 14, '#5a3a22'); R(20, 126, 10, 10, '#6d4a2d');
+    R(16, 106, 4, 18, '#2f8f4e'); R(22, 98, 4, 26, '#3fae6a'); R(28, 108, 4, 16, '#2f8f4e');
+    /* cooler */
+    R(204, 118, 18, 32, '#cfd6e6'); R(206, 100, 14, 20, '#9fd8ff'); R(208, 102, 10, 6, '#c8ecff'); R(210, 126, 4, 4, '#7a8099');
+    /* shared rug */
+    R(40, 150, 170, 14, 'rgba(120,40,70,.0)');
+    /* dividing wall with door */
+    R(248, 0, 6, 118, '#14151c'); R(248, 152, 6, 88, '#14151c');
+    R(248, 0, 2, 118, '#2a2c3a'); R(248, 152, 2, 88, '#2a2c3a');
+    R(246, 116, 10, 3, '#c9a24a'); R(246, 151, 10, 3, '#c9a24a');
+    R(232, 100, 30, 10, '#c9a24a'); R(234, 102, 26, 6, '#2b2210'); R(243, 103, 8, 4, '#c9a24a');
+    /* Kaido office furniture */
+    R(262, 8, 44, 66, '#4a2f1e');
+    for (var s = 0; s < 4; s++) {
+      R(265, 12 + s * 16, 38, 2, '#2c1a10');
+      var cols = ['#b83a4a','#3a6ab8','#d9a93a','#3aa36a','#8a4ab8','#cfcfdc'];
+      for (var b = 0; b < 8; b++) R(265 + b * 5, 14 + s * 16 - 0, 4, 12, cols[(b + s) % cols.length]);
+    }
+    R(334, 14, 40, 48, '#7a1f2e'); R(337, 17, 34, 42, '#9b2a3c'); R(348, 28, 12, 12, '#d9b24a'); R(351, 31, 6, 6, '#7a1f2e');
+    R(320, 120, 60, 40, 'rgba(0,0,0,0)');
+    R(300, 160, 100, 50, 'rgba(110,30,50,.65)'); R(304, 164, 92, 42, 'rgba(140,40,64,.65)');
+    R(382, 108, 14, 14, '#5a3a22'); R(384, 110, 10, 10, '#6d4a2d'); R(380, 92, 4, 16, '#2f8f4e'); R(386, 84, 4, 24, '#3fae6a'); R(392, 94, 4, 14, '#2f8f4e');
+  }
+
+  function drawDesk(cx, yTop, w, working, t, big){
+    var x = cx - w / 2;
+    R(cx - 12, yTop - 18, 24, 17, '#1a1d28');
+    R(cx - 10, yTop - 16, 20, 12, working ? ((Math.floor(t * 4) % 2) ? '#4fc3f7' : '#7be0ff') : '#2a3042');
+    if (working) { R(cx - 8, yTop - 13, 10, 1, '#0d3a4d'); R(cx - 8, yTop - 10, 14, 1, '#0d3a4d'); }
+    R(cx - 3, yTop - 2, 6, 3, '#1a1d28');
+    R(x, yTop, w, 8, big ? '#6a3f26' : '#8a5a34'); R(x, yTop + 8, w, 3, big ? '#46281a' : '#5f3d22');
+    R(x + 2, yTop + 11, 4, 14, big ? '#46281a' : '#5f3d22'); R(x + w - 6, yTop + 11, 4, 14, big ? '#46281a' : '#5f3d22');
+    R(cx + w / 2 - 14, yTop - 5, 7, 5, '#d9d9e6');
+    if (big) { R(x + 6, yTop - 6, 8, 6, '#c9a24a'); }
+  }
+
+  function drawAgent(a){
+    var bob = a.walking ? (Math.floor(a.frame) % 2) : 0, b = bob;
+    var lf = a.walking ? (Math.floor(a.frame) % 2) : 0;
+    var x = Math.round(a.x), y = Math.round(a.y);
+    R(x - 8, y - 1, 16, 2, 'rgba(0,0,0,.28)');
+    if (a.id === 'chopper') {
+      R(x - 4, y - 5, 3, 5 - lf, '#7a4a22'); R(x + 1, y - 5, 3, 5 - (lf ? 0 : 1), '#7a4a22');
+      R(x - 5, y - 12 - b, 10, 8, '#8a5a30'); R(x - 5, y - 8 - b, 10, 4, '#3a5fb0');
+      R(x - 7, y - 11 - b, 2, 5, '#8a5a30'); R(x + 5, y - 11 - b, 2, 5, '#8a5a30');
+      R(x - 6, y - 20 - b, 12, 9, '#8a5a30'); R(x - 4, y - 15 - b, 8, 4, '#f0d9b5'); R(x - 1, y - 16 - b, 2, 2, '#2f6fd9');
+      R(x - 4, y - 18 - b, 2, 2, '#14141c'); R(x + 2, y - 18 - b, 2, 2, '#14141c'); R(x - 4, y - 18 - b, 1, 1, '#fff'); R(x + 2, y - 18 - b, 1, 1, '#fff');
+      R(x - 7, y - 25 - b, 14, 5, '#e8709c'); R(x - 5, y - 28 - b, 10, 3, '#e8709c');
+      R(x - 1, y - 28 - b, 2, 7, '#ffffff'); R(x - 3, y - 25 - b, 6, 2, '#ffffff');
+      R(x - 8, y - 31 - b, 2, 7, '#d8c9a3'); R(x - 10, y - 33 - b, 2, 3, '#d8c9a3');
+      R(x + 6, y - 31 - b, 2, 7, '#d8c9a3'); R(x + 8, y - 33 - b, 2, 3, '#d8c9a3');
+    }
+    if (a.id === 'law') {
+      R(x - 4, y - 8, 4, 8 - lf, '#1f2a44'); R(x + 1, y - 8, 4, 8 - (lf ? 0 : 1), '#1f2a44');
+      R(x - 6, y - 20 - b, 12, 12, '#f2c230'); R(x - 6, y - 20 - b, 12, 2, '#f7d968');
+      R(x - 3, y - 15 - b, 2, 2, '#1b1b1b'); R(x + 1, y - 15 - b, 2, 2, '#1b1b1b'); R(x - 3, y - 12 - b, 6, 1, '#1b1b1b');
+      R(x - 9, y - 19 - b, 3, 9, '#f2c230'); R(x + 6, y - 19 - b, 3, 9, '#f2c230');
+      R(x - 9, y - 11 - b, 3, 3, '#e9bf95'); R(x + 6, y - 11 - b, 3, 3, '#e9bf95');
+      R(x - 9, y - 18 - b, 3, 1, '#1b1b1b'); R(x - 9, y - 16 - b, 3, 1, '#1b1b1b');
+      R(x - 5, y - 29 - b, 10, 9, '#e9bf95'); R(x - 6, y - 28 - b, 1, 5, '#1b1b1b'); R(x + 5, y - 28 - b, 1, 5, '#1b1b1b');
+      R(x - 4, y - 26 - b, 2, 1, '#14141c'); R(x + 2, y - 26 - b, 2, 1, '#14141c'); R(x - 1, y - 22 - b, 2, 3, '#1b1b1b');
+      R(x - 6, y - 32 - b, 12, 3, '#ffffff'); R(x - 5, y - 38 - b, 10, 7, '#f6f3ea');
+      R(x - 4, y - 37 - b, 2, 2, '#1b1b1b'); R(x + 1, y - 36 - b, 2, 2, '#1b1b1b'); R(x - 2, y - 34 - b, 2, 2, '#1b1b1b');
+      R(x + 9, y - 36 - b, 2, 30, '#2b2b2b'); R(x + 8, y - 18 - b, 4, 2, '#c9a24a');
+    }
+    if (a.id === 'kaido') {
+      R(x - 5, y - 9, 5, 9 - lf, '#1a1a2c'); R(x + 1, y - 9, 5, 9 - (lf ? 0 : 1), '#1a1a2c');
+      R(x - 9, y - 26 - b, 18, 17, '#2c2e6a'); R(x - 9, y - 26 - b, 18, 2, '#4a4d96');
+      R(x - 5, y - 22 - b, 4, 2, '#cfd3ff'); R(x + 2, y - 18 - b, 4, 2, '#cfd3ff'); R(x - 6, y - 14 - b, 4, 2, '#cfd3ff');
+      R(x - 9, y - 12 - b, 18, 3, '#a3283a');
+      R(x - 12, y - 25 - b, 3, 12, '#2c2e6a'); R(x + 9, y - 25 - b, 3, 12, '#2c2e6a');
+      R(x - 12, y - 14 - b, 3, 3, '#e3b88f'); R(x + 9, y - 14 - b, 3, 3, '#e3b88f');
+      R(x - 8, y - 36 - b, 16, 3, '#15151f'); R(x - 7, y - 36 - b, 14, 11, '#e3b88f');
+      R(x - 10, y - 36 - b, 3, 16, '#15151f'); R(x + 7, y - 36 - b, 3, 16, '#15151f');
+      R(x - 5, y - 32 - b, 3, 2, '#14141c'); R(x + 2, y - 32 - b, 3, 2, '#14141c');
+      R(x - 4, y - 27 - b, 8, 2, '#15151f'); R(x - 2, y - 25 - b, 4, 2, '#15151f');
+      R(x - 9, y - 42 - b, 3, 7, '#e8e2cf'); R(x - 11, y - 46 - b, 3, 5, '#e8e2cf'); R(x - 13, y - 48 - b, 3, 3, '#e8e2cf');
+      R(x + 6, y - 42 - b, 3, 7, '#e8e2cf'); R(x + 8, y - 46 - b, 3, 5, '#e8e2cf'); R(x + 10, y - 48 - b, 3, 3, '#e8e2cf');
+      R(x + 14, y - 34 - b, 4, 34, '#6b6b78');
+      R(x + 13, y - 32 - b, 2, 2, '#2a2a33'); R(x + 17, y - 26 - b, 2, 2, '#2a2a33'); R(x + 13, y - 20 - b, 2, 2, '#2a2a33'); R(x + 17, y - 14 - b, 2, 2, '#2a2a33');
+    }
+  }
+
+  function atDesk(a){ return !a.walking && a.targetKey === a.home && a.states[a.si] && a.states[a.si].mood === 'busy'; }
+
+  function updateOverlays(){
+    AGENTS.forEach(function(a){
+      var s = a.states[a.si] || {t:'', p:a.home, mood:'idle'};
+      var lx = (a.x / W) * 100;
+      a.bub.style.left = lx + '%';
+      a.bub.style.top = ((a.y - a.h - 2) / H * 100) + '%';
+      a.bub.textContent = a.walking ? 'On my way...' : s.t;
+      a.tag.style.left = lx + '%';
+      a.tag.style.top = ((a.y + 3) / H * 100) + '%';
+      var m = MOODS[a.walking ? 'busy' : s.mood];
+      a.card.querySelector('.st').textContent = a.walking ? 'Moving: ' + s.t : s.t;
+      a.card.querySelector('.dot').style.background = m.c;
+      a.card.querySelector('.meta').textContent = m.n + ' · ' + PLACES[s.p].label + ' · Next shift: ' + nextShift(a);
+    });
+  }
+
+  /* ---------- work log ---------- */
+  var logEl = document.getElementById('log');
+  function renderLog(){
+    logEl.innerHTML = '';
+    var items = [];
+    if (mode === 'live') {
+      data.issues.slice(0, 25).forEach(function(i){
+        var t = parseTitle(i.title), L = labels(i), isPR = !!i.pull_request, st;
+        if (isPR) st = i.state === 'open' ? 'Pull request: ready for you to review' : 'Pull request closed';
+        else if (L.indexOf('rejected') >= 0) st = 'Rejected';
+        else if (L.indexOf('approved') >= 0) st = i.state === 'open' ? 'Approved: in progress' : 'Done';
+        else if (L.indexOf('proposed') >= 0 && i.state === 'open') st = 'Waiting for your approval';
+        else st = i.state === 'open' ? 'Open' : 'Closed';
+        items.push({ who:t.who || (isPR ? 'PR' : 'Issue'), sev:t.sev, text:t.text, url:i.html_url, st:st, when:ago(i.updated_at) });
+      });
+      if (!items.length) { var li = document.createElement('li'); li.className = 'empty'; li.textContent = 'Nothing yet. The agents file their first reports on their next shift.'; logEl.appendChild(li); return; }
+    } else {
+      items = [
+        { who:'Chopper', sev:'YELLOW', text:'Sample: search box loses filters after a refresh', st:'Waiting for your approval', when:'sample' },
+        { who:'Law', sev:'GREEN', text:'Sample: add a "Surprise me" anime roulette', st:'Waiting for your approval', when:'sample' },
+        { who:'Chopper', sev:'GREEN', text:'Sample: all clear on phone layout', st:'Done', when:'sample' }
+      ];
+    }
+    items.forEach(function(it){
+      var li = document.createElement('li');
+      var w = document.createElement('span'); w.className = 'who'; w.textContent = it.who; li.appendChild(w);
+      if (it.sev) { var s = document.createElement('span'); s.className = 'sev'; s.style.background = SEV_COL[it.sev]; s.textContent = it.sev; li.appendChild(s); }
+      if (it.url) { var a = document.createElement('a'); a.href = it.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = it.text; li.appendChild(a); }
+      else { var sp = document.createElement('span'); sp.textContent = it.text; li.appendChild(sp); }
+      var st = document.createElement('span'); st.className = 'stt'; st.textContent = it.st + ' · ' + it.when; li.appendChild(st);
+      logEl.appendChild(li);
+    });
+  }
+
+  /* ---------- data ---------- */
+  function getJSON(url, ms){
+    var ctl = new AbortController(), timer = setTimeout(function(){ ctl.abort(); }, ms || 7000);
+    return fetch(url, { signal:ctl.signal, headers:{ 'Accept':'application/vnd.github+json' } })
+      .then(function(r){ clearTimeout(timer); if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+  }
+  function refresh(){
+    Promise.all([
+      getJSON(API + '/issues?state=all&per_page=40&sort=updated&direction=desc'),
+      getJSON(API + '/pulls?state=open&per_page=30'),
+      fetch('https://raw.githubusercontent.com/' + REPO + '/main/.claude/budget.md').then(function(r){ return r.ok ? r.text() : ''; }).catch(function(){ return ''; })
+    ]).then(function(res){
+      var m = /Status:\s*(\w+)/i.exec(res[2] || '');
+      budgetText = m ? m[1].toUpperCase() : 'unknown';
+      data = { issues:res[0], pulls:res[1] };
+      mode = 'live';
+      setChips();
+      applyStates(); renderLog();
+    }).catch(function(){
+      if (mode !== 'live') { mode = 'demo'; setChips(); applyStates(); renderLog(); }
+      else { document.getElementById('updated').textContent = 'Could not refresh. Showing the last update.'; }
+    });
+  }
+  function setChips(){
+    var m = document.getElementById('mode');
+    if (mode === 'live') { m.textContent = 'LIVE from GitHub'; m.className = 'chip live'; document.getElementById('updated').textContent = 'Updated ' + new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'}); }
+    else { m.textContent = 'PREVIEW: simulated activity (live mode works on sot-animescout.com)'; m.className = 'chip demo'; document.getElementById('updated').textContent = ''; }
+    document.getElementById('budget').textContent = 'Budget switch: ' + (mode === 'live' ? budgetText : 'OPEN (sample)');
+  }
+
+  /* ---------- loop ---------- */
+  setChips(); renderLog(); refresh(); setInterval(refresh, 180000);
+  var last = performance.now(), clock = 0;
+  function loop(now){
+    var dt = Math.min(0.1, (now - last) / 1000); last = now; clock += dt;
+    update(dt);
+    ctx.clearRect(0, 0, W, H);
+    drawRoom();
+    var home = {}; AGENTS.forEach(function(a){ home[a.home] = a; });
+    drawDesk(62, 150, 62, home.deskChopper && atDesk(home.deskChopper), clock, false);
+    drawDesk(168, 150, 62, home.deskLaw && atDesk(home.deskLaw), clock, false);
+    drawDesk(330, 154, 84, home.deskKaido && atDesk(home.deskKaido), clock, true);
+    AGENTS.slice().sort(function(p, q){ return p.y - q.y; }).forEach(drawAgent);
+    updateOverlays();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
