@@ -55,7 +55,7 @@
 <body>
 <div class="wrap">
   <h1>AnimeScout Agent Office</h1>
-  <p class="sub">Kaido, Trafalgar Law and Tony Chopper at work on sot-animescout.com.</p>
+  <p class="sub">The crew at work aboard the Thousand Sunny, on sot-animescout.com.</p>
   <div class="bar">
     <span class="chip" id="mode">Loading...</span>
     <span class="chip" id="budget">Budget switch: ...</span>
@@ -63,17 +63,17 @@
   </div>
 
   <div class="stage" id="stage">
-    <canvas id="c" width="400" height="440" aria-label="Pixel office: a shared workshop, Kaido's private office, and a dev bay with seven cubicles"></canvas>
-    <div class="room" style="left:1%">WORKSHOP</div>
-    <div class="room" style="left:64%">KAIDO'S OFFICE</div>
-    <div class="room" style="left:1%;top:56%">DEV BAY: STANDBY CREW</div>
+    <canvas id="c" width="400" height="440" aria-label="Pixel office: the Thousand Sunny's main deck, Kaido's hall, and below-deck crew quarters with seven cabins"></canvas>
+    <div class="room" style="left:1%">THOUSAND SUNNY: MAIN DECK</div>
+    <div class="room" style="left:62%">ONIGASHIMA: KAIDO'S HALL</div>
+    <div class="room" style="left:1%;top:56%">BELOW DECK: CREW QUARTERS (STANDBY)</div>
     <div id="overlays"></div>
   </div>
 
   <div class="cards" id="cards"></div>
 
   <div class="panel">
-    <h3>Standby crew (7)</h3>
+    <h3>Standby crew (7): crew quarters</h3>
     <p class="empty" style="margin:0 0 10px">No schedule. They do nothing until you assign them a task.</p>
     <div class="cards crew" id="crewCards" style="margin-top:0"></div>
   </div>
@@ -98,6 +98,7 @@
   var REPO = 'storyoftmd/AnimeSugg';
   var API = 'https://api.github.com/repos/' + REPO;
   var W = 400, H = 440;
+  var T = 0, monsters = [], spawnT = 1.5;   /* sea animation clock and passing sea creatures */
   var canvas = document.getElementById('c');
   var ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
@@ -106,11 +107,11 @@
     deskChopper: {x:62,  y:180, label:'at his desk'},
     deskLaw:     {x:168, y:180, label:'at his desk'},
     deskKaido:   {x:330, y:184, label:'in his office'},
-    kboard:      {x:292, y:126, label:'at the map in his office'},
-    board:       {x:66,  y:124, label:'at the whiteboard'},
-    window:      {x:148, y:124, label:'by the window'},
-    cooler:      {x:212, y:146, label:'at the water cooler'},
-    plant:       {x:26,  y:146, label:'by the plant'},
+    kboard:      {x:292, y:126, label:'at the war banner in his hall'},
+    board:       {x:66,  y:124, label:'at the job board'},
+    window:      {x:148, y:124, label:'at the mast'},
+    cooler:      {x:212, y:146, label:'by the barrel'},
+    plant:       {x:26,  y:146, label:'by the tangerine tree'},
     doorOut:     {x:234, y:138, label:"outside Kaido's door"},
     doorIn:      {x:268, y:138, label:'inside the door'}
   };
@@ -127,7 +128,7 @@
     { id:'doflamingo',key:'Doflamingo',name:'Donquixote Doflamingo',  title:'Growth and Promotion',         tag:'Doflamingo',h:52 }
   ];
   function cubPos(i){ var row = i < 4 ? 0 : 1, col = i < 4 ? i : i - 4; return { x0: 8 + col * 98, y0: row ? 348 : 252 }; }
-  CREW.forEach(function(c, i){ var q = cubPos(i); PLACES['cub' + c.id] = { x:q.x0 + 45, y:q.y0 + 84, label:'in the cubicle' }; });
+  CREW.forEach(function(c, i){ var q = cubPos(i); PLACES['cub' + c.id] = { x:q.x0 + 45, y:q.y0 + 84, label:'in the cabin' }; });
 
   var AGENTS = [
     { id:'chopper', key:'Chopper', name:'Tony Chopper', title:'Site Doctor', home:'deskChopper', shift:{h:0,m:0},
@@ -307,6 +308,14 @@
   }
 
   function update(dt){
+    spawnT -= dt;
+    if (spawnT <= 0 && monsters.length < 2) {
+      var dd = Math.random() < 0.5 ? 1 : -1, kinds = ['serpent', 'fin', 'whale'];
+      monsters.push({ type:kinds[Math.floor(Math.random() * 3)], d:dd, x:dd > 0 ? -60 : 310, sp:14 + Math.random() * 10, ph:Math.random() * 6 });
+      spawnT = 9 + Math.random() * 10;
+    }
+    monsters.forEach(function(m){ m.x += m.d * m.sp * dt; });
+    monsters = monsters.filter(function(m){ return m.x > -90 && m.x < 350; });
     AGENTS.forEach(function(a){
       if (a.path.length) {
         a.walking = true;
@@ -329,64 +338,124 @@
   /* ---------- drawing ---------- */
   function R(x, y, w, h, c){ ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), w, h); }
 
+  /* ===== pixel sea giants swimming past the Sunny ===== */
+  function drawMonster(m){
+    function rr(ox, y, w, h, c){ R(m.d > 0 ? m.x + ox : m.x - ox - w, y, w, h, c); }
+    var by = Math.round(Math.sin(T * 2 + m.ph) * 1.5);
+    if (m.type === 'serpent') {
+      var G = '#2c7a58', L = '#9be0b8', Y = '#e8d27a';
+      rr(-6, 64 + by, 10, 14, G); rr(-2, 59 + by, 16, 9, G); rr(10, 62 + by, 7, 6, G); rr(11, 66 + by, 6, 1, '#14141c');
+      rr(5, 60 + by, 3, 3, '#ffffff'); rr(6, 61 + by, 1, 1, '#14141c'); rr(-4, 56 + by, 6, 4, Y); rr(-8, 60 + by, 5, 4, Y);
+      rr(-24, 70 - by, 16, 8, G); rr(-22, 71 - by, 12, 2, L); rr(-44, 71 + by, 14, 7, G); rr(-42, 72 + by, 10, 2, L);
+      rr(-14, 77, 42, 1, '#cfeaff');
+    } else if (m.type === 'fin') {
+      var F = '#3a4a66';
+      rr(0, 74, 12, 4, F); rr(2, 70, 8, 4, F); rr(4, 66, 5, 4, F); rr(5, 63, 3, 3, F); rr(5, 67, 1, 9, '#6a7ea0');
+      rr(-14, 77, 12, 1, '#ffffff'); rr(-24, 78, 8, 1, '#ffffff'); rr(12, 77, 8, 1, '#ffffff');
+    } else {
+      var Wc = '#2f4a7a';
+      rr(0, 72, 34, 6, Wc); rr(4, 69, 26, 3, Wc); rr(8, 67, 14, 2, Wc); rr(28, 71, 2, 2, '#14141c'); rr(2, 76, 30, 1, '#8fb0d8');
+      rr(-10, 66, 10, 3, Wc); rr(-14, 62, 5, 4, Wc); rr(-6, 63, 5, 3, Wc);
+      if (Math.sin(T * 6 + m.ph) > 0) { rr(18, 56, 2, 12, '#cfeaff'); rr(15, 54, 8, 3, '#cfeaff'); }
+    }
+  }
+
   function drawRoom(){
-    /* shared workshop */
-    R(0, 0, 250, 84, '#2a3652'); R(0, 78, 250, 6, '#1d263b');
-    for (var y = 84; y < 240; y += 12) for (var x = 0; x < 250; x += 12) R(x, y, 12, 12, ((x + y) / 12) % 2 ? '#6d5d4c' : '#74644f');
-    /* Kaido's office */
-    R(254, 0, 146, 84, '#3b2540'); R(254, 78, 146, 6, '#2a1a2e');
-    for (var yy = 84; yy < 240; yy += 8) R(254, yy, 146, 8, (yy / 8) % 2 ? '#4a3342' : '#523a4a');
-    /* whiteboard */
-    R(24, 14, 84, 46, '#3b3f4d'); R(27, 17, 78, 40, '#f4f6fb');
-    R(33, 24, 34, 2, '#5b7bd9'); R(33, 31, 50, 2, '#d95b5b'); R(33, 38, 28, 2, '#3fae6a'); R(33, 45, 42, 2, '#5b7bd9');
-    R(86, 22, 12, 12, '#ffd166'); R(89, 25, 6, 6, '#fff3c4');
-    /* window */
-    R(122, 10, 56, 44, '#0f1626'); R(125, 13, 50, 38, '#8ec5ff'); R(125, 13, 50, 12, '#a9d6ff');
-    R(149, 13, 2, 38, '#0f1626'); R(125, 31, 50, 2, '#0f1626'); R(130, 18, 6, 6, '#fff1a8');
-    /* plant */
-    R(18, 124, 14, 14, '#5a3a22'); R(20, 126, 10, 10, '#6d4a2d');
-    R(16, 106, 4, 18, '#2f8f4e'); R(22, 98, 4, 26, '#3fae6a'); R(28, 108, 4, 16, '#2f8f4e');
-    /* cooler */
-    R(204, 118, 18, 32, '#cfd6e6'); R(206, 100, 14, 20, '#9fd8ff'); R(208, 102, 10, 6, '#c8ecff'); R(210, 126, 4, 4, '#7a8099');
-    /* shared rug */
-    R(40, 150, 170, 14, 'rgba(120,40,70,.0)');
+    var x, y, i;
+    /* ===== THOUSAND SUNNY: main deck ===== */
+    R(0, 0, 250, 40, '#7ec8f0'); R(0, 40, 250, 24, '#a8defa');
+    function drift(base, sp){ var v = (base - T * sp) % 330; if (v < 0) v += 330; return v - 60; }
+    var c1 = drift(40, 4), c2 = drift(150, 6), c3 = drift(260, 3);
+    R(c1, 18, 28, 7, '#ffffff'); R(c1 + 8, 14, 18, 6, '#ffffff');
+    R(c2, 34, 24, 6, '#ffffff'); R(c2 + 6, 31, 14, 5, '#ffffff');
+    R(c3, 26, 26, 6, '#ffffff'); R(c3 + 6, 22, 14, 5, '#ffffff');
+    R(222, 6, 12, 14, '#ffe066'); R(219, 9, 18, 8, '#ffe066');
+    var sb = Math.round(Math.sin(T * 1.3) * 1.4);
+    R(0, 62 + sb, 250, 22, '#2f7fd0'); R(0, 72 + sb, 250, 12, '#2a72bf');
+    var o1 = Math.floor((T * 14) % 20), o2 = Math.floor((T * 8) % 20);
+    for (x = -20; x < 250; x += 20) { R(x - o1 + 20, 66 + sb, 10, 2, '#6fb4f0'); R(x - o2 + 30, 75 + sb, 10, 2, '#6fb4f0'); R(x - o1 + 28, 70 + sb, 6, 1, '#8fcaf6'); }
+    monsters.forEach(drawMonster);
+    R(0, 78, 250, 6, '#8a5a34'); R(0, 78, 250, 2, '#b07a45');
+    for (x = 6; x < 250; x += 24) R(x, 70, 3, 10, '#6e4526');
+    for (y = 84; y < 240; y += 12) {
+      R(0, y, 250, 12, (y / 12) % 2 ? '#b9854d' : '#c08c54'); R(0, y, 250, 1, '#8a5f34');
+      for (x = ((y / 12) % 2 ? 0 : 20); x < 250; x += 40) R(x, y, 1, 12, '#8a5f34');
+    }
+    /* aft cabin wall with the job board */
+    R(22, 8, 86, 58, '#9a6a3c'); R(22, 8, 86, 3, '#b07a45'); R(22, 63, 86, 3, '#6e4526');
+    R(30, 16, 70, 44, '#6e4526'); R(33, 19, 64, 38, '#d9b77a');
+    R(38, 23, 16, 12, '#f4ecd0'); R(58, 24, 16, 10, '#f4ecd0'); R(78, 23, 14, 14, '#f4ecd0'); R(40, 40, 20, 12, '#f4ecd0'); R(66, 42, 24, 10, '#f4ecd0');
+    R(45, 22, 2, 2, '#d43a3a'); R(65, 23, 2, 2, '#d43a3a'); R(84, 22, 2, 2, '#d43a3a'); R(49, 39, 2, 2, '#d43a3a'); R(76, 41, 2, 2, '#d43a3a');
+    /* mast, sail and Straw Hat Jolly Roger */
+    R(147, 0, 6, 80, '#6e4526'); R(149, 0, 2, 80, '#8a5a34');
+    R(112, 6, 76, 50, '#f6f1e2'); R(112, 6, 76, 3, '#e4dcc4'); R(112, 53, 76, 3, '#e4dcc4'); R(131, 6, 1, 50, '#e4dcc4'); R(169, 6, 1, 50, '#e4dcc4');
+    R(142, 22, 16, 14, '#14141c'); R(144, 24, 12, 10, '#f6f1e2');
+    R(146, 27, 3, 3, '#14141c'); R(151, 27, 3, 3, '#14141c'); R(149, 31, 2, 2, '#14141c'); R(146, 34, 8, 1, '#14141c');
+    for (i = 0; i < 12; i++) { R(137 + i * 2, 36 + Math.floor(i * 0.9), 3, 2, '#14141c'); R(161 - i * 2, 36 + Math.floor(i * 0.9), 3, 2, '#14141c'); }
+    R(139, 17, 22, 3, '#f0d060'); R(143, 11, 14, 7, '#f0d060'); R(143, 16, 14, 2, '#d43a3a');
+    R(153, 0, 18 + Math.round(2 * Math.sin(T * 5)), 10, '#14141c'); R(158, 3 + Math.round(Math.sin(T * 5)), 4, 4, '#f6f1e2');
+    /* lion figurehead at the bow */
+    R(226, 50, 22, 24, '#ffd23a'); R(224, 54, 26, 16, '#ffd23a'); R(230, 58, 14, 12, '#f6a82a');
+    R(233, 62, 2, 2, '#14141c'); R(239, 62, 2, 2, '#14141c'); R(236, 66, 3, 2, '#14141c'); R(234, 69, 7, 1, '#14141c');
+    /* tangerine tree */
+    R(18, 124, 14, 14, '#5a3a22'); R(20, 126, 10, 10, '#6d4a2d'); R(23, 108, 4, 16, '#6e4526');
+    R(12, 92, 26, 18, '#2f8f4e'); R(16, 86, 18, 10, '#3fae6a');
+    R(16, 96, 3, 3, '#ff9a1f'); R(26, 92, 3, 3, '#ff9a1f'); R(30, 100, 3, 3, '#ff9a1f'); R(20, 102, 3, 3, '#ff9a1f');
+    /* barrel */
+    R(204, 126, 18, 24, '#8a5a34'); R(206, 122, 14, 6, '#a8723e');
+    R(204, 128, 18, 3, '#3a2a1a'); R(204, 138, 18, 3, '#3a2a1a'); R(204, 146, 18, 3, '#3a2a1a'); R(208, 132, 2, 14, '#b07a45');
+
+    /* ===== ONIGASHIMA: Kaido's hall ===== */
+    R(254, 0, 146, 84, '#2d1a3a'); R(254, 78, 146, 6, '#1a0f22');
+    for (x = 266; x < 396; x += 30) { R(x, 18, 26, 52, '#f1e6c8'); R(x + 12, 18, 1, 52, '#bba97a'); R(x, 42, 26, 1, '#bba97a'); R(x, 18, 26, 2, '#5a2a2a'); }
+    R(258, 0, 8, 84, '#a3282a'); R(392, 0, 8, 84, '#a3282a'); R(258, 0, 2, 84, '#c9494a'); R(392, 0, 2, 84, '#c9494a');
+    R(272, 0, 10, 14, '#d43a3a'); R(274, 0, 6, 2, '#14141c'); R(322, 0, 10, 14, '#d43a3a'); R(324, 0, 6, 2, '#14141c'); R(366, 0, 10, 14, '#d43a3a'); R(368, 0, 6, 2, '#14141c');
+    for (y = 84; y < 240; y += 24) for (x = 254; x < 400; x += 48) {
+      R(x, y, 48, 24, (((x - 254) / 48 + y / 24) % 2) ? '#b9b36a' : '#aca662'); R(x, y, 48, 1, '#4a4520'); R(x, y, 1, 24, '#4a4520');
+    }
+    /* dragon banner */
+    R(330, 14, 44, 52, '#1d2f6e'); R(330, 14, 44, 2, '#f2c230'); R(330, 64, 44, 2, '#f2c230'); R(330, 14, 2, 52, '#f2c230'); R(372, 14, 2, 52, '#f2c230');
+    R(344, 22, 18, 4, '#f2c230'); R(358, 26, 4, 10, '#f2c230'); R(344, 34, 18, 4, '#f2c230'); R(344, 38, 4, 10, '#f2c230'); R(344, 46, 20, 4, '#f2c230'); R(360, 18, 6, 4, '#f2c230'); R(364, 20, 2, 2, '#14141c');
+    /* sake barrels and weapon rack */
+    R(266, 50, 16, 24, '#8a5a34'); R(284, 50, 16, 24, '#8a5a34'); R(275, 30, 16, 20, '#a8723e');
+    R(266, 54, 16, 2, '#3a2a1a'); R(266, 66, 16, 2, '#3a2a1a'); R(284, 54, 16, 2, '#3a2a1a'); R(284, 66, 16, 2, '#3a2a1a'); R(275, 36, 16, 2, '#3a2a1a');
+    R(268, 14, 34, 3, '#5a3a22'); R(272, 17, 2, 10, '#c9c9d1'); R(282, 17, 2, 10, '#c9c9d1'); R(292, 17, 2, 10, '#c9c9d1');
+    /* rug and plant */
+    R(300, 160, 100, 50, 'rgba(110,30,50,.7)'); R(304, 164, 92, 42, 'rgba(160,40,60,.7)'); R(310, 170, 80, 30, 'rgba(110,30,50,.7)');
+    R(382, 108, 14, 14, '#5a3a22'); R(384, 110, 10, 10, '#6d4a2d'); R(380, 92, 4, 16, '#2f8f4e'); R(386, 84, 4, 24, '#3fae6a'); R(392, 94, 4, 14, '#2f8f4e');
     /* dividing wall with door */
-    R(248, 0, 6, 118, '#14151c'); R(248, 152, 6, 88, '#14151c');
-    R(248, 0, 2, 118, '#2a2c3a'); R(248, 152, 2, 88, '#2a2c3a');
+    R(248, 0, 6, 118, '#3a2412'); R(248, 152, 6, 88, '#3a2412'); R(248, 0, 2, 118, '#6e4526'); R(248, 152, 2, 88, '#6e4526');
     R(246, 116, 10, 3, '#c9a24a'); R(246, 151, 10, 3, '#c9a24a');
     R(232, 100, 30, 10, '#c9a24a'); R(234, 102, 26, 6, '#2b2210'); R(243, 103, 8, 4, '#c9a24a');
-    /* Kaido office furniture */
-    R(262, 8, 44, 66, '#4a2f1e');
-    for (var s = 0; s < 4; s++) {
-      R(265, 12 + s * 16, 38, 2, '#2c1a10');
-      var cols = ['#b83a4a','#3a6ab8','#d9a93a','#3aa36a','#8a4ab8','#cfcfdc'];
-      for (var b = 0; b < 8; b++) R(265 + b * 5, 14 + s * 16 - 0, 4, 12, cols[(b + s) % cols.length]);
-    }
-    R(334, 14, 40, 48, '#7a1f2e'); R(337, 17, 34, 42, '#9b2a3c'); R(348, 28, 12, 12, '#d9b24a'); R(351, 31, 6, 6, '#7a1f2e');
-    R(320, 120, 60, 40, 'rgba(0,0,0,0)');
-    R(300, 160, 100, 50, 'rgba(110,30,50,.65)'); R(304, 164, 92, 42, 'rgba(140,40,64,.65)');
-    R(382, 108, 14, 14, '#5a3a22'); R(384, 110, 10, 10, '#6d4a2d'); R(380, 92, 4, 16, '#2f8f4e'); R(386, 84, 4, 24, '#3fae6a'); R(392, 94, 4, 14, '#2f8f4e');
     drawDevBay();
   }
 
+  /* ===== below deck: crew quarters ===== */
   function drawDevBay(){
-    R(0, 240, W, 4, '#14151c');
-    for (var y = 244; y < H; y += 12) for (var x = 0; x < W; x += 12) R(x, y, 12, 12, ((x + y) / 12) % 2 ? '#39425a' : '#3e4862');
-    R(0, 244, W, 2, '#7a86a8');
-    /* lounge in the spare slot */
-    R(306, 372, 86, 12, '#8f3a54'); R(302, 380, 94, 28, '#7a2f45'); R(310, 386, 78, 16, '#8f3a54'); R(302, 404, 4, 8, '#46281a'); R(392, 404, 4, 8, '#46281a');
-    R(330, 418, 38, 8, '#8a5a34'); R(334, 426, 4, 8, '#5f3d22'); R(360, 426, 4, 8, '#5f3d22'); R(344, 414, 8, 4, '#d9d9e6');
+    var x, y;
+    R(0, 240, W, 4, '#2a1a0e');
+    for (y = 244; y < H; y += 12) {
+      R(0, y, W, 12, (y / 12) % 2 ? '#5a3d24' : '#634329'); R(0, y, W, 1, '#3a2614');
+      for (x = ((y / 12) % 2 ? 0 : 24); x < W; x += 48) R(x, y, 1, 12, '#3a2614');
+    }
+    R(0, 244, W, 2, '#a8723e');
+    /* lounge: couch, round table with a big piece of meat, treasure chest */
+    R(306, 372, 86, 12, '#2f5fa8'); R(302, 380, 94, 28, '#244a86'); R(310, 386, 78, 16, '#2f5fa8'); R(302, 404, 4, 8, '#3a2614'); R(392, 404, 4, 8, '#3a2614');
+    R(330, 418, 38, 8, '#8a5a34'); R(334, 426, 4, 8, '#5f3d22'); R(360, 426, 4, 8, '#5f3d22');
+    R(340, 411, 14, 8, '#b5562b'); R(342, 412, 8, 3, '#d9804a'); R(354, 413, 5, 3, '#f4f4ea'); R(337, 413, 4, 3, '#f4f4ea');
+    R(310, 330, 28, 16, '#8a5a34'); R(310, 330, 28, 4, '#a8723e'); R(310, 338, 28, 2, '#f2c230'); R(322, 335, 4, 6, '#f2c230');
     R(376, 348, 14, 14, '#5a3a22'); R(378, 350, 10, 10, '#6d4a2d'); R(374, 330, 4, 18, '#2f8f4e'); R(380, 322, 4, 26, '#3fae6a'); R(386, 332, 4, 16, '#2f8f4e');
   }
 
   function drawCubicle(i, working, t){
     var q = cubPos(i), x0 = q.x0, y0 = q.y0, cx = x0 + 45;
-    R(x0 + 4, y0 + 8, 82, 82, '#4b5573');
-    R(x0, y0, 90, 8, '#6c7898'); R(x0, y0, 90, 2, '#8e9ab8');
-    R(x0, y0, 4, 90, '#6c7898'); R(x0 + 86, y0, 4, 90, '#6c7898');
-    R(x0 + 32, y0 + 11, 26, 6, '#c9a24a'); R(x0 + 34, y0 + 12, 22, 4, '#2b2210');
-    R(x0 + 14, y0 + 40, 62, 8, '#8a5a34'); R(x0 + 14, y0 + 48, 62, 3, '#5f3d22');
-    R(x0 + 16, y0 + 51, 4, 12, '#5f3d22'); R(x0 + 70, y0 + 51, 4, 12, '#5f3d22');
+    R(x0 + 4, y0 + 8, 82, 82, '#7a5530');
+    R(x0, y0, 90, 8, '#8a5a34'); R(x0, y0, 90, 2, '#b07a45');
+    R(x0, y0, 4, 90, '#8a5a34'); R(x0 + 86, y0, 4, 90, '#8a5a34');
+    R(x0 + 8, y0 + 11, 16, 16, '#3a2614'); R(x0 + 10, y0 + 13, 12, 12, '#5fb4e8'); R(x0 + 10, y0 + 21, 12, 4, '#2f7fd0');
+    R(x0 + 56, y0 + 11, 26, 6, '#c9a24a'); R(x0 + 58, y0 + 12, 22, 4, '#2b2210');
+    R(x0 + 14, y0 + 40, 62, 8, '#a8723e'); R(x0 + 14, y0 + 48, 62, 3, '#6e4526');
+    R(x0 + 16, y0 + 51, 4, 12, '#6e4526'); R(x0 + 70, y0 + 51, 4, 12, '#6e4526');
     R(cx - 10, y0 + 22, 20, 15, '#1a1d28');
     R(cx - 8, y0 + 24, 16, 10, working ? ((Math.floor(t * 4) % 2) ? '#4fc3f7' : '#7be0ff') : '#2a3042');
     R(cx - 3, y0 + 37, 6, 3, '#1a1d28'); R(x0 + 66, y0 + 35, 6, 5, '#d9d9e6');
@@ -595,7 +664,7 @@
   var last = performance.now(), clock = 0;
   function loop(now){
     var dt = Math.min(0.1, (now - last) / 1000); last = now; clock += dt;
-    update(dt);
+    update(dt); T = clock;
     ctx.clearRect(0, 0, W, H);
     drawRoom();
     var home = {}; AGENTS.forEach(function(a){ home[a.home] = a; });
