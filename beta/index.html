@@ -4379,6 +4379,7 @@ function renderPlay() {
     ['#/vs/0/0', 'Anime vs anime', 'Compare two shows side by side.', 'linear-gradient(120deg,#1e293b,#0e7490)'],
     ...(festOn() || festPreview() ? [['#/festival', 'New Year festival', festOn() ? 'Draw today\u2019s fortune and light a lantern.' : 'Preview: opens 31 December.', 'linear-gradient(120deg,#b91c1c,#b45309 55%,#0b0b0c)']] : []),
     ['#/emoji', 'Emoji puzzle', `Daily puzzle #${puzzleNo(dayNum())}: guess the anime from emoji.`, 'linear-gradient(120deg,#a16207,#0f766e)'],
+    ['#/trivia', 'Daily trivia', 'Five anime questions a day. Build a streak!', 'linear-gradient(120deg,#0f766e,#1d4ed8)'],
     ['#/duels', 'Dragon duels', 'Battle rivals and friends\u2019 dragons for XP.', 'linear-gradient(120deg,#0b0b0c,#be123c)'],
     ['#/raid', 'Boss raid', `This week: ${BOSSES[((brNow().w % 4) + 4) % 4].n}. Every action hits it!`, 'linear-gradient(120deg,#7f1d1d,#0b0b0c)'],
     ['#/expeditions', 'Dragon expeditions', expNow() ? (expBack() ? 'Your dragon is back with loot!' : 'Your dragon is out exploring.') : 'Send your dragon on an adventure.', 'linear-gradient(120deg,#4c1d95,#0e7490)'],
@@ -7637,6 +7638,38 @@ async function renderEmoji() {
     saveEm(); queueAch(); renderEmoji(); };
 }
 
+const TRIVIA = [["Which studio made Spirited Away?", ["Studio Ghibli", "Madhouse", "Bones", "Sunrise"], 0], ["What is Naruto's home village?", ["Hidden Sand Village", "Hidden Leaf Village", "Hidden Mist Village", "Hidden Cloud Village"], 1], ["In One Piece, what is Luffy's dream?", ["Find the All Blue", "Draw a map of the world", "Become Pirate King", "Become the greatest swordsman"], 2], ["Who wrote the Attack on Titan manga?", ["Eiichiro Oda", "Tite Kubo", "Masashi Kishimoto", "Hajime Isayama"], 3], ["What is the core law of alchemy in Fullmetal Alchemist?", ["Equivalent exchange", "Power through pain", "Balance of elements", "Life for life"], 0], ["What is the shinigami who drops the Death Note called?", ["Rem", "Ryuk", "Light", "Kira"], 1], ["What is Goku's Saiyan birth name?", ["Raditz", "Bardock", "Kakarot", "Vegeta"], 2], ["Who directed My Neighbor Totoro?", ["Makoto Shinkai", "Satoshi Kon", "Mamoru Hosoda", "Hayao Miyazaki"], 3], ["What is Tanjiro's younger sister called in Demon Slayer?", ["Nezuko", "Kanao", "Shinobu", "Mitsuri"], 0], ["What power does All Might pass to Deku in My Hero Academia?", ["All For One", "One For All", "Half-Cold Half-Hot", "Explosion"], 1], ["What job do Spike and Jet have in Cowboy Bebop?", ["Pilots", "Detectives", "Bounty hunters", "Smugglers"], 2], ["What is the first name of Sailor Moon's civilian alter ego?", ["Ami", "Rei", "Minako", "Usagi"], 3], ["What are the giant enemies called in Neon Genesis Evangelion?", ["Angels", "Titans", "Kaiju", "Demons"], 0], ["Who is Gon's father in Hunter x Hunter?", ["Kite", "Ging", "Leorio", "Netero"], 1], ["What is Ash's first Pokémon in the anime?", ["Charmander", "Bulbasaur", "Pikachu", "Squirtle"], 2], ["Who is Sukuna's vessel in Jujutsu Kaisen?", ["Megumi Fushiguro", "Satoru Gojo", "Nobara Kugisaki", "Yuji Itadori"], 3], ["What is the name of Ichigo's sword in Bleach?", ["Zangetsu", "Senbonzakura", "Zabimaru", "Hyorinmaru"], 0], ["Which sport is Haikyu!! about?", ["Basketball", "Volleyball", "Tennis", "Soccer"], 1], ["Who directed Your Name?", ["Hayao Miyazaki", "Isao Takahata", "Makoto Shinkai", "Mamoru Hosoda"], 2], ["Which studio animated Demon Slayer?", ["MAPPA", "Wit Studio", "Kyoto Animation", "ufotable"], 3], ["What is Okabe's lab called in Steins;Gate?", ["Future Gadget Laboratory", "Time Machine Club", "Phone Microwave Lab", "SERN Lab"], 0], ["What special ability does Anya have in Spy x Family?", ["Super strength", "Reading minds", "Invisibility", "Time travel"], 1], ["What is Denji's devil partner called in Chainsaw Man?", ["Power", "Aki", "Pochita", "Makima"], 2], ["What race is Frieren?", ["Human", "Dwarf", "Demon", "Elf"], 3], ["What is the name of Lelouch's power in Code Geass?", ["Geass", "Nen", "Stand", "Quirk"], 0], ["What is Kirito's real name in Sword Art Online?", ["Kirito Asuna", "Kazuto Kirigaya", "Keita Kirigaya", "Klein Sato"], 1], ["Who is Mob's mentor in Mob Psycho 100?", ["Dimple", "Teruki", "Reigen", "Ritsu"], 2], ["What does Asta lack in Black Clover?", ["Strength", "Friends", "Speed", "Magic power"], 3], ["Who is Edward Elric's younger brother?", ["Alphonse", "Roy", "Winry", "Scar"], 0], ["Which anime features the Survey Corps?", ["Fire Force", "Attack on Titan", "Vinland Saga", "Seraph of the End"], 1], ["Which anime features the Straw Hat Pirates?", ["Black Lagoon", "Fairy Tail", "One Piece", "Gintama"], 2], ["Which anime features the Soul Society?", ["Naruto", "Yu Yu Hakusho", "Fullmetal Alchemist", "Bleach"], 3], ["Which anime features cursed energy?", ["Jujutsu Kaisen", "Demon Slayer", "Chainsaw Man", "Dr. Stone"], 0], ["Which anime features Stands?", ["Hunter x Hunter", "JoJo's Bizarre Adventure", "Fairy Tail", "Toriko"], 1], ["In Dragon Ball, how many Dragon Balls summon the dragon?", ["5", "9", "7", "12"], 2], ["What does Saitama need to defeat enemies in One Punch Man?", ["Ten punches", "A special sword", "A power-up", "One punch"], 3], ["Which studio animated season 1 of Attack on Titan?", ["Wit Studio", "MAPPA", "Bones", "Trigger"], 0], ["What is Light Yagami's alias in Death Note?", ["L", "Kira", "Near", "Mello"], 1], ["What is the name of the ship Luffy's crew sails first?", ["Thousand Sunny", "Moby Dick", "Going Merry", "Red Force"], 2]];
+const TK = 'animescout.trivia.v1';
+let tv = {stats: {played: 0, streak: 0, max: 0, lastDay: -1, best: 0}, today: null};
+try { const x = JSON.parse(localStorage.getItem(TK)); if (x?.stats) tv = {stats: {...tv.stats, ...x.stats}, today: x.today || null}; } catch {}
+const saveTv = () => { try { localStorage.setItem(TK, JSON.stringify(tv)); } catch {} };
+function triviaSet(day) { const order = TRIVIA.map((_, i) => i), r = seeded(4421); for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const start = (((day - G_DAY1) * 5) % order.length + order.length) % order.length; return Array.from({length: 5}, (_, i) => order[(start + i) % order.length]); }
+function renderTrivia() {
+  document.title = 'Daily trivia — AnimeScout';
+  const d = dayNum(), set = triviaSet(d);
+  if (tv.today?.day !== d) { tv.today = {day: d, answers: [], done: false}; saveTv(); }
+  const t = tv.today, n = t.answers.length;
+  const score = t.answers.filter((a, i) => a === TRIVIA[set[i]][2]).length;
+  if (n >= 5) {
+    if (!t.done) { t.done = true; const s = tv.stats; s.played++; s.streak = s.lastDay === d - 1 ? s.streak + 1 : 1; s.lastDay = d; s.max = Math.max(s.max, s.streak); s.best = Math.max(s.best, score); saveTv(); if (score >= 4) confetti(80); }
+    const grid = t.answers.map((a, i) => a === TRIVIA[set[i]][2] ? '🟩' : '🟥').join('');
+    app.innerHTML = `<section class="wrap emroom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Daily trivia · #${puzzleNo(d)}</p><h1 class="pgtitle">You scored ${score}/5</h1></div><a class="btn ghost" href="#/play">All games</a></div>
+      <div class="emdone ${score >= 4 ? 'win' : ''}"><p style="font-size:28px;margin:0">${grid}</p><p>${tv.stats.streak > 1 ? `🔥 ${tv.stats.streak}-day streak · ` : ''}Best streak ${tv.stats.max} · Best score ${tv.stats.best}/5</p>
+      <ol class="emhints">${t.answers.map((a, i) => { const q = TRIVIA[set[i]]; return `<li>${a === q[2] ? '✅' : '❌'} ${esc(q[0])} <b>${esc(q[1][q[2]])}</b></li>`; }).join('')}</ol>
+      <div class="linkrow" style="margin:0"><button class="btn" id="tvShare">Share result</button></div><p class="hint">New questions every day.</p></div></section>`;
+    document.getElementById('tvShare').onclick = e => copyText(`AnimeScout Trivia #${puzzleNo(d)}\n${score}/5 ${grid}\nsot-animescout.com/#/trivia`, e.currentTarget);
+    return;
+  }
+  const q = TRIVIA[set[n]];
+  app.innerHTML = `<section class="wrap emroom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Daily trivia · #${puzzleNo(d)} · Question ${n + 1} of 5</p><h1 class="pgtitle">${esc(q[0])}</h1></div><a class="btn ghost" href="#/play">All games</a></div>
+    <div class="emtries" role="img" aria-label="Question ${n + 1} of 5">${Array.from({length: 5}, (_, i) => `<i class="${i < n ? (t.answers[i] === TRIVIA[set[i]][2] ? 'ok' : 'no') : ''}"></i>`).join('')}</div>
+    <div class="pickq" style="display:grid;gap:10px;max-width:560px;border:0;padding:0;background:none">${q[1].map((o, i) => `<button class="btn ghost" data-tv="${i}" style="min-height:48px;justify-content:flex-start;text-align:left">${esc(o)}</button>`).join('')}</div>
+    <p class="hint" role="status" id="tvMsg">${tv.stats.streak > 0 ? `🔥 ${tv.stats.streak}-day streak. ` : ''}Pick one answer.</p></section>`;
+  app.onclick = null;
+  app.querySelectorAll('[data-tv]').forEach(b => b.onclick = () => { const i = Number(b.dataset.tv); t.answers.push(i); saveTv(); if (i === q[2]) petSay('Correct!', 'jump'); else petSay('Not this time!', 'hop'); renderTrivia(); });
+}
+
 /* ================= Dragon duels ================= */
 const DUEL_RIVALS = [
   {name: 'Mochi', who: 'a wild dragon', d: -1, col: {b: '#f9a8d4', y: '#fef3c7', w: '#be185d', f: '#f472b6', e: '#3b82f6'}, outfit: 'flower'},
@@ -7796,7 +7829,7 @@ function route() {
   const qi = h.indexOf('?');
   if (qi >= 0 && BROWSE_KINDS.includes(h.slice(0, qi).split('/')[0])) { qs = h.slice(qi + 1); h = h.slice(0, qi); }
   const [kind, ...rest] = h.split('/');
-  const navKey = kind === 'import' ? 'lists' : ['play', 'guess', 'quiz', 'vs', 'tiers', 'wheel', 'whoami', 'guess-character', 'leaderboard', 'cards', 'advent', 'stand', 'secrets', 'bracket', 'match', 'league', 'dragons', 'takes', 'expeditions', 'raid', 'emoji', 'duels', 'festival'].includes(kind) ? 'play' : ['lists', 'season', 'schedule', 'free', 'top', 'powers'].includes(kind) ? kind : kind ? '-' : '';
+  const navKey = kind === 'import' ? 'lists' : ['play', 'guess', 'quiz', 'vs', 'tiers', 'wheel', 'whoami', 'guess-character', 'leaderboard', 'cards', 'advent', 'stand', 'secrets', 'bracket', 'match', 'league', 'dragons', 'takes', 'expeditions', 'raid', 'emoji', 'trivia', 'duels', 'festival'].includes(kind) ? 'play' : ['lists', 'season', 'schedule', 'free', 'top', 'powers'].includes(kind) ? kind : kind ? '-' : '';
   document.querySelectorAll('[data-nav]').forEach(a => a.setAttribute('aria-current', a.dataset.nav === navKey ? 'page' : 'false'));
   paintTabbar(kind, navKey);
   const arg = decodeURIComponent(rest.join('/') || '');
@@ -7825,6 +7858,7 @@ function route() {
   if (kind === 'expeditions') { window.scrollTo(0, 0); return renderExpeditions(); }
   if (kind === 'raid') { window.scrollTo(0, 0); return renderRaid(); }
   if (kind === 'emoji') { window.scrollTo(0, 0); return renderEmoji(); }
+  if (kind === 'trivia') { window.scrollTo(0, 0); return renderTrivia(); }
   if (kind === 'duels') { window.scrollTo(0, 0); return renderDuels(rest[0] ? decodeURIComponent(rest[0]) : ''); }
   if (kind === 'festival') { window.scrollTo(0, 0); return renderFestival(); }
   if (kind === 'takes') { window.scrollTo(0, 0); return renderTakes(); }
