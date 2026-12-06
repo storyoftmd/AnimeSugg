@@ -45,6 +45,8 @@
   .who { font-size:12px; font-weight:600; padding:1px 8px; border-radius:99px; background:#2b3350; }
   .sev { font-size:12px; font-weight:700; padding:1px 8px; border-radius:99px; color:#10131b; }
   .stt { color:var(--mute); font-size:12px; margin-left:auto; }
+  .cards.crew { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .cards.crew .card { padding:10px; } .cards.crew .card h2 { font-size:15px; }
   .legend { color:var(--mute); font-size:13px; line-height:1.7; }
   .legend b { color:var(--ink); }
   .empty { color:var(--mute); font-size:14px; }
@@ -61,13 +63,20 @@
   </div>
 
   <div class="stage" id="stage">
-    <canvas id="c" width="400" height="240" aria-label="Pixel office: a shared workshop floor and Kaido's private office"></canvas>
+    <canvas id="c" width="400" height="440" aria-label="Pixel office: a shared workshop, Kaido's private office, and a dev bay with seven cubicles"></canvas>
     <div class="room" style="left:1%">WORKSHOP</div>
     <div class="room" style="left:64%">KAIDO'S OFFICE</div>
+    <div class="room" style="left:1%;top:56%">DEV BAY: STANDBY CREW</div>
     <div id="overlays"></div>
   </div>
 
   <div class="cards" id="cards"></div>
+
+  <div class="panel">
+    <h3>Standby crew (7)</h3>
+    <p class="empty" style="margin:0 0 10px">No schedule. They do nothing until you assign them a task.</p>
+    <div class="cards crew" id="crewCards" style="margin-top:0"></div>
+  </div>
 
   <div class="panel">
     <h3>What they're working on</h3>
@@ -80,6 +89,7 @@
       <span class="sev" style="background:#ff6b6b">RED</span> urgent, check now</div>
     <div style="margin-top:8px"><b>Shifts (Eastern time, Sun / Mon / Thu):</b> Chopper 12:00 AM, Law 12:30 AM, Kaido 1:00 AM (overnight).
       Nothing goes live until you approve it and merge the pull request.</div>
+    <div style="margin-top:8px"><b>Standby crew:</b> Luffy, Sanji, Brook, Franky, Zoro, Robin and Doflamingo have no schedule. They do nothing until you assign them a task.</div>
   </div>
 </div>
 
@@ -87,7 +97,7 @@
 (function(){
   var REPO = 'storyoftmd/AnimeSugg';
   var API = 'https://api.github.com/repos/' + REPO;
-  var W = 400, H = 240;
+  var W = 400, H = 440;
   var canvas = document.getElementById('c');
   var ctx = canvas.getContext('2d');
   ctx.imageSmoothingEnabled = false;
@@ -104,7 +114,20 @@
     doorOut:     {x:234, y:138, label:"outside Kaido's door"},
     doorIn:      {x:268, y:138, label:'inside the door'}
   };
-  function room(x){ return x >= 252 ? 'k' : 's'; }
+  function room(x, y){ return (x >= 252 && y < 240) ? 'k' : 's'; }
+
+  /* Standby crew: no schedule, they wait in their cubicles until the owner assigns work */
+  var CREW = [
+    { id:'luffy',     key:'Luffy',     name:'Monkey D. Luffy',        title:'Lead Builder',                 tag:'Luffy',     h:38 },
+    { id:'sanji',     key:'Sanji',     name:'Vinsmoke Sanji',         title:'UX and Design Polish',         tag:'Sanji',     h:42 },
+    { id:'brook',     key:'Brook',     name:'Brook',                  title:'Sound, Motion and Delight',    tag:'Brook',     h:46 },
+    { id:'franky',    key:'Franky',    name:'Franky',                 title:'Engineering and Performance',  tag:'Franky',    h:46 },
+    { id:'zoro',      key:'Zoro',      name:'Roronoa Zoro',           title:'Testing and Regression Guard', tag:'Zoro',      h:42 },
+    { id:'robin',     key:'Robin',     name:'Nico Robin',             title:'Research, Data and Docs',      tag:'Robin',     h:44 },
+    { id:'doflamingo',key:'Doflamingo',name:'Donquixote Doflamingo',  title:'Growth and Promotion',         tag:'Doflamingo',h:52 }
+  ];
+  function cubPos(i){ var row = i < 4 ? 0 : 1, col = i < 4 ? i : i - 4; return { x0: 8 + col * 98, y0: row ? 348 : 252 }; }
+  CREW.forEach(function(c, i){ var q = cubPos(i); PLACES['cub' + c.id] = { x:q.x0 + 45, y:q.y0 + 84, label:'in the cubicle' }; });
 
   var AGENTS = [
     { id:'chopper', key:'Chopper', name:'Tony Chopper', title:'Site Doctor', home:'deskChopper', shift:{h:0,m:0},
@@ -114,6 +137,10 @@
     { id:'law', key:'Law', name:'Trafalgar Law', title:'Strategist & Builder', home:'deskLaw', shift:{h:0,m:30},
       x:168, y:186, speed:22, h:48, off:10 }
   ];
+  CREW.forEach(function(c){
+    AGENTS.push({ id:c.id, key:c.key, name:c.name, title:c.title, tagName:c.tag, crew:true, home:'cub' + c.id,
+      x:PLACES['cub' + c.id].x, y:PLACES['cub' + c.id].y + 2, speed:18, h:c.h, off:0 });
+  });
   var MOODS = { busy:{c:'#5fd68a', n:'Working'}, idle:{c:'#8b93ad', n:'Idle'}, wait:{c:'#ffd166', n:'Waiting'} };
   var SEV_COL = { RED:'#ff6b6b', YELLOW:'#ffd166', GREEN:'#5fd68a' };
 
@@ -124,7 +151,7 @@
   /* ---------- helpers ---------- */
   function short(s, n){ s = String(s || ''); n = n || 38; return s.length > n ? s.slice(0, n - 1) + '…' : s; }
   function parseTitle(t){
-    var m = /^\s*\[(Chopper|Law|Kaido)\]\s*(?:\[(RED|YELLOW|GREEN)\])?\s*(.*)$/i.exec(t || '');
+    var m = /^\s*\[(Chopper|Law|Kaido|Luffy|Sanji|Brook|Franky|Zoro|Robin|Doflamingo)\]\s*(?:\[(RED|YELLOW|GREEN)\])?\s*(.*)$/i.exec(t || '');
     if (!m) return { who:null, sev:null, text:t || '' };
     var w = m[1].toLowerCase(); w = w.charAt(0).toUpperCase() + w.slice(1);
     return { who:w, sev:m[2] ? m[2].toUpperCase() : null, text:m[3] };
@@ -144,6 +171,7 @@
 
   /* ---------- shifts (Eastern / Bahamas) ---------- */
   function nextShift(ag){
+    if (ag.crew) return 'no schedule';
     var tz = 'America/Nassau', now = new Date();
     var fmt = new Intl.DateTimeFormat('en-US', { timeZone:tz, hour12:false, year:'numeric', month:'numeric', day:'numeric', hour:'numeric', minute:'numeric', weekday:'short' });
     function parts(d){ var o = {}; fmt.formatToParts(d).forEach(function(p){ o[p.type] = p.value; }); return o; }
@@ -181,7 +209,7 @@
         {t:'Sending ideas to Kaido.', p:'doorOut', mood:'busy'},
         {t:'Idle. Waiting for approval.', p:'cooler', mood:'wait'}]
     };
-    return S[id];
+    return S[id] || [{t:'Standby', p:'cub' + id, mood:'idle'}, {t:'Standing by...', p:'cub' + id, mood:'idle'}];
   }
 
   function liveStates(ag){
@@ -208,6 +236,14 @@
       return out;
     }
 
+    if (ag.crew) {
+      var prs0 = data.pulls.filter(function(p){ return p.head && p.head.ref && p.head.ref.indexOf(ag.id + '/') === 0; });
+      var A0 = appr(mine(open)).map(function(i){ return parseTitle(i.title).text; });
+      if (prs0.length) out.push({ t:'Building: ' + short(prs0[0].title, 32) + ' (PR ready for you)', p:ag.home, mood:'wait' });
+      if (A0.length) out.push({ t:'Assigned: ' + short(A0[0], 34), p:ag.home, mood:'busy' });
+      if (!out.length) { out.push({ t:'Standby', p:ag.home, mood:'idle' }); out.push({ t:'Standing by...', p:ag.home, mood:'idle' }); }
+      return out;
+    }
     var prefix = ag.id + '/';
     var prs = data.pulls.filter(function(p){ return p.head && p.head.ref && p.head.ref.indexOf(prefix) === 0; });
     var P2 = prop(mine(open)).map(function(i){ var t = parseTitle(i.title); return { sev:t.sev, text:t.text }; });
@@ -232,24 +268,25 @@
   /* ---------- agent state machine ---------- */
   var overlays = document.getElementById('overlays');
   var cardsEl = document.getElementById('cards');
+  var crewEl = document.getElementById('crewCards');
   AGENTS.forEach(function(a, i){
     a.states = demoStates(a.id); a.si = (i * 2) % a.states.length;
     a.path = []; a.timer = 1 + i; a.frame = 0; a.dir = 1; a.walking = false;
     a.bub = document.createElement('div'); a.bub.className = 'bubble'; overlays.appendChild(a.bub);
-    a.tag = document.createElement('div'); a.tag.className = 'tag'; a.tag.textContent = a.name; overlays.appendChild(a.tag);
+    a.tag = document.createElement('div'); a.tag.className = 'tag'; a.tag.textContent = a.tagName || a.name; overlays.appendChild(a.tag);
     var card = document.createElement('div'); card.className = 'card';
     card.innerHTML = '<h2></h2><div class="role"></div><div class="row"><span class="dot"></span><span class="st"></span></div><div class="meta"></div>';
     card.querySelector('h2').textContent = a.name;
     card.querySelector('.role').textContent = a.title;
-    cardsEl.appendChild(card); a.card = card;
+    (a.crew ? crewEl : cardsEl).appendChild(card); a.card = card;
     setTarget(a, a.states[a.si].p);
   });
 
   function setTarget(a, key){
     var P0 = PLACES[key], path = [];
     var P = (key === a.home || key === 'kboard') ? P0 : { x:P0.x + a.off, y:P0.y, label:P0.label };
-    if (room(a.x) !== room(P.x)) {
-      if (room(a.x) === 's') { path.push(PLACES.doorOut, PLACES.doorIn); } else { path.push(PLACES.doorIn, PLACES.doorOut); }
+    if (room(a.x, a.y) !== room(P.x, P.y)) {
+      if (room(a.x, a.y) === 's') { path.push(PLACES.doorOut, PLACES.doorIn); } else { path.push(PLACES.doorIn, PLACES.doorOut); }
     }
     path.push(P);
     a.path = path; a.targetKey = key;
@@ -295,10 +332,10 @@
   function drawRoom(){
     /* shared workshop */
     R(0, 0, 250, 84, '#2a3652'); R(0, 78, 250, 6, '#1d263b');
-    for (var y = 84; y < H; y += 12) for (var x = 0; x < 250; x += 12) R(x, y, 12, 12, ((x + y) / 12) % 2 ? '#6d5d4c' : '#74644f');
+    for (var y = 84; y < 240; y += 12) for (var x = 0; x < 250; x += 12) R(x, y, 12, 12, ((x + y) / 12) % 2 ? '#6d5d4c' : '#74644f');
     /* Kaido's office */
     R(254, 0, 146, 84, '#3b2540'); R(254, 78, 146, 6, '#2a1a2e');
-    for (var yy = 84; yy < H; yy += 8) R(254, yy, 146, 8, (yy / 8) % 2 ? '#4a3342' : '#523a4a');
+    for (var yy = 84; yy < 240; yy += 8) R(254, yy, 146, 8, (yy / 8) % 2 ? '#4a3342' : '#523a4a');
     /* whiteboard */
     R(24, 14, 84, 46, '#3b3f4d'); R(27, 17, 78, 40, '#f4f6fb');
     R(33, 24, 34, 2, '#5b7bd9'); R(33, 31, 50, 2, '#d95b5b'); R(33, 38, 28, 2, '#3fae6a'); R(33, 45, 42, 2, '#5b7bd9');
@@ -329,6 +366,30 @@
     R(320, 120, 60, 40, 'rgba(0,0,0,0)');
     R(300, 160, 100, 50, 'rgba(110,30,50,.65)'); R(304, 164, 92, 42, 'rgba(140,40,64,.65)');
     R(382, 108, 14, 14, '#5a3a22'); R(384, 110, 10, 10, '#6d4a2d'); R(380, 92, 4, 16, '#2f8f4e'); R(386, 84, 4, 24, '#3fae6a'); R(392, 94, 4, 14, '#2f8f4e');
+    drawDevBay();
+  }
+
+  function drawDevBay(){
+    R(0, 240, W, 4, '#14151c');
+    for (var y = 244; y < H; y += 12) for (var x = 0; x < W; x += 12) R(x, y, 12, 12, ((x + y) / 12) % 2 ? '#39425a' : '#3e4862');
+    R(0, 244, W, 2, '#7a86a8');
+    /* lounge in the spare slot */
+    R(306, 372, 86, 12, '#8f3a54'); R(302, 380, 94, 28, '#7a2f45'); R(310, 386, 78, 16, '#8f3a54'); R(302, 404, 4, 8, '#46281a'); R(392, 404, 4, 8, '#46281a');
+    R(330, 418, 38, 8, '#8a5a34'); R(334, 426, 4, 8, '#5f3d22'); R(360, 426, 4, 8, '#5f3d22'); R(344, 414, 8, 4, '#d9d9e6');
+    R(376, 348, 14, 14, '#5a3a22'); R(378, 350, 10, 10, '#6d4a2d'); R(374, 330, 4, 18, '#2f8f4e'); R(380, 322, 4, 26, '#3fae6a'); R(386, 332, 4, 16, '#2f8f4e');
+  }
+
+  function drawCubicle(i, working, t){
+    var q = cubPos(i), x0 = q.x0, y0 = q.y0, cx = x0 + 45;
+    R(x0 + 4, y0 + 8, 82, 82, '#4b5573');
+    R(x0, y0, 90, 8, '#6c7898'); R(x0, y0, 90, 2, '#8e9ab8');
+    R(x0, y0, 4, 90, '#6c7898'); R(x0 + 86, y0, 4, 90, '#6c7898');
+    R(x0 + 32, y0 + 11, 26, 6, '#c9a24a'); R(x0 + 34, y0 + 12, 22, 4, '#2b2210');
+    R(x0 + 14, y0 + 40, 62, 8, '#8a5a34'); R(x0 + 14, y0 + 48, 62, 3, '#5f3d22');
+    R(x0 + 16, y0 + 51, 4, 12, '#5f3d22'); R(x0 + 70, y0 + 51, 4, 12, '#5f3d22');
+    R(cx - 10, y0 + 22, 20, 15, '#1a1d28');
+    R(cx - 8, y0 + 24, 16, 10, working ? ((Math.floor(t * 4) % 2) ? '#4fc3f7' : '#7be0ff') : '#2a3042');
+    R(cx - 3, y0 + 37, 6, 3, '#1a1d28'); R(x0 + 66, y0 + 35, 6, 5, '#d9d9e6');
   }
 
   function drawDesk(cx, yTop, w, working, t, big){
@@ -388,6 +449,63 @@
       R(x + 14, y - 34 - b, 4, 34, '#6b6b78');
       R(x + 13, y - 32 - b, 2, 2, '#2a2a33'); R(x + 17, y - 26 - b, 2, 2, '#2a2a33'); R(x + 13, y - 20 - b, 2, 2, '#2a2a33'); R(x + 17, y - 14 - b, 2, 2, '#2a2a33');
     }
+
+    if (a.id === 'luffy') {
+      R(x - 4, y - 7, 3, 7 - lf, '#2f5fa8'); R(x + 1, y - 7, 3, 7 - (lf ? 0 : 1), '#2f5fa8');
+      R(x - 5, y - 12 - b, 10, 5, '#2f5fa8');
+      R(x - 5, y - 19 - b, 10, 8, '#d43a3a'); R(x - 1, y - 19 - b, 2, 8, '#e8b88a');
+      R(x - 8, y - 18 - b, 3, 7, '#e8b88a'); R(x + 5, y - 18 - b, 3, 7, '#e8b88a');
+      R(x - 5, y - 27 - b, 10, 8, '#e8b88a'); R(x - 5, y - 27 - b, 10, 2, '#14141c');
+      R(x - 3, y - 23 - b, 2, 2, '#14141c'); R(x + 1, y - 23 - b, 2, 2, '#14141c'); R(x - 3, y - 21 - b, 1, 2, '#7a2a2a'); R(x - 2, y - 20 - b, 4, 1, '#7a2a2a');
+      R(x - 8, y - 29 - b, 16, 2, '#f0d060'); R(x - 5, y - 34 - b, 10, 6, '#f0d060'); R(x - 5, y - 30 - b, 10, 2, '#d43a3a');
+    }
+    if (a.id === 'sanji') {
+      R(x - 4, y - 9, 3, 9 - lf, '#15151f'); R(x + 1, y - 9, 3, 9 - (lf ? 0 : 1), '#15151f');
+      R(x - 5, y - 21 - b, 10, 12, '#1b1b26'); R(x - 2, y - 21 - b, 4, 6, '#eaeaea'); R(x - 1, y - 20 - b, 2, 6, '#111');
+      R(x - 8, y - 20 - b, 3, 9, '#1b1b26'); R(x + 5, y - 20 - b, 3, 9, '#1b1b26'); R(x - 8, y - 11 - b, 3, 2, '#f0cfa8'); R(x + 5, y - 11 - b, 3, 2, '#f0cfa8');
+      R(x - 5, y - 30 - b, 10, 9, '#f0cfa8'); R(x - 5, y - 31 - b, 10, 4, '#f2d34a'); R(x - 5, y - 31 - b, 6, 8, '#f2d34a');
+      R(x + 2, y - 26 - b, 2, 2, '#14141c'); R(x + 4, y - 23 - b, 5, 1, '#eeeeee'); R(x + 9, y - 23 - b, 1, 1, '#ff6b3a');
+    }
+    if (a.id === 'brook') {
+      R(x - 4, y - 9, 3, 9 - lf, '#14141c'); R(x + 1, y - 9, 3, 9 - (lf ? 0 : 1), '#14141c');
+      R(x - 5, y - 21 - b, 10, 12, '#1b1b26'); R(x - 1, y - 21 - b, 2, 6, '#eeeeee'); R(x - 2, y - 20 - b, 4, 2, '#d43a3a');
+      R(x - 8, y - 20 - b, 3, 9, '#1b1b26'); R(x + 5, y - 20 - b, 3, 9, '#1b1b26'); R(x - 8, y - 11 - b, 3, 2, '#f4f4ea'); R(x + 5, y - 11 - b, 3, 2, '#f4f4ea');
+      R(x - 5, y - 29 - b, 10, 9, '#f4f4ea');
+      R(x - 3, y - 26 - b, 2, 3, '#14141c'); R(x + 1, y - 26 - b, 2, 3, '#14141c'); R(x - 1, y - 23 - b, 2, 1, '#14141c');
+      R(x - 3, y - 21 - b, 6, 1, '#14141c'); R(x - 1, y - 22 - b, 1, 2, '#14141c'); R(x + 1, y - 22 - b, 1, 2, '#14141c');
+      R(x - 9, y - 40 - b, 18, 12, '#1a1a1a'); R(x - 7, y - 43 - b, 14, 4, '#1a1a1a');
+    }
+    if (a.id === 'franky') {
+      R(x - 4, y - 9, 4, 9 - lf, '#2f5fa8'); R(x + 1, y - 9, 4, 9 - (lf ? 0 : 1), '#2f5fa8');
+      R(x - 6, y - 14 - b, 12, 6, '#2f5fa8');
+      R(x - 7, y - 24 - b, 14, 12, '#d9a574'); R(x - 8, y - 24 - b, 4, 12, '#d4483a'); R(x + 4, y - 24 - b, 4, 12, '#d4483a'); R(x - 6, y - 20 - b, 1, 1, '#ffffff');
+      R(x - 11, y - 23 - b, 4, 11, '#d9a574'); R(x + 7, y - 23 - b, 4, 11, '#d9a574');
+      R(x - 6, y - 33 - b, 12, 10, '#d9a574'); R(x - 5, y - 30 - b, 10, 3, '#14141c'); R(x - 3, y - 30 - b, 1, 1, '#7be0ff');
+      R(x - 1, y - 27 - b, 2, 3, '#c18856'); R(x - 3, y - 25 - b, 6, 1, '#7a2a2a');
+      R(x - 6, y - 36 - b, 12, 4, '#4fb8f0'); R(x - 4, y - 40 - b, 8, 4, '#4fb8f0'); R(x - 2, y - 42 - b, 4, 2, '#4fb8f0');
+    }
+    if (a.id === 'zoro') {
+      R(x - 4, y - 9, 3, 9 - lf, '#2a3a2e'); R(x + 1, y - 9, 3, 9 - (lf ? 0 : 1), '#2a3a2e');
+      R(x - 5, y - 21 - b, 10, 12, '#eaeaea'); R(x - 5, y - 13 - b, 10, 4, '#3f8f4e');
+      R(x - 9, y - 12 - b, 8, 1, '#c9c9d1'); R(x - 9, y - 10 - b, 8, 1, '#2b2b2b'); R(x - 9, y - 8 - b, 8, 1, '#d9d9e6'); R(x - 10, y - 12 - b, 1, 1, '#7a1f1f'); R(x - 10, y - 10 - b, 1, 1, '#c9a24a');
+      R(x - 8, y - 20 - b, 3, 8, '#eaeaea'); R(x + 5, y - 20 - b, 3, 8, '#eaeaea'); R(x - 8, y - 12 - b, 3, 2, '#e3b88f'); R(x + 5, y - 12 - b, 3, 2, '#e3b88f');
+      R(x - 5, y - 30 - b, 10, 9, '#e3b88f'); R(x - 5, y - 32 - b, 10, 4, '#3fae4a'); R(x - 3, y - 34 - b, 6, 2, '#3fae4a');
+      R(x - 3, y - 26 - b, 2, 1, '#14141c'); R(x + 1, y - 26 - b, 2, 2, '#14141c'); R(x - 3, y - 27 - b, 1, 4, '#7a2a2a'); R(x - 6, y - 25 - b, 1, 3, '#f2c230'); R(x - 2, y - 23 - b, 4, 1, '#7a2a2a');
+    }
+    if (a.id === 'robin') {
+      R(x - 4, y - 10, 3, 10 - lf, '#6a4c93'); R(x + 1, y - 10, 3, 10 - (lf ? 0 : 1), '#6a4c93');
+      R(x - 5, y - 22 - b, 10, 12, '#9b6bd6'); R(x - 2, y - 22 - b, 4, 2, '#e8c9a0');
+      R(x - 8, y - 21 - b, 3, 9, '#e8c9a0'); R(x + 5, y - 21 - b, 3, 9, '#e8c9a0'); R(x + 8, y - 15 - b, 5, 6, '#6a2a2a');
+      R(x - 5, y - 31 - b, 10, 9, '#e8c9a0'); R(x - 6, y - 33 - b, 12, 4, '#141418'); R(x - 7, y - 33 - b, 2, 18, '#141418'); R(x + 5, y - 33 - b, 2, 18, '#141418');
+      R(x - 3, y - 27 - b, 2, 1, '#14141c'); R(x + 1, y - 27 - b, 2, 1, '#14141c'); R(x - 1, y - 23 - b, 2, 1, '#b03a5a');
+    }
+    if (a.id === 'doflamingo') {
+      R(x - 4, y - 9, 4, 9 - lf, '#2f2a3a'); R(x + 1, y - 9, 4, 9 - (lf ? 0 : 1), '#2f2a3a');
+      R(x - 8, y - 24 - b, 16, 16, '#f27fb0'); R(x - 9, y - 24 - b, 18, 3, '#ffd6e8'); R(x - 2, y - 22 - b, 4, 10, '#2c1a4a');
+      R(x - 12, y - 23 - b, 4, 12, '#f27fb0'); R(x + 8, y - 23 - b, 4, 12, '#f27fb0'); R(x - 12, y - 11 - b, 4, 2, '#f0cfa8'); R(x + 8, y - 11 - b, 4, 2, '#f0cfa8');
+      R(x - 5, y - 33 - b, 10, 9, '#f0cfa8'); R(x - 6, y - 37 - b, 12, 5, '#f2e06a'); R(x - 5, y - 40 - b, 3, 3, '#f2e06a'); R(x, y - 41 - b, 3, 4, '#f2e06a'); R(x + 3, y - 40 - b, 3, 3, '#f2e06a');
+      R(x - 5, y - 30 - b, 10, 3, '#d43a6a'); R(x - 1, y - 29 - b, 2, 1, '#14141c'); R(x - 4, y - 25 - b, 8, 2, '#ffffff');
+    }
   }
 
   function atDesk(a){ return !a.walking && a.targetKey === a.home && a.states[a.si] && a.states[a.si].mood === 'busy'; }
@@ -404,7 +522,7 @@
       var m = MOODS[a.walking ? 'busy' : s.mood];
       a.card.querySelector('.st').textContent = a.walking ? 'Moving: ' + s.t : s.t;
       a.card.querySelector('.dot').style.background = m.c;
-      a.card.querySelector('.meta').textContent = m.n + ' · ' + PLACES[s.p].label + ' · Next shift: ' + nextShift(a);
+      a.card.querySelector('.meta').textContent = m.n + ' · ' + PLACES[s.p].label + ' · ' + (a.crew ? 'No schedule. Waiting for you to assign work.' : 'Next shift: ' + nextShift(a));
     });
   }
 
@@ -484,6 +602,7 @@
     drawDesk(62, 150, 62, home.deskChopper && atDesk(home.deskChopper), clock, false);
     drawDesk(168, 150, 62, home.deskLaw && atDesk(home.deskLaw), clock, false);
     drawDesk(330, 154, 84, home.deskKaido && atDesk(home.deskKaido), clock, true);
+    CREW.forEach(function(c, i){ var a = home['cub' + c.id]; drawCubicle(i, a && !a.walking && a.states[a.si] && a.states[a.si].mood === 'busy', clock); });
     AGENTS.slice().sort(function(p, q){ return p.y - q.y; }).forEach(drawAgent);
     updateOverlays();
     requestAnimationFrame(loop);
