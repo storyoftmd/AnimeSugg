@@ -1691,6 +1691,13 @@ footer{border-top:2px solid var(--rule)}
 .lgstatus{color:var(--ink);border:1.5px solid var(--rule)}
 :root{--gold:light-dark(#8a6100,#ffd23f)}
 .spot .btn:not(.glass){background:#fff;color:#0b0b0c;box-shadow:4px 4px 0 var(--acc-bg)}
+/* Sanji #13: polish for the existing bold-card style (square corners, hard shadows kept) */
+.gcard:focus-visible,.wrapcard:focus-visible,.advbanner:focus-visible,.quizcard:focus-visible,.playcard:focus-visible,.pbanner:focus-visible,.pwcard:focus-visible,.minitile:focus-visible,.acard:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.gcard,.wrapcard,.advbanner,.quizcard,.playcard,.pbanner,.pwcard{transition:transform .15s,box-shadow .15s}
+.quests{transition:box-shadow .15s}
+.quests:hover{box-shadow:5px 5px 0 var(--acc-bg)}
+@media(prefers-reduced-motion:reduce){.gcard,.wrapcard,.advbanner,.quizcard,.playcard,.pbanner,.pwcard,.quests{transition:none}.gcard:hover,.wrapcard:hover,.advbanner:hover,.quizcard:hover,.playcard:hover,.pbanner:hover,.pwcard:hover{transform:none!important}}
+@media(max-width:600px){.quizcard{padding:20px}.quests{margin-top:18px}}
 </style>
 </head>
 <body>
