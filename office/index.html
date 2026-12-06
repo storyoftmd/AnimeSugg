@@ -78,7 +78,7 @@
     <div><span class="sev" style="background:#5fd68a">GREEN</span> nothing too crazy &nbsp;
       <span class="sev" style="background:#ffd166">YELLOW</span> keep an eye on it &nbsp;
       <span class="sev" style="background:#ff6b6b">RED</span> urgent, check now</div>
-    <div style="margin-top:8px"><b>Shifts (Eastern time, Sun / Mon / Thu):</b> Chopper 6:10 AM, Law 6:40 AM, Kaido 7:52 AM.
+    <div style="margin-top:8px"><b>Shifts (Eastern time, Sun / Mon / Thu):</b> Chopper 12:00 AM, Law 12:30 AM, Kaido 1:00 AM (overnight).
       Nothing goes live until you approve it and merge the pull request.</div>
   </div>
 </div>
@@ -107,11 +107,11 @@
   function room(x){ return x >= 252 ? 'k' : 's'; }
 
   var AGENTS = [
-    { id:'chopper', key:'Chopper', name:'Tony Chopper', title:'Site Doctor', home:'deskChopper', shift:{h:6,m:10},
+    { id:'chopper', key:'Chopper', name:'Tony Chopper', title:'Site Doctor', home:'deskChopper', shift:{h:0,m:0},
       x:62, y:186, speed:22, h:40, off:-10 },
-    { id:'kaido', key:'Kaido', name:'Kaido', title:'Gatekeeper', home:'deskKaido', shift:{h:7,m:52},
+    { id:'kaido', key:'Kaido', name:'Kaido', title:'Gatekeeper', home:'deskKaido', shift:{h:1,m:0},
       x:330, y:190, speed:18, h:58, off:0 },
-    { id:'law', key:'Law', name:'Trafalgar Law', title:'Strategist & Builder', home:'deskLaw', shift:{h:6,m:40},
+    { id:'law', key:'Law', name:'Trafalgar Law', title:'Strategist & Builder', home:'deskLaw', shift:{h:0,m:30},
       x:168, y:186, speed:22, h:48, off:10 }
   ];
   var MOODS = { busy:{c:'#5fd68a', n:'Working'}, idle:{c:'#8b93ad', n:'Idle'}, wait:{c:'#ffd166', n:'Waiting'} };
@@ -154,7 +154,7 @@
       var base = Date.UTC(+p.year, +p.month - 1, +p.day + i, ag.shift.h, ag.shift.m) - off;
       var d = new Date(base), q = parts(d);
       if (days[q.weekday] !== undefined && base > now.getTime())
-        return q.weekday + ' ' + ag.shift.h + ':' + (ag.shift.m < 10 ? '0' : '') + ag.shift.m + ' AM';
+        return q.weekday + ' ' + (ag.shift.h === 0 ? 12 : ag.shift.h) + ':' + (ag.shift.m < 10 ? '0' : '') + ag.shift.m + ' AM';
     }
     return '';
   }
