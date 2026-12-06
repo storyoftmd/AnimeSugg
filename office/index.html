@@ -63,7 +63,7 @@
   </div>
 
   <div class="stage" id="stage">
-    <canvas id="c" width="400" height="480" aria-label="Pixel office: the Thousand Sunny's main deck, Kaido's hall, and below-deck crew quarters with seven cabins"></canvas>
+    <canvas id="c" width="400" height="480" aria-label="Pixel office: the Thousand Sunny's main deck, Kaido's hall, and below-deck crew quarters with six cabins"></canvas>
     <div class="room" style="left:1%">THOUSAND SUNNY: MAIN DECK</div>
     <div class="room" style="left:62%">ONIGASHIMA: KAIDO'S HALL</div>
     <div class="room" style="left:1%;top:51.5%">BELOW DECK: CREW QUARTERS (STANDBY)</div>
@@ -73,7 +73,7 @@
   <div class="cards" id="cards"></div>
 
   <div class="panel">
-    <h3>Standby crew (7): crew quarters</h3>
+    <h3>Standby crew (6): crew quarters</h3>
     <p class="empty" style="margin:0 0 10px">No schedule. They do nothing until you assign them a task.</p>
     <div class="cards crew" id="crewCards" style="margin-top:0"></div>
   </div>
@@ -87,9 +87,9 @@
     <div><span class="sev" style="background:#5fd68a">GREEN</span> nothing too crazy &nbsp;
       <span class="sev" style="background:#ffd166">YELLOW</span> keep an eye on it &nbsp;
       <span class="sev" style="background:#ff6b6b">RED</span> urgent, check now</div>
-    <div style="margin-top:8px"><b>Shifts (Eastern time, Sun / Mon / Thu):</b> Chopper 12:00 AM, Law 12:30 AM, Kaido 1:00 AM (overnight).
+    <div style="margin-top:8px"><b>Shifts (Eastern time, Sun / Mon / Thu):</b> Chopper 12:00 AM, Sanji 12:15 AM, Law 12:30 AM, Kaido 1:30 AM (overnight).
       Nothing goes live until you approve it and merge the pull request.</div>
-    <div style="margin-top:8px"><b>Standby crew:</b> Luffy, Sanji, Brook, Franky, Zoro, Robin and Doflamingo have no schedule. They do nothing until you assign them a task.</div>
+    <div style="margin-top:8px"><b>Standby crew:</b> Luffy, Brook, Franky, Zoro, Robin and Doflamingo have no schedule. They do nothing until you assign them a task.</div>
   </div>
 </div>
 
@@ -104,8 +104,9 @@
   ctx.imageSmoothingEnabled = false;
 
   var PLACES = {
-    deskChopper: {x:62,  y:180, label:'at his desk'},
-    deskLaw:     {x:168, y:180, label:'at his desk'},
+    deskChopper: {x:60,  y:180, label:'at his desk'},
+    deskLaw:     {x:125, y:180, label:'at his desk'},
+    deskSanji:   {x:190, y:180, label:'at his desk'},
     deskKaido:   {x:330, y:184, label:'in his office'},
     kboard:      {x:292, y:126, label:'at the war banner in his hall'},
     board:       {x:66,  y:124, label:'at the job board'},
@@ -120,7 +121,6 @@
   /* Standby crew: no schedule, they wait in their cubicles until the owner assigns work */
   var CREW = [
     { id:'luffy',     key:'Luffy',     name:'Monkey D. Luffy',        title:'Lead Builder',                 tag:'Luffy',     h:38 },
-    { id:'sanji',     key:'Sanji',     name:'Vinsmoke Sanji',         title:'UX and Design Polish',         tag:'Sanji',     h:42 },
     { id:'brook',     key:'Brook',     name:'Brook',                  title:'Sound, Motion and Delight',    tag:'Brook',     h:46 },
     { id:'franky',    key:'Franky',    name:'Franky',                 title:'Engineering and Performance',  tag:'Franky',    h:46 },
     { id:'zoro',      key:'Zoro',      name:'Roronoa Zoro',           title:'Testing and Regression Guard', tag:'Zoro',      h:42 },
@@ -134,11 +134,13 @@
 
   var AGENTS = [
     { id:'chopper', key:'Chopper', name:'Tony Chopper', title:'Site Doctor', home:'deskChopper', shift:{h:0,m:0},
-      x:62, y:186, speed:22, h:40, off:-10 },
+      x:60, y:186, speed:22, h:40, off:-10 },
     { id:'kaido', key:'Kaido', name:'Kaido', title:'Gatekeeper', home:'deskKaido', shift:{h:1,m:0},
       x:330, y:190, speed:18, h:58, off:0 },
     { id:'law', key:'Law', name:'Trafalgar Law', title:'Strategist & Builder', home:'deskLaw', shift:{h:0,m:30},
-      x:168, y:186, speed:22, h:48, off:10 }
+      x:125, y:186, speed:22, h:48, off:10 },
+    { id:'sanji', key:'Sanji', name:'Vinsmoke Sanji', title:'UI Designer', home:'deskSanji', shift:{h:0,m:15},
+      x:190, y:186, speed:22, h:42, off:0 }
   ];
   CREW.forEach(function(c){
     AGENTS.push({ id:c.id, key:c.key, name:c.name, title:c.title, tagName:c.tag, crew:true, home:'cub' + c.id,
@@ -192,7 +194,7 @@
 
   /* ---------- what each agent is doing ---------- */
   /* standby crew wander when idle: cabin, lounge, treasure chest, or up on deck */
-  var WANDER = { luffy:['lounge','Hungry. Eyeing the meat.'], sanji:['lounge','Checking the galley.'], brook:['window','Tuning up on deck.'],
+  var WANDER = { luffy:['lounge','Hungry. Eyeing the meat.'], brook:['window','Tuning up on deck.'],
                  franky:['cooler','Inspecting the ship.'], zoro:['window','Napping on deck.'], robin:['plant','Reading by the tangerine tree.'],
                  doflamingo:['board','Pacing the deck.'] };
   function crewIdle(id){
@@ -213,6 +215,12 @@
         {t:'Writing your digest...', p:'deskKaido', mood:'busy'},
         {t:'Waiting for your approval.', p:'deskKaido', mood:'wait'},
         {t:'Relaying approved work to the team.', p:'deskLaw', mood:'busy'}],
+      sanji:[
+        {t:'Polishing the home page layout.', p:'deskSanji', mood:'busy'},
+        {t:'Picking colors for the genre tiles.', p:'deskSanji', mood:'busy'},
+        {t:'Checking the look at phone size.', p:'window', mood:'busy'},
+        {t:'Sending design ideas to Kaido.', p:'doorOut', mood:'busy'},
+        {t:'Idle. Waiting for approval.', p:'cooler', mood:'wait'}],
       law:[
         {t:'Sketching a new activity idea.', p:'board', mood:'busy'},
         {t:'Building in beta/...', p:'deskLaw', mood:'busy'},
@@ -259,19 +267,20 @@
     var prs = data.pulls.filter(function(p){ return p.head && p.head.ref && p.head.ref.indexOf(prefix) === 0; });
     var P2 = prop(mine(open)).map(function(i){ var t = parseTitle(i.title); return { sev:t.sev, text:t.text }; });
     var A2 = appr(mine(open)).map(function(i){ return parseTitle(i.title).text; });
-    var verb = ag.id === 'law' ? 'Building: ' : 'Fixing: ';
+    var isB = ag.id === 'law' || ag.id === 'sanji';
+    var verb = ag.id === 'law' ? 'Building: ' : (ag.id === 'sanji' ? 'Designing: ' : 'Fixing: ');
     if (prs.length) out.push({ t:verb + short(prs[0].title, 32) + ' (PR ready for you)', p:ag.home, mood:'wait' });
     if (A2.length) out.push({ t:'Next up: ' + short(A2[0], 34), p:ag.home, mood:'busy' });
     if (P2.length) {
       var w2 = worst(P2);
-      out.push({ t:(ag.id === 'law' ? 'Pitched ' : 'Reported ') + P2.length + ' item' + (P2.length > 1 ? 's' : '') + ' to Kaido' + (w2 ? ' (' + w2 + ')' : ''), p:'doorOut', mood:'wait' });
+      out.push({ t:(isB ? 'Pitched ' : 'Reported ') + P2.length + ' item' + (P2.length > 1 ? 's' : '') + ' to Kaido' + (w2 ? ' (' + w2 + ')' : ''), p:'doorOut', mood:'wait' });
       out.push({ t:'Writing up: ' + short(P2[0].text, 32), p:ag.home, mood:'busy' });
     }
     if (!out.length) {
-      out.push({ t:ag.id === 'law' ? 'No ideas pending. Thinking...' : 'All clear. Nothing to fix.', p:ag.home, mood:'idle' });
+      out.push({ t:ag.id === 'law' ? 'No ideas pending. Thinking...' : (ag.id === 'sanji' ? 'No design ideas pending. Sketching...' : 'All clear. Nothing to fix.'), p:ag.home, mood:'idle' });
       out.push({ t:'Taking a break.', p:'cooler', mood:'idle' });
     } else {
-      out.push({ t:ag.id === 'law' ? 'Thinking about what makes us stand out...' : 'Keeping an eye on the site...', p:ag.id === 'law' ? 'window' : 'board', mood:'busy' });
+      out.push({ t:ag.id === 'law' ? 'Thinking about what makes us stand out...' : (ag.id === 'sanji' ? 'Sketching new looks...' : 'Keeping an eye on the site...'), p:isB ? 'window' : 'board', mood:'busy' });
     }
     return out;
   }
@@ -720,8 +729,9 @@
     ctx.clearRect(0, 0, W, H);
     drawRoom();
     var home = {}; AGENTS.forEach(function(a){ home[a.home] = a; });
-    drawDesk(62, 150, 62, home.deskChopper && atDesk(home.deskChopper), clock, false);
-    drawDesk(168, 150, 62, home.deskLaw && atDesk(home.deskLaw), clock, false);
+    drawDesk(60, 150, 56, home.deskChopper && atDesk(home.deskChopper), clock, false);
+    drawDesk(125, 150, 56, home.deskLaw && atDesk(home.deskLaw), clock, false);
+    drawDesk(190, 150, 56, home.deskSanji && atDesk(home.deskSanji), clock, false);
     drawDesk(330, 154, 84, home.deskKaido && atDesk(home.deskKaido), clock, true);
     CREW.forEach(function(c, i){ var a = home['cub' + c.id]; drawCubicle(i, a && !a.walking && a.targetKey === a.home && a.states[a.si] && a.states[a.si].mood === 'busy', clock); });
     AGENTS.slice().sort(function(p, q){ return p.y - q.y; }).forEach(drawAgent);
