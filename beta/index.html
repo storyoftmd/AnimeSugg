@@ -1715,6 +1715,8 @@ footer{border-top:2px solid var(--rule)}
 #chips>.msg{border:0;background:none;margin:0;padding:0;max-width:none;text-align:left;white-space:nowrap}
 .grid>.msg{grid-column:1/-1}
 @media(prefers-reduced-motion:reduce){.wrap>.msg:only-child,#app>.msg:only-child{animation:none}.quizcard{transition:none}}
+.wotabs{display:flex;gap:8px;margin:12px 0}.wotabs .btn{min-height:44px}
+.pwcard span{display:block;font-weight:400;font-size:14px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -1762,7 +1764,7 @@ footer{border-top:2px solid var(--rule)}
 
 <footer><div class="wrap fgrid">
  <div><a class="logo" href="#/">Anime<b>Scout</b></a><p>Find your next favourite anime by genre, mood or season — then track every episode.</p></div>
- <nav class="fnav" aria-label="Footer"><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Discover</h2><ul><li><a href="#/season">This season</a></li><li><a href="#/top">Top 100</a></li><li><a href="#/top/gems">Hidden gems</a></li><li><a href="#/free">Free to watch</a></li><li><a href="#/schedule">Schedule</a></li><li><a href="#/powers">Power systems</a></li><li><a href="#/describe">Describe it</a></li><li><a href="#/quiz">Find my anime</a></li><li><a href="#/vs/0/0">Anime vs anime</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.5 5 6.8 5c2 0 3.4 1.1 4.2 2.4.8-1.3 2.2-2.4 4.2-2.4 3.3 0 5.2 3.3 3.8 6.4-2 4.2-9 8.6-9 8.6z"/></svg>Your anime</h2><ul><li><a href="#/watchlist">My watchlist</a></li><li><a href="#/lists">My lists</a></li><li><a href="#/import">Import a list</a></li><li><a href="#/shelf">My shelf</a></li><li><a href="#/stats">My stats</a></li><li><a href="#/wrapped">Wrapped</a></li><li><a href="#/achievements">Achievements</a></li><li><a href="#/account">My account</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.8" cy="13.8" r=".6"/></svg>Play</h2><ul><li><a href="#/play">All games</a></li><li><a href="#/guess">Guess the anime</a></li><li><a href="#/guess-character">Guess the character</a></li><li><a href="#/leaderboard">Leaderboards</a></li><li><a href="#/wheel">Spin the wheel</a></li><li><a href="#/tiers">Tier list</a></li><li><a href="#/emoji">Emoji puzzle</a></li><li><a href="#/raid">Boss raid</a></li><li><a href="#/duels">Dragon duels</a></li><li><a href="#/expeditions">Dragon expeditions</a></li><li><a href="#/league">Fantasy league</a></li><li><a href="#/takes">Hot takes</a></li><li><a href="#/dragons">Dragon den</a></li><li><a href="#/match">AnimeScout Match</a></li><li><a href="#/cards">Card pulls</a></li><li><a href="#/bracket">Bracket battle</a></li><li><a href="#/stand">Stand generator</a></li><li><a href="#/advent">Winter calendar</a></li><li><a href="#/secrets">Secrets</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.5-3.6 3.2-5.5 6.5-5.5s6 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.6.2 4.2 1.9 4.5 4.5"/></svg>Community</h2><ul><li><a href="#/friends">Friends activity</a></li><li><a href="#/friends/manage">Add friends</a></li><li><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></nav>
+ <nav class="fnav" aria-label="Footer"><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Discover</h2><ul><li><a href="#/season">This season</a></li><li><a href="#/top">Top 100</a></li><li><a href="#/top/gems">Hidden gems</a></li><li><a href="#/free">Free to watch</a></li><li><a href="#/schedule">Schedule</a></li><li><a href="#/powers">Power systems</a></li><li><a href="#/describe">Describe it</a></li><li><a href="#/watch">Watch order guide</a></li><li><a href="#/quiz">Find my anime</a></li><li><a href="#/vs/0/0">Anime vs anime</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.5 5 6.8 5c2 0 3.4 1.1 4.2 2.4.8-1.3 2.2-2.4 4.2-2.4 3.3 0 5.2 3.3 3.8 6.4-2 4.2-9 8.6-9 8.6z"/></svg>Your anime</h2><ul><li><a href="#/watchlist">My watchlist</a></li><li><a href="#/lists">My lists</a></li><li><a href="#/import">Import a list</a></li><li><a href="#/shelf">My shelf</a></li><li><a href="#/stats">My stats</a></li><li><a href="#/wrapped">Wrapped</a></li><li><a href="#/achievements">Achievements</a></li><li><a href="#/account">My account</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.8" cy="13.8" r=".6"/></svg>Play</h2><ul><li><a href="#/play">All games</a></li><li><a href="#/guess">Guess the anime</a></li><li><a href="#/guess-character">Guess the character</a></li><li><a href="#/leaderboard">Leaderboards</a></li><li><a href="#/wheel">Spin the wheel</a></li><li><a href="#/tiers">Tier list</a></li><li><a href="#/emoji">Emoji puzzle</a></li><li><a href="#/raid">Boss raid</a></li><li><a href="#/duels">Dragon duels</a></li><li><a href="#/expeditions">Dragon expeditions</a></li><li><a href="#/league">Fantasy league</a></li><li><a href="#/takes">Hot takes</a></li><li><a href="#/dragons">Dragon den</a></li><li><a href="#/match">AnimeScout Match</a></li><li><a href="#/cards">Card pulls</a></li><li><a href="#/bracket">Bracket battle</a></li><li><a href="#/stand">Stand generator</a></li><li><a href="#/advent">Winter calendar</a></li><li><a href="#/secrets">Secrets</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.5-3.6 3.2-5.5 6.5-5.5s6 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.6.2 4.2 1.9 4.5 4.5"/></svg>Community</h2><ul><li><a href="#/friends">Friends activity</a></li><li><a href="#/friends/manage">Add friends</a></li><li><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></nav>
  <p class="fapp"><button class="installbtn btn ghost" hidden>Install AnimeScout as an app</button> <span>On iPhone: tap Share, then “Add to Home Screen”.</span></p>
  <p class="fsmall">Beta preview: visits here are not counted. On the live site, visits are counted anonymously with GoatCounter (no cookies, no personal data). Anime data, artwork and character info from <a href="https://anilist.co" rel="noopener">AniList</a>. AnimeScout is a fan-made discovery tool.</p>
 </div></footer>
@@ -2380,6 +2382,7 @@ async function renderDetail(id) {
     </div>
 
     ${pwFor(m) ? `<a class="pbanner" href="#/powers/${esc(pwFor(m).key)}" style="--pc:${esc(pwFor(m).color)}"><span class="pbk">Power system</span><b>${esc(pwFor(m).name)}</b><span>How it works, every type${pwFor(m).eyes?.length ? ', eye powers' : ''}${pwFor(m).ladder ? ' and the power ladder' : ''} — with the characters who use them.</span><em>Open the breakdown <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>` : ''}
+    ${wlFor(m) ? `<a class="pbanner" href="#/watch/${esc(wlFor(m).key)}" style="--pc:${esc(wlFor(m).color)}"><span class="pbk">Watch order</span><b>${esc(wlFor(m).name)}: where to start</b><span>${esc(wlFor(m).start)}</span><em>Open the guide <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>` : ''}
     <section class="sec">
       <h2>Main characters</h2>
       <p class="sub">${chars.length ? 'The leads of this story. Tap a character or voice actor to learn more.' : 'No character info available yet.'}</p>
@@ -7735,6 +7738,67 @@ function renderTrivia() {
   app.querySelectorAll('[data-tv]').forEach(b => b.onclick = () => { const i = Number(b.dataset.tv); t.answers.push(i); saveTv(); if (i === q[2]) petSay('Correct!', 'jump'); else petSay('Not this time!', 'hop'); renderTrivia(); });
 }
 
+/* ================= Watch-order guide (Law, #29) ================= */
+const WATCH = [
+  {key: 'fate', name: 'Fate', color: '#7c3aed', match: /^fate[\/: ]|^fate$/i, start: 'Fate/Zero, then Fate/stay night: Unlimited Blade Works. Both are by ufotable and look great.',
+   release: ['Fate/stay night (2006)', 'Fate/Zero', 'Fate/stay night: Unlimited Blade Works', 'Fate/stay night: Heaven\u2019s Feel (3 films)', 'Fate/Apocrypha'],
+   chrono: ['Fate/Zero', 'Fate/stay night: Unlimited Blade Works', 'Fate/stay night: Heaven\u2019s Feel (3 films)'],
+   tip: 'Fate/Zero happens before stay night but spoils nothing important. Many fans start there.'},
+  {key: 'monogatari', name: 'Monogatari', color: '#0f766e', match: /monogatari/i, start: 'Bakemonogatari. Then keep going in release order.',
+   release: ['Bakemonogatari', 'Nisemonogatari', 'Nekomonogatari (Black)', 'Monogatari Series Second Season', 'Hanamonogatari', 'Tsukimonogatari', 'Owarimonogatari (I, II)', 'Zoku Owarimonogatari'],
+   chrono: ['Kizumonogatari (3 films)', 'Bakemonogatari', 'Nisemonogatari', 'Nekomonogatari (Black)', 'Monogatari Series Second Season'],
+   tip: 'Release order is the safe path. Watch Kizumonogatari when you reach it, not first.'},
+  {key: 'fmab', name: 'Fullmetal Alchemist', color: '#b45309', match: /fullmetal alchemist/i, start: 'Fullmetal Alchemist: Brotherhood (2009). It follows the whole manga.',
+   release: ['Fullmetal Alchemist (2003)', 'Fullmetal Alchemist: Brotherhood (2009)'],
+   chrono: ['Fullmetal Alchemist: Brotherhood'],
+   tip: 'The 2003 series goes its own way after about episode 25. You do not need it before Brotherhood.'},
+  {key: 'naruto', name: 'Naruto', color: '#ea580c', match: /^naruto|boruto/i, start: 'Naruto, then Naruto Shippuden, then Boruto.',
+   release: ['Naruto', 'Naruto Shippuden', 'Boruto: Naruto Next Generations'], chrono: ['Naruto', 'Naruto Shippuden', 'Boruto: Naruto Next Generations'],
+   tip: 'Both Naruto series have filler episodes you can skip with an episode guide.'},
+  {key: 'dragonball', name: 'Dragon Ball', color: '#f59e0b', match: /^dragon ball/i, start: 'Dragon Ball, then Dragon Ball Z (or the shorter Z Kai).',
+   release: ['Dragon Ball', 'Dragon Ball Z', 'Dragon Ball GT', 'Dragon Ball Z Kai', 'Dragon Ball Super'], chrono: ['Dragon Ball', 'Dragon Ball Z (or Z Kai)', 'Dragon Ball Super'],
+   tip: 'Dragon Ball GT is not from the original manga, so many fans skip it.'},
+  {key: 'aot', name: 'Attack on Titan', color: '#475569', match: /attack on titan|shingeki/i, start: 'Season 1, then straight through.',
+   release: ['Season 1', 'Season 2', 'Season 3 (Parts 1 and 2)', 'The Final Season (Parts 1 to 3 and finale)'], chrono: ['Same as release order'],
+   tip: 'Short OVAs exist, but they are optional.'},
+  {key: 'eva', name: 'Neon Genesis Evangelion', color: '#7e22ce', match: /evangelion/i, start: 'The 1995 TV series, then The End of Evangelion.',
+   release: ['Neon Genesis Evangelion (1995)', 'The End of Evangelion (1997)', 'Rebuild of Evangelion (4 films, 2007\u20132021)'], chrono: ['Same as release order'],
+   tip: 'The Rebuild films retell the story with changes. Watch them after the TV series.'},
+  {key: 'bleach', name: 'Bleach', color: '#0369a1', match: /^bleach/i, start: 'Bleach (2004), then Thousand-Year Blood War.',
+   release: ['Bleach (2004\u20132012)', 'Bleach: Thousand-Year Blood War (2022\u2013)'], chrono: ['Same as release order'],
+   tip: 'The original run has filler arcs. Blood War picks up where the manga left off.'},
+  {key: 'jojo', name: 'JoJo\u2019s Bizarre Adventure', color: '#be185d', match: /jojo/i, start: 'Part 1 (Phantom Blood) and go in order.',
+   release: ['Phantom Blood and Battle Tendency (2012)', 'Stardust Crusaders (2014)', 'Diamond Is Unbreakable (2016)', 'Golden Wind (2018)', 'Stone Ocean (2021)'], chrono: ['Same as release order'],
+   tip: 'Each part has a new hero, but the story and characters carry over.'},
+  {key: 'geass', name: 'Code Geass', color: '#4338ca', match: /code geass/i, start: 'Lelouch of the Rebellion (R1), then R2.',
+   release: ['Code Geass: Lelouch of the Rebellion', 'Lelouch of the Rebellion R2', 'Lelouch of the Re;surrection (film)'], chrono: ['Same as release order'],
+   tip: 'The film is a bonus continuation. Watch it last.'},
+  {key: 'hxh', name: 'Hunter x Hunter', color: '#15803d', match: /hunter x hunter/i, start: 'The 2011 series. It is the complete version.',
+   release: ['Hunter x Hunter (1999)', 'Hunter x Hunter (2011)'], chrono: ['Hunter x Hunter (2011)'],
+   tip: 'The 1999 series is a separate, shorter adaptation. You can skip it.'}
+];
+const wlFor = m => { const names = [m.title?.english, m.title?.romaji, ...(m.synonyms || [])].filter(Boolean); return WATCH.find(w => names.some(t => w.match.test(t))); };
+function renderWatch(key) {
+  const w = WATCH.find(x => x.key === key);
+  document.title = (w ? w.name + ' watch order' : 'Watch order guide') + ' \u2014 AnimeScout';
+  if (!w) {
+    app.innerHTML = `<section class="wrap"><div class="bar" style="margin-top:30px"><div><p class="chapk">Guide</p><h1 class="pgtitle">Where to start</h1></div></div>
+      <p class="hint">Big franchises can be confusing. Here is the order fans recommend. More soon.</p>
+      <div class="pwgrid">${WATCH.map(x => `<a class="pwcard" href="#/watch/${x.key}" style="--pc:${x.color}"><b>${esc(x.name)}</b><span>${esc(x.start)}</span></a>`).join('')}</div></section>`;
+    return;
+  }
+  const same = w.chrono.length === 1 && /^Same/.test(w.chrono[0]);
+  app.innerHTML = `<section class="wrap"><div class="bar" style="margin-top:30px"><div><p class="chapk">Watch order guide</p><h1 class="pgtitle">${esc(w.name)}</h1></div><a class="btn ghost" href="#/watch">All guides</a></div>
+    <p class="hint"><b>Start here:</b> ${esc(w.start)}</p>
+    <div class="wotabs" role="tablist" aria-label="Order"><button role="tab" class="btn" id="woRel" aria-selected="true">Release order</button>${same ? '' : '<button role="tab" class="btn ghost" id="woChr" aria-selected="false">Story order</button>'}</div>
+    <ol class="emhints" id="woList"></ol><p class="hint">${esc(w.tip)}</p>
+    <p class="hint" style="opacity:.7">Always check the streaming title you open: names and splits differ between sites.</p></section>`;
+  const set = (list, a, b) => { document.getElementById('woList').innerHTML = list.map(t => `<li>${esc(t)}</li>`).join(''); [a, b].forEach((x, i) => { if (x) { x.className = 'btn' + (x === a ? '' : ' ghost'); x.setAttribute('aria-selected', x === a); } }); };
+  const rel = document.getElementById('woRel'), chr = document.getElementById('woChr');
+  rel.onclick = () => set(w.release, rel, chr); if (chr) chr.onclick = () => set(w.chrono, chr, rel);
+  set(w.release, rel, chr);
+}
+
 /* ================= Dragon duels ================= */
 const DUEL_RIVALS = [
   {name: 'Mochi', who: 'a wild dragon', d: -1, col: {b: '#f9a8d4', y: '#fef3c7', w: '#be185d', f: '#f472b6', e: '#3b82f6'}, outfit: 'flower'},
@@ -7925,6 +7989,7 @@ function route() {
   if (kind === 'emoji') { window.scrollTo(0, 0); return renderEmoji(); }
   if (kind === 'bingo') { window.scrollTo(0, 0); return renderBingo(); }
   if (kind === 'trivia') { window.scrollTo(0, 0); return renderTrivia(); }
+  if (kind === 'watch') { window.scrollTo(0, 0); return renderWatch(arg); }
   if (kind === 'duels') { window.scrollTo(0, 0); return renderDuels(rest[0] ? decodeURIComponent(rest[0]) : ''); }
   if (kind === 'festival') { window.scrollTo(0, 0); return renderFestival(); }
   if (kind === 'takes') { window.scrollTo(0, 0); return renderTakes(); }
