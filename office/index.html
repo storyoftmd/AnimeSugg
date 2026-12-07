@@ -84,6 +84,12 @@
     <ul class="log" id="log"></ul>
   </div>
 
+  <div class="panel">
+    <h3>Ideas board: what the crew has come up with</h3>
+    <p class="empty" style="margin:0 0 10px">Every idea and suggestion the agents filed, newest first, with where it stands.</p>
+    <ul class="log" id="ideas"></ul>
+  </div>
+
   <div class="panel legend">
     <div><span class="sev" style="background:#5fd68a">GREEN</span> nothing too crazy &nbsp;
       <span class="sev" style="background:#ffd166">YELLOW</span> keep an eye on it &nbsp;
@@ -756,6 +762,39 @@ var SPR = {"luffy":{"w":36,"pal":{"a":"#6d5e43","b":"#6c5a35","c":"#f9e18e","d":
     });
   }
 
+  /* ---------- ideas board ---------- */
+  var ideasEl = document.getElementById('ideas');
+  function renderIdeas(){
+    ideasEl.innerHTML = '';
+    var rows = [];
+    if (mode === 'live') {
+      data.issues.forEach(function(i){
+        if (i.pull_request) return;
+        var t = parseTitle(i.title), L = labels(i);
+        if (!t.who || t.who === 'BigMom') return;
+        if (/all clear|handoff/i.test(t.text)) return;
+        var st;
+        if (L.indexOf('rejected') >= 0) st = 'Rejected';
+        else if (L.indexOf('approved') >= 0) st = i.state === 'open' ? 'Approved: being built' : 'Built';
+        else if (i.state === 'open') st = (t.sev === 'RED' ? 'Waiting for your decision' : 'Waiting for Kaido');
+        else st = 'Closed';
+        rows.push({ who:t.who, sev:t.sev, text:t.text, url:i.html_url, st:st, when:ago(i.created_at) });
+      });
+    } else {
+      rows = [{ who:'Law', sev:'GREEN', text:'Sample: shareable taste card', st:'Approved: being built', when:'sample' },
+              { who:'Brook', sev:'GREEN', text:'Sample: confetti on a perfect trivia score', st:'Waiting for Kaido', when:'sample' }];
+    }
+    if (!rows.length) { var e = document.createElement('li'); e.className = 'empty'; e.textContent = 'No ideas yet. They arrive after the next shifts.'; ideasEl.appendChild(e); return; }
+    rows.slice(0, 40).forEach(function(it){
+      var li = document.createElement('li');
+      var w = document.createElement('span'); w.className = 'who'; w.textContent = it.who; li.appendChild(w);
+      if (it.sev) { var s = document.createElement('span'); s.className = 'sev'; s.style.background = SEV_COL[it.sev]; s.textContent = it.sev; li.appendChild(s); }
+      var a = document.createElement(it.url ? 'a' : 'span'); if (it.url) { a.href = it.url; a.target = '_blank'; a.rel = 'noopener'; } a.textContent = it.text; li.appendChild(a);
+      var st = document.createElement('span'); st.className = 'stt'; st.textContent = it.st + ' · ' + it.when; li.appendChild(st);
+      ideasEl.appendChild(li);
+    });
+  }
+
   /* ---------- work log ---------- */
   var logEl = document.getElementById('log');
   function renderLog(){
@@ -798,7 +837,7 @@ var SPR = {"luffy":{"w":36,"pal":{"a":"#6d5e43","b":"#6c5a35","c":"#f9e18e","d":
   }
   function refresh(){
     Promise.all([
-      getJSON(API + '/issues?state=all&per_page=40&sort=updated&direction=desc'),
+      getJSON(API + '/issues?state=all&per_page=100&sort=updated&direction=desc'),
       getJSON(API + '/pulls?state=open&per_page=30'),
       fetch('https://raw.githubusercontent.com/' + REPO + '/main/.claude/budget.md').then(function(r){ return r.ok ? r.text() : ''; }).catch(function(){ return ''; })
     ]).then(function(res){
@@ -807,9 +846,9 @@ var SPR = {"luffy":{"w":36,"pal":{"a":"#6d5e43","b":"#6c5a35","c":"#f9e18e","d":
       data = { issues:res[0], pulls:res[1] };
       mode = 'live';
       setChips();
-      applyStates(); renderLog();
+      applyStates(); renderLog(); renderIdeas();
     }).catch(function(){
-      if (mode !== 'live') { mode = 'demo'; setChips(); applyStates(); renderLog(); }
+      if (mode !== 'live') { mode = 'demo'; setChips(); applyStates(); renderLog(); renderIdeas(); }
       else { document.getElementById('updated').textContent = 'Could not refresh. Showing the last update.'; }
     });
   }
@@ -821,7 +860,7 @@ var SPR = {"luffy":{"w":36,"pal":{"a":"#6d5e43","b":"#6c5a35","c":"#f9e18e","d":
   }
 
   /* ---------- loop ---------- */
-  setChips(); renderLog(); refresh(); setInterval(refresh, 180000);
+  setChips(); renderLog(); renderIdeas(); refresh(); setInterval(refresh, 180000);
   var last = performance.now(), clock = 0;
   function loop(now){
     var dt = Math.min(0.1, (now - last) / 1000); last = now; clock += dt;
