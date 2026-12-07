@@ -7736,6 +7736,8 @@ function renderTrivia() {
     <p class="hint" role="status" id="tvMsg">${tv.stats.streak > 0 ? `🔥 ${tv.stats.streak}-day streak. ` : ''}Pick one answer.</p></section>`;
   app.onclick = null;
   app.querySelectorAll('[data-tv]').forEach(b => b.onclick = () => { const i = Number(b.dataset.tv); t.answers.push(i); saveTv(); if (i === q[2]) petSay('Correct!', 'jump'); else petSay('Not this time!', 'hop'); renderTrivia(); });
+}
+
 /* ================= Watch-order guide (Law, #29) ================= */
 const WATCH = [
   {key: 'fate', name: 'Fate', color: '#7c3aed', match: /^fate[\/: ]|^fate$/i, start: 'Fate/Zero, then Fate/stay night: Unlimited Blade Works. Both are by ufotable and look great.',
