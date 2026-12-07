@@ -1764,6 +1764,13 @@ footer{border-top:2px solid var(--rule)}
 @media(prefers-reduced-motion:reduce){.wrap>.msg:only-child,#app>.msg:only-child{animation:none}.quizcard{transition:none}}
 .wotabs{display:flex;gap:8px;margin:12px 0}.wotabs .btn{min-height:44px}
 .pwcard span{display:block;font-weight:400;font-size:14px;margin-top:4px}
+/* Anime Bingo (Law) */
+.bingo{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:560px;margin:14px 0}
+.bsq{min-height:72px;padding:6px;font:600 12px/1.2 inherit;font-family:inherit;text-align:center;border:2px solid var(--line);border-radius:10px;background:var(--surf);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+.bsq.on{background:var(--acc-bg,#0f766e);border-color:var(--acc-bg,#0f766e);color:#fff}
+.bsq.line{box-shadow:0 0 0 3px #fbbf24}
+.bsq:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:420px){.bsq{font-size:10px;min-height:64px;padding:3px}}
 </style>
 </head>
 <body>
@@ -4460,6 +4467,7 @@ function renderPlay() {
     ['#/vs/0/0', 'Anime vs anime', 'Compare two shows side by side.', 'linear-gradient(120deg,#1e293b,#0e7490)'],
     ...(festOn() || festPreview() ? [['#/festival', 'New Year festival', festOn() ? 'Draw today\u2019s fortune and light a lantern.' : 'Preview: opens 31 December.', 'linear-gradient(120deg,#b91c1c,#b45309 55%,#0b0b0c)']] : []),
     ['#/emoji', 'Emoji puzzle', `Daily puzzle #${puzzleNo(dayNum())}: guess the anime from emoji.`, 'linear-gradient(120deg,#a16207,#0f766e)'],
+    ['#/bingo', 'Anime Bingo', 'A new card every month. Watch your way to a bingo!', 'linear-gradient(120deg,#7c3aed,#0f766e)'],
     ['#/trivia', 'Daily trivia', 'Five anime questions a day. Build a streak!', 'linear-gradient(120deg,#0f766e,#1d4ed8)'],
     ['#/duels', 'Dragon duels', 'Battle rivals and friends\u2019 dragons for XP.', 'linear-gradient(120deg,#0b0b0c,#be123c)'],
     ['#/raid', 'Boss raid', `This week: ${BOSSES[((brNow().w % 4) + 4) % 4].n}. Every action hits it!`, 'linear-gradient(120deg,#7f1d1d,#0b0b0c)'],
@@ -4476,7 +4484,7 @@ function renderPlay() {
   ];
   app.innerHTML = `<section class="wrap"><div class="bar" style="margin-top:34px"><h2>Play</h2><a class="btn ghost" href="#/achievements">Achievements</a></div>
     <p class="sub" style="margin:-6px 0 18px;color:var(--mute)">Games and tools for picking, ranking and testing your anime knowledge.</p>
-    ${[['Daily', 'New every day', ['#/festival', '#/guess', '#/guess-character', '#/emoji', '#/trivia', '#/cards', '#/raid', '#/bracket', '#/advent']], ['Collect &amp; play', 'Grow, swipe and show off', ['#/league', '#/takes', '#/expeditions', '#/duels', '#/dragons', '#/match', '#/stand', '#/whoami', '#/secrets', '#/leaderboard']], ['Tools', 'Pick, rank and compare', ['#/quiz', '#/wheel', '#/tiers', '#/vs/0/0']]].map(([gt, gs2, hs]) => { const list = hs.map(h => games.find(g => g[0] === h)).filter(Boolean); return list.length ? `<h2 class="playh">${gt} <small>${gs2}</small></h2><div class="playgrid">${list.map(([h, n, d, bg]) => `<a class="playcard" href="${h}" style="background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.25),transparent 45%),${bg}">${PICON[h] || ''}<b>${esc(n)}</b><span>${esc(d)}</span><em>Play <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>`).join('')}</div>` : ''; }).join('')}
+    ${[['Daily', 'New every day', ['#/festival', '#/guess', '#/guess-character', '#/emoji', '#/trivia', '#/bingo', '#/cards', '#/raid', '#/bracket', '#/advent']], ['Collect &amp; play', 'Grow, swipe and show off', ['#/league', '#/takes', '#/expeditions', '#/duels', '#/dragons', '#/match', '#/stand', '#/whoami', '#/secrets', '#/leaderboard']], ['Tools', 'Pick, rank and compare', ['#/quiz', '#/wheel', '#/tiers', '#/vs/0/0']]].map(([gt, gs2, hs]) => { const list = hs.map(h => games.find(g => g[0] === h)).filter(Boolean); return list.length ? `<h2 class="playh">${gt} <small>${gs2}</small></h2><div class="playgrid">${list.map(([h, n, d, bg]) => `<a class="playcard" href="${h}" style="background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.25),transparent 45%),${bg}">${PICON[h] || ''}<b>${esc(n)}</b><span>${esc(d)}</span><em>Play <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>`).join('')}</div>` : ''; }).join('')}
     <div class="fbrow"><p>Found a bug or have an idea for a new game?</p><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></section>`;
 }
 
@@ -7815,6 +7823,38 @@ function renderWatch(key) {
   set(w.release, rel, chr);
 }
 
+/* ================= Anime Bingo (Law) ================= */
+const BINGO_SQ = ["Finish a 12-episode show", "Watch a sports anime", "Try a show from before 2000", "Watch an anime movie", "Rewatch an old favourite", "Watch a show with a female lead", "Try a genre you usually skip", "Finish a show in one weekend", "Watch a comedy that makes you laugh out loud", "Watch a show a friend recommended", "Try a show with fewer than 13 episodes", "Watch an isekai", "Watch a slice-of-life show", "Watch a mystery or thriller", "Try a show from a studio you don't know", "Watch a show set in school", "Watch a fantasy adventure", "Watch an anime that made you cry", "Watch a mecha or sci-fi show", "Try a show from the current season", "Watch a horror anime with the lights on", "Watch a romance", "Watch a show with great music", "Watch the first episode of a hyped show", "Watch a show with a one-word title", "Pick something from Hidden gems", "Watch a show from the Top 100", "Watch a show with a villain you loved", "Watch a movie from Studio Ghibli", "Watch with a friend or family", "Finish a show you dropped", "Watch a show on a tiny screen (phone)", "Watch a sequel or spin-off", "Watch an anime from a country-themed setting", "Watch a short (under 15 min) anime", "Watch a manga adaptation you haven't read"];
+const BK = 'animescout.bingo.v1';
+let bg = {m: null, marks: [], won: 0};
+try { const x = JSON.parse(localStorage.getItem(BK)); if (x) bg = {m: x.m ?? null, marks: x.marks || [], won: x.won || 0}; } catch {}
+const saveBg = () => { try { localStorage.setItem(BK, JSON.stringify(bg)); } catch {} };
+const BINGO_LINES = (() => { const L = []; for (let i = 0; i < 5; i++) { L.push([0, 1, 2, 3, 4].map(c => i * 5 + c)); L.push([0, 1, 2, 3, 4].map(r => r * 5 + i)); } L.push([0, 6, 12, 18, 24], [4, 8, 12, 16, 20]); return L; })();
+const bingoMonth = () => { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); };
+function bingoCard(m) { const order = BINGO_SQ.map((_, i) => i), r = seeded(m * 7919 + 13); for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const pick = order.slice(0, 24); pick.splice(12, 0, -1); return pick; }
+function renderBingo() {
+  document.title = 'Anime Bingo — AnimeScout';
+  const m = bingoMonth(), card = bingoCard(m);
+  if (bg.m !== m) { bg = {m, marks: [12], won: 0}; saveBg(); }
+  if (!bg.marks.includes(12)) bg.marks.push(12);
+  const on = new Set(bg.marks);
+  const lines = BINGO_LINES.filter(l => l.every(i => on.has(i)));
+  const mon = new Date().toLocaleString('en', {month: 'long'});
+  app.innerHTML = `<section class="wrap emroom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Anime Bingo · ${mon}</p><h1 class="pgtitle">Watch your way to a bingo</h1></div><a class="btn ghost" href="#/play">All games</a></div>
+    <p class="hint">Tap a square when you've done it. Get 5 in a row to win. A new card every month.</p>
+    <div class="bingo" role="grid" aria-label="Bingo card">${card.map((q, i) => `<button class="bsq ${on.has(i) ? 'on' : ''} ${lines.some(l => l.includes(i)) ? 'line' : ''}" data-b="${i}" role="gridcell" aria-pressed="${on.has(i)}" ${i === 12 ? 'disabled' : ''}>${i === 12 ? '★ FREE' : esc(BINGO_SQ[q])}</button>`).join('')}</div>
+    <p class="hint" role="status">${lines.length ? `🎉 ${lines.length} bingo${lines.length > 1 ? 's' : ''}! ` : ''}${on.size - 1} of 24 squares done.</p>
+    <div class="linkrow"><button class="btn" id="bgShare">Share my card</button><button class="btn ghost" id="bgReset">Start over</button></div></section>`;
+  app.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { const i = Number(b.dataset.b), had = lines.length;
+    if (on.has(i)) bg.marks = bg.marks.filter(x => x !== i); else bg.marks.push(i);
+    const now = BINGO_LINES.filter(l => l.every(k => bg.marks.includes(k))).length;
+    if (now > had) { bg.won = Math.max(bg.won, now); confetti(90); petSay('BINGO!', 'jump'); }
+    saveBg(); renderBingo(); });
+  document.getElementById('bgReset').onclick = () => { bg = {m, marks: [12], won: 0}; saveBg(); renderBingo(); };
+  document.getElementById('bgShare').onclick = e => { const g = Array.from({length: 5}, (_, r) => Array.from({length: 5}, (_, c) => on.has(r * 5 + c) ? '🟩' : '⬜').join('')).join('\n'); copyText(`AnimeScout Bingo (${mon})\n${g}\n${lines.length} bingo${lines.length === 1 ? '' : 's'}\nsot-animescout.com/#/bingo`, e.currentTarget); };
+}
+
 /* ================= Dragon duels ================= */
 const DUEL_RIVALS = [
   {name: 'Mochi', who: 'a wild dragon', d: -1, col: {b: '#f9a8d4', y: '#fef3c7', w: '#be185d', f: '#f472b6', e: '#3b82f6'}, outfit: 'flower'},
@@ -7974,7 +8014,7 @@ function route() {
   const qi = h.indexOf('?');
   if (qi >= 0 && BROWSE_KINDS.includes(h.slice(0, qi).split('/')[0])) { qs = h.slice(qi + 1); h = h.slice(0, qi); }
   const [kind, ...rest] = h.split('/');
-  const navKey = kind === 'import' ? 'lists' : ['play', 'guess', 'quiz', 'vs', 'tiers', 'wheel', 'whoami', 'guess-character', 'leaderboard', 'cards', 'advent', 'stand', 'secrets', 'bracket', 'match', 'league', 'dragons', 'takes', 'expeditions', 'raid', 'emoji', 'trivia', 'duels', 'festival'].includes(kind) ? 'play' : ['lists', 'season', 'schedule', 'free', 'top', 'powers'].includes(kind) ? kind : kind ? '-' : '';
+  const navKey = kind === 'import' ? 'lists' : ['play', 'guess', 'quiz', 'vs', 'tiers', 'wheel', 'whoami', 'guess-character', 'leaderboard', 'cards', 'advent', 'stand', 'secrets', 'bracket', 'match', 'league', 'dragons', 'takes', 'expeditions', 'raid', 'emoji', 'trivia', 'bingo', 'duels', 'festival'].includes(kind) ? 'play' : ['lists', 'season', 'schedule', 'free', 'top', 'powers'].includes(kind) ? kind : kind ? '-' : '';
   document.querySelectorAll('[data-nav]').forEach(a => a.setAttribute('aria-current', a.dataset.nav === navKey ? 'page' : 'false'));
   paintTabbar(kind, navKey);
   const arg = decodeURIComponent(rest.join('/') || '');
@@ -8005,6 +8045,7 @@ function route() {
   if (kind === 'raid') { window.scrollTo(0, 0); return renderRaid(); }
   if (kind === 'emoji') { window.scrollTo(0, 0); return renderEmoji(); }
   if (kind === 'trivia') { window.scrollTo(0, 0); return renderTrivia(); }
+  if (kind === 'bingo') { window.scrollTo(0, 0); return renderBingo(); }
   if (kind === 'watch') { window.scrollTo(0, 0); return renderWatch(arg); }
   if (kind === 'duels') { window.scrollTo(0, 0); return renderDuels(rest[0] ? decodeURIComponent(rest[0]) : ''); }
   if (kind === 'festival') { window.scrollTo(0, 0); return renderFestival(); }
