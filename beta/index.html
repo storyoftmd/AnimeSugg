@@ -1750,7 +1750,6 @@ footer{border-top:2px solid var(--rule)}
  <p class="fsmall">Beta preview: visits here are not counted. On the live site, visits are counted anonymously with GoatCounter (no cookies, no personal data). Anime data, artwork and character info from <a href="https://anilist.co" rel="noopener">AniList</a>. AnimeScout is a fan-made discovery tool.</p>
 </div></footer>
 
-<script src="powers-data.js"></script>
 <script>
 {
 const API = 'https://graphql.anilist.co';
@@ -3965,7 +3964,15 @@ async function loadBirthdays() {
 }
 
 /* ================= Power systems ================= */
-const PW = () => window.POWERS || [];
+let pwLoading = false;
+function loadPowers() { // powers-data.js (132 KB) loads after first paint instead of blocking it
+  if (window.POWERS || pwLoading) return; pwLoading = true;
+  const sc = document.createElement('script'); sc.src = 'powers-data.js';
+  sc.onload = () => { pwIndex = null; if (/^#\/(powers|anime|stand)/.test(location.hash)) route(); };
+  sc.onerror = () => { pwLoading = false; };
+  document.head.appendChild(sc);
+}
+const PW = () => { if (!window.POWERS) loadPowers(); return window.POWERS || []; };
 const pwFor = m => { const names = [m.title?.english, m.title?.romaji, ...(m.synonyms || [])].filter(Boolean); return PW().find(p => names.some(t => p.match.test(t))); };
 const pwHay = new Map();
 function pwSearch(q) {
@@ -4738,7 +4745,7 @@ const PW_PREVIEW = 4;
 const pwSlug = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'power';
 let pwIndex = null;
 function pwAll() {
-  if (pwIndex) return pwIndex;
+  if (pwIndex && window.POWERS) return pwIndex;
   pwIndex = [];
   PW().forEach(p => {
     const used = new Set();
@@ -7956,6 +7963,7 @@ document.addEventListener('toggle', e => {
 saveWL();
 acctBoot();
 route();
+loadPowers();
 paintSnow(); petCheckLevel(); setTimeout(claimGifts, 2500); setTimeout(() => loadSnacks(), 3500);
 if (!pet.hidden && pet.greet !== dayNum()) setTimeout(() => { const h = new Date().getHours(), st = petStage(petLevel());
   pet.greet = dayNum(); savePet();
