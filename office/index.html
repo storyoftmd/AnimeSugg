@@ -27,7 +27,7 @@
     border-right:2px solid #1b1b24; border-bottom:2px solid #1b1b24; transform:translateX(-50%) rotate(45deg); }
   .tag { position:absolute; transform:translate(-50%,0); font-family:"Press Start 2P", monospace; font-size: clamp(4px, .85vw, 7px);
     color:#fff; background:rgba(0,0,0,.6); padding:2px 4px; border-radius:2px; white-space:nowrap; pointer-events:none; z-index:2; }
-  .room { position:absolute; top:1.2%; font-family:"Press Start 2P", monospace; font-size: clamp(4px, .9vw, 8px); color:#cdd3ea;
+  .room { position:absolute; top:1.2%; background:rgba(8,10,20,.62); padding:2px 4px; border-radius:2px; font-family:"Press Start 2P", monospace; font-size: clamp(4px, .9vw, 8px); color:#cdd3ea;
     background:rgba(0,0,0,.45); padding:3px 5px; border-radius:2px; pointer-events:none; z-index:1; }
   .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-top:16px; }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; }
@@ -63,18 +63,19 @@
   </div>
 
   <div class="stage" id="stage">
-    <canvas id="c" width="400" height="480" aria-label="Pixel office: the Thousand Sunny's main deck, Kaido's hall, and below-deck crew quarters with six cabins"></canvas>
+    <canvas id="c" width="560" height="480" aria-label="Pixel office: the Thousand Sunny's main deck, Big Mom's office, Kaido's hall, and below-deck crew quarters with six cabins"></canvas>
     <div class="room" style="left:1%">THOUSAND SUNNY: MAIN DECK</div>
-    <div class="room" style="left:62%">ONIGASHIMA: KAIDO'S HALL</div>
-    <div class="room" style="left:1%;top:51.5%">BELOW DECK: CREW QUARTERS (STANDBY)</div>
+    <div class="room" style="left:46%">BIG MOM'S OFFICE</div>
+    <div class="room" style="left:75%">ONIGASHIMA: KAIDO'S HALL</div>
+    <div class="room" style="left:1%;top:51.5%">BELOW DECK: DEV CREW</div>
     <div id="overlays"></div>
   </div>
 
   <div class="cards" id="cards"></div>
 
   <div class="panel">
-    <h3>Standby crew (6): crew quarters</h3>
-    <p class="empty" style="margin:0 0 10px">No schedule. They do nothing until you assign them a task.</p>
+    <h3>Dev crew: cabins below deck</h3>
+    <p class="empty" style="margin:0 0 10px">Zoro, Robin, Franky and Brook are on duty (Sundays). Luffy and Doflamingo are on standby until you assign them a task.</p>
     <div class="cards crew" id="crewCards" style="margin-top:0"></div>
   </div>
 
@@ -87,9 +88,9 @@
     <div><span class="sev" style="background:#5fd68a">GREEN</span> nothing too crazy &nbsp;
       <span class="sev" style="background:#ffd166">YELLOW</span> keep an eye on it &nbsp;
       <span class="sev" style="background:#ff6b6b">RED</span> urgent, check now</div>
-    <div style="margin-top:8px"><b>Shifts (Eastern time, Sun / Mon / Thu):</b> Chopper 12:00 AM, Sanji 12:15 AM, Law 12:30 AM, Kaido 1:30 AM (overnight).
-      Nothing goes live until you approve it and merge the pull request.</div>
-    <div style="margin-top:8px"><b>Standby crew:</b> Luffy, Brook, Franky, Zoro, Robin and Doflamingo have no schedule. They do nothing until you assign them a task.</div>
+    <div style="margin-top:8px"><b>Shifts (Eastern time):</b> Sun / Mon / Thu: Chopper 12:00 AM, Sanji 12:15 AM, Law 12:30 AM, Big Mom 1:15 AM, Kaido 1:30 AM. Sundays: Robin 12:45, Franky 12:50, Brook 12:55, Zoro 1:00 AM.
+      <br>Everyone proposes to Big Mom, she sorts and hands the list to Kaido, and Kaido decides. Builders work in the beta copy. Kaido handles GREEN and YELLOW; RED is yours. Nothing goes live until you say so.</div>
+    <div style="margin-top:8px"><b>Standby crew:</b> Luffy and Doflamingo have no schedule. They do nothing until you assign them a task.</div>
   </div>
 </div>
 
@@ -97,7 +98,7 @@
 (function(){
   var REPO = 'storyoftmd/AnimeSugg';
   var API = 'https://api.github.com/repos/' + REPO;
-  var W = 400, H = 480;
+  var W = 560, H = 480;
   var T = 0, monsters = [], spawnT = 1.5;   /* sea animation clock and passing sea creatures */
   var canvas = document.getElementById('c');
   var ctx = canvas.getContext('2d');
@@ -107,24 +108,30 @@
     deskChopper: {x:60,  y:180, label:'at his desk'},
     deskLaw:     {x:125, y:180, label:'at his desk'},
     deskSanji:   {x:190, y:180, label:'at his desk'},
-    deskKaido:   {x:330, y:184, label:'in his office'},
-    kboard:      {x:292, y:126, label:'at the war banner in his hall'},
+    deskKaido:   {x:490, y:184, label:'in his office'},
+    deskBigMom:  {x:320, y:184, label:'in her office'},
+    bmboard:     {x:290, y:126, label:'at the cake table'},
+    kRelay:      {x:456, y:196, label:"at Kaido's desk"},
+    doorBM:      {x:392, y:138, label:"at the door to Kaido's hall"},
+    doorK:       {x:424, y:138, label:"inside Kaido's hall"},
+    kboard:      {x:452, y:126, label:'at the war banner in his hall'},
     board:       {x:66,  y:124, label:'at the job board'},
     window:      {x:148, y:124, label:'at the mast'},
     cooler:      {x:212, y:146, label:'by the barrel'},
     plant:       {x:26,  y:146, label:'by the tangerine tree'},
-    doorOut:     {x:234, y:138, label:"outside Kaido's door"},
-    doorIn:      {x:268, y:138, label:'inside the door'}
+    doorOut:     {x:234, y:138, label:"outside Big Mom's door"},
+    doorIn:      {x:268, y:138, label:"inside Big Mom's office"}
   };
-  function room(x, y){ return (x >= 252 && y < 240) ? 'k' : 's'; }
+  function room(x, y){ if (y >= 240 || x < 252) return 's'; return x < 406 ? 'b' : 'k'; }
+  var DOORS = [['doorOut', 'doorIn'], ['doorBM', 'doorK']], ROOMIX = { s:0, b:1, k:2 };
 
   /* Standby crew: no schedule, they wait in their cubicles until the owner assigns work */
   var CREW = [
     { id:'luffy',     key:'Luffy',     name:'Monkey D. Luffy',        title:'Lead Builder',                 tag:'Luffy',     h:38 },
-    { id:'brook',     key:'Brook',     name:'Brook',                  title:'Sound, Motion and Delight',    tag:'Brook',     h:46 },
-    { id:'franky',    key:'Franky',    name:'Franky',                 title:'Engineering and Performance',  tag:'Franky',    h:46 },
-    { id:'zoro',      key:'Zoro',      name:'Roronoa Zoro',           title:'Testing and Regression Guard', tag:'Zoro',      h:42 },
-    { id:'robin',     key:'Robin',     name:'Nico Robin',             title:'Research, Data and Docs',      tag:'Robin',     h:44 },
+    { id:'brook',     key:'Brook',     name:'Brook',                  title:'Sound, Motion and Delight',    tag:'Brook',     h:46, shift:{h:0,m:55}, days:['Sun'] },
+    { id:'franky',    key:'Franky',    name:'Franky',                 title:'Engineering and Performance',  tag:'Franky',    h:46, shift:{h:0,m:50}, days:['Sun'] },
+    { id:'zoro',      key:'Zoro',      name:'Roronoa Zoro',           title:'Testing and Regression Guard', tag:'Zoro',      h:42, shift:{h:1,m:0}, days:['Sun'] },
+    { id:'robin',     key:'Robin',     name:'Nico Robin',             title:'Research, Data and Docs',      tag:'Robin',     h:44, shift:{h:0,m:45}, days:['Sun'] },
     { id:'doflamingo',key:'Doflamingo',name:'Donquixote Doflamingo',  title:'Growth and Promotion',         tag:'Doflamingo',h:52 }
   ];
   function cubPos(i){ var row = i < 4 ? 0 : 1, col = i < 4 ? i : i - 4; return { x0: 8 + col * 88, y0: row ? 372 : 252, row: row }; }
@@ -135,15 +142,17 @@
   var AGENTS = [
     { id:'chopper', key:'Chopper', name:'Tony Chopper', title:'Site Doctor', home:'deskChopper', shift:{h:0,m:0},
       x:60, y:186, speed:22, h:40, off:-10 },
-    { id:'kaido', key:'Kaido', name:'Kaido', title:'Gatekeeper', home:'deskKaido', shift:{h:1,m:0},
-      x:330, y:190, speed:18, h:58, off:0 },
+    { id:'kaido', key:'Kaido', name:'Kaido', title:'Final Decision-Maker', home:'deskKaido', shift:{h:1,m:30},
+      x:490, y:190, speed:18, h:58, off:0 },
+    { id:'bigmom', key:'Bigmom', name:'Big Mom', title:'Gatekeeper', home:'deskBigMom', shift:{h:1,m:15},
+      x:320, y:190, speed:18, h:56, off:0 },
     { id:'law', key:'Law', name:'Trafalgar Law', title:'Strategist & Builder', home:'deskLaw', shift:{h:0,m:30},
       x:125, y:186, speed:22, h:48, off:10 },
     { id:'sanji', key:'Sanji', name:'Vinsmoke Sanji', title:'UI Designer', home:'deskSanji', shift:{h:0,m:15},
       x:190, y:186, speed:22, h:42, off:0 }
   ];
   CREW.forEach(function(c){
-    AGENTS.push({ id:c.id, key:c.key, name:c.name, title:c.title, tagName:c.tag, crew:true, home:'cub' + c.id,
+    AGENTS.push({ id:c.id, key:c.key, name:c.name, title:c.title, tagName:c.tag, crew:true, shift:c.shift, days:c.days, home:'cub' + c.id,
       x:PLACES['cub' + c.id].x, y:PLACES['cub' + c.id].y + 2, speed:18, h:c.h, off:0, where:'cub', spot:'cub' + c.id });
   });
   var MOODS = { busy:{c:'#5fd68a', n:'Working'}, idle:{c:'#8b93ad', n:'Idle'}, wait:{c:'#ffd166', n:'Waiting'} };
@@ -156,9 +165,9 @@
   /* ---------- helpers ---------- */
   function short(s, n){ s = String(s || ''); n = n || 38; return s.length > n ? s.slice(0, n - 1) + '…' : s; }
   function parseTitle(t){
-    var m = /^\s*\[(Chopper|Law|Kaido|Luffy|Sanji|Brook|Franky|Zoro|Robin|Doflamingo)\]\s*(?:\[(RED|YELLOW|GREEN)\])?\s*(.*)$/i.exec(t || '');
+    var m = /^\s*\[(Chopper|Law|Kaido|Big ?Mom|Luffy|Sanji|Brook|Franky|Zoro|Robin|Doflamingo)\]\s*(?:\[(RED|YELLOW|GREEN)\])?\s*(.*)$/i.exec(t || '');
     if (!m) return { who:null, sev:null, text:t || '' };
-    var w = m[1].toLowerCase(); w = w.charAt(0).toUpperCase() + w.slice(1);
+    var w = m[1].toLowerCase().replace(' ', ''); w = w.charAt(0).toUpperCase() + w.slice(1);
     return { who:w, sev:m[2] ? m[2].toUpperCase() : null, text:m[3] };
   }
   function labels(i){ return (i.labels || []).map(function(l){ return String(l.name || '').toLowerCase(); }); }
@@ -176,13 +185,13 @@
 
   /* ---------- shifts (Eastern / Bahamas) ---------- */
   function nextShift(ag){
-    if (ag.crew) return 'no schedule';
+    if (ag.crew && !ag.shift) return 'no schedule';
     var tz = 'America/Nassau', now = new Date();
     var fmt = new Intl.DateTimeFormat('en-US', { timeZone:tz, hour12:false, year:'numeric', month:'numeric', day:'numeric', hour:'numeric', minute:'numeric', weekday:'short' });
     function parts(d){ var o = {}; fmt.formatToParts(d).forEach(function(p){ o[p.type] = p.value; }); return o; }
     var p = parts(now);
     var off = Date.UTC(+p.year, +p.month - 1, +p.day, (+p.hour) % 24, +p.minute) - Math.floor(now.getTime() / 60000) * 60000;
-    var days = { Sun:0, Mon:1, Thu:4 };
+    var days = {}; (ag.days || ['Sun', 'Mon', 'Thu']).forEach(function(d){ days[d] = 1; });
     for (var i = 0; i < 9; i++) {
       var base = Date.UTC(+p.year, +p.month - 1, +p.day + i, ag.shift.h, ag.shift.m) - off;
       var d = new Date(base), q = parts(d);
@@ -197,8 +206,10 @@
   var WANDER = { luffy:['lounge','Hungry. Eyeing the meat.'], brook:['window','Tuning up on deck.'],
                  franky:['cooler','Inspecting the ship.'], zoro:['window','Napping on deck.'], robin:['plant','Reading by the tangerine tree.'],
                  doflamingo:['board','Pacing the deck.'] };
+  var ACTIVE_CREW = ['zoro', 'robin', 'franky', 'brook'];
   function crewIdle(id){
     var w = WANDER[id], home = 'cub' + id;
+    if (ACTIVE_CREW.indexOf(id) >= 0) return [ {t:'On duty. Nothing pending.', p:home, mood:'idle'}, {t:'Waiting for the next shift.', p:home, mood:'idle'}, {t:w[1], p:w[0], mood:'idle'} ];
     return [ {t:'Standby', p:home, mood:'idle'}, {t:w[1], p:w[0], mood:'idle'}, {t:'Standing by...', p:home, mood:'idle'}, {t:'Checking the treasure chest.', p:'chest', mood:'idle'} ];
   }
   function demoStates(id){
@@ -207,25 +218,42 @@
         {t:'Testing search and page refresh...', p:'deskChopper', mood:'busy'},
         {t:'Checking the sw.js cache...', p:'deskChopper', mood:'busy'},
         {t:'Walking the site for broken links.', p:'window', mood:'busy'},
-        {t:"Reporting to Kaido.", p:'doorOut', mood:'busy'},
+        {t:"Reporting to Big Mom.", p:'doorOut', mood:'busy'},
         {t:'All clear. Taking a break.', p:'cooler', mood:'idle'}],
+      bigmom:[
+        {t:'Sorting the proposals.', p:'deskBigMom', mood:'busy'},
+        {t:'Rating: RED, YELLOW or GREEN.', p:'bmboard', mood:'busy'},
+        {t:'Carrying the list to Kaido.', p:'kRelay', mood:'busy'},
+        {t:'Back to the sweets.', p:'bmboard', mood:'idle'}],
+      zoro:[
+        {t:'Testing every route at phone size.', p:'cubzoro', mood:'busy'},
+        {t:'Hunting regressions.', p:'cubzoro', mood:'busy'}],
+      robin:[
+        {t:'Fact-checking the power systems.', p:'cubrobin', mood:'busy'},
+        {t:'Reading sources.', p:'cubrobin', mood:'busy'}],
+      franky:[
+        {t:'Measuring load time.', p:'cubfranky', mood:'busy'},
+        {t:'SUPER tidy code!', p:'cubfranky', mood:'busy'}],
+      brook:[
+        {t:'Composing a confetti burst.', p:'cubbrook', mood:'busy'},
+        {t:'Yohoho! Easter egg ideas.', p:'cubbrook', mood:'busy'}],
       kaido:[
         {t:'Reading the budget switch: OPEN.', p:'deskKaido', mood:'busy'},
-        {t:'Rating each report: RED, YELLOW or GREEN.', p:'kboard', mood:'busy'},
-        {t:'Writing your digest...', p:'deskKaido', mood:'busy'},
-        {t:'Waiting for your approval.', p:'deskKaido', mood:'wait'},
+        {t:'Deciding what to build.', p:'kboard', mood:'busy'},
+        {t:'Approving GREEN and YELLOW items.', p:'deskKaido', mood:'busy'},
+        {t:'Holding a RED item for the owner.', p:'deskKaido', mood:'wait'},
         {t:'Relaying approved work to the team.', p:'deskLaw', mood:'busy'}],
       sanji:[
         {t:'Polishing the home page layout.', p:'deskSanji', mood:'busy'},
         {t:'Picking colors for the genre tiles.', p:'deskSanji', mood:'busy'},
         {t:'Checking the look at phone size.', p:'window', mood:'busy'},
-        {t:'Sending design ideas to Kaido.', p:'doorOut', mood:'busy'},
+        {t:'Sending design ideas to Big Mom.', p:'doorOut', mood:'busy'},
         {t:'Idle. Waiting for approval.', p:'cooler', mood:'wait'}],
       law:[
         {t:'Sketching a new activity idea.', p:'board', mood:'busy'},
         {t:'Building in beta/...', p:'deskLaw', mood:'busy'},
         {t:'What would make us stand out?', p:'window', mood:'busy'},
-        {t:'Sending ideas to Kaido.', p:'doorOut', mood:'busy'},
+        {t:'Sending ideas to Big Mom.', p:'doorOut', mood:'busy'},
         {t:'Idle. Waiting for approval.', p:'cooler', mood:'wait'}]
     };
     return S[id] || crewIdle(id);
@@ -239,13 +267,26 @@
     var appr = function(list){ return list.filter(function(i){ return labels(i).indexOf('approved') >= 0; }); };
     var out = [];
 
+    if (ag.id === 'bigmom') {
+      var PB = prop(open).map(function(i){ var t = parseTitle(i.title); return { sev:t.sev, text:t.text }; });
+      if (PB.length) {
+        out.push({ t:'Sorting ' + PB.length + ' proposal' + (PB.length > 1 ? 's' : '') + (worst(PB) ? ', worst ' + worst(PB) : ''), p:'deskBigMom', mood:'busy' });
+        out.push({ t:'Rating: ' + short(PB[0].text, 30), p:'bmboard', mood:'busy' });
+        out.push({ t:'Carrying the list to Kaido.', p:'kRelay', mood:'busy' });
+      } else {
+        out.push({ t:'Nothing to sort. All quiet.', p:'deskBigMom', mood:'idle' });
+        out.push({ t:'Counting the sweets.', p:'bmboard', mood:'idle' });
+      }
+      return out;
+    }
+
     if (ag.id === 'kaido') {
       var P = prop(open).map(function(i){ var t = parseTitle(i.title); return { sev:t.sev, text:t.text, who:t.who }; });
       var A = appr(open);
       if (P.length) {
         var w = worst(P);
-        out.push({ t:'Waiting for your approval: ' + P.length + ' item' + (P.length > 1 ? 's' : '') + (w ? ', worst ' + w : ''), p:'deskKaido', mood:'wait' });
-        out.push({ t:'Rating: ' + short(P[0].text, 34), p:'kboard', mood:'busy' });
+        out.push({ t:(w === 'RED' ? 'Holding a RED item for you: ' : 'Deciding on ') + P.length + ' item' + (P.length > 1 ? 's' : '') + (w && w !== 'RED' ? ', worst ' + w : ''), p:'deskKaido', mood:(w === 'RED' ? 'wait' : 'busy') });
+        out.push({ t:'Reading: ' + short(P[0].text, 34), p:'kboard', mood:'busy' });
       }
       if (A.length) out.push({ t:'Relaying ' + A.length + ' approved item' + (A.length > 1 ? 's' : '') + ' to the team', p:'deskLaw', mood:'busy' });
       if (!out.length) {
@@ -260,6 +301,8 @@
       var A0 = appr(mine(open)).map(function(i){ return parseTitle(i.title).text; });
       if (prs0.length) out.push({ t:'Building: ' + short(prs0[0].title, 32) + ' (PR ready for you)', p:ag.home, mood:'wait' });
       if (A0.length) out.push({ t:'Assigned: ' + short(A0[0], 34), p:ag.home, mood:'busy' });
+      var P0 = prop(mine(open)).map(function(i){ var t = parseTitle(i.title); return { sev:t.sev, text:t.text }; });
+      if (P0.length) out.push({ t:'Pitched ' + P0.length + ' item' + (P0.length > 1 ? 's' : '') + ' to Big Mom' + (worst(P0) ? ' (' + worst(P0) + ')' : ''), p:ag.home, mood:'wait' });
       if (!out.length) { return crewIdle(ag.id); }
       return out;
     }
@@ -273,7 +316,7 @@
     if (A2.length) out.push({ t:'Next up: ' + short(A2[0], 34), p:ag.home, mood:'busy' });
     if (P2.length) {
       var w2 = worst(P2);
-      out.push({ t:(isB ? 'Pitched ' : 'Reported ') + P2.length + ' item' + (P2.length > 1 ? 's' : '') + ' to Kaido' + (w2 ? ' (' + w2 + ')' : ''), p:'doorOut', mood:'wait' });
+      out.push({ t:(isB ? 'Pitched ' : 'Reported ') + P2.length + ' item' + (P2.length > 1 ? 's' : '') + ' to Big Mom' + (w2 ? ' (' + w2 + ')' : ''), p:'doorOut', mood:'wait' });
       out.push({ t:'Writing up: ' + short(P2[0].text, 32), p:ag.home, mood:'busy' });
     }
     if (!out.length) {
@@ -333,10 +376,10 @@
   function setTarget(a, key){
     if (a.crew) { a.path = crewPath(a, key); a.targetKey = key; return; }
     var P0 = PLACES[key], path = [];
-    var P = (key === a.home || key === 'kboard') ? P0 : { x:P0.x + a.off, y:P0.y, label:P0.label };
-    if (room(a.x, a.y) !== room(P.x, P.y)) {
-      if (room(a.x, a.y) === 's') { path.push(PLACES.doorOut, PLACES.doorIn); } else { path.push(PLACES.doorIn, PLACES.doorOut); }
-    }
+    var P = (key === a.home || key === 'kboard' || key === 'bmboard' || key === 'kRelay') ? P0 : { x:P0.x + a.off, y:P0.y, label:P0.label };
+    var ri = ROOMIX[room(a.x, a.y)], rt = ROOMIX[room(P.x, P.y)], i;
+    if (ri < rt) { for (i = ri; i < rt; i++) path.push(PLACES[DOORS[i][0]], PLACES[DOORS[i][1]]); }
+    else if (ri > rt) { for (i = ri - 1; i >= rt; i--) path.push(PLACES[DOORS[i][1]], PLACES[DOORS[i][0]]); }
     path.push(P);
     a.path = path; a.targetKey = key;
   }
@@ -458,7 +501,8 @@
     R(204, 126, 18, 24, '#8a5a34'); R(206, 122, 14, 6, '#a8723e');
     R(204, 128, 18, 3, '#3a2a1a'); R(204, 138, 18, 3, '#3a2a1a'); R(204, 146, 18, 3, '#3a2a1a'); R(208, 132, 2, 14, '#b07a45');
 
-    /* ===== ONIGASHIMA: Kaido's hall ===== */
+    /* ===== ONIGASHIMA: Kaido's hall (right half, shifted) ===== */
+    ctx.save(); ctx.translate(160, 0);
     R(254, 0, 146, 84, '#2d1a3a'); R(254, 78, 146, 6, '#1a0f22');
     for (x = 266; x < 396; x += 30) { R(x, 18, 26, 52, '#f1e6c8'); R(x + 12, 18, 1, 52, '#bba97a'); R(x, 42, 26, 1, '#bba97a'); R(x, 18, 26, 2, '#5a2a2a'); }
     R(258, 0, 8, 84, '#a3282a'); R(392, 0, 8, 84, '#a3282a'); R(258, 0, 2, 84, '#c9494a'); R(392, 0, 2, 84, '#c9494a');
@@ -476,11 +520,35 @@
     /* rug and plant */
     R(300, 160, 100, 50, 'rgba(110,30,50,.7)'); R(304, 164, 92, 42, 'rgba(160,40,60,.7)'); R(310, 170, 80, 30, 'rgba(110,30,50,.7)');
     R(382, 108, 14, 14, '#5a3a22'); R(384, 110, 10, 10, '#6d4a2d'); R(380, 92, 4, 16, '#2f8f4e'); R(386, 84, 4, 24, '#3fae6a'); R(392, 94, 4, 14, '#2f8f4e');
+    ctx.restore();
+    drawBigMomOffice();
+    /* wall between Big Mom's office and Kaido's hall, with a door */
+    R(400, 0, 14, 118, '#3a2412'); R(400, 152, 14, 88, '#3a2412'); R(400, 0, 2, 118, '#6e4526'); R(400, 152, 2, 88, '#6e4526');
+    R(398, 116, 18, 3, '#c9a24a'); R(398, 151, 18, 3, '#c9a24a'); R(392, 100, 30, 10, '#c9a24a'); R(394, 102, 26, 6, '#2b2210'); R(403, 103, 8, 4, '#c9a24a');
     /* dividing wall with door */
     R(248, 0, 6, 118, '#3a2412'); R(248, 152, 6, 88, '#3a2412'); R(248, 0, 2, 118, '#6e4526'); R(248, 152, 2, 88, '#6e4526');
     R(246, 116, 10, 3, '#c9a24a'); R(246, 151, 10, 3, '#c9a24a');
     R(232, 100, 30, 10, '#c9a24a'); R(234, 102, 26, 6, '#2b2210'); R(243, 103, 8, 4, '#c9a24a');
     drawDevBay();
+  }
+
+  /* ===== Big Mom's office (Whole Cake style) ===== */
+  function drawBigMomOffice(){
+    var x, y;
+    R(254, 0, 146, 84, '#6a2a5a'); R(254, 78, 146, 6, '#3a1a30');
+    for (x = 272; x < 380; x += 36) { R(x, 16, 28, 48, '#ffe6f0'); R(x + 13, 16, 2, 48, '#e8a0c0'); R(x, 38, 28, 2, '#e8a0c0'); R(x, 16, 28, 2, '#f06aa0'); }
+    for (y = 0; y < 84; y += 8) { R(254, y, 8, 4, '#f6d6e4'); R(254, y + 4, 8, 4, '#f06aa0'); R(392, y, 8, 4, '#f6d6e4'); R(392, y + 4, 8, 4, '#f06aa0'); }
+    for (y = 84; y < 240; y += 24) for (x = 254; x < 400; x += 24) {
+      R(x, y, 24, 24, (((x - 254) / 24 + y / 24) % 2) ? '#f6d6e4' : '#eab5cf'); R(x, y, 24, 1, '#b5709a'); R(x, y, 1, 24, '#b5709a');
+    }
+    /* tiered cake on the back table */
+    R(290, 70, 56, 14, '#8a5a34'); R(296, 56, 44, 14, '#f9d7a8'); R(296, 56, 44, 3, '#ffffff'); R(304, 44, 28, 12, '#f08ab8'); R(304, 44, 28, 3, '#ffffff');
+    R(312, 34, 12, 10, '#ffd1e6'); R(316, 28, 4, 6, '#d4204a'); R(300, 50, 3, 3, '#d4204a'); R(330, 50, 3, 3, '#d4204a');
+    /* candy jars and lollipops */
+    R(262, 54, 14, 18, '#d9a7e8'); R(264, 50, 10, 4, '#ffffff'); R(264, 58, 10, 10, '#f06aa0'); R(358, 54, 14, 18, '#a7e0e8'); R(360, 50, 10, 4, '#ffffff'); R(360, 58, 10, 10, '#ffd23a');
+    R(380, 104, 3, 30, '#ffffff'); R(374, 92, 15, 14, '#f06aa0'); R(377, 95, 9, 8, '#ffffff'); R(266, 104, 3, 30, '#ffffff'); R(260, 92, 15, 14, '#4fc3f7'); R(263, 95, 9, 8, '#ffffff');
+    /* rug */
+    R(280, 160, 100, 50, 'rgba(150,40,110,.55)'); R(284, 164, 92, 42, 'rgba(210,90,160,.55)'); R(290, 170, 80, 30, 'rgba(150,40,110,.55)');
   }
 
   /* ===== below deck: crew quarters ===== */
@@ -504,6 +572,9 @@
     R(274, 396, 74, 12, '#2f5fa8'); R(270, 404, 82, 26, '#244a86'); R(278, 410, 66, 14, '#2f5fa8'); R(270, 426, 4, 8, '#3a2614'); R(348, 426, 4, 8, '#3a2614');
     R(294, 440, 34, 8, '#8a5a34'); R(298, 448, 4, 8, '#5f3d22'); R(320, 448, 4, 8, '#5f3d22');
     R(304, 433, 14, 8, '#b5562b'); R(306, 434, 8, 3, '#d9804a'); R(318, 435, 5, 3, '#f4f4ea'); R(301, 435, 4, 3, '#f4f4ea');
+    /* storage crates on the new east side */
+    R(420, 270, 36, 30, '#8a5a34'); R(420, 270, 36, 4, '#a8723e'); R(424, 276, 28, 2, '#5f3d22'); R(462, 280, 30, 26, '#8a5a34'); R(462, 280, 30, 4, '#a8723e');
+    R(430, 420, 26, 34, '#8a5a34'); R(430, 424, 26, 3, '#3a2a1a'); R(430, 436, 26, 3, '#3a2a1a'); R(500, 400, 40, 28, '#a8723e'); R(500, 400, 40, 4, '#c9924e');
     R(316, 380, 10, 10, '#5a3a22'); R(318, 382, 6, 6, '#6d4a2d'); R(314, 366, 4, 14, '#2f8f4e'); R(320, 360, 4, 20, '#3fae6a'); R(326, 368, 4, 12, '#2f8f4e');
   }
 
@@ -588,6 +659,14 @@
       R(x - 3, y - 23 - b, 2, 2, '#14141c'); R(x + 1, y - 23 - b, 2, 2, '#14141c'); R(x - 3, y - 21 - b, 1, 2, '#7a2a2a'); R(x - 2, y - 20 - b, 4, 1, '#7a2a2a');
       R(x - 8, y - 29 - b, 16, 2, '#f0d060'); R(x - 5, y - 34 - b, 10, 6, '#f0d060'); R(x - 5, y - 30 - b, 10, 2, '#d43a3a');
     }
+    if (a.id === 'bigmom') {
+      R(x - 6, y - 9, 5, 9 - lf, '#5a2a6a'); R(x + 1, y - 9, 5, 9 - (lf ? 0 : 1), '#5a2a6a');
+      R(x - 9, y - 26 - b, 18, 18, '#e86aa8'); R(x - 9, y - 12 - b, 18, 3, '#f6d6e8'); R(x - 2, y - 26 - b, 4, 16, '#f6d6e8');
+      R(x - 12, y - 25 - b, 3, 12, '#f0cfa8'); R(x + 9, y - 25 - b, 3, 12, '#f0cfa8');
+      R(x - 6, y - 36 - b, 12, 10, '#f0cfa8'); R(x - 4, y - 32 - b, 2, 2, '#14141c'); R(x + 2, y - 32 - b, 2, 2, '#14141c'); R(x - 3, y - 28 - b, 6, 2, '#d4204a');
+      R(x - 10, y - 43 - b, 20, 8, '#f46ab4'); R(x - 11, y - 38 - b, 5, 14, '#f46ab4'); R(x + 6, y - 38 - b, 5, 14, '#f46ab4');
+      R(x - 7, y - 49 - b, 14, 6, '#6a2a8a'); R(x - 3, y - 53 - b, 6, 4, '#f6d6e8');
+    }
     if (a.id === 'sanji') {
       R(x - 4, y - 9, 3, 9 - lf, '#15151f'); R(x + 1, y - 9, 3, 9 - (lf ? 0 : 1), '#15151f');
       R(x - 5, y - 21 - b, 10, 12, '#1b1b26'); R(x - 2, y - 21 - b, 4, 6, '#eaeaea'); R(x - 1, y - 20 - b, 2, 6, '#111');
@@ -652,7 +731,7 @@
       var m = MOODS[a.walking ? 'busy' : s.mood];
       a.card.querySelector('.st').textContent = a.walking ? 'Moving: ' + s.t : s.t;
       a.card.querySelector('.dot').style.background = m.c;
-      a.card.querySelector('.meta').textContent = m.n + ' · ' + PLACES[s.p].label + ' · ' + (a.crew ? 'No schedule. Waiting for you to assign work.' : 'Next shift: ' + nextShift(a));
+      a.card.querySelector('.meta').textContent = m.n + ' · ' + PLACES[s.p].label + ' · ' + ((a.crew && !a.shift) ? 'No schedule. Waiting for you to assign work.' : 'Next shift: ' + nextShift(a));
     });
   }
 
@@ -667,14 +746,14 @@
         if (isPR) st = i.state === 'open' ? 'Pull request: ready for you to review' : 'Pull request closed';
         else if (L.indexOf('rejected') >= 0) st = 'Rejected';
         else if (L.indexOf('approved') >= 0) st = i.state === 'open' ? 'Approved: in progress' : 'Done';
-        else if (L.indexOf('proposed') >= 0 && i.state === 'open') st = 'Waiting for your approval';
+        else if (L.indexOf('proposed') >= 0 && i.state === 'open') st = (parseTitle(i.title).sev === 'RED' ? 'Waiting for your decision' : 'Waiting for Big Mom and Kaido');
         else st = i.state === 'open' ? 'Open' : 'Closed';
         items.push({ who:t.who || (isPR ? 'PR' : 'Issue'), sev:t.sev, text:t.text, url:i.html_url, st:st, when:ago(i.updated_at) });
       });
       if (!items.length) { var li = document.createElement('li'); li.className = 'empty'; li.textContent = 'Nothing yet. The agents file their first reports on their next shift.'; logEl.appendChild(li); return; }
     } else {
       items = [
-        { who:'Chopper', sev:'YELLOW', text:'Sample: search box loses filters after a refresh', st:'Waiting for your approval', when:'sample' },
+        { who:'Chopper', sev:'YELLOW', text:'Sample: search box loses filters after a refresh', st:'Waiting for Big Mom and Kaido', when:'sample' },
         { who:'Law', sev:'GREEN', text:'Sample: add a "Surprise me" anime roulette', st:'Waiting for your approval', when:'sample' },
         { who:'Chopper', sev:'GREEN', text:'Sample: all clear on phone layout', st:'Done', when:'sample' }
       ];
@@ -732,7 +811,8 @@
     drawDesk(60, 150, 56, home.deskChopper && atDesk(home.deskChopper), clock, false);
     drawDesk(125, 150, 56, home.deskLaw && atDesk(home.deskLaw), clock, false);
     drawDesk(190, 150, 56, home.deskSanji && atDesk(home.deskSanji), clock, false);
-    drawDesk(330, 154, 84, home.deskKaido && atDesk(home.deskKaido), clock, true);
+    drawDesk(320, 154, 76, home.deskBigMom && atDesk(home.deskBigMom), clock, true);
+    drawDesk(490, 154, 84, home.deskKaido && atDesk(home.deskKaido), clock, true);
     CREW.forEach(function(c, i){ var a = home['cub' + c.id]; drawCubicle(i, a && !a.walking && a.targetKey === a.home && a.states[a.si] && a.states[a.si].mood === 'busy', clock); });
     AGENTS.slice().sort(function(p, q){ return p.y - q.y; }).forEach(drawAgent);
     updateOverlays();
