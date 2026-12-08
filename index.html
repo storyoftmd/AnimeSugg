@@ -1771,6 +1771,19 @@ footer{border-top:2px solid var(--rule)}
 .bsq.line{box-shadow:0 0 0 3px #fbbf24}
 .bsq:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media(max-width:420px){.bsq{font-size:10px;min-height:64px;padding:3px}}
+
+/* go-live: shimmer while covers load, fallback tile, gentle press motion, My Card */
+.poster:not(.imgfail){background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);background-size:220% 100%;animation:posh 1.6s linear infinite}
+.poster:has(img.ld){animation:none;background-image:none}
+@keyframes posh{from{background-position:120% 0}to{background-position:-120% 0}}
+.poster.imgfail{display:grid;place-items:center;background:linear-gradient(135deg,var(--c,#0f766e),#0b0b0c)}
+.poster.imgfail::after{content:attr(data-ini);font:800 34px/1 system-ui,sans-serif;color:#fff;opacity:.9;letter-spacing:.04em}
+@media(prefers-reduced-motion:no-preference){.card:active .poster,.btn:active,.playcard:active{transform:scale(.97)}.btn,.playcard{transition:transform .12s ease}}
+@media(prefers-reduced-motion:reduce){.poster:not(.imgfail){animation:none;background-image:none}}
+.updbar{position:fixed;left:12px;right:12px;bottom:72px;z-index:60;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#0f172a;color:#fff;border:2px solid #14b8a6;border-radius:12px;padding:10px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.updbar button{background:#14b8a6;color:#04201d;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+.mycard{max-width:420px;margin:0 auto}.mycard canvas{width:100%;height:auto;border-radius:14px;border:2px solid var(--line,#334155);display:block}
+.chapk .tvtheme{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:#14b8a6;color:#04201d;font-weight:700}
 </style>
 </head>
 <body>
@@ -2100,7 +2113,7 @@ async function renderSharedList(code) {
   app.innerHTML = `<section class="wrap"><div class="bar"><h2>A shared anime list</h2></div><p class="msg">Loading ${items.length} shows…</p></section>`;
   let info;
   try { info = await fetchByIds(items.map(x => x.id)); }
-  catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this list (${esc(e.message)}).</p></div>`; return; }
+  catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this list. Check your connection and try again.</p></div>`; return; }
   const rows = items.filter(x => info.has(x.id)).map(x => ({m: info.get(x.id), s: x.s, p: x.p}));
   app.innerHTML = `<section class="wrap">
     <div class="bar"><h2>A shared anime list (${rows.length})</h2><button class="btn" id="addAll">Add all to my watchlist</button></div>
@@ -2131,6 +2144,11 @@ function card(m, opts = {}) {
     <h3>${esc(titleOf(m))}</h3><p>${esc(opts.note || metaLine(m))}</p></a>
     <button class="heart" data-id="${Number(m.id)}" aria-pressed="${on}" aria-label="${on ? 'Remove from watchlist' : 'Add to watchlist'}">${HEART}</button>${opts.track ? trackerHTML(m.id) : ''}${opts.cw ? cwHTML(m.id) : ''}</div>`;
 }
+document.addEventListener('error', ev => { const im = ev.target; if (!im || im.tagName !== 'IMG') return; const po = im.closest('.poster'); if (!po) return;
+  if (!im.dataset.retry) { im.dataset.retry = '1'; const src = im.getAttribute('src'); setTimeout(() => { if (im.isConnected) im.src = src + (src.includes('?') ? '&' : '?') + 'r=1'; }, 3000); return; }
+  const h = po.closest('.card')?.querySelector('h3'); po.dataset.ini = (h?.textContent || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  po.classList.add('imgfail'); im.remove(); }, true);
+document.addEventListener('load', ev => { const im = ev.target; if (im && im.tagName === 'IMG' && im.closest?.('.poster')) im.classList.add('ld'); }, true);
 const skeletons = n => Array.from({length:n}, () => `<div class="card sk"><div class="poster"></div><h3></h3></div>`).join('');
 
 /* ---------- browse state ---------- */
@@ -2276,7 +2294,7 @@ async function loadBrowse(reset) {
     st.page++;
     paintGrid();
   } catch (e) {
-    if (my === st.req && grid) grid.innerHTML = `<p class="msg" style="grid-column:1/-1">Couldn't load anime right now (${esc(e.message)}). Check your connection and try again.</p>`;
+    if (my === st.req && grid) grid.innerHTML = `<p class="msg" style="grid-column:1/-1">Couldn't load anime right now. Check your connection and try again. Check your connection and try again.</p>`;
   } finally { if (my === st.req) st.loading = false; }
 }
 
@@ -2374,7 +2392,7 @@ async function renderDetail(id) {
   app.innerHTML = `<div class="wrap"><p class="msg">Loading anime…</p></div>`;
   let m;
   try { m = (await gql(Q_DETAIL, {id})).Media; }
-  catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this anime (${esc(e.message)}). <a href="#/">Back to browsing</a></p></div>`; return; }
+  catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this anime. Check your connection and try again. <a href="#/">Back to browsing</a></p></div>`; return; }
   if (!m) { app.innerHTML = `<div class="wrap"><p class="msg">Anime not found. <a href="#/">Back to browsing</a></p></div>`; return; }
   document.title = titleOf(m) + ' — AnimeScout';
   const paras = synopsis(m.description);
@@ -2745,7 +2763,7 @@ async function loadSeason() {
     more.innerHTML = ss.hasNext ? `<button class="btn" id="sLoad">Load more</button>` : '';
     const b = document.getElementById('sLoad'); if (b) b.onclick = loadSeason;
   } catch (e) {
-    if (my === ss.req) grid.innerHTML = `<p class="msg" style="grid-column:1/-1">Couldn't load this season (${esc(e.message)}).</p>`;
+    if (my === ss.req) grid.innerHTML = `<p class="msg" style="grid-column:1/-1">Couldn't load this season. Check your connection and try again.</p>`;
   }
 }
 
@@ -2877,7 +2895,7 @@ async function renderVs(a, b) {
       if (slot.isConnected) slot.innerHTML = `<a href="#/anime/${Number(m.id)}" class="vshead" style="--c:${col(m.coverImage?.color)}">
         <img src="${esc(m.coverImage?.extraLarge || m.coverImage?.large || '')}" alt=""><h3>${esc(titleOf(m))}</h3></a>
         <a class="linkbtn" href="#/vs/${Number(nx[0]) || 0}/${Number(nx[1]) || 0}">Change</a>`;
-    } catch (e) { if (slot.isConnected) slot.innerHTML = `<p class="msg">Couldn't load this show (${esc(e.message)}).</p>`; }
+    } catch (e) { if (slot.isConnected) slot.innerHTML = `<p class="msg">Couldn't load this show. Check your connection and try again.</p>`; }
   }));
   if (!data[0] || !data[1] || !document.getElementById('vsOut')) return;
   const [A, B] = data;
@@ -2962,7 +2980,7 @@ async function loadTop() {
     if (my !== tp.req || !document.getElementById('ranks')) return;
     tp.items.push(...d.Page.media); tp.hasNext = d.Page.pageInfo.hasNextPage && tp.page < 6; tp.page++;
     paintTop();
-  } catch (e) { if (my === tp.req) document.getElementById('ranks').innerHTML = `<p class="msg">Couldn't load this list (${esc(e.message)}).</p>`; }
+  } catch (e) { if (my === tp.req) document.getElementById('ranks').innerHTML = `<p class="msg">Couldn't load this list. Check your connection and try again.</p>`; }
 }
 function paintTop() {
   const el = document.getElementById('ranks'); if (!el) return;
@@ -3098,7 +3116,7 @@ async function renderStats() {
     info = new Map();
     const ids = watchlist.map(x => x.id);
     for (let i = 0; i < ids.length; i += 50) (await gql(Q_STATS, {ids: ids.slice(i, i + 50)})).Page.media.forEach(m => info.set(m.id, m));
-  } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load your stats (${esc(e.message)}).</p></div>`; return; }
+  } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load your stats. Check your connection and try again.</p></div>`; return; }
   const rows = watchlist.filter(e => info.has(e.id)).map(e => ({e, m: info.get(e.id)}));
   const watched = rows.filter(r => r.e.p > 0 || r.e.s === 'completed');
   const basis = watched.length ? watched : rows;
@@ -3173,7 +3191,7 @@ async function renderSchedule(dayArg) {
         sch.items.push(...d.Page.airingSchedules.filter(a => a.media && !a.media.isAdult));
         if (!d.Page.pageInfo.hasNextPage) break;
       }
-    } catch (e) { const el = document.getElementById('sched'); if (el) el.innerHTML = `<p class="msg">Couldn't load the schedule (${esc(e.message)}).</p>`; sch.key = ''; return; }
+    } catch (e) { const el = document.getElementById('sched'); if (el) el.innerHTML = `<p class="msg">Couldn't load the schedule. Check your connection and try again.</p>`; sch.key = ''; return; }
   }
   paintSchedule(day);
 }
@@ -3208,7 +3226,13 @@ document.addEventListener('click', async e => {
   installEvt.prompt(); try { await installEvt.userChoice; } catch {}
   installEvt = null; document.querySelectorAll('.installbtn').forEach(b => b.hidden = true);
 });
-if (location.protocol === 'https:' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (location.protocol === 'https:' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(reg => {
+  reg.addEventListener('updatefound', () => { const w = reg.installing; if (!w) return;
+    w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller && !document.querySelector('.updbar')) {
+      const b = document.createElement('div'); b.className = 'updbar'; b.setAttribute('role', 'status');
+      b.innerHTML = '<span>A new version of AnimeScout is ready.</span><button type="button">Refresh</button>';
+      b.querySelector('button').onclick = () => location.reload(); document.body.appendChild(b); } }); });
+}).catch(() => {});
 
 /* ---------- search suggestions ---------- */
 const Q_SUGG = `query($q:String){a:Page(perPage:6){media(search:$q,type:ANIME,isAdult:false,sort:[SEARCH_MATCH]){id title{romaji english} coverImage{medium} seasonYear format averageScore}}
@@ -3300,7 +3324,7 @@ const Q_CHAR = `query($id:Int){Character(id:$id){id name{full native alternative
 const ROLE = {MAIN: 'Main', SUPPORTING: 'Supporting', BACKGROUND: 'Background'};
 async function renderCharacter(id) {
   app.innerHTML = `<div class="wrap"><p class="msg">Loading character…</p></div>`;
-  let c; try { c = (await gql(Q_CHAR, {id})).Character; } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this character (${esc(e.message)}).</p></div>`; return; }
+  let c; try { c = (await gql(Q_CHAR, {id})).Character; } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this character. Check your connection and try again.</p></div>`; return; }
   if (!c) { app.innerHTML = `<div class="wrap"><p class="msg">Character not found.</p></div>`; return; }
   document.title = `${c.name?.full} — AnimeScout`;
   const edges = (c.media?.edges || []).filter(e => e.node && !e.node.isAdult);
@@ -3320,7 +3344,7 @@ const Q_STAFF = `query($id:Int){Staff(id:$id){id name{full native alternative} i
   characterMedia(sort:[POPULARITY_DESC],perPage:50){edges{characterRole node{${CARD} type isAdult} characters{id name{full} image{large}}}}}}`;
 async function renderStaff(id) {
   app.innerHTML = `<div class="wrap"><p class="msg">Loading…</p></div>`;
-  let p; try { p = (await gql(Q_STAFF, {id})).Staff; } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this person (${esc(e.message)}).</p></div>`; return; }
+  let p; try { p = (await gql(Q_STAFF, {id})).Staff; } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this person. Check your connection and try again.</p></div>`; return; }
   if (!p) { app.innerHTML = `<div class="wrap"><p class="msg">Not found.</p></div>`; return; }
   document.title = `${p.name?.full} — AnimeScout`;
   const roles = [], seen = new Set();
@@ -3345,7 +3369,7 @@ const so = {id: 0, page: 1, items: [], hasNext: false};
 async function renderStudio(id) {
   app.innerHTML = `<div class="wrap"><p class="msg">Loading studio…</p></div>`;
   Object.assign(so, {id, page: 1, items: [], hasNext: false});
-  let s; try { s = (await gql(Q_STUDIO, {id, page: 1})).Studio; } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this studio (${esc(e.message)}).</p></div>`; return; }
+  let s; try { s = (await gql(Q_STUDIO, {id, page: 1})).Studio; } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this studio. Check your connection and try again.</p></div>`; return; }
   if (!s) { app.innerHTML = `<div class="wrap"><p class="msg">Studio not found.</p></div>`; return; }
   document.title = `${s.name} — AnimeScout`;
   so.items = s.media.nodes.filter(m => m.type === 'ANIME' && !m.isAdult); so.hasNext = s.media.pageInfo.hasNextPage; so.page = 2;
@@ -3602,7 +3626,7 @@ async function loadSeasons(id) {
       const ok = wlGet(m.id)?.s === 'completed';
       return `<label class="srowchk ${ok ? 'ok' : ''}"><input type="checkbox" data-sdone="${Number(m.id)}" ${ok ? 'checked' : ''}><span class="tag">${esc(labels[i])}</span><span class="stt">${esc(titleOf(m))}</span><small>${esc([m.seasonYear, m.episodes ? m.episodes + ' ep' : ''].filter(Boolean).join(' · '))}</small></label>`;
     }).join('');
-  } catch (e) { box.innerHTML = `<p class="hint">Couldn't load seasons (${esc(e.message)}).</p>`; }
+  } catch (e) { box.innerHTML = `<p class="hint">Couldn't load seasons. Check your connection and try again.</p>`; }
 }
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-seasons]');
@@ -4224,7 +4248,7 @@ async function renderGuess(practice) {
   app.innerHTML = `<section class="wrap guess"><p class="msg">Loading today's puzzle…</p></section>`;
   g.practice = !!practice; g.day = dayNum();
   const seed = practice ? Math.floor(Math.random() * 100000) : g.day;
-  try { g.ans = await pickAnswer(seed); } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load the puzzle (${esc(e.message)}).</p></div>`; return; }
+  try { g.ans = await pickAnswer(seed); } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load the puzzle. Check your connection and try again.</p></div>`; return; }
   if (!g.ans) { app.innerHTML = `<div class="wrap"><p class="msg">No puzzle today — try again later.</p></div>`; return; }
   const t = gs.today;
   if (!practice && t && t.day === g.day && t.id === g.ans.id) { g.guesses = t.guesses || []; g.done = !!t.done; g.won = !!t.won; }
@@ -4455,6 +4479,7 @@ function renderPlay() {
     "#/bracket": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h5v5H3M3 14h5v5H3M8 7.5h4v9H8M12 12h4M16 9h5v6h-5z"/></svg>`,
     "#/stand": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.4 5.6 6 .6-4.5 4 1.3 6-5.2-3.1-5.2 3.1 1.3-6-4.5-4 6-.6z"/><path d="M12 9v4"/></svg>`,
     "#/advent": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2 3-2M9 20.5l3-2 3 2"/></svg>`,
+    "#/mycard": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>`,
     "#/secrets": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5M8.5 8.5a3 3 0 0 1 4 0"/></svg>`};
   const games = [
     ['#/guess', 'Guess the anime', today && t.done ? (t.won ? `Solved today in ${t.guesses.length}/6` : 'Come back tomorrow') : `Daily puzzle #${puzzleNo(dayNum())}`, 'linear-gradient(120deg,#115e59,#0f766e)'],
@@ -4468,6 +4493,7 @@ function renderPlay() {
     ...(festOn() || festPreview() ? [['#/festival', 'New Year festival', festOn() ? 'Draw today\u2019s fortune and light a lantern.' : 'Preview: opens 31 December.', 'linear-gradient(120deg,#b91c1c,#b45309 55%,#0b0b0c)']] : []),
     ['#/emoji', 'Emoji puzzle', `Daily puzzle #${puzzleNo(dayNum())}: guess the anime from emoji.`, 'linear-gradient(120deg,#a16207,#0f766e)'],
     ['#/bingo', 'Anime Bingo', 'A new card every month. Watch your way to a bingo!', 'linear-gradient(120deg,#7c3aed,#0f766e)'],
+    ['#/mycard', 'My card', 'Your taste and week as a shareable picture.', 'linear-gradient(120deg,#0f766e,#7c3aed)'],
     ['#/trivia', 'Daily trivia', 'Five anime questions a day. Build a streak!', 'linear-gradient(120deg,#0f766e,#1d4ed8)'],
     ['#/duels', 'Dragon duels', 'Battle rivals and friends\u2019 dragons for XP.', 'linear-gradient(120deg,#0b0b0c,#be123c)'],
     ['#/raid', 'Boss raid', `This week: ${BOSSES[((brNow().w % 4) + 4) % 4].n}. Every action hits it!`, 'linear-gradient(120deg,#7f1d1d,#0b0b0c)'],
@@ -4484,7 +4510,7 @@ function renderPlay() {
   ];
   app.innerHTML = `<section class="wrap"><div class="bar" style="margin-top:34px"><h2>Play</h2><a class="btn ghost" href="#/achievements">Achievements</a></div>
     <p class="sub" style="margin:-6px 0 18px;color:var(--mute)">Games and tools for picking, ranking and testing your anime knowledge.</p>
-    ${[['Daily', 'New every day', ['#/festival', '#/guess', '#/guess-character', '#/emoji', '#/trivia', '#/bingo', '#/cards', '#/raid', '#/bracket', '#/advent']], ['Collect &amp; play', 'Grow, swipe and show off', ['#/league', '#/takes', '#/expeditions', '#/duels', '#/dragons', '#/match', '#/stand', '#/whoami', '#/secrets', '#/leaderboard']], ['Tools', 'Pick, rank and compare', ['#/quiz', '#/wheel', '#/tiers', '#/vs/0/0']]].map(([gt, gs2, hs]) => { const list = hs.map(h => games.find(g => g[0] === h)).filter(Boolean); return list.length ? `<h2 class="playh">${gt} <small>${gs2}</small></h2><div class="playgrid">${list.map(([h, n, d, bg]) => `<a class="playcard" href="${h}" style="background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.25),transparent 45%),${bg}">${PICON[h] || ''}<b>${esc(n)}</b><span>${esc(d)}</span><em>Play <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>`).join('')}</div>` : ''; }).join('')}
+    ${[['Daily', 'New every day', ['#/festival', '#/guess', '#/guess-character', '#/emoji', '#/trivia', '#/bingo', '#/cards', '#/raid', '#/bracket', '#/advent']], ['Collect &amp; play', 'Grow, swipe and show off', ['#/league', '#/takes', '#/expeditions', '#/duels', '#/dragons', '#/match', '#/stand', '#/whoami', '#/secrets', '#/leaderboard']], ['Tools', 'Pick, rank and compare', ['#/quiz', '#/wheel', '#/tiers', '#/vs/0/0', '#/mycard']]].map(([gt, gs2, hs]) => { const list = hs.map(h => games.find(g => g[0] === h)).filter(Boolean); return list.length ? `<h2 class="playh">${gt} <small>${gs2}</small></h2><div class="playgrid">${list.map(([h, n, d, bg]) => `<a class="playcard" href="${h}" style="background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.25),transparent 45%),${bg}">${PICON[h] || ''}<b>${esc(n)}</b><span>${esc(d)}</span><em>Play <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>`).join('')}</div>` : ''; }).join('')}
     <div class="fbrow"><p>Found a bug or have an idea for a new game?</p><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></section>`;
 }
 
@@ -5030,7 +5056,7 @@ async function renderWrapped(yArg, mArg) {
       : `<a href="#/wrapped/${year}/${i + 1}" aria-current="${month === i ? 'page' : 'false'}" aria-label="${m} recap: ${yr.monthEps[i]} episodes"><i style="height:${Math.round(yr.monthEps[i] / maxM * 70)}px"></i>${m.slice(0, 3)}</a>`).join('')}</nav>`;
   app.innerHTML = `<section class="wrap">${nav}<div class="wrapped sk" style="min-height:300px"></div></section>`;
   const ids = [...cur.per.keys()];
-  try { await wrapLoad(ids); } catch (e) { if (location.hash.startsWith('#/wrapped')) app.innerHTML = `<section class="wrap">${nav}<p class="msg">Couldn't load your shows (${esc(e.message)}). Check your connection and try again.</p></section>`; return; }
+  try { await wrapLoad(ids); } catch (e) { if (location.hash.startsWith('#/wrapped')) app.innerHTML = `<section class="wrap">${nav}<p class="msg">Couldn't load your shows. Check your connection and try again. Check your connection and try again.</p></section>`; return; }
   if (!location.hash.startsWith('#/wrapped')) return;
   const rows = ids.map(id => ({id, r: cur.per.get(id), m: wrapInfo.get(id) || wlGet(id)})).filter(x => x.m);
   const active = rows.filter(x => x.r.eps > 0 || x.r.done);
@@ -5525,7 +5551,7 @@ function renderPfp() {
     try {
       const d = await gql(Q_PFP, {s: PFP_ANIME[i][1]});
       if (pfpCat === i && grid.isConnected) paint(pfpPick(d.Media?.characters?.edges || []).map(c => ({...c, anime: PFP_ANIME[i][0]})));
-    } catch (e) { if (grid.isConnected) grid.innerHTML = `<p class="hint">Couldn't load characters (${esc(e.message)}). Try again in a moment.</p>`; }
+    } catch (e) { if (grid.isConnected) grid.innerHTML = `<p class="hint">Couldn't load characters. Check your connection and try again. Try again in a moment.</p>`; }
   };
   document.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => load(Number(b.dataset.cat)));
   let t;
@@ -5568,7 +5594,7 @@ async function renderCharGuess(practice) {
   app.innerHTML = `<section class="wrap guess"><p class="msg">Loading today's character…</p></section>`;
   cg.practice = !!practice; cg.day = dayNum();
   const seed = practice ? Math.floor(Math.random() * 100000) : cg.day * 7 + 3;
-  try { cg.ans = await pickChar(seed); } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load the puzzle (${esc(e.message)}).</p></div>`; return; }
+  try { cg.ans = await pickChar(seed); } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load the puzzle. Check your connection and try again.</p></div>`; return; }
   if (!location.hash.startsWith('#/guess-character')) return;
   if (!cg.ans) { app.innerHTML = `<div class="wrap"><p class="msg">No puzzle today. Try again later.</p></div>`; return; }
   const t = cgs.today;
@@ -7285,7 +7311,7 @@ function renderMatch() {
   document.getElementById('mNope').onclick = () => swipe(-1);
   document.getElementById('mLike').onclick = () => swipe(1);
   document.getElementById('mSeen').onclick = () => swipe(0);
-  (async () => { try { await fillDeck(); } catch (e) { const d = document.getElementById('deck'); if (d) d.innerHTML = `<p class="msg">Couldn't load shows (${esc(e.message)}).</p>`; return; } paintDeck(); loadFriendWants(); })();
+  (async () => { try { await fillDeck(); } catch (e) { const d = document.getElementById('deck'); if (d) d.innerHTML = `<p class="msg">Couldn't load shows. Check your connection and try again.</p>`; return; } paintDeck(); loadFriendWants(); })();
 }
 function paintDeck() {
   const el = document.getElementById('deck'); if (!el) return;
@@ -7736,7 +7762,15 @@ function triviaSet(day) { // 2 easy + 2 medium + 1 hard a day; each tier rotates
   const pick = (tier, n, salt) => { const idx = TRIVIA.map((q, i) => q[3] === tier ? i : -1).filter(i => i >= 0), r = seeded(4421 + salt);
     for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
     const start = (((day - G_DAY1) * n) % idx.length + idx.length) % idx.length; return Array.from({length: n}, (_, i) => idx[(start + i) % idx.length]); };
+  const th = triviaTheme(day);
+  if (th) { const idx = TRIVIA.map((q, i) => th.test(q) ? i : -1).filter(i => i >= 0), r = seeded(9100 + Math.floor((day - G_DAY1) / 7));
+    for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    if (idx.length >= 5) return idx.slice(0, 5); }
   return [...pick('e', 2, 1), ...pick('m', 2, 2), ...pick('h', 1, 3)]; }
+function triviaTheme(day) { const dow = (day + 4) % 7; // 0 = Sunday
+  if (dow === 6) return {name: 'Studios & creators Saturday', test: q => /^(Which studio|Who (directed|created|wrote|composed|illustrated)|Who is the author)/.test(q[0])};
+  if (dow === 0) return {name: 'Hard mode Sunday', test: q => q[3] === 'h'};
+  return null; }
 function renderTrivia() {
   document.title = 'Daily trivia — AnimeScout';
   const d = dayNum(), set = triviaSet(d);
@@ -7754,12 +7788,51 @@ function renderTrivia() {
     return;
   }
   const q = TRIVIA[set[n]];
-  app.innerHTML = `<section class="wrap emroom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Daily trivia · #${puzzleNo(d)} · Question ${n + 1} of 5</p><h1 class="pgtitle">${esc(q[0])}</h1></div><a class="btn ghost" href="#/play">All games</a></div>
+  app.innerHTML = `<section class="wrap emroom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Daily trivia · #${puzzleNo(d)} · Question ${n + 1} of 5${triviaTheme(d) ? `<span class="tvtheme">${esc(triviaTheme(d).name)}</span>` : ''}</p><h1 class="pgtitle">${esc(q[0])}</h1></div><a class="btn ghost" href="#/play">All games</a></div>
     <div class="emtries" role="img" aria-label="Question ${n + 1} of 5">${Array.from({length: 5}, (_, i) => `<i class="${i < n ? (t.answers[i] === TRIVIA[set[i]][2] ? 'ok' : 'no') : ''}"></i>`).join('')}</div>
     <div class="pickq" style="display:grid;gap:10px;max-width:560px;border:0;padding:0;background:none">${q[1].map((o, i) => `<button class="btn ghost" data-tv="${i}" style="min-height:48px;justify-content:flex-start;text-align:left">${esc(o)}</button>`).join('')}</div>
     <p class="hint" role="status" id="tvMsg">${tv.stats.streak > 0 ? `🔥 ${tv.stats.streak}-day streak. ` : ''}Pick one answer.</p></section>`;
   app.onclick = null;
   app.querySelectorAll('[data-tv]').forEach(b => b.onclick = () => { const i = Number(b.dataset.tv); t.answers.push(i); saveTv(); if (i === q[2]) petSay('Correct!', 'jump'); else petSay('Not this time!', 'hop'); renderTrivia(); });
+}
+
+
+/* ================= My card: shareable taste card and weekly recap ================= */
+function myCardData() {
+  const wl = watchlist, wk = Date.now() - 7 * 864e5, cnt = {};
+  wl.forEach(e => (e.genres || []).forEach(g => { cnt[g] = (cnt[g] || 0) + 1; }));
+  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]);
+  return {total: wl.length, done: wl.filter(e => e.s === 'completed').length, eps: wl.reduce((a, e) => a + (e.p || 0), 0),
+    week: wl.filter(e => e.t > wk).length, top, streak: tv.stats.streak || 0, best: tv.stats.max || 0, bingo: bg.won || 0, lvl: (typeof petLevel === 'function' ? petLevel() : 1)};
+}
+function drawMyCard(cv, d) {
+  const c = cv.getContext('2d'), W = cv.width = 1080, H = cv.height = 1350;
+  const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0f766e'); g.addColorStop(1, '#0b0b0c'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.fillStyle = 'rgba(255,255,255,.07)'; for (let i = 0; i < 9; i++) { c.beginPath(); c.arc(140 + i * 120, 1180 - (i % 3) * 90, 60 + (i % 4) * 14, 0, 7); c.fill(); }
+  c.fillStyle = '#fff'; c.textAlign = 'left'; c.font = '800 76px system-ui,sans-serif'; c.fillText('My anime card', 70, 150);
+  c.font = '500 36px system-ui,sans-serif'; c.fillStyle = 'rgba(255,255,255,.75)'; c.fillText('sot-animescout.com', 70, 205);
+  c.fillStyle = '#5eead4'; c.font = '700 40px system-ui,sans-serif'; c.fillText('MY TASTE', 70, 330);
+  c.fillStyle = '#fff'; c.font = '800 66px system-ui,sans-serif';
+  (d.top.length ? d.top : ['Add shows to see your taste']).forEach((t, i) => c.fillText((d.top.length ? (i + 1) + '. ' : '') + t, 70, 420 + i * 90));
+  const tiles = [[d.total, 'on my list'], [d.done, 'finished'], [d.eps, 'episodes'], [d.week, 'added this week'], [d.streak, 'day trivia streak'], [d.bingo, 'bingo lines']];
+  tiles.forEach((t, i) => { const x = 70 + (i % 3) * 330, y = 740 + Math.floor(i / 3) * 250;
+    c.fillStyle = 'rgba(255,255,255,.12)'; c.beginPath(); c.roundRect ? c.roundRect(x, y, 300, 210, 24) : c.rect(x, y, 300, 210); c.fill();
+    c.fillStyle = '#fff'; c.font = '800 84px system-ui,sans-serif'; c.fillText(String(t[0]), x + 24, y + 108);
+    c.font = '500 30px system-ui,sans-serif'; c.fillStyle = 'rgba(255,255,255,.8)'; c.fillText(t[1], x + 24, y + 164); });
+  c.fillStyle = 'rgba(255,255,255,.7)'; c.font = '500 32px system-ui,sans-serif'; c.fillText('Dragon level ' + d.lvl + ' · find your next favourite anime', 70, 1290);
+}
+function renderMyCard() {
+  document.title = 'My card — AnimeScout';
+  const d = myCardData();
+  app.innerHTML = `<section class="wrap mycard"><div class="bar" style="margin-top:30px"><div><p class="chapk">Share</p><h1 class="pgtitle">My card</h1></div><a class="btn ghost" href="#/play">All games</a></div>
+    <p class="hint" style="margin:0 0 12px">Your taste and your week in one picture, built from what's saved on this device.</p>
+    <canvas id="mcv" role="img" aria-label="Your AnimeScout card"></canvas>
+    <div class="linkrow"><button class="btn" id="mcDl">Download image</button><button class="btn ghost" id="mcSh">Share</button></div></section>`;
+  const cv = document.getElementById('mcv'); drawMyCard(cv, d);
+  const blob = () => new Promise(r => cv.toBlob(r, 'image/png'));
+  document.getElementById('mcDl').onclick = async () => { const b = await blob(), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'my-anime-card.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+  document.getElementById('mcSh').onclick = async e => { try { const b = await blob(), f = new File([b], 'my-anime-card.png', {type: 'image/png'});
+    if (navigator.canShare?.({files: [f]})) await navigator.share({files: [f], title: 'My AnimeScout card', url: 'https://sot-animescout.com'}); else copyText('My AnimeScout card: https://sot-animescout.com/#/mycard', e.currentTarget); } catch {} };
 }
 
 /* ================= Watch-order guide (Law, #29) ================= */
@@ -8014,7 +8087,7 @@ function route() {
   const qi = h.indexOf('?');
   if (qi >= 0 && BROWSE_KINDS.includes(h.slice(0, qi).split('/')[0])) { qs = h.slice(qi + 1); h = h.slice(0, qi); }
   const [kind, ...rest] = h.split('/');
-  const navKey = kind === 'import' ? 'lists' : ['play', 'guess', 'quiz', 'vs', 'tiers', 'wheel', 'whoami', 'guess-character', 'leaderboard', 'cards', 'advent', 'stand', 'secrets', 'bracket', 'match', 'league', 'dragons', 'takes', 'expeditions', 'raid', 'emoji', 'trivia', 'bingo', 'duels', 'festival'].includes(kind) ? 'play' : ['lists', 'season', 'schedule', 'free', 'top', 'powers'].includes(kind) ? kind : kind ? '-' : '';
+  const navKey = kind === 'import' ? 'lists' : ['play', 'guess', 'quiz', 'vs', 'tiers', 'wheel', 'whoami', 'guess-character', 'leaderboard', 'cards', 'advent', 'stand', 'secrets', 'bracket', 'match', 'league', 'dragons', 'takes', 'expeditions', 'raid', 'emoji', 'trivia', 'bingo', 'duels', 'festival', 'mycard'].includes(kind) ? 'play' : ['lists', 'season', 'schedule', 'free', 'top', 'powers'].includes(kind) ? kind : kind ? '-' : '';
   document.querySelectorAll('[data-nav]').forEach(a => a.setAttribute('aria-current', a.dataset.nav === navKey ? 'page' : 'false'));
   paintTabbar(kind, navKey);
   const arg = decodeURIComponent(rest.join('/') || '');
@@ -8045,6 +8118,7 @@ function route() {
   if (kind === 'raid') { window.scrollTo(0, 0); return renderRaid(); }
   if (kind === 'emoji') { window.scrollTo(0, 0); return renderEmoji(); }
   if (kind === 'trivia') { window.scrollTo(0, 0); return renderTrivia(); }
+  if (kind === 'mycard') { window.scrollTo(0, 0); return renderMyCard(); }
   if (kind === 'bingo') { window.scrollTo(0, 0); return renderBingo(); }
   if (kind === 'watch') { window.scrollTo(0, 0); return renderWatch(arg); }
   if (kind === 'duels') { window.scrollTo(0, 0); return renderDuels(rest[0] ? decodeURIComponent(rest[0]) : ''); }
