@@ -86,6 +86,12 @@
   </div>
 
   <div class="panel">
+    <h3>Crew chat: ideas and feedback</h3>
+    <p class="empty" style="margin:0 0 10px">The crew pitches ideas to each other and answers in speech bubbles. Pitches use real proposals when they are available.</p>
+    <ul class="log" id="crewchat"></ul>
+  </div>
+
+  <div class="panel">
     <h3>Ideas board: what the crew has come up with</h3>
     <p class="empty" style="margin:0 0 10px">Every idea and suggestion the agents filed, newest first, with where it stands.</p>
     <ul class="log" id="ideas"></ul>
@@ -416,6 +422,7 @@
     }
     monsters.forEach(function(m){ m.x += m.d * m.sp * dt; });
     monsters = monsters.filter(function(m){ return m.x > -90 && m.x < 350; });
+    chatTick(dt);
     AGENTS.forEach(function(a){
       if (a.path.length) {
         a.walking = true;
@@ -825,7 +832,10 @@ var SPR = {"luffy":{"w":36,"pal":{"a":"#6d5e43","b":"#6c5a35","c":"#f9e18e","d":
       a.bub.style.display = (a.crew && a.walking) ? 'none' : '';
       a.bub.style.left = bl + '%';
       a.bub.style.top = ((a.y - a.h - 2) / H * 100) + '%';
-      a.bub.textContent = a.walking ? 'On my way...' : s.t;
+      var sp = a.say && a.say.until > chatNow ? a.say.text : null;
+      if (sp) a.bub.style.display = '';
+      a.bub.textContent = sp || (a.walking ? 'On my way...' : s.t);
+      a.bub.style.background = sp ? '#fff1a8' : ''; a.bub.style.zIndex = sp ? 5 : '';
       a.tag.style.left = lx + '%';
       a.tag.style.top = ((a.y + 3) / H * 100) + '%';
       var m = MOODS[a.walking ? 'busy' : s.mood];
@@ -833,6 +843,76 @@ var SPR = {"luffy":{"w":36,"pal":{"a":"#6d5e43","b":"#6c5a35","c":"#f9e18e","d":
       a.card.querySelector('.dot').style.background = m.c;
       a.card.querySelector('.meta').textContent = m.n + ' · ' + PLACES[s.p].label + ' · ' + ((a.crew && !a.shift) ? 'No schedule. Waiting for you to assign work.' : 'Next shift: ' + nextShift(a));
     });
+  }
+
+
+  /* ---------- crew brainstorm: agents pitch ideas to each other and answer in chat bubbles ---------- */
+  var IDEAS = {
+    chopper:['Add a retry when cover art fails to load','Show a friendly page when AniList is down','Check every route after each merge'],
+    law:['A weekly recap card you can share','A "Surprise me" watch roulette for two','A seasonal bracket with shareable results'],
+    sanji:['Shimmer tiles while covers load','A bolder hero on the Play page','Bigger tap targets on the filter chips'],
+    zoro:['Run the smoke test on every pull request','Test the site at 360px every week','Check deep links after each deploy'],
+    robin:['Themed trivia weeks, like Ghibli week','Add sources to every power system page','Fact-check the watch-order guides'],
+    franky:['Lazy-load the big data files','Compress the share image','Cache the powers page for offline use'],
+    brook:['Confetti for a perfect trivia score','A sleepy animation for the dragon','Gentle press motion on cards'],
+    nami:['Add a sitemap so search can find us','Better "nothing found" search tips','Count which games people open most'],
+    usopp:['Plainer wording on error messages','A friendly tour for first-time visitors','One tidy way to send feedback'],
+    bigmom:['One short list for Kaido each night','Flag anything that touches the live files','Group duplicate ideas together'],
+    kaido:['Merge beta changes in a safe order','Hold anything risky for the owner','Approve only what helps visitors']
+  };
+  var VIEW = {
+    chopper:['Good idea. I will check it will not break anything.','Careful, I will test the error cases first.'],
+    law:['Does it make the site stand out? I like it if so.','Nice. Could we make it shareable?'],
+    sanji:['I can make that look sharp on a phone.','Keep it bold and simple, I will style it.'],
+    zoro:['I will test it before it ships.','Send me the steps and I will break it for you.'],
+    robin:['I will check the facts and sources for it.','Let me double check the details first.'],
+    franky:['I will measure it so it stays fast.','Fine, as long as it does not slow the page.'],
+    brook:['Add a little motion and sparkle!','Yes! Make it fun, but never block a tap.'],
+    nami:['Will people find it? Add a link from Home.','Good, and we can count how often it is used.'],
+    usopp:['Say it in plain words, like a friend would.','Add a gentle hint so new visitors get it.'],
+    bigmom:['I will rate it and pass it to Kaido.','Noted. I will check it is not a duplicate.'],
+    kaido:['Bring it to me tomorrow and I will decide.','Fine for beta. The owner decides what goes live.']
+  };
+  var REPLY = ['Good point, I will adjust it.','Thanks, that makes it better.','Agreed, I will update the plan.','Great, adding that to the idea.'];
+  var chatLog = [], chatT = 6, chatEl = document.getElementById('crewchat'), conv = null;
+  function pickAgents(){
+    var pool = AGENTS.filter(function(a){ return (!a.crew || ACTIVE_CREW.indexOf(a.id) >= 0) && !a.walking; });
+    if (pool.length < 2) return null;
+    var i = Math.floor(Math.random() * pool.length), A = pool[i]; pool.splice(i, 1);
+    return [A, pool[Math.floor(Math.random() * pool.length)]];
+  }
+  function ideaFor(a){
+    if (mode === 'live' && data && data.issues) {
+      var mine = data.issues.filter(function(i){ var t = parseTitle(i.title); return !i.pull_request && t.who && t.who.toLowerCase() === a.key.toLowerCase() && !/all clear|handoff/i.test(t.text); });
+      if (mine.length) { var it = mine[Math.floor(Math.random() * mine.length)]; return { t:parseTitle(it.title).text, url:it.html_url }; }
+    }
+    var L = IDEAS[a.id] || ['A small improvement for the site']; return { t:L[Math.floor(Math.random() * L.length)] };
+  }
+  function say(a, text, secs){ a.say = { text:text, until:chatNow + secs }; }
+  var chatNow = 0;
+  function logChat(from, to, text, url){
+    chatLog.unshift({ from:from, to:to, text:text, url:url, when:new Date() }); chatLog = chatLog.slice(0, 14); renderChat();
+  }
+  function renderChat(){
+    if (!chatEl) return; chatEl.innerHTML = '';
+    if (!chatLog.length) { var e = document.createElement('li'); e.className = 'empty'; e.textContent = 'The crew will start talking in a moment...'; chatEl.appendChild(e); return; }
+    chatLog.forEach(function(c){
+      var li = document.createElement('li'), w = document.createElement('span'); w.className = 'who'; w.textContent = c.from; li.appendChild(w);
+      if (c.to) { var t = document.createElement('span'); t.className = 'stt'; t.textContent = '→ ' + c.to; li.appendChild(t); }
+      var a = document.createElement(c.url ? 'a' : 'span'); if (c.url) { a.href = c.url; a.target = '_blank'; a.rel = 'noopener'; } a.textContent = c.text; li.appendChild(a); chatEl.appendChild(li);
+    });
+  }
+  function chatTick(dt){
+    chatNow += dt;
+    if (!conv) { chatT -= dt; if (chatT > 0) return; var pr = pickAgents(); if (!pr) { chatT = 5; return; }
+      var idea = ideaFor(pr[0]); conv = { a:pr[0], b:pr[1], idea:idea, step:0, t:0 }; return; }
+    conv.t -= dt; if (conv.t > 0) return;
+    var A = conv.a, B = conv.b;
+    if (conv.step === 0) { var ts = short(conv.idea.t, 46); say(A, 'IDEA for ' + B.name.split(' ').pop() + ': ' + ts, 5); logChat(A.name, B.name, 'Idea: ' + conv.idea.t, conv.idea.url); conv.t = 5.2; }
+    else if (conv.step === 1) { var V = VIEW[B.id] || ['Sounds good.'], v = V[Math.floor(Math.random() * V.length)]; say(B, v, 5); logChat(B.name, A.name, v); conv.t = 5.2; }
+    else if (conv.step === 2) { var r = REPLY[Math.floor(Math.random() * REPLY.length)]; say(A, r, 4); logChat(A.name, B.name, r); conv.t = 4.5; }
+    else { conv = null; chatT = 7 + Math.random() * 7; return; }
+    conv.step++;
   }
 
   /* ---------- ideas board ---------- */
