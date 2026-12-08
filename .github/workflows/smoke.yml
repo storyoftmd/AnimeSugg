@@ -1,0 +1,9 @@
+name: Smoke test
+on: [pull_request]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i -g playwright && npx playwright install --with-deps chromium
+      - run: NODE_PATH=$(npm root -g) node tests/smoke.js
