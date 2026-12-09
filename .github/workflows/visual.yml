@@ -1,0 +1,10 @@
+name: Visual check
+on: [pull_request]
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    continue-on-error: true   # fonts can differ between machines; this is advice, not a blocker
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i -g playwright pngjs && npx playwright install --with-deps chromium
+      - run: NODE_PATH=$(npm root -g) node tests/visual.js

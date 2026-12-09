@@ -6,7 +6,8 @@
 <title>AnimeScout — Find Anime by Genre</title>
 <meta name="description" content="Find anime suggestions by genre, with synopses, main characters, artwork, every season and related shows.">
 <meta name="theme-color" content="#0e1011">
-<script>try{var t=localStorage.getItem('animescout.theme.v1');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://graphql.anilist.co" crossorigin><link rel="preconnect" href="https://s4.anilist.co" crossorigin><link rel="dns-prefetch" href="https://graphql.anilist.co"><link rel="dns-prefetch" href="https://s4.anilist.co">
+<script>try{var t=localStorage.getItem('animescout.theme.v1');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);var ac=localStorage.getItem('animescout.accent.v1');if(ac)document.documentElement.setAttribute('data-accent',ac);var bgt=localStorage.getItem('animescout.bg.v1');if(bgt)document.documentElement.setAttribute('data-bg',bgt)}catch(e){}</script>
 <script>
 /* Moving day: AnimeScout moved from storyoftmd.github.io/AnimeSugg to sot-animescout.com.
    Browsers keep saved data per web address, so on someone's first visit here we hop once to a tiny page
@@ -1714,6 +1715,39 @@ h1,h2,h3{letter-spacing:-.03em}
 .minitile:hover,.lgtable li.me{box-shadow:5px 5px 0 var(--acc-bg)}
 .minitile{background:var(--bg)}
 /* bold feature blocks keep their colour, get a hard shadow */
+
+/* nine ideas (#62-#70, beta) */
+:root[data-accent=sakura]{--acc:light-dark(#be185d,#f9a8d4);--acc-bg:#be185d;--acc2:#9d174d;--grad:linear-gradient(135deg,#be185d,#9d174d)}
+:root[data-accent=ocean]{--acc:light-dark(#1d4ed8,#93c5fd);--acc-bg:#1d4ed8;--acc2:#1e40af;--grad:linear-gradient(135deg,#1d4ed8,#1e40af)}
+:root[data-accent=amber]{--acc:light-dark(#b45309,#fcd34d);--acc-bg:#b45309;--acc2:#92400e;--grad:linear-gradient(135deg,#b45309,#92400e)}
+:root[data-accent=ice]{--acc:light-dark(#0e7490,#67e8f9);--acc-bg:#0e7490;--acc2:#155e75;--grad:linear-gradient(135deg,#0e7490,#155e75)}
+/* the SOT logo mark is teal, so rotate its hue to follow the accent */
+:root[data-accent=sakura] .lmark{filter:hue-rotate(150deg) saturate(1.15)}
+:root[data-accent=ocean] .lmark{filter:hue-rotate(42deg) saturate(1.2)}
+:root[data-accent=amber] .lmark{filter:hue-rotate(225deg) saturate(1.3)}
+:root[data-accent=ice] .lmark{filter:hue-rotate(14deg)}
+.fprefs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;font-size:14px}
+.fprefs b{margin-right:4px}.fprefs button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer;font:inherit}
+.fprefs button[aria-pressed=true]{background:var(--acc-bg);border-color:var(--acc-bg);color:#fff}
+.todaycard{margin:18px auto;padding:14px 16px;border:2px solid var(--ink);border-radius:14px;background:var(--surf);box-shadow:4px 4px 0 var(--ink);max-width:720px}
+.todaycard small{display:block;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.todaycard p{margin:4px 0 0;font-size:16px}
+.welcomebar{position:fixed;left:12px;right:12px;bottom:84px;z-index:70;max-width:420px;margin:0 auto;padding:14px 16px;border:2px solid var(--ink);border-radius:14px;background:var(--surf);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.welcomebar b{display:block;margin-bottom:4px}.welcomebar .wbtn{display:flex;gap:8px;margin-top:10px}
+.shieldline{margin:6px 0 0;color:var(--mute);font-size:14px}
+
+/* backdrop themes: background colour plus card shading, 6 options (paper, midnight, forest, sunset, neon) */
+:root[data-bg=paper]{--bg:light-dark(#f4ecd8,#1a1610);--surf:light-dark(#fbf5e6,#241e15);--surf2:light-dark(#ebe0c6,#2f271b);--line:light-dark(#d9ccaa,#3d3322);--bgfx:rgba(214,160,70,.22);--cardsh:0 8px 18px -8px rgba(90,60,20,.5);--cardsh-h:0 18px 30px -10px rgba(90,60,20,.6)}
+:root[data-bg=midnight]{--bg:light-dark(#e6ecfa,#0a1022);--surf:light-dark(#f3f6ff,#111a35);--surf2:light-dark(#d6def5,#1a2547);--line:light-dark(#c2cdee,#25335f);--bgfx:rgba(70,110,255,.22);--cardsh:0 0 0 1px rgba(80,120,255,.28),0 10px 24px -10px rgba(60,100,255,.55);--cardsh-h:0 0 0 1px rgba(100,140,255,.5),0 18px 34px -8px rgba(60,100,255,.7)}
+:root[data-bg=forest]{--bg:light-dark(#e5f1e8,#09150f);--surf:light-dark(#f2f9f4,#0f1f17);--surf2:light-dark(#d3e6d9,#173022);--line:light-dark(#bcd6c5,#21402f);--bgfx:rgba(40,160,90,.2);--cardsh:0 10px 22px -10px rgba(20,120,70,.6);--cardsh-h:0 20px 32px -10px rgba(20,140,80,.7)}
+:root[data-bg=sunset]{--bg:light-dark(#fdebe0,#1d0f14);--surf:light-dark(#fff5ee,#2a151b);--surf2:light-dark(#f8d9c8,#3a1d25);--line:light-dark(#efc4ad,#4d2a33);--bgfx:rgba(255,120,60,.22);--cardsh:0 10px 24px -10px rgba(255,110,50,.6);--cardsh-h:0 20px 34px -8px rgba(255,110,50,.75)}
+:root[data-bg=neon]{--bg:light-dark(#efe8ff,#0c0714);--surf:light-dark(#f7f2ff,#150d24);--surf2:light-dark(#e2d6fb,#21143a);--line:light-dark(#cdbcf3,#3a2466);--bgfx:rgba(217,70,239,.22);--cardsh:0 0 0 1px rgba(217,70,239,.5),0 0 20px -3px rgba(217,70,239,.5);--cardsh-h:0 0 0 1px rgba(232,121,249,.8),0 0 30px -2px rgba(217,70,239,.75)}
+:root[data-bg] body{background:radial-gradient(1000px 520px at 0% -8%,var(--bgfx),transparent 62%),radial-gradient(900px 480px at 100% 0%,var(--bgfx),transparent 66%),var(--bg);background-repeat:no-repeat}
+:root[data-bg] .poster{box-shadow:var(--cardsh);outline-color:var(--line)}
+:root[data-bg] .cardw:hover .poster,:root[data-bg] .card:focus-visible .poster{box-shadow:var(--cardsh-h)}
+:root[data-bg] :is(.pcard,.gcard,.playcard,.quizcard,.wrapcard,.pbanner,.advbanner,.pwcard,.quests,.todaycard,.welcomebar){box-shadow:var(--cardsh)!important;border-color:var(--line)!important}
+:root[data-bg] :is(.pcard,.gcard,.playcard,.quizcard,.wrapcard,.pbanner,.advbanner,.pwcard):hover{box-shadow:var(--cardsh-h)!important}
+.fprefs.bgprefs button .sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.3)}
 .gcard,.wrapcard,.advbanner,.quizcard,.playcard,.pbanner,.pwcard,.packart{border-radius:4px!important;border:2px solid var(--rule);box-shadow:6px 6px 0 var(--off)!important}
 .gcard:hover,.wrapcard:hover,.advbanner:hover,.quizcard:hover,.playcard:hover,.pbanner:hover,.pwcard:hover{transform:translate(-2px,-2px)!important;box-shadow:8px 8px 0 var(--off)!important}
 /* overlays */
@@ -1822,6 +1856,7 @@ footer{border-top:2px solid var(--rule)}
  <div class="sheetgrid"><a href="#/season"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>This season</span></a><a href="#/schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Schedule</span></a><a href="#/free"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5S10.5 4 8 4.5 7 8.5 12 8.5zm0 0s1.5-4.5 4-4 1 4-4 4z"/></svg><span>Free to watch</span></a><a href="#/top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v3M8 20h8M9.5 17h5"/></svg><span>Top 100</span></a><a href="#/powers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/></svg><span>Power systems</span></a><a href="#/lists"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span>My lists</span></a><a href="#/friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.5-3.6 3.2-5.5 6.5-5.5s6 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.6.2 4.2 1.9 4.5 4.5"/></svg><span>Friends</span></a><a href="#/leaderboard"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="5"/><path d="M8.5 11 6 3h4l2 5 2-5h4l-2.5 8"/></svg><span>Leaderboards</span></a><a href="#/wrapped"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.9 4.6 2.4 6.1 7 7-4.6.9-6.1 2.4-7 7-.9-4.6-2.4-6.1-7-7 4.6-.9 6.1-2.4 7-7z"/></svg><span>Wrapped</span></a><a href="#/shelf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M3 13h18M5 13V5h3v8M10 13V7h3v6M15 13l1.5-7 3 .6-1.5 6.4M5 20v-4h4v4M11 20v-5h3v5"/></svg><span>My shelf</span></a><a href="#/stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg><span>My stats</span></a><a href="#/achievements"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 7 5-2.5 5 2.5-1.5-7"/></svg><span>Achievements</span></a><a href="#/league"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM12 14v3M8 20h8M9.5 17h5"/></svg><span>Fantasy league</span></a><a href="#/takes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 1-3 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg><span>Hot takes</span></a><a href="#/match"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="11" height="16" rx="2.5"/><path d="M9.5 15.5s-2.5-1.5-2.5-3.2a1.4 1.4 0 0 1 2.5-.9 1.4 1.4 0 0 1 2.5.9c0 1.7-2.5 3.2-2.5 3.2z"/></svg><span>Match</span></a><a href="#/cards"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="12" height="16" rx="2"/><path d="M8 3.5h10a2 2 0 0 1 2 2V18"/></svg><span>Card pulls</span></a><a href="#/bracket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h5v5H3M3 14h5v5H3M8 7.5h4v9H8M12 12h4M16 9h5v6h-5z"/></svg><span>Bracket battle</span></a><a href="#/stand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.4 5.6 6 .6-4.5 4 1.3 6-5.2-3.1-5.2 3.1 1.3-6-4.5-4 6-.6z"/></svg><span>Stand generator</span></a><a href="#/describe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 10h10M4 15h7"/><circle cx="17.5" cy="16.5" r="3"/><path d="m21 20-1.4-1.4"/></svg><span>Describe it</span></a><a href="#/quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r=".8"/><circle cx="15.5" cy="15.5" r=".8"/><circle cx="12" cy="12" r=".8"/></svg><span>Find my anime</span></a><a href="#/import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span>Import a list</span></a><a href="#/account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.2 3.8-6.5 8-6.5s7.4 2.3 8 6.5"/></svg><span>My account</span></a></div>
  <button class="installbtn btn ghost" hidden style="margin-top:14px;width:100%;justify-content:center">Install AnimeScout as an app</button>
 </div></div>
+<div id="srstatus" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
 <main id="app"><p class="msg">Loading…</p></main>
 
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -1831,6 +1866,7 @@ footer{border-top:2px solid var(--rule)}
 <footer><div class="wrap fgrid">
  <div><a class="logo" href="#/">Anime<b>Scout</b></a><p>Find your next favourite anime by genre, mood or season — then track every episode.</p></div>
  <nav class="fnav" aria-label="Footer"><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Discover</h2><ul><li><a href="#/season">This season</a></li><li><a href="#/top">Top 100</a></li><li><a href="#/top/gems">Hidden gems</a></li><li><a href="#/free">Free to watch</a></li><li><a href="#/schedule">Schedule</a></li><li><a href="#/powers">Power systems</a></li><li><a href="#/describe">Describe it</a></li><li><a href="#/watch">Watch order guide</a></li><li><a href="#/quiz">Find my anime</a></li><li><a href="#/vs/0/0">Anime vs anime</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.5 5 6.8 5c2 0 3.4 1.1 4.2 2.4.8-1.3 2.2-2.4 4.2-2.4 3.3 0 5.2 3.3 3.8 6.4-2 4.2-9 8.6-9 8.6z"/></svg>Your anime</h2><ul><li><a href="#/watchlist">My watchlist</a></li><li><a href="#/lists">My lists</a></li><li><a href="#/import">Import a list</a></li><li><a href="#/shelf">My shelf</a></li><li><a href="#/stats">My stats</a></li><li><a href="#/wrapped">Wrapped</a></li><li><a href="#/achievements">Achievements</a></li><li><a href="#/account">My account</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.8" cy="13.8" r=".6"/></svg>Play</h2><ul><li><a href="#/play">All games</a></li><li><a href="#/guess">Guess the anime</a></li><li><a href="#/guess-character">Guess the character</a></li><li><a href="#/leaderboard">Leaderboards</a></li><li><a href="#/wheel">Spin the wheel</a></li><li><a href="#/tiers">Tier list</a></li><li><a href="#/emoji">Emoji puzzle</a></li><li><a href="#/raid">Boss raid</a></li><li><a href="#/duels">Dragon duels</a></li><li><a href="#/expeditions">Dragon expeditions</a></li><li><a href="#/league">Fantasy league</a></li><li><a href="#/takes">Hot takes</a></li><li><a href="#/dragons">Dragon den</a></li><li><a href="#/match">AnimeScout Match</a></li><li><a href="#/cards">Card pulls</a></li><li><a href="#/bracket">Bracket battle</a></li><li><a href="#/stand">Stand generator</a></li><li><a href="#/advent">Winter calendar</a></li><li><a href="#/secrets">Secrets</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.5-3.6 3.2-5.5 6.5-5.5s6 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.6.2 4.2 1.9 4.5 4.5"/></svg>Community</h2><ul><li><a href="#/friends">Friends activity</a></li><li><a href="#/friends/manage">Add friends</a></li><li><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></nav>
+ <div class="fprefs" id="fprefs" role="group" aria-label="Look and sound"></div>
  <p class="fapp"><button class="installbtn btn ghost" hidden>Install AnimeScout as an app</button> <span>On iPhone: tap Share, then “Add to Home Screen”.</span></p>
  <p class="fsmall">Visits are counted anonymously with GoatCounter (no cookies, no personal data). Anime data, artwork and character info from <a href="https://anilist.co" rel="noopener">AniList</a>. AnimeScout is a fan-made discovery tool.</p>
 </div></footer>
@@ -2003,7 +2039,7 @@ document.addEventListener('click', e => {
   const rn = e.target.closest('[data-rail]');
   if (rn) { const r = document.getElementById(rn.dataset.rail); if (r) r.scrollBy({left: rn.dataset.d * r.clientWidth * .8, behavior: 'smooth'}); return; }
   const h = e.target.closest('.heart');
-  if (h) { e.preventDefault(); toggleWL(h.dataset.id); return; }
+  if (h) { e.preventDefault(); const was = inWL(h.dataset.id); toggleWL(h.dataset.id); announce(was ? 'Removed from watchlist' : 'Added to watchlist'); return; }
   const st1 = e.target.closest('[data-step]');
   if (st1) { stepEp(st1.dataset.id, Number(st1.dataset.step)); return; }
   const add = e.target.closest('.addwl'); if (add) { setStatus(add.dataset.id, 'plan'); return; }
@@ -2212,7 +2248,7 @@ async function renderBrowse() {
     <p class="label">Browse by genre <span style="font-weight:400">· tap several to combine</span></p>
     <div class="chips" id="chips">${genres ? genreChips() : '<span class="msg" style="padding:0">Loading genres…</span>'}</div>
   </section>
-  ${isHome ? questsHTML() + homeSections() : ''}
+  ${isHome ? questsHTML() + todayHTML() + homeSections() : ''}
   ${isHome ? chapHTML('Everything', 'Browse all anime') : ''}
   <section class="wrap" id="browseTop">
     ${st.search ? pwHitsHTML(st.search) : ''}
@@ -2330,6 +2366,8 @@ function paintGrid() {
   grid.innerHTML = list.length ? list.map(m => card(m, {seq: hasRel(m, 'SEQUEL')})).join('')
     : `<p class="msg" style="grid-column:1/-1">No anime found${st.hasNext ? ' on this page — try loading more' : filtersOn() ? ' with these filters. Try loosening them' : st.genres.length > 1 ? ' with all of these genres. Try removing one' : ''}.</p>`;
   more.innerHTML = st.hasNext ? `<button class="btn" id="loadMore">Load more</button>` : '';
+  announce(list.length ? list.length + ' shows shown' : 'No anime found');
+  if (!list.length && GOATCOUNTER && window.goatcounter?.count) { try { window.goatcounter.count({path: 'search-empty', title: 'Search found nothing', event: true}); } catch {} }
   const lm = document.getElementById('loadMore'); if (lm) lm.onclick = () => loadBrowse(false);
   if (fan && !fan.dataset.done) {
     const top = st.items.filter(m => m.coverImage?.large).slice(0, 3);
@@ -4333,7 +4371,7 @@ function submitGuess(id, t) {
   g.guesses.push({id, t, ok: ok || close, close});
   const won = ok || close;
   if (won || g.guesses.length >= 6) {
-    g.done = true; g.won = won;
+    g.done = true; g.won = won; if (!g.practice) markPlayed('guess');
     if (!g.practice) {
       const s = gs.stats;
       if (s.last !== g.day) {
@@ -4435,11 +4473,83 @@ function checkAch(info) {
   return st;
 }
 function medal(a) { return `<span class="medal t${a.tier} ${a.ok ? '' : 'off'}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 16.9 6.1 20.1l1.3-6.6L2.5 8.9l6.6-.8z"/></svg></span>`; }
+
+/* ================= nine ideas (#62-#70) ================= */
+/* #62: polite announcements for screen readers */
+const announce = msg => { const el = document.getElementById('srstatus'); if (!el) return; el.textContent = ''; setTimeout(() => { el.textContent = msg; }, 60); };
+try { new MutationObserver(() => announce(document.title)).observe(document.querySelector('title'), {childList: true}); } catch {}
+
+/* #64 accent themes and #68 optional sound, both remembered on this device */
+const BGS = [['', 'Default', '#14b8a6'], ['paper', 'Paper', '#f4ecd8'], ['midnight', 'Midnight', '#111a35'], ['forest', 'Forest', '#173022'], ['sunset', 'Sunset', '#f8a27a'], ['neon', 'Neon', '#d946ef']];
+const ACCENTS = [['', 'Teal'], ['sakura', 'Sakura'], ['ocean', 'Ocean'], ['amber', 'Amber'], ['ice', 'Ice']];
+let sfxOn = false; try { sfxOn = localStorage.getItem('animescout.sfx.v1') === '1'; } catch {}
+function paintPrefs() {
+  const box = document.getElementById('fprefs'); if (!box) return;
+  const cur = document.documentElement.getAttribute('data-accent') || '';
+  const curBg = document.documentElement.getAttribute('data-bg') || '';
+  box.innerHTML = `<b>Background</b>${BGS.map(b => `<button type="button" data-bgt="${b[0]}" aria-pressed="${b[0] === curBg}"><span class="sw" style="background:${b[2]}"></span>${b[1]}</button>`).join('')}<br><b>Accent</b>${ACCENTS.map(a => `<button type="button" data-acc="${a[0]}" aria-pressed="${a[0] === cur}">${a[1]}</button>`).join('')}<b style="margin-left:10px">Sound effects</b><button type="button" id="sfxBtn" aria-pressed="${sfxOn}">${sfxOn ? 'On' : 'Off'}</button>`;
+}
+document.addEventListener('click', e => {
+  const bt = e.target.closest('[data-bgt]');
+  if (bt) { const v = bt.dataset.bgt; if (v) document.documentElement.setAttribute('data-bg', v); else document.documentElement.removeAttribute('data-bg');
+    try { localStorage.setItem('animescout.bg.v1', v); } catch {} paintPrefs(); announce('Background changed to ' + bt.textContent.trim()); return; }
+  const a = e.target.closest('[data-acc]');
+  if (a) { const v = a.dataset.acc; if (v) document.documentElement.setAttribute('data-accent', v); else document.documentElement.removeAttribute('data-accent');
+    try { localStorage.setItem('animescout.accent.v1', v); } catch {} paintPrefs(); announce('Accent changed to ' + (a.textContent || 'Teal')); return; }
+  if (e.target.closest('#sfxBtn')) { sfxOn = !sfxOn; try { localStorage.setItem('animescout.sfx.v1', sfxOn ? '1' : '0'); } catch {} paintPrefs(); if (sfxOn) sfx('ok'); announce('Sound effects ' + (sfxOn ? 'on' : 'off')); }
+});
+paintPrefs();
+let audioCtx = null;
+function sfx(kind) { // tiny synthesized beeps; silent unless the visitor turned sound on
+  if (!sfxOn) return;
+  try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); const c = audioCtx;
+    const seq = kind === 'bad' ? [[220, 0, .14], [165, .12, .2]] : kind === 'win' ? [[523, 0, .12], [659, .1, .12], [784, .2, .2]] : [[660, 0, .1], [880, .08, .14]];
+    seq.forEach(n => { const o = c.createOscillator(), g = c.createGain(); o.type = 'triangle'; o.frequency.value = n[0]; g.gain.setValueAtTime(.0001, c.currentTime + n[1]);
+      g.gain.exponentialRampToValueAtTime(.12, c.currentTime + n[1] + .02); g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + n[1] + n[2]); o.connect(g); g.connect(c.destination); o.start(c.currentTime + n[1]); o.stop(c.currentTime + n[1] + n[2] + .05); });
+  } catch {}
+}
+
+/* #63 streak shields: play 3 different daily games in a week to earn a shield (max 2); a shield saves one missed trivia day */
+const SH_KEY = 'animescout.shield.v1';
+let shield = {n: 0, wk: -1, games: [], earned: false};
+try { const x = JSON.parse(localStorage.getItem(SH_KEY)); if (x) shield = {...shield, ...x}; } catch {}
+const saveShield = () => { try { localStorage.setItem(SH_KEY, JSON.stringify(shield)); } catch {} };
+function markPlayed(game) {
+  const wk = Math.floor((dayNum() - G_DAY1 + 3) / 7);
+  if (shield.wk !== wk) shield = {...shield, wk, games: [], earned: false};
+  if (!shield.games.includes(game)) shield.games.push(game);
+  if (shield.games.length >= 3 && !shield.earned && shield.n < 2) { shield.n++; shield.earned = true; saveShield(); announce('Streak shield earned'); try { petSay('Streak shield earned! 🛡️', 'jump'); } catch {} return; }
+  saveShield();
+}
+const shieldLine = () => `<p class="shieldline">🛡️ ${shield.n} streak shield${shield.n === 1 ? '' : 's'}. Play 3 different daily games in a week to earn one; it saves a missed trivia day.</p>`;
+
+/* #66 Today in anime: dated milestones (from memory; each date should be verified against a named source) */
+const ANIME_DAYS = [[1,1,'Astro Boy began on TV in Japan (1963).'],[1,1,'Eiichiro Oda, creator of One Piece, was born (1975).'],[1,5,'Hayao Miyazaki was born (1941).'],[2,26,'The Dragon Ball anime began on TV (1986).'],[3,7,'The Sailor Moon anime began on TV (1992).'],[4,1,'The Pokemon anime began on TV in Japan (1997).'],[4,3,'Cowboy Bebop first aired on TV in Japan (1998).'],[4,5,'Fullmetal Alchemist: Brotherhood began (2009).'],[4,5,'Akira Toriyama, creator of Dragon Ball, was born (1955).'],[4,6,'Demon Slayer: Kimetsu no Yaiba began (2019).'],[4,6,'Haikyu!! season 1 began (2014).'],[4,7,'Attack on Titan season 1 began (2013).'],[6,15,'Studio Ghibli was founded (1985).'],[7,16,'The film Akira was released in Japan (1988).'],[7,20,'Spirited Away opened in Japan (2001).'],[8,26,'Your Name opened in Japan (2016).'],[10,3,'The Naruto anime began (2002).'],[10,3,'Jujutsu Kaisen began (2020).'],[10,4,'Neon Genesis Evangelion began on TV (1995).'],[10,4,'The Death Note anime began (2006).'],[10,20,'The One Piece anime began (1999).']];
+function todayHTML() {
+  const now = new Date(), y = now.getFullYear(); let best = null;
+  ANIME_DAYS.forEach(e => { const d = new Date(y, e[0] - 1, e[1]), diff = Math.round((d - new Date(y, now.getMonth(), now.getDate())) / 864e5); const dd = diff < 0 ? Math.round((new Date(y + 1, e[0] - 1, e[1]) - new Date(y, now.getMonth(), now.getDate())) / 864e5) : diff;
+    if (dd <= 6 && (!best || dd < best.dd)) best = {dd, t: e[2]}; });
+  if (!best) return '';
+  return `<section class="wrap"><div class="todaycard"><small>${best.dd === 0 ? 'Today in anime' : best.dd === 1 ? 'Tomorrow in anime' : 'Coming up in anime'}</small><p>${esc(best.t)}</p></div></section>`;
+}
+
+/* #70 first-visit welcome tip, shown once */
+function welcomeTip() {
+  try { if (localStorage.getItem('animescout.welcome.v1')) return; } catch { return; }
+  const steps = [['Save shows you like', 'Tap the heart on any anime to add it to your watchlist.'], ['Play daily games', 'Open Play for trivia, puzzles, Bingo and your own dragon.'], ['Find something fast', 'Use the search box, or pick a genre or a mood.']];
+  let i = 0; const bar = document.createElement('div'); bar.className = 'welcomebar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Welcome tips');
+  const done = () => { try { localStorage.setItem('animescout.welcome.v1', '1'); } catch {} bar.remove(); };
+  const paint = () => { bar.innerHTML = `<b>${steps[i][0]} (${i + 1} of 3)</b>${steps[i][1]}<div class="wbtn"><button type="button" class="btn" id="wNext">${i < 2 ? 'Next' : 'Got it'}</button><button type="button" class="btn ghost" id="wSkip">Skip</button></div>`;
+    bar.querySelector('#wNext').onclick = () => { if (i < 2) { i++; paint(); } else done(); }; bar.querySelector('#wSkip').onclick = done; };
+  setTimeout(() => { if (!document.querySelector('.welcomebar')) { paint(); document.body.appendChild(bar); } }, 4000);
+}
+welcomeTip();
+
 function toast(a) {
   const t = document.createElement('a');
   t.className = 'toast'; t.href = '#/achievements'; t.setAttribute('role', 'status');
   t.innerHTML = `${medal({...a, ok: true})}<span><small>Achievement unlocked · ${TIER[a.tier]}</small><b>${esc(a.t)}</b></span>`;
-  document.body.appendChild(t);
+  document.body.appendChild(t); announce('Achievement unlocked: ' + a.t);
   (window.requestAnimationFrame || (f => setTimeout(f, 16)))(() => t.classList.add('in'));
   setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.remove(), 400); }, 4200);
 }
@@ -5675,7 +5785,7 @@ function submitCharGuess(id, t, showId) {
   const close = !ok && !!showId && a.media.nodes.some(m => m.id === showId);   // right anime, wrong character: a hint, not a win
   cg.guesses.push({id, t, ok, close});
   if (ok || cg.guesses.length >= 6) {
-    cg.done = true; cg.won = ok;
+    cg.done = true; cg.won = ok; if (!cg.practice) markPlayed('character');
     if (!cg.practice) {
       const s = cgs.stats;
       if (s.last !== cg.day) {
@@ -6510,6 +6620,7 @@ function funToast(title, sub, href, icon = '✦') {
   setTimeout(() => { t.classList.remove('in'); setTimeout(() => t.remove(), 400); }, 4200);
 }
 function confetti(n = 70) {
+  sfx('win');
   if (reducedMotion()) return;
   const box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
   const C = ['#2dd4bf', '#fbbf24', '#f472b6', '#a78bfa', '#38bdf8', '#fff'];
@@ -7778,10 +7889,10 @@ function renderTrivia() {
   const t = tv.today, n = t.answers.length;
   const score = t.answers.filter((a, i) => a === TRIVIA[set[i]][2]).length;
   if (n >= 5) {
-    if (!t.done) { t.done = true; const s = tv.stats; s.played++; s.streak = s.lastDay === d - 1 ? s.streak + 1 : 1; s.lastDay = d; s.max = Math.max(s.max, s.streak); s.best = Math.max(s.best, score); saveTv(); if (score >= 4) confetti(80); }
+    if (!t.done) { t.done = true; const s = tv.stats; s.played++; if (s.lastDay === d - 1) s.streak++; else if (s.lastDay === d - 2 && shield.n > 0) { shield.n--; saveShield(); s.streak++; announce('A streak shield saved your streak'); } else s.streak = 1; markPlayed('trivia'); s.lastDay = d; s.max = Math.max(s.max, s.streak); s.best = Math.max(s.best, score); saveTv(); if (score >= 4) confetti(80); }
     const grid = t.answers.map((a, i) => a === TRIVIA[set[i]][2] ? '🟩' : '🟥').join('');
     app.innerHTML = `<section class="wrap emroom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Daily trivia · #${puzzleNo(d)}</p><h1 class="pgtitle">You scored ${score}/5</h1></div><a class="btn ghost" href="#/play">All games</a></div>
-      <div class="emdone ${score >= 4 ? 'win' : ''}"><p style="font-size:28px;margin:0">${grid}</p><p>${tv.stats.streak > 1 ? `🔥 ${tv.stats.streak}-day streak · ` : ''}Best streak ${tv.stats.max} · Best score ${tv.stats.best}/5</p>
+      <div class="emdone ${score >= 4 ? 'win' : ''}"><p style="font-size:28px;margin:0">${grid}</p><p>${tv.stats.streak > 1 ? `🔥 ${tv.stats.streak}-day streak · ` : ''}Best streak ${tv.stats.max} · Best score ${tv.stats.best}/5</p>${shieldLine()}
       <ol class="emhints">${t.answers.map((a, i) => { const q = TRIVIA[set[i]]; return `<li>${a === q[2] ? '✅' : '❌'} ${esc(q[0])} <b>${esc(q[1][q[2]])}</b></li>`; }).join('')}</ol>
       <div class="linkrow" style="margin:0"><button class="btn" id="tvShare">Share result</button></div><p class="hint">New questions every day.</p></div></section>`;
     document.getElementById('tvShare').onclick = e => copyText(`AnimeScout Trivia #${puzzleNo(d)}\n${score}/5 ${grid}\nsot-animescout.com/#/trivia`, e.currentTarget);
@@ -7793,7 +7904,7 @@ function renderTrivia() {
     <div class="pickq" style="display:grid;gap:10px;max-width:560px;border:0;padding:0;background:none">${q[1].map((o, i) => `<button class="btn ghost" data-tv="${i}" style="min-height:48px;justify-content:flex-start;text-align:left">${esc(o)}</button>`).join('')}</div>
     <p class="hint" role="status" id="tvMsg">${tv.stats.streak > 0 ? `🔥 ${tv.stats.streak}-day streak. ` : ''}Pick one answer.</p></section>`;
   app.onclick = null;
-  app.querySelectorAll('[data-tv]').forEach(b => b.onclick = () => { const i = Number(b.dataset.tv); t.answers.push(i); saveTv(); if (i === q[2]) petSay('Correct!', 'jump'); else petSay('Not this time!', 'hop'); renderTrivia(); });
+  app.querySelectorAll('[data-tv]').forEach(b => b.onclick = () => { const i = Number(b.dataset.tv); t.answers.push(i); saveTv(); if (i === q[2]) { petSay('Correct!', 'jump'); sfx('ok'); announce('Correct'); } else { petSay('Not this time!', 'hop'); sfx('bad'); announce('Not this time'); } renderTrivia(); });
 }
 
 
@@ -7920,7 +8031,7 @@ function renderBingo() {
     <p class="hint" role="status">${lines.length ? `🎉 ${lines.length} bingo${lines.length > 1 ? 's' : ''}! ` : ''}${on.size - 1} of 24 squares done.</p>
     <div class="linkrow"><button class="btn" id="bgShare">Share my card</button><button class="btn ghost" id="bgReset">Start over</button></div></section>`;
   app.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { const i = Number(b.dataset.b), had = lines.length;
-    if (on.has(i)) bg.marks = bg.marks.filter(x => x !== i); else bg.marks.push(i);
+    if (on.has(i)) bg.marks = bg.marks.filter(x => x !== i); else { bg.marks.push(i); markPlayed('bingo'); }
     const now = BINGO_LINES.filter(l => l.every(k => bg.marks.includes(k))).length;
     if (now > had) { bg.won = Math.max(bg.won, now); confetti(90); petSay('BINGO!', 'jump'); }
     saveBg(); renderBingo(); });
