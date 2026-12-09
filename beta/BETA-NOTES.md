@@ -84,3 +84,6 @@ Hard refresh the beta, then try:
 8. **Welcome tip (#70)**: three-step dismissible tip on the first visit.
 
 Not in beta: #65 (screenshot baselines) adds files outside `beta/`, so it waits for the owner.
+
+## Backdrop themes (9 Dec 2026)
+Footer, "Background": Default, Paper, Midnight, Forest, Sunset, Neon. Each changes the page background (light and dark) and gives the cards its own shading: soft brown, blue glow, green, warm orange glow, purple neon. Works together with the accent colours and is remembered on this device.

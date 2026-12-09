@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://sot-animescout.com/">
 <link rel="preconnect" href="https://graphql.anilist.co" crossorigin><link rel="preconnect" href="https://s4.anilist.co" crossorigin><link rel="dns-prefetch" href="https://graphql.anilist.co"><link rel="dns-prefetch" href="https://s4.anilist.co">
-<script>try{var t=localStorage.getItem('animescout.theme.v1');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);var ac=localStorage.getItem('animescout.accent.v1');if(ac)document.documentElement.setAttribute('data-accent',ac)}catch(e){}</script>
+<script>try{var t=localStorage.getItem('animescout.theme.v1');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);var ac=localStorage.getItem('animescout.accent.v1');if(ac)document.documentElement.setAttribute('data-accent',ac);var bgt=localStorage.getItem('animescout.bg.v1');if(bgt)document.documentElement.setAttribute('data-bg',bgt)}catch(e){}</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1737,6 +1737,19 @@ footer{border-top:2px solid var(--rule)}
 .welcomebar{position:fixed;left:12px;right:12px;bottom:84px;z-index:70;max-width:420px;margin:0 auto;padding:14px 16px;border:2px solid var(--ink);border-radius:14px;background:var(--surf);color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
 .welcomebar b{display:block;margin-bottom:4px}.welcomebar .wbtn{display:flex;gap:8px;margin-top:10px}
 .shieldline{margin:6px 0 0;color:var(--mute);font-size:14px}
+
+/* backdrop themes: background colour plus card shading, 6 options (paper, midnight, forest, sunset, neon) */
+:root[data-bg=paper]{--bg:light-dark(#f4ecd8,#1a1610);--surf:light-dark(#fbf5e6,#241e15);--surf2:light-dark(#ebe0c6,#2f271b);--line:light-dark(#d9ccaa,#3d3322);--bgfx:rgba(214,160,70,.22);--cardsh:0 8px 18px -8px rgba(90,60,20,.5);--cardsh-h:0 18px 30px -10px rgba(90,60,20,.6)}
+:root[data-bg=midnight]{--bg:light-dark(#e6ecfa,#0a1022);--surf:light-dark(#f3f6ff,#111a35);--surf2:light-dark(#d6def5,#1a2547);--line:light-dark(#c2cdee,#25335f);--bgfx:rgba(70,110,255,.22);--cardsh:0 0 0 1px rgba(80,120,255,.28),0 10px 24px -10px rgba(60,100,255,.55);--cardsh-h:0 0 0 1px rgba(100,140,255,.5),0 18px 34px -8px rgba(60,100,255,.7)}
+:root[data-bg=forest]{--bg:light-dark(#e5f1e8,#09150f);--surf:light-dark(#f2f9f4,#0f1f17);--surf2:light-dark(#d3e6d9,#173022);--line:light-dark(#bcd6c5,#21402f);--bgfx:rgba(40,160,90,.2);--cardsh:0 10px 22px -10px rgba(20,120,70,.6);--cardsh-h:0 20px 32px -10px rgba(20,140,80,.7)}
+:root[data-bg=sunset]{--bg:light-dark(#fdebe0,#1d0f14);--surf:light-dark(#fff5ee,#2a151b);--surf2:light-dark(#f8d9c8,#3a1d25);--line:light-dark(#efc4ad,#4d2a33);--bgfx:rgba(255,120,60,.22);--cardsh:0 10px 24px -10px rgba(255,110,50,.6);--cardsh-h:0 20px 34px -8px rgba(255,110,50,.75)}
+:root[data-bg=neon]{--bg:light-dark(#efe8ff,#0c0714);--surf:light-dark(#f7f2ff,#150d24);--surf2:light-dark(#e2d6fb,#21143a);--line:light-dark(#cdbcf3,#3a2466);--bgfx:rgba(217,70,239,.22);--cardsh:0 0 0 1px rgba(217,70,239,.5),0 0 20px -3px rgba(217,70,239,.5);--cardsh-h:0 0 0 1px rgba(232,121,249,.8),0 0 30px -2px rgba(217,70,239,.75)}
+:root[data-bg] body{background:radial-gradient(1000px 520px at 0% -8%,var(--bgfx),transparent 62%),radial-gradient(900px 480px at 100% 0%,var(--bgfx),transparent 66%),var(--bg);background-repeat:no-repeat}
+:root[data-bg] .poster{box-shadow:var(--cardsh);outline-color:var(--line)}
+:root[data-bg] .cardw:hover .poster,:root[data-bg] .card:focus-visible .poster{box-shadow:var(--cardsh-h)}
+:root[data-bg] :is(.pcard,.gcard,.playcard,.quizcard,.wrapcard,.pbanner,.advbanner,.pwcard,.quests,.todaycard,.welcomebar){box-shadow:var(--cardsh)!important;border-color:var(--line)!important}
+:root[data-bg] :is(.pcard,.gcard,.playcard,.quizcard,.wrapcard,.pbanner,.advbanner,.pwcard):hover{box-shadow:var(--cardsh-h)!important}
+.fprefs.bgprefs button .sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
@@ -4388,14 +4401,19 @@ const announce = msg => { const el = document.getElementById('srstatus'); if (!e
 try { new MutationObserver(() => announce(document.title)).observe(document.querySelector('title'), {childList: true}); } catch {}
 
 /* #64 accent themes and #68 optional sound, both remembered on this device */
+const BGS = [['', 'Default', '#14b8a6'], ['paper', 'Paper', '#f4ecd8'], ['midnight', 'Midnight', '#111a35'], ['forest', 'Forest', '#173022'], ['sunset', 'Sunset', '#f8a27a'], ['neon', 'Neon', '#d946ef']];
 const ACCENTS = [['', 'Teal'], ['sakura', 'Sakura'], ['ocean', 'Ocean'], ['amber', 'Amber'], ['ice', 'Ice']];
 let sfxOn = false; try { sfxOn = localStorage.getItem('animescout.sfx.v1') === '1'; } catch {}
 function paintPrefs() {
   const box = document.getElementById('fprefs'); if (!box) return;
   const cur = document.documentElement.getAttribute('data-accent') || '';
-  box.innerHTML = `<b>Accent</b>${ACCENTS.map(a => `<button type="button" data-acc="${a[0]}" aria-pressed="${a[0] === cur}">${a[1]}</button>`).join('')}<b style="margin-left:10px">Sound effects</b><button type="button" id="sfxBtn" aria-pressed="${sfxOn}">${sfxOn ? 'On' : 'Off'}</button>`;
+  const curBg = document.documentElement.getAttribute('data-bg') || '';
+  box.innerHTML = `<b>Background</b>${BGS.map(b => `<button type="button" data-bgt="${b[0]}" aria-pressed="${b[0] === curBg}"><span class="sw" style="background:${b[2]}"></span>${b[1]}</button>`).join('')}<br><b>Accent</b>${ACCENTS.map(a => `<button type="button" data-acc="${a[0]}" aria-pressed="${a[0] === cur}">${a[1]}</button>`).join('')}<b style="margin-left:10px">Sound effects</b><button type="button" id="sfxBtn" aria-pressed="${sfxOn}">${sfxOn ? 'On' : 'Off'}</button>`;
 }
 document.addEventListener('click', e => {
+  const bt = e.target.closest('[data-bgt]');
+  if (bt) { const v = bt.dataset.bgt; if (v) document.documentElement.setAttribute('data-bg', v); else document.documentElement.removeAttribute('data-bg');
+    try { localStorage.setItem('animescout.bg.v1', v); } catch {} paintPrefs(); announce('Background changed to ' + bt.textContent.trim()); return; }
   const a = e.target.closest('[data-acc]');
   if (a) { const v = a.dataset.acc; if (v) document.documentElement.setAttribute('data-accent', v); else document.documentElement.removeAttribute('data-accent');
     try { localStorage.setItem('animescout.accent.v1', v); } catch {} paintPrefs(); announce('Accent changed to ' + (a.textContent || 'Teal')); return; }
