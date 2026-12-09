@@ -1,7 +1,7 @@
 // AnimeScout BETA service worker (controls only the /beta/ folder).
 // Uses its own cache name and only ever deletes its own old beta caches, so it never touches the live site's cache.
 // Pages are fetched fresh from the network first; the saved copy is only used when offline.
-const CACHE = 'animescout-beta-4';
+const CACHE = 'animescout-beta-5';
 const SHELL = ['./', 'index.html', 'powers-data.js', 'icon.svg', 'icon-192.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

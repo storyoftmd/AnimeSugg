@@ -1719,10 +1719,15 @@ footer{border-top:2px solid var(--rule)}
 .pwcard span{display:block;font-weight:400;font-size:14px;margin-top:4px}
 
 /* nine ideas (#62-#70, beta) */
-:root[data-accent=sakura]{--acc:light-dark(#be185d,#f9a8d4);--acc-bg:#be185d}
-:root[data-accent=ocean]{--acc:light-dark(#1d4ed8,#93c5fd);--acc-bg:#1d4ed8}
-:root[data-accent=amber]{--acc:light-dark(#b45309,#fcd34d);--acc-bg:#b45309}
-:root[data-accent=ice]{--acc:light-dark(#0e7490,#67e8f9);--acc-bg:#0e7490}
+:root[data-accent=sakura]{--acc:light-dark(#be185d,#f9a8d4);--acc-bg:#be185d;--acc2:#9d174d;--grad:linear-gradient(135deg,#be185d,#9d174d)}
+:root[data-accent=ocean]{--acc:light-dark(#1d4ed8,#93c5fd);--acc-bg:#1d4ed8;--acc2:#1e40af;--grad:linear-gradient(135deg,#1d4ed8,#1e40af)}
+:root[data-accent=amber]{--acc:light-dark(#b45309,#fcd34d);--acc-bg:#b45309;--acc2:#92400e;--grad:linear-gradient(135deg,#b45309,#92400e)}
+:root[data-accent=ice]{--acc:light-dark(#0e7490,#67e8f9);--acc-bg:#0e7490;--acc2:#155e75;--grad:linear-gradient(135deg,#0e7490,#155e75)}
+/* the SOT logo mark is teal, so rotate its hue to follow the accent */
+:root[data-accent=sakura] .lmark{filter:hue-rotate(150deg) saturate(1.15)}
+:root[data-accent=ocean] .lmark{filter:hue-rotate(42deg) saturate(1.2)}
+:root[data-accent=amber] .lmark{filter:hue-rotate(225deg) saturate(1.3)}
+:root[data-accent=ice] .lmark{filter:hue-rotate(14deg)}
 .fprefs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;font-size:14px}
 .fprefs b{margin-right:4px}.fprefs button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer;font:inherit}
 .fprefs button[aria-pressed=true]{background:var(--acc-bg);border-color:var(--acc-bg);color:#fff}
