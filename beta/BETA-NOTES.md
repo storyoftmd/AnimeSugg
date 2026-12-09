@@ -70,3 +70,17 @@
 - Wrapped will look thin at first for people who never tracked episodes. It fills in as they tap +1 or import from AniList.
 
 **Say "ship it" and I'll move this to the live site.**
+
+## Round 5 (9 Dec 2026): nine crew ideas, beta only
+
+Hard refresh the beta, then try:
+1. **Screen-reader announcements (#62)**: page changes, search counts, trivia answers, watchlist add/remove and achievements are announced.
+2. **Streak shields (#63)**: play 3 different daily games in a week to earn a shield (max 2). A shield saves one missed trivia day. Count shown on the trivia result page.
+3. **Accent themes (#64)**: footer buttons Teal, Sakura, Ocean, Amber, Ice. Remembered on this device.
+4. **Today in anime (#66)**: Home card for premieres and birthdays within the next 6 days. Dates are from memory and need checking against a named source before this goes live.
+5. **Preconnect (#67)**: faster first covers.
+6. **Sound effects (#68)**: footer toggle, off by default, tiny synthesized beeps (trivia, wins).
+7. **Empty-search count (#69)**: one anonymous `search-empty` event, no query text (live site only).
+8. **Welcome tip (#70)**: three-step dismissible tip on the first visit.
+
+Not in beta: #65 (screenshot baselines) adds files outside `beta/`, so it waits for the owner.
