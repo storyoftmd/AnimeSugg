@@ -7836,18 +7836,22 @@ function renderTrivia() {
   if (tv.today?.day !== d) { tv.today = {day: d, answers: [], done: false}; saveTv(); }
   const t = tv.today, n = t.answers.length;
   const score = t.answers.filter((a, i) => a === TRIVIA[set[i]][2]).length;
+  const vm = location.hash.match(/^#\/trivia\/vs\/([0-5])$/), friend = vm ? Number(vm[1]) : null; // a friend's score, 0 to 5 only
+  const vsBanner = friend === null ? '' : `<p class="hint" style="margin:8px 0;font-weight:700">A friend scored ${friend}/5 today. Can you beat it?</p>`;
   if (n >= 5) {
     if (!t.done) { t.done = true; const s = tv.stats; s.played++; if (s.lastDay === d - 1) s.streak++; else if (s.lastDay === d - 2 && shield.n > 0) { shield.n--; saveShield(); s.streak++; announce('A streak shield saved your streak'); } else s.streak = 1; markPlayed('trivia'); s.lastDay = d; s.max = Math.max(s.max, s.streak); s.best = Math.max(s.best, score); saveTv(); if (score >= 4) confetti(80); }
     const grid = t.answers.map((a, i) => a === TRIVIA[set[i]][2] ? '🟩' : '🟥').join('');
     app.innerHTML = `<section class="wrap emroom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Daily trivia · #${puzzleNo(d)}</p><h1 class="pgtitle">You scored ${score}/5</h1></div><a class="btn ghost" href="#/play">All games</a></div>
       <div class="emdone ${score >= 4 ? 'win' : ''}"><p style="font-size:28px;margin:0">${grid}</p><p>${tv.stats.streak > 1 ? `🔥 ${tv.stats.streak}-day streak · ` : ''}Best streak ${tv.stats.max} · Best score ${tv.stats.best}/5</p>${shieldLine()}
       <ol class="emhints">${t.answers.map((a, i) => { const q = TRIVIA[set[i]]; return `<li>${a === q[2] ? '✅' : '❌'} ${esc(q[0])} <b>${esc(q[1][q[2]])}</b></li>`; }).join('')}</ol>
-      <div class="linkrow" style="margin:0"><button class="btn" id="tvShare">Share result</button></div><p class="hint">New questions every day.</p></div></section>`;
+      <div class="linkrow" style="margin:0"><button class="btn" id="tvShare">Share result</button></div>${friend === null ? '' : `<p style="font-weight:700;font-size:18px;margin:10px 0 0">You ${score}, them ${friend}. ${score > friend ? 'You win! 🏆' : score === friend ? "It's a tie." : 'They win this one.'}</p>`}<div class="linkrow"><button class="btn ghost" id="tvChal">Challenge a friend</button></div><p class="hint">New questions every day.</p></div></section>`;
     document.getElementById('tvShare').onclick = e => copyText(`AnimeScout Trivia #${puzzleNo(d)}\n${score}/5 ${grid}\nsot-animescout.com/#/trivia`, e.currentTarget);
+    document.getElementById('tvChal').onclick = e => copyText(`I scored ${score}/5 on today's AnimeScout trivia. Can you beat it?\nsot-animescout.com/#/trivia/vs/${score}`, e.currentTarget);
+    if (friend !== null && !t.vsSeen) { t.vsSeen = true; saveTv(); if (score > friend) confetti(80); }
     return;
   }
   const q = TRIVIA[set[n]];
-  app.innerHTML = `<section class="wrap emroom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Daily trivia · #${puzzleNo(d)} · Question ${n + 1} of 5</p><h1 class="pgtitle">${esc(q[0])}</h1></div><a class="btn ghost" href="#/play">All games</a></div>
+  app.innerHTML = `<section class="wrap emroom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Daily trivia · #${puzzleNo(d)} · Question ${n + 1} of 5</p><h1 class="pgtitle">${esc(q[0])}</h1></div><a class="btn ghost" href="#/play">All games</a></div>${vsBanner}
     <div class="emtries" role="img" aria-label="Question ${n + 1} of 5">${Array.from({length: 5}, (_, i) => `<i class="${i < n ? (t.answers[i] === TRIVIA[set[i]][2] ? 'ok' : 'no') : ''}"></i>`).join('')}</div>
     <div class="pickq" style="display:grid;gap:10px;max-width:560px;border:0;padding:0;background:none">${q[1].map((o, i) => `<button class="btn ghost" data-tv="${i}" style="min-height:48px;justify-content:flex-start;text-align:left">${esc(o)}</button>`).join('')}</div>
     <p class="hint" role="status" id="tvMsg">${tv.stats.streak > 0 ? `🔥 ${tv.stats.streak}-day streak. ` : ''}Pick one answer.</p></section>`;
