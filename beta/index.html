@@ -2945,7 +2945,7 @@ async function loadTop() {
     if (my !== tp.req || !document.getElementById('ranks')) return;
     tp.items.push(...d.Page.media); tp.hasNext = d.Page.pageInfo.hasNextPage && tp.page < 6; tp.page++;
     paintTop();
-  } catch (e) { if (my === tp.req) document.getElementById('ranks').innerHTML = `<p class="msg">Couldn't load this list (${esc(e.message)}).</p>`; }
+  } catch (e) { const rk = document.getElementById('ranks'); if (my === tp.req && rk) rk.innerHTML = `<p class="msg">Couldn't load this list (${esc(e.message)}).</p>`; }
 }
 function paintTop() {
   const el = document.getElementById('ranks'); if (!el) return;
