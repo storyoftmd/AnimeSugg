@@ -1747,7 +1747,14 @@ h1,h2,h3{letter-spacing:-.03em}
 :root[data-bg] .cardw:hover .poster,:root[data-bg] .card:focus-visible .poster{box-shadow:var(--cardsh-h)}
 :root[data-bg] :is(.pcard,.gcard,.playcard,.quizcard,.wrapcard,.pbanner,.advbanner,.pwcard,.quests,.todaycard,.welcomebar){box-shadow:var(--cardsh)!important;border-color:var(--line)!important}
 :root[data-bg] :is(.pcard,.gcard,.playcard,.quizcard,.wrapcard,.pbanner,.advbanner,.pwcard):hover{box-shadow:var(--cardsh-h)!important}
-.fprefs.bgprefs button .sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.3)}
+.fprefs{display:grid;gap:10px;grid-column:1/-1;margin:14px 0 4px}
+.fprefs .fprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fprefs .fprow>b{flex:0 0 100%;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+@media(min-width:700px){.fprefs .fprow>b{flex:0 0 120px}}
+.fprefs button{min-height:44px;padding:0 14px;display:inline-flex;align-items:center}
+.fprefs button .sw{display:inline-block;flex:0 0 14px;width:14px;height:14px;min-width:14px;border-radius:50%;margin-right:8px;border:1px solid rgba(0,0,0,.35);outline:0;cursor:inherit}
+.fsmall{line-height:1.6;margin:0}
+.fapp{line-height:1.6;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .gcard,.wrapcard,.advbanner,.quizcard,.playcard,.pbanner,.pwcard,.packart{border-radius:4px!important;border:2px solid var(--rule);box-shadow:6px 6px 0 var(--off)!important}
 .gcard:hover,.wrapcard:hover,.advbanner:hover,.quizcard:hover,.playcard:hover,.pbanner:hover,.pwcard:hover{transform:translate(-2px,-2px)!important;box-shadow:8px 8px 0 var(--off)!important}
 /* overlays */
@@ -3018,7 +3025,7 @@ async function loadTop() {
     if (my !== tp.req || !document.getElementById('ranks')) return;
     tp.items.push(...d.Page.media); tp.hasNext = d.Page.pageInfo.hasNextPage && tp.page < 6; tp.page++;
     paintTop();
-  } catch (e) { if (my === tp.req) document.getElementById('ranks').innerHTML = `<p class="msg">Couldn't load this list. Check your connection and try again.</p>`; }
+  } catch (e) { const rk = document.getElementById('ranks'); if (my === tp.req && rk) rk.innerHTML = `<p class="msg">Couldn't load this list. Check your connection and try again.</p>`; }
 }
 function paintTop() {
   const el = document.getElementById('ranks'); if (!el) return;
@@ -4487,7 +4494,7 @@ function paintPrefs() {
   const box = document.getElementById('fprefs'); if (!box) return;
   const cur = document.documentElement.getAttribute('data-accent') || '';
   const curBg = document.documentElement.getAttribute('data-bg') || '';
-  box.innerHTML = `<b>Background</b>${BGS.map(b => `<button type="button" data-bgt="${b[0]}" aria-pressed="${b[0] === curBg}"><span class="sw" style="background:${b[2]}"></span>${b[1]}</button>`).join('')}<br><b>Accent</b>${ACCENTS.map(a => `<button type="button" data-acc="${a[0]}" aria-pressed="${a[0] === cur}">${a[1]}</button>`).join('')}<b style="margin-left:10px">Sound effects</b><button type="button" id="sfxBtn" aria-pressed="${sfxOn}">${sfxOn ? 'On' : 'Off'}</button>`;
+  box.innerHTML = `<div class="fprow"><b>Background</b>${BGS.map(b => `<button type="button" data-bgt="${b[0]}" aria-pressed="${b[0] === curBg}"><span class="sw" style="background:${b[2]}"></span>${b[1]}</button>`).join('')}</div><div class="fprow"><b>Accent</b>${ACCENTS.map(a => `<button type="button" data-acc="${a[0]}" aria-pressed="${a[0] === cur}">${a[1]}</button>`).join('')}</div><div class="fprow"><b>Sound effects</b><button type="button" id="sfxBtn" aria-pressed="${sfxOn}">${sfxOn ? 'On' : 'Off'}</button></div>`;
 }
 document.addEventListener('click', e => {
   const bt = e.target.closest('[data-bgt]');
@@ -7888,18 +7895,22 @@ function renderTrivia() {
   if (tv.today?.day !== d) { tv.today = {day: d, answers: [], done: false}; saveTv(); }
   const t = tv.today, n = t.answers.length;
   const score = t.answers.filter((a, i) => a === TRIVIA[set[i]][2]).length;
+  const vm = location.hash.match(/^#\/trivia\/vs\/([0-5])$/), friend = vm ? Number(vm[1]) : null; // a friend's score, 0 to 5 only
+  const vsBanner = friend === null ? '' : `<p class="hint" style="margin:8px 0;font-weight:700">A friend scored ${friend}/5 today. Can you beat it?</p>`;
   if (n >= 5) {
     if (!t.done) { t.done = true; const s = tv.stats; s.played++; if (s.lastDay === d - 1) s.streak++; else if (s.lastDay === d - 2 && shield.n > 0) { shield.n--; saveShield(); s.streak++; announce('A streak shield saved your streak'); } else s.streak = 1; markPlayed('trivia'); s.lastDay = d; s.max = Math.max(s.max, s.streak); s.best = Math.max(s.best, score); saveTv(); if (score >= 4) confetti(80); }
     const grid = t.answers.map((a, i) => a === TRIVIA[set[i]][2] ? '🟩' : '🟥').join('');
     app.innerHTML = `<section class="wrap emroom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Daily trivia · #${puzzleNo(d)}</p><h1 class="pgtitle">You scored ${score}/5</h1></div><a class="btn ghost" href="#/play">All games</a></div>
       <div class="emdone ${score >= 4 ? 'win' : ''}"><p style="font-size:28px;margin:0">${grid}</p><p>${tv.stats.streak > 1 ? `🔥 ${tv.stats.streak}-day streak · ` : ''}Best streak ${tv.stats.max} · Best score ${tv.stats.best}/5</p>${shieldLine()}
       <ol class="emhints">${t.answers.map((a, i) => { const q = TRIVIA[set[i]]; return `<li>${a === q[2] ? '✅' : '❌'} ${esc(q[0])} <b>${esc(q[1][q[2]])}</b></li>`; }).join('')}</ol>
-      <div class="linkrow" style="margin:0"><button class="btn" id="tvShare">Share result</button></div><p class="hint">New questions every day.</p></div></section>`;
+      <div class="linkrow" style="margin:0"><button class="btn" id="tvShare">Share result</button></div>${friend === null ? '' : `<p style="font-weight:700;font-size:18px;margin:10px 0 0">You ${score}, them ${friend}. ${score > friend ? 'You win! 🏆' : score === friend ? "It's a tie." : 'They win this one.'}</p>`}<div class="linkrow"><button class="btn ghost" id="tvChal">Challenge a friend</button></div><p class="hint">New questions every day.</p></div></section>`;
     document.getElementById('tvShare').onclick = e => copyText(`AnimeScout Trivia #${puzzleNo(d)}\n${score}/5 ${grid}\nsot-animescout.com/#/trivia`, e.currentTarget);
+    document.getElementById('tvChal').onclick = e => copyText(`I scored ${score}/5 on today's AnimeScout trivia. Can you beat it?\nsot-animescout.com/#/trivia/vs/${score}`, e.currentTarget);
+    if (friend !== null && !t.vsSeen) { t.vsSeen = true; saveTv(); if (score > friend) confetti(80); }
     return;
   }
   const q = TRIVIA[set[n]];
-  app.innerHTML = `<section class="wrap emroom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Daily trivia · #${puzzleNo(d)} · Question ${n + 1} of 5${triviaTheme(d) ? `<span class="tvtheme">${esc(triviaTheme(d).name)}</span>` : ''}</p><h1 class="pgtitle">${esc(q[0])}</h1></div><a class="btn ghost" href="#/play">All games</a></div>
+  app.innerHTML = `<section class="wrap emroom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Daily trivia · #${puzzleNo(d)} · Question ${n + 1} of 5${triviaTheme(d) ? `<span class="tvtheme">${esc(triviaTheme(d).name)}</span>` : ''}</p><h1 class="pgtitle">${esc(q[0])}</h1></div><a class="btn ghost" href="#/play">All games</a></div>${vsBanner}
     <div class="emtries" role="img" aria-label="Question ${n + 1} of 5">${Array.from({length: 5}, (_, i) => `<i class="${i < n ? (t.answers[i] === TRIVIA[set[i]][2] ? 'ok' : 'no') : ''}"></i>`).join('')}</div>
     <div class="pickq" style="display:grid;gap:10px;max-width:560px;border:0;padding:0;background:none">${q[1].map((o, i) => `<button class="btn ghost" data-tv="${i}" style="min-height:48px;justify-content:flex-start;text-align:left">${esc(o)}</button>`).join('')}</div>
     <p class="hint" role="status" id="tvMsg">${tv.stats.streak > 0 ? `🔥 ${tv.stats.streak}-day streak. ` : ''}Pick one answer.</p></section>`;
