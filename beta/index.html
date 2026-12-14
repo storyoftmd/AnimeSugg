@@ -2059,6 +2059,44 @@ async function copyText(text, btn) {
 }
 
 let wlTab = '';
+/* Law #80: fit Plan to Watch shows into a time budget. Episode length is an estimate (24 min, 100 for films) because the list only stores episode counts. */
+function marathonPlan(items, hrs, days) {
+  const dur = m => m.format === 'MOVIE' ? 100 : (Number(m.duration) || 24);
+  const skipped = [], chunks = [];
+  let left = hrs * 60;
+  items.forEach(m => {
+    if (!m.episodes) { skipped.push({m, why: 'episode count unknown'}); return; }
+    const total = m.episodes * dur(m);
+    if (total <= left) { chunks.push({m, from: 1, to: m.episodes, mins: total}); left -= total; }
+    else skipped.push({m, why: `about ${Math.round(total / 60 * 10) / 10} h, too long for this slot`});
+  });
+  const pi = skipped.findIndex(x => x.m.episodes); // use leftover time to start the first show that did not fit whole
+  if (pi >= 0) { const m = skipped[pi].m, d = dur(m), n = Math.min(m.episodes, Math.floor(left / d)); if (n > 0) { chunks.push({m, from: 1, to: n, mins: n * d, partial: true}); skipped.splice(pi, 1); } }
+  const perDay = Math.ceil(chunks.reduce((a, c) => a + c.mins, 0) / days), plan = Array.from({length: days}, () => []);
+  let day = 0, used = 0;
+  chunks.forEach(c => {
+    const d = c.mins / (c.to - c.from + 1);
+    for (let ep = c.from; ep <= c.to; ) {
+      const room = Math.max(1, Math.floor((perDay - used) / d)), take = day === days - 1 ? c.to - ep + 1 : Math.min(room, c.to - ep + 1);
+      const last = plan[day][plan[day].length - 1];
+      if (last && last.m.id === c.m.id && last.to === ep - 1) last.to = ep + take - 1; else plan[day].push({m: c.m, from: ep, to: ep + take - 1});
+      ep += take; used += take * d;
+      if (used >= perDay && day < days - 1) { day++; used = 0; }
+    }
+  });
+  return {plan, skipped, mins: chunks.reduce((a, c) => a + c.mins, 0)};
+}
+function marathonHTML(hrs, days) {
+  const items = watchlist.filter(x => x.s === 'plan');
+  const r = marathonPlan(items, hrs, days), nm = m => esc(m.title.english || m.title.romaji || 'Untitled');
+  if (!r.mins) return `<p class="msg">Nothing from your list fits yet. Try a longer slot, or add a shorter show.</p>`;
+  const lab = days === 1 ? ['Tonight'] : days === 2 ? ['Saturday', 'Sunday'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const first = r.plan.flat()[0];
+  return `<p style="margin:12px 0 4px"><b>About ${Math.round(r.mins / 60 * 10) / 10} hours</b> from your Plan to Watch list. Episode lengths are estimates.</p>
+    <ul class="slist" style="list-style:none;padding:0">${r.plan.map((d, i) => d.length ? `<li><b>${lab[i]}:</b> ${d.map(c => `${nm(c.m)} ${c.from === c.to ? 'ep ' + c.from : 'ep ' + c.from + '–' + c.to}`).join(', ')}</li>` : '').join('')}</ul>
+    ${r.skipped.length ? `<p class="hint">Left out: ${r.skipped.slice(0, 3).map(x => `${nm(x.m)} (${esc(x.why)})`).join('; ')}${r.skipped.length > 3 ? ` and ${r.skipped.length - 3} more` : ''}.</p>` : ''}
+    <a class="btn" href="#/anime/${first.m.id}">Start with ${nm(first.m)}</a>`;
+}
 function renderWatchlist() {
   document.title = 'My watchlist — AnimeScout';
   const tab = location.hash.split('/')[2] || '';
@@ -2074,6 +2112,9 @@ function renderWatchlist() {
       <a class="tablink" href="#/watchlist" aria-current="${!wlTab}">All ${watchlist.length}</a>
       ${STATUSES.map(([v, l]) => `<a class="tablink" href="#/watchlist/${v}" aria-current="${wlTab === v}">${l} ${count(v)}</a>`).join('')}
     </div>
+    ${count('plan') ? `<section class="panel planner"><h3>Plan my watching</h3><p class="hint" style="margin-top:0">Tell us how much time you have and we will fit shows from your Plan to Watch list into it.</p>
+      <div class="row"><label class="sr" for="planHrs">Time I have</label><select id="planHrs" aria-label="Time I have"><option value="3:1">Tonight (about 3 hours)</option><option value="8:2" selected>This weekend (about 8 hours)</option><option value="14:7">This week (about 14 hours)</option></select>
+      <button class="btn" id="planGo" type="button">Plan it</button></div><div id="planOut" role="status"></div></section>` : ''}
     ${list.length ? `<div class="grid">${list.map(m => card(m, {track: true, badge: newBadge(m)})).join('')}</div>` : `<p class="msg">Nothing marked “${esc(SLABEL[wlTab])}” yet.</p>`}`
       : emptyPet('Feed me some shows!', 'Your watchlist is empty. Tap the heart on any anime to save it here, then mark it Watching, Completed or Dropped as you go. Every episode you log helps me grow.', '<a class="btn" href="#/">Browse anime</a><a class="btn ghost" href="#/match">Try AnimeScout Match</a>')}
 
@@ -2096,6 +2137,10 @@ function renderWatchlist() {
   </section>`;
   const wIds = watchlist.filter(x => x.s === 'watching' && !airing.has(x.id)).map(x => x.id);
   if (wIds.length) loadAiring(wIds).then(() => { if (location.hash.startsWith('#/watchlist') && watchlist.some(newEps)) renderWatchlist(); });
+  document.getElementById('planGo')?.addEventListener('click', () => {
+    const [hrs, days] = document.getElementById('planHrs').value.split(':').map(Number);
+    document.getElementById('planOut').innerHTML = marathonHTML(hrs, days);
+  });
   document.getElementById('copyCode')?.addEventListener('click', e => copyText(encodeList(watchlist), e.currentTarget));
   document.getElementById('copyShare')?.addEventListener('click', e => copyText(shareLink(), e.currentTarget));
   const restore = async replace => {
