@@ -774,6 +774,7 @@ a.pav:hover{outline:2px solid var(--acc)}
 .spoil.shown>*{filter:none;user-select:auto}
 .spoilcover{position:absolute;inset:0;border:0;background:color-mix(in srgb,var(--surf) 35%,transparent);font:inherit;font-weight:800;color:var(--ink);cursor:pointer;z-index:2}
 .spoil.shown .spoilcover{display:none}
+.spoil:not(.shown){min-height:44px}.spoilcover{min-height:44px}
 .ladder{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .ladder li{position:relative;overflow:hidden;background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
 .lbar{display:flex;align-items:center;gap:12px;width:var(--w);min-width:min(100%,260px);max-width:100%;padding:8px 14px;border-radius:12px;color:#fff;background:linear-gradient(90deg,#334155,#0f766e 70%,#0d9488)}
@@ -1801,6 +1802,45 @@ footer{border-top:2px solid var(--rule)}
 .wrap>.msg:only-child,#app>.msg:only-child{animation:msgPulse 1.4s ease-in-out infinite}
 @keyframes msgPulse{50%{opacity:.55}}
 #chips>.msg{border:0;background:none;margin:0;padding:0;max-width:none;text-align:left;white-space:nowrap}
+
+/* ===== ZINE LOOK (draft): paper, ink outlines, flat colour, halftone, slightly crooked posters ===== */
+:root{--zink:light-dark(#1b1712,#f2ead8);--zpaper:light-dark(#f2ead8,#171411);--zpaper2:light-dark(#e8dec6,#201c18);--zred:#c8321f;--zmus:#e3a82b;--zteal:#1f5f5b;--zindigo:#2b3a67;--zplum:#6b2a4a}
+:root:not([data-bg]){--bg:var(--zpaper);--surf:var(--zpaper2);--surf2:light-dark(#ddd1b3,#2a251f);--line:light-dark(#cdbf9c,#3a342b)}
+:root:not([data-bg]) body{background-image:radial-gradient(circle,light-dark(rgba(27,23,18,.07),rgba(242,234,216,.05)) 1px,transparent 1.4px);background-size:9px 9px}
+.top{backdrop-filter:none;background:var(--bg);border-bottom:3px solid var(--zink)}
+.hero h1{letter-spacing:-.01em;line-height:1.02}
+.hero h1 em,.ghead h1 em{color:inherit!important;-webkit-text-fill-color:currentColor!important;background:linear-gradient(transparent 62%,var(--zmus) 62%,var(--zmus) 92%,transparent 92%)!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;padding:0 .08em}
+.btn,.search,.search button,.chip,#chips .chip{border-radius:4px!important}
+.btn{background:var(--zred)!important;color:#fff!important;border:2px solid var(--zink)!important;box-shadow:3px 3px 0 var(--zink)!important;filter:none!important}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--zink)!important}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--zink)!important}
+.btn.ghost{background:transparent!important;color:var(--zink)!important}
+.search{border:2px solid var(--zink);background:var(--bg)}.search button{background:var(--zink);color:var(--zpaper)}
+.chip,#chips .chip{border:2px solid var(--zink)!important;background:var(--bg);box-shadow:2px 2px 0 var(--zink)}
+.chip[aria-pressed=true],#chips .chip.on{background:var(--zmus)!important;color:#1b1712}
+.logo b{color:var(--zred)}
+/* flat colour cards instead of blurry gradients */
+:is(.playcard,.gcard,.quizcard,.pbanner,.advbanner,.pwcard){background-image:radial-gradient(circle,rgba(255,255,255,.16) 1.2px,transparent 1.6px)!important;background-size:8px 8px!important;background-color:var(--zteal)!important;color:#fff;border:2px solid var(--zink)!important;border-radius:3px!important;box-shadow:5px 5px 0 var(--zink)!important}
+:is(.playcard,.gcard,.quizcard,.pbanner,.advbanner,.pwcard):nth-child(5n+1){background-color:var(--zred)!important}
+:is(.playcard,.gcard,.quizcard,.pbanner,.advbanner,.pwcard):nth-child(5n+2){background-color:var(--zteal)!important}
+:is(.playcard,.gcard,.quizcard,.pbanner,.advbanner,.pwcard):nth-child(5n+3){background-color:var(--zindigo)!important}
+:is(.playcard,.gcard,.quizcard,.pbanner,.advbanner,.pwcard):nth-child(5n+4){background-color:var(--zmus)!important;color:#1b1712}
+:is(.playcard,.gcard,.quizcard,.pbanner,.advbanner,.pwcard):nth-child(5n){background-color:var(--zplum)!important}
+:is(.playcard,.gcard,.quizcard,.pbanner,.advbanner,.pwcard):nth-child(5n+4) *{color:#1b1712}
+:is(.playcard,.gcard,.quizcard,.pbanner,.advbanner,.pwcard):nth-child(even){transform:rotate(.4deg)}
+:is(.playcard,.gcard,.quizcard,.pbanner,.advbanner,.pwcard):nth-child(odd){transform:rotate(-.35deg)}
+:is(.playcard,.gcard,.quizcard,.pbanner,.advbanner,.pwcard):hover{transform:rotate(0) translate(-2px,-2px)!important;box-shadow:7px 7px 0 var(--zink)!important}
+.quests,.todaycard,.welcomebar,.pcard{background:var(--zpaper2)!important;border:2px solid var(--zink)!important;border-radius:3px!important;box-shadow:4px 4px 0 var(--zink)!important}
+/* posters look pasted in: ink outline, crooked, no glossy glow */
+.poster{border-radius:2px!important;border:2px solid var(--zink);box-shadow:4px 4px 0 var(--zink)!important;transition:transform .15s}
+.cardw:nth-child(3n+1) .poster{transform:rotate(-1.1deg)}.cardw:nth-child(3n+2) .poster{transform:rotate(.7deg)}.cardw:nth-child(3n) .poster{transform:rotate(-.4deg)}
+.cardw:hover .poster,.card:focus-visible .poster{transform:rotate(0) translate(-2px,-3px)!important;box-shadow:7px 8px 0 var(--zink)!important}
+@media(prefers-reduced-motion:reduce){:is(.playcard,.gcard,.quizcard,.pbanner,.advbanner,.pwcard),.poster{transform:none!important}}
+:root[data-bg] .poster{border-color:var(--line)}
+.nav a[aria-current=page]::after{background:var(--zred)!important;height:4px;border-radius:0}
+.tabbar [aria-current=page],.tabbar a[aria-current=page]{color:var(--zred)}
+/* pale tape strips on section headings */
+.sec h2,.rowhead h2{display:inline-block;background:linear-gradient(transparent 70%,color-mix(in srgb,var(--zmus) 70%,transparent) 70%);padding:0 .12em}
 .grid>.msg{grid-column:1/-1}
 @media(prefers-reduced-motion:reduce){.wrap>.msg:only-child,#app>.msg:only-child{animation:none}.quizcard{transition:none}}
 .wotabs{display:flex;gap:8px;margin:12px 0}.wotabs .btn{min-height:44px}
@@ -2087,6 +2127,44 @@ async function copyText(text, btn) {
 }
 
 let wlTab = '';
+/* Law #80: fit Plan to Watch shows into a time budget. Episode length is an estimate (24 min, 100 for films) because the list only stores episode counts. */
+function marathonPlan(items, hrs, days) {
+  const dur = m => m.format === 'MOVIE' ? 100 : (Number(m.duration) || 24);
+  const skipped = [], chunks = [];
+  let left = hrs * 60;
+  items.forEach(m => {
+    if (!m.episodes) { skipped.push({m, why: 'episode count unknown'}); return; }
+    const total = m.episodes * dur(m);
+    if (total <= left) { chunks.push({m, from: 1, to: m.episodes, mins: total}); left -= total; }
+    else skipped.push({m, why: `about ${Math.round(total / 60 * 10) / 10} h, too long for this slot`});
+  });
+  const pi = skipped.findIndex(x => x.m.episodes); // use leftover time to start the first show that did not fit whole
+  if (pi >= 0) { const m = skipped[pi].m, d = dur(m), n = Math.min(m.episodes, Math.floor(left / d)); if (n > 0) { chunks.push({m, from: 1, to: n, mins: n * d, partial: true}); skipped.splice(pi, 1); } }
+  const perDay = Math.ceil(chunks.reduce((a, c) => a + c.mins, 0) / days), plan = Array.from({length: days}, () => []);
+  let day = 0, used = 0;
+  chunks.forEach(c => {
+    const d = c.mins / (c.to - c.from + 1);
+    for (let ep = c.from; ep <= c.to; ) {
+      const room = Math.max(1, Math.floor((perDay - used) / d)), take = day === days - 1 ? c.to - ep + 1 : Math.min(room, c.to - ep + 1);
+      const last = plan[day][plan[day].length - 1];
+      if (last && last.m.id === c.m.id && last.to === ep - 1) last.to = ep + take - 1; else plan[day].push({m: c.m, from: ep, to: ep + take - 1});
+      ep += take; used += take * d;
+      if (used >= perDay && day < days - 1) { day++; used = 0; }
+    }
+  });
+  return {plan, skipped, mins: chunks.reduce((a, c) => a + c.mins, 0)};
+}
+function marathonHTML(hrs, days) {
+  const items = watchlist.filter(x => x.s === 'plan');
+  const r = marathonPlan(items, hrs, days), nm = m => esc(m.title.english || m.title.romaji || 'Untitled');
+  if (!r.mins) return `<p class="msg">Nothing from your list fits yet. Try a longer slot, or add a shorter show.</p>`;
+  const lab = days === 1 ? ['Tonight'] : days === 2 ? ['Saturday', 'Sunday'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const first = r.plan.flat()[0];
+  return `<p style="margin:12px 0 4px"><b>About ${Math.round(r.mins / 60 * 10) / 10} hours</b> from your Plan to Watch list. Episode lengths are estimates.</p>
+    <ul class="slist" style="list-style:none;padding:0">${r.plan.map((d, i) => d.length ? `<li><b>${lab[i]}:</b> ${d.map(c => `${nm(c.m)} ${c.from === c.to ? 'ep ' + c.from : 'ep ' + c.from + '–' + c.to}`).join(', ')}</li>` : '').join('')}</ul>
+    ${r.skipped.length ? `<p class="hint">Left out: ${r.skipped.slice(0, 3).map(x => `${nm(x.m)} (${esc(x.why)})`).join('; ')}${r.skipped.length > 3 ? ` and ${r.skipped.length - 3} more` : ''}.</p>` : ''}
+    <a class="btn" href="#/anime/${first.m.id}">Start with ${nm(first.m)}</a>`;
+}
 function renderWatchlist() {
   document.title = 'My watchlist — AnimeScout';
   const tab = location.hash.split('/')[2] || '';
@@ -2102,6 +2180,9 @@ function renderWatchlist() {
       <a class="tablink" href="#/watchlist" aria-current="${!wlTab}">All ${watchlist.length}</a>
       ${STATUSES.map(([v, l]) => `<a class="tablink" href="#/watchlist/${v}" aria-current="${wlTab === v}">${l} ${count(v)}</a>`).join('')}
     </div>
+    ${count('plan') ? `<section class="panel planner"><h3>Plan my watching</h3><p class="hint" style="margin-top:0">Tell us how much time you have and we will fit shows from your Plan to Watch list into it.</p>
+      <div class="row"><label class="sr" for="planHrs">Time I have</label><select id="planHrs" aria-label="Time I have"><option value="3:1">Tonight (about 3 hours)</option><option value="8:2" selected>This weekend (about 8 hours)</option><option value="14:7">This week (about 14 hours)</option></select>
+      <button class="btn" id="planGo" type="button">Plan it</button></div><div id="planOut" role="status"></div></section>` : ''}
     ${list.length ? `<div class="grid">${list.map(m => card(m, {track: true, badge: newBadge(m)})).join('')}</div>` : `<p class="msg">Nothing marked “${esc(SLABEL[wlTab])}” yet.</p>`}`
       : emptyPet('Feed me some shows!', 'Your watchlist is empty. Tap the heart on any anime to save it here, then mark it Watching, Completed or Dropped as you go. Every episode you log helps me grow.', '<a class="btn" href="#/">Browse anime</a><a class="btn ghost" href="#/match">Try AnimeScout Match</a>')}
 
@@ -2124,6 +2205,10 @@ function renderWatchlist() {
   </section>`;
   const wIds = watchlist.filter(x => x.s === 'watching' && !airing.has(x.id)).map(x => x.id);
   if (wIds.length) loadAiring(wIds).then(() => { if (location.hash.startsWith('#/watchlist') && watchlist.some(newEps)) renderWatchlist(); });
+  document.getElementById('planGo')?.addEventListener('click', () => {
+    const [hrs, days] = document.getElementById('planHrs').value.split(':').map(Number);
+    document.getElementById('planOut').innerHTML = marathonHTML(hrs, days);
+  });
   document.getElementById('copyCode')?.addEventListener('click', e => copyText(encodeList(watchlist), e.currentTarget));
   document.getElementById('copyShare')?.addEventListener('click', e => copyText(shareLink(), e.currentTarget));
   const restore = async replace => {
@@ -2337,7 +2422,7 @@ async function loadBrowse(reset) {
     st.page++;
     paintGrid();
   } catch (e) {
-    if (my === st.req && grid) grid.innerHTML = `<p class="msg" style="grid-column:1/-1">Couldn't load anime right now. Check your connection and try again. Check your connection and try again.</p>`;
+    if (my === st.req && grid) grid.innerHTML = `<p class="msg" style="grid-column:1/-1">Couldn't load anime right now. Check your connection and try again.</p>`;
   } finally { if (my === st.req) st.loading = false; }
 }
 
@@ -5173,7 +5258,7 @@ async function renderWrapped(yArg, mArg) {
       : `<a href="#/wrapped/${year}/${i + 1}" aria-current="${month === i ? 'page' : 'false'}" aria-label="${m} recap: ${yr.monthEps[i]} episodes"><i style="height:${Math.round(yr.monthEps[i] / maxM * 70)}px"></i>${m.slice(0, 3)}</a>`).join('')}</nav>`;
   app.innerHTML = `<section class="wrap">${nav}<div class="wrapped sk" style="min-height:300px"></div></section>`;
   const ids = [...cur.per.keys()];
-  try { await wrapLoad(ids); } catch (e) { if (location.hash.startsWith('#/wrapped')) app.innerHTML = `<section class="wrap">${nav}<p class="msg">Couldn't load your shows. Check your connection and try again. Check your connection and try again.</p></section>`; return; }
+  try { await wrapLoad(ids); } catch (e) { if (location.hash.startsWith('#/wrapped')) app.innerHTML = `<section class="wrap">${nav}<p class="msg">Couldn't load your shows. Check your connection and try again.</p></section>`; return; }
   if (!location.hash.startsWith('#/wrapped')) return;
   const rows = ids.map(id => ({id, r: cur.per.get(id), m: wrapInfo.get(id) || wlGet(id)})).filter(x => x.m);
   const active = rows.filter(x => x.r.eps > 0 || x.r.done);
@@ -5668,7 +5753,7 @@ function renderPfp() {
     try {
       const d = await gql(Q_PFP, {s: PFP_ANIME[i][1]});
       if (pfpCat === i && grid.isConnected) paint(pfpPick(d.Media?.characters?.edges || []).map(c => ({...c, anime: PFP_ANIME[i][0]})));
-    } catch (e) { if (grid.isConnected) grid.innerHTML = `<p class="hint">Couldn't load characters. Check your connection and try again. Try again in a moment.</p>`; }
+    } catch (e) { if (grid.isConnected) grid.innerHTML = `<p class="hint">Couldn't load characters. Check your connection and try again.</p>`; }
   };
   document.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => load(Number(b.dataset.cat)));
   let t;
