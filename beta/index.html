@@ -1795,6 +1795,15 @@ footer{border-top:2px solid var(--rule)}
 :root[data-bg] .poster{border-color:var(--line)}
 .nav a[aria-current=page]::after{background:var(--zred)!important;height:4px;border-radius:0}
 .tabbar [aria-current=page],.tabbar a[aria-current=page]{color:var(--zred)}
+.bingo{gap:7px}
+.bsq{font-size:14px;font-weight:600;line-height:1.25;padding:6px 4px;overflow-wrap:break-word!important;hyphens:manual;border:2px solid var(--zink)!important;border-radius:3px!important;background:var(--surf)!important;color:var(--zink)!important;box-shadow:2px 2px 0 var(--zink);transition:transform .08s,box-shadow .08s}
+.bsq:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--zink)}
+.bsq.on{background:var(--zmus)!important;color:#1b1712!important;border-color:var(--zink)!important;box-shadow:0 0 0 var(--zink);transform:translate(2px,2px)}
+.bsq:disabled{background:var(--zred)!important;color:#fff!important;border-color:var(--zink)!important;opacity:1;transform:none;box-shadow:2px 2px 0 var(--zink)}
+.bsq.line{outline:3px solid var(--zred);outline-offset:1px;box-shadow:0 0 0 var(--zink)}
+@media(max-width:560px){.bsq{font-size:12px}}
+@media(max-width:420px){.bingo{gap:4px}.bsq{font-size:9.5px;letter-spacing:-.01em;padding:2px 1px;min-height:64px}}
+@media(prefers-reduced-motion:reduce){.bsq{transition:none}}
 /* pale tape strips on section headings */
 .sec h2,.rowhead h2{display:inline-block;background:linear-gradient(transparent 70%,color-mix(in srgb,var(--zmus) 70%,transparent) 70%);padding:0 .12em}
 </style>
@@ -2383,7 +2392,9 @@ function paintGrid() {
     return st.search || !st.firstOnly || !hasRel(m, 'PREQUEL');
   });
   grid.innerHTML = list.length ? list.map(m => card(m, {seq: hasRel(m, 'SEQUEL')})).join('')
-    : `<p class="msg" style="grid-column:1/-1">No anime found${st.hasNext ? ' on this page — try loading more' : filtersOn() ? ' with these filters. Try loosening them' : st.genres.length > 1 ? ' with all of these genres. Try removing one' : ''}.</p>`;
+    : `<p class="msg" style="grid-column:1/-1">No anime found${st.hasNext ? ' on this page — try loading more' : filtersOn() ? ' with these filters. Try loosening them' : st.genres.length > 1 ? ' with all of these genres. Try removing one' : ''}.</p>
+      <p class="nxsteps" style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0">${filtersOn() ? '<button class="btn ghost" id="nxClear" style="min-height:44px">Clear filters</button>' : ''}<a class="btn ghost" href="#/describe" style="min-height:44px">Describe it instead</a><a class="btn ghost" href="#/quiz" style="min-height:44px">Take the 1-minute quiz</a></p>`;
+  const nxc = document.getElementById('nxClear'); if (nxc) nxc.onclick = () => document.getElementById('fReset')?.click();
   more.innerHTML = st.hasNext ? `<button class="btn" id="loadMore">Load more</button>` : '';
   announce(list.length ? list.length + ' shows shown' : 'No anime found');
   if (!list.length && GOATCOUNTER && window.goatcounter?.count) { try { window.goatcounter.count({path: 'search-empty', title: 'Search found nothing', event: true}); } catch {} }
