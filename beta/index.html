@@ -1795,6 +1795,15 @@ footer{border-top:2px solid var(--rule)}
 :root[data-bg] .poster{border-color:var(--line)}
 .nav a[aria-current=page]::after{background:var(--zred)!important;height:4px;border-radius:0}
 .tabbar [aria-current=page],.tabbar a[aria-current=page]{color:var(--zred)}
+.bingo{gap:7px}
+.bsq{font-size:14px;font-weight:600;line-height:1.25;padding:6px 4px;overflow-wrap:break-word!important;hyphens:manual;border:2px solid var(--zink)!important;border-radius:3px!important;background:var(--surf)!important;color:var(--zink)!important;box-shadow:2px 2px 0 var(--zink);transition:transform .08s,box-shadow .08s}
+.bsq:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--zink)}
+.bsq.on{background:var(--zmus)!important;color:#1b1712!important;border-color:var(--zink)!important;box-shadow:0 0 0 var(--zink);transform:translate(2px,2px)}
+.bsq:disabled{background:var(--zred)!important;color:#fff!important;border-color:var(--zink)!important;opacity:1;transform:none;box-shadow:2px 2px 0 var(--zink)}
+.bsq.line{outline:3px solid var(--zred);outline-offset:1px;box-shadow:0 0 0 var(--zink)}
+@media(max-width:560px){.bsq{font-size:12px}}
+@media(max-width:420px){.bingo{gap:4px}.bsq{font-size:9.5px;letter-spacing:-.01em;padding:2px 1px;min-height:64px}}
+@media(prefers-reduced-motion:reduce){.bsq{transition:none}}
 /* pale tape strips on section headings */
 .sec h2,.rowhead h2{display:inline-block;background:linear-gradient(transparent 70%,color-mix(in srgb,var(--zmus) 70%,transparent) 70%);padding:0 .12em}
 </style>
