@@ -1806,6 +1806,14 @@ footer{border-top:2px solid var(--rule)}
 @media(prefers-reduced-motion:reduce){.bsq{transition:none}}
 /* pale tape strips on section headings */
 .sec h2,.rowhead h2{display:inline-block;background:linear-gradient(transparent 70%,color-mix(in srgb,var(--zmus) 70%,transparent) 70%);padding:0 .12em}
+/* zine clean-up (#102): ink-pill tabs, red/ink heart count, 44px outlined dropdowns; accent colours still win when chosen */
+:root:not([data-accent]) .tabs button[aria-pressed=true],:root:not([data-accent]) .tablink[aria-pressed=true],:root:not([data-accent]) .tablink[aria-current=true]{background:var(--zink);color:var(--zpaper)}
+.tabs{background:transparent;border:0;box-shadow:none;padding:0;gap:6px;border-radius:0}
+.tabs button,.tablink{border-radius:4px;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.tabs button[aria-pressed=true],.tablink[aria-pressed=true],.tablink[aria-current=true]{text-decoration:none}
+:root:not([data-accent]) .wl svg{fill:var(--zred)}
+:root:not([data-accent]) .wl .n{background:var(--zred);color:#fff;border:1.5px solid var(--zink);border-radius:3px}
+.tsel,.filters select,.planner select{min-height:44px;border:2px solid var(--zink);border-radius:4px;background-color:var(--bg);color:var(--zink);box-shadow:2px 2px 0 var(--zink)}
 </style>
 </head>
 <body>
