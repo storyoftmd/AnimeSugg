@@ -1814,6 +1814,12 @@ footer{border-top:2px solid var(--rule)}
 :root:not([data-accent]) .wl svg{fill:var(--zred)}
 :root:not([data-accent]) .wl .n{background:var(--zred);color:#fff;border:1.5px solid var(--zink);border-radius:3px}
 .tsel,.filters select,.planner select{min-height:44px;border:2px solid var(--zink);border-radius:4px;background-color:var(--bg);color:var(--zink);box-shadow:2px 2px 0 var(--zink)}
+/* play calendar (#103) */
+.playcal{margin-top:20px}.calhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.calhead h3{margin:0;font-size:19px}.calhead .btn{min-width:44px;min-height:44px;padding:0 10px}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0}.cdow{text-align:center;font-weight:800;font-size:12px;color:var(--mute)}
+.cday{min-height:44px;border:2px solid var(--line);border-radius:4px;background:var(--bg);color:var(--zink);font-weight:700;font-size:14px;cursor:pointer;padding:0}.cday.blank{border:0;background:none;cursor:default}
+.cday.cdone{background:var(--zink);color:var(--zpaper);border-color:var(--zink)}.cday.gold{background:var(--zmus);color:#1b1712;border-color:var(--zink);box-shadow:2px 2px 0 var(--zink)}
+.cday.today{outline:3px solid var(--zred);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -4546,7 +4552,31 @@ const SH_KEY = 'animescout.shield.v1';
 let shield = {n: 0, wk: -1, games: [], earned: false};
 try { const x = JSON.parse(localStorage.getItem(SH_KEY)); if (x) shield = {...shield, ...x}; } catch {}
 const saveShield = () => { try { localStorage.setItem(SH_KEY, JSON.stringify(shield)); } catch {} };
+const DAYS_KEY = 'animescout.days.v1';
+let playDays = {};
+try { const x = JSON.parse(localStorage.getItem(DAYS_KEY)); if (x && typeof x === 'object' && !Array.isArray(x)) playDays = x; } catch {}
+function recordDay(game) { const d = dayNum(), arr = playDays[d] || (playDays[d] = []); if (!arr.includes(game)) { arr.push(game); try { localStorage.setItem(DAYS_KEY, JSON.stringify(playDays)); } catch {} } }
+const GAME_NAMES = {guess: 'Guess the anime', character: 'Guess the character', bingo: 'Bingo', trivia: 'Daily trivia', emoji: 'Emoji puzzle'};
+const calState = {off: 0};
+function calendarHTML() {
+  const now = new Date(dayNum() * 86400000), y0 = now.getUTCFullYear(), m0 = now.getUTCMonth() + calState.off;
+  const first = new Date(Date.UTC(y0, m0, 1)), y = first.getUTCFullYear(), m = first.getUTCMonth();
+  const days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), lead = first.getUTCDay(), base = Math.floor(first.getTime() / 86400000), today = dayNum();
+  const title = first.toLocaleString('en', {month: 'long', year: 'numeric', timeZone: 'UTC'});
+  const cells = Array.from({length: lead}, () => '<span class="cday blank"></span>').join('') + Array.from({length: days}, (_, i) => {
+    const dn = base + i, g = (playDays[dn] || []).filter(k => GAME_NAMES[k]), n = g.length, lbl = `${title.split(' ')[0].slice(0, 3)} ${i + 1}: ${n ? `played ${n} game${n === 1 ? '' : 's'}` : 'no games played'}`;
+    return `<button class="cday${n >= 3 ? ' gold' : n ? ' cdone' : ''}${dn === today ? ' today' : ''}" data-cd="${dn}" aria-label="${lbl}">${i + 1}</button>`; }).join('');
+  return `<section class="panel playcal" aria-label="Play calendar"><div class="calhead"><button class="btn ghost" id="calPrev" aria-label="Previous month">&lsaquo;</button><h3 id="calTitle">${title}</h3><button class="btn ghost" id="calNext" aria-label="Next month"${calState.off >= 0 ? ' disabled' : ''}>&rsaquo;</button></div>
+    <div class="calgrid" role="group" aria-label="${title}">${['S','M','T','W','T','F','S'].map(d => `<span class="cdow" aria-hidden="true">${d}</span>`).join('')}${cells}</div>
+    <p class="hint" id="calNote" aria-live="polite">A stamp marks a day you finished a daily game; gold means 3 or more different games. The calendar started empty on the day it appeared and cannot rebuild older days. Saved only in this browser.</p></section>`;
+}
+function wireCalendar(redraw) {
+  const q = id => document.getElementById(id);
+  const prev = q('calPrev'), next = q('calNext'); if (prev) prev.onclick = () => { calState.off--; redraw(); }; if (next) next.onclick = () => { if (calState.off < 0) { calState.off++; redraw(); } };
+  document.querySelectorAll('.cday[data-cd]').forEach(b => b.onclick = () => { const g = (playDays[b.dataset.cd] || []).filter(k => GAME_NAMES[k]); q('calNote').textContent = `${b.getAttribute('aria-label')}${g.length ? ' (' + g.map(k => GAME_NAMES[k]).join(', ') + ')' : ''}`; });
+}
 function markPlayed(game) {
+  recordDay(game);
   const wk = Math.floor((dayNum() - G_DAY1 + 3) / 7);
   if (shield.wk !== wk) shield = {...shield, wk, games: [], earned: false};
   if (!shield.games.includes(game)) shield.games.push(game);
@@ -4591,11 +4621,14 @@ async function renderAchievements() {
     const st = checkAch(info), n = st.filter(a => a.ok).length;
     app.innerHTML = `<section class="wrap">
       <div class="bar" style="margin-top:34px"><h2>Achievements</h2><div class="linkrow" style="margin:0"><a class="btn ghost" href="#/stats">My stats</a><a class="btn ghost" href="#/guess">Daily game</a></div></div>
+      <div id="calBox">${calendarHTML()}</div>
       <div class="lsum"><b>${n} of ${st.length}</b> unlocked<div class="pbar big"><i style="width:${Math.round(n / st.length * 100)}%"></i></div></div>
       <div class="agrid">${st.sort((x, y) => (y.ok - x.ok) || (x.tier - y.tier)).map(a => `<article class="ach ${a.ok ? 'ok' : ''}">${medal(a)}
         <div><span class="atier t${a.tier}">${TIER[a.tier]}</span><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p>
         ${a.ok ? '<p class="adone">Unlocked</p>' : `<div class="pbar"><i style="width:${Math.round(a.cur / a.tgt * 100)}%"></i></div><p class="aprog">${a.cur.toLocaleString()} / ${a.tgt.toLocaleString()}</p>`}</div></article>`).join('')}</div>
       <p class="hint">Achievements are saved in this browser. Episodes and hours come from your watchlist tracking.</p></section>`;
+    const redrawCal = () => { document.getElementById('calBox').innerHTML = calendarHTML(); wireCalendar(redrawCal); };
+    wireCalendar(redrawCal);
   };
   paint(null);
   if (watchlist.length) {
