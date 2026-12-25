@@ -1820,6 +1820,11 @@ footer{border-top:2px solid var(--rule)}
 .cday{min-height:44px;border:2px solid var(--line);border-radius:4px;background:var(--bg);color:var(--zink);font-weight:700;font-size:14px;cursor:pointer;padding:0}.cday.blank{border:0;background:none;cursor:default}
 .cday.cdone{background:var(--zink);color:var(--zpaper);border-color:var(--zink)}.cday.gold{background:var(--zmus);color:#1b1712;border-color:var(--zink);box-shadow:2px 2px 0 var(--zink)}
 .cday.today{outline:3px solid var(--zred);outline-offset:1px}
+/* bottom bar (#119): ink pill for the active tab, like the Watchlist tabs; accent colours still win when chosen */
+:root:not([data-accent]) .tabbar [aria-current=page]::before,:root:not([data-accent]) .tabbar [aria-expanded=true]::before,:root:not([data-accent]) .tabbar .on::before{background:var(--zink);border-radius:4px;height:30px}
+:root:not([data-accent]) .tabbar [aria-current=page],:root:not([data-accent]) .tabbar [aria-expanded=true],:root:not([data-accent]) .tabbar .on{color:var(--zpaper)}
+:root:not([data-accent]) .tabbar [aria-current=page] svg,:root:not([data-accent]) .tabbar [aria-expanded=true] svg,:root:not([data-accent]) .tabbar .on svg{position:relative}
+:root:not([data-accent]) .tabbar [aria-current=page] span,:root:not([data-accent]) .tabbar [aria-expanded=true] span,:root:not([data-accent]) .tabbar .on span{color:var(--zink)}
 </style>
 </head>
 <body>
