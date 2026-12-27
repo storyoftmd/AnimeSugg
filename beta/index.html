@@ -1890,6 +1890,9 @@ const SORTS = [['POPULARITY_DESC','Popular'],['SCORE_DESC','Top rated'],['TRENDI
 /* ---------- API with caching + polite rate limiting ---------- */
 const cache = new Map();
 let nextSlot = 0;
+// what to do next after a failed load, in plain words (never the browser's own error text)
+const tryAgain = (e, item = false) => { const m = String(e?.message || '');
+  return /failed to fetch|load failed|network|timed? ?out/i.test(m) ? 'Check your connection and try again.' : /too many/i.test(m) ? 'Lots of people are looking right now. Try again in a minute.' : item && /not found/i.test(m) ? 'It may have been removed, or the link may be wrong.' : 'Try again in a moment.'; };
 function gql(query, variables = {}, tries = 3, partial = false) {
   const key = query + JSON.stringify(variables);
   if (cache.has(key)) return cache.get(key);
@@ -2182,7 +2185,7 @@ function renderWatchlist() {
       else { const have = new Set(watchlist.map(x => x.id)); watchlist.push(...fresh.filter(x => !have.has(x.id))); }
       saveWL(); renderWatchlist();
       document.getElementById('restoreMsg').textContent = replace ? `Done — your list now has ${watchlist.length} shows.` : `Done — added the shows you didn't already have.`;
-    } catch (err) { msg.textContent = `Couldn't load those shows (${err.message}). Try again in a moment.`; }
+    } catch (err) { msg.textContent = `Couldn't load those shows. ${tryAgain(err)}`; }
   };
   document.getElementById('mergeBtn').onclick = () => restore(false);
   const rb = document.getElementById('replaceBtn'); if (rb) rb.onclick = () => restore(true);
@@ -2196,7 +2199,7 @@ async function renderSharedList(code) {
   app.innerHTML = `<section class="wrap"><div class="bar"><h2>A shared anime list</h2></div><p class="msg">Loading ${items.length} shows…</p></section>`;
   let info;
   try { info = await fetchByIds(items.map(x => x.id)); }
-  catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this list (${esc(e.message)}).</p></div>`; return; }
+  catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this list. ${tryAgain(e)}</p></div>`; return; }
   const rows = items.filter(x => info.has(x.id)).map(x => ({m: info.get(x.id), s: x.s, p: x.p}));
   app.innerHTML = `<section class="wrap">
     <div class="bar"><h2>A shared anime list (${rows.length})</h2><button class="btn" id="addAll">Add all to my watchlist</button></div>
@@ -2372,7 +2375,7 @@ async function loadBrowse(reset) {
     st.page++;
     paintGrid();
   } catch (e) {
-    if (my === st.req && grid) grid.innerHTML = `<p class="msg" style="grid-column:1/-1">Couldn't load anime right now (${esc(e.message)}). Check your connection and try again.</p>`;
+    if (my === st.req && grid) grid.innerHTML = `<p class="msg" style="grid-column:1/-1">Couldn't load anime right now. ${tryAgain(e)}</p>`;
   } finally { if (my === st.req) st.loading = false; }
 }
 
@@ -2474,7 +2477,7 @@ async function renderDetail(id) {
   app.innerHTML = `<div class="wrap"><p class="msg">Loading anime…</p></div>`;
   let m;
   try { m = (await gql(Q_DETAIL, {id})).Media; }
-  catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this anime (${esc(e.message)}). <a href="#/">Back to browsing</a></p></div>`; return; }
+  catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this anime. ${tryAgain(e, true)} <a href="#/">Back to browsing</a></p></div>`; return; }
   if (!m) { app.innerHTML = `<div class="wrap"><p class="msg">Anime not found. <a href="#/">Back to browsing</a></p></div>`; return; }
   document.title = titleOf(m) + ' — AnimeScout';
   const paras = synopsis(m.description);
@@ -2845,7 +2848,7 @@ async function loadSeason() {
     more.innerHTML = ss.hasNext ? `<button class="btn" id="sLoad">Load more</button>` : '';
     const b = document.getElementById('sLoad'); if (b) b.onclick = loadSeason;
   } catch (e) {
-    if (my === ss.req) grid.innerHTML = `<p class="msg" style="grid-column:1/-1">Couldn't load this season (${esc(e.message)}).</p>`;
+    if (my === ss.req) grid.innerHTML = `<p class="msg" style="grid-column:1/-1">Couldn't load this season. ${tryAgain(e)}</p>`;
   }
 }
 
@@ -2906,7 +2909,7 @@ async function quizResults() {
       if (pool.length >= 3 || r === RELAX.length) break;
       skip.push(RELAX[r][0]); qz.relaxed.push(RELAX[r][1]);
     }
-  } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't fetch picks (${esc(e.message)}). <button class="linkbtn" id="qRetry">Try again</button></p></div>`; document.getElementById('qRetry').onclick = quizResults; return; }
+  } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't fetch picks. <button class="linkbtn" id="qRetry">Try again</button></p></div>`; document.getElementById('qRetry').onclick = quizResults; return; }
   // keep the best matches, lightly shuffled so retakes feel fresh
   const top = pool.slice(0, 12);
   for (let i = top.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [top[i], top[j]] = [top[j], top[i]]; }
@@ -2977,7 +2980,7 @@ async function renderVs(a, b) {
       if (slot.isConnected) slot.innerHTML = `<a href="#/anime/${Number(m.id)}" class="vshead" style="--c:${col(m.coverImage?.color)}">
         <img src="${esc(m.coverImage?.extraLarge || m.coverImage?.large || '')}" alt=""><h3>${esc(titleOf(m))}</h3></a>
         <a class="linkbtn" href="#/vs/${Number(nx[0]) || 0}/${Number(nx[1]) || 0}">Change</a>`;
-    } catch (e) { if (slot.isConnected) slot.innerHTML = `<p class="msg">Couldn't load this show (${esc(e.message)}).</p>`; }
+    } catch (e) { if (slot.isConnected) slot.innerHTML = `<p class="msg">Couldn't load this show. ${tryAgain(e, true)}</p>`; }
   }));
   if (!data[0] || !data[1] || !document.getElementById('vsOut')) return;
   const [A, B] = data;
@@ -3062,7 +3065,7 @@ async function loadTop() {
     if (my !== tp.req || !document.getElementById('ranks')) return;
     tp.items.push(...d.Page.media); tp.hasNext = d.Page.pageInfo.hasNextPage && tp.page < 6; tp.page++;
     paintTop();
-  } catch (e) { const rk = document.getElementById('ranks'); if (my === tp.req && rk) rk.innerHTML = `<p class="msg">Couldn't load this list (${esc(e.message)}).</p>`; }
+  } catch (e) { const rk = document.getElementById('ranks'); if (my === tp.req && rk) rk.innerHTML = `<p class="msg">Couldn't load this list. ${tryAgain(e)}</p>`; }
 }
 function paintTop() {
   const el = document.getElementById('ranks'); if (!el) return;
@@ -3198,7 +3201,7 @@ async function renderStats() {
     info = new Map();
     const ids = watchlist.map(x => x.id);
     for (let i = 0; i < ids.length; i += 50) (await gql(Q_STATS, {ids: ids.slice(i, i + 50)})).Page.media.forEach(m => info.set(m.id, m));
-  } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load your stats (${esc(e.message)}).</p></div>`; return; }
+  } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load your stats. ${tryAgain(e)}</p></div>`; return; }
   const rows = watchlist.filter(e => info.has(e.id)).map(e => ({e, m: info.get(e.id)}));
   const watched = rows.filter(r => r.e.p > 0 || r.e.s === 'completed');
   const basis = watched.length ? watched : rows;
@@ -3273,7 +3276,7 @@ async function renderSchedule(dayArg) {
         sch.items.push(...d.Page.airingSchedules.filter(a => a.media && !a.media.isAdult));
         if (!d.Page.pageInfo.hasNextPage) break;
       }
-    } catch (e) { const el = document.getElementById('sched'); if (el) el.innerHTML = `<p class="msg">Couldn't load the schedule (${esc(e.message)}).</p>`; sch.key = ''; return; }
+    } catch (e) { const el = document.getElementById('sched'); if (el) el.innerHTML = `<p class="msg">Couldn't load the schedule. ${tryAgain(e)}</p>`; sch.key = ''; return; }
   }
   paintSchedule(day);
 }
@@ -3400,7 +3403,7 @@ const Q_CHAR = `query($id:Int){Character(id:$id){id name{full native alternative
 const ROLE = {MAIN: 'Main', SUPPORTING: 'Supporting', BACKGROUND: 'Background'};
 async function renderCharacter(id) {
   app.innerHTML = `<div class="wrap"><p class="msg">Loading character…</p></div>`;
-  let c; try { c = (await gql(Q_CHAR, {id})).Character; } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this character (${esc(e.message)}).</p></div>`; return; }
+  let c; try { c = (await gql(Q_CHAR, {id})).Character; } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this character. ${tryAgain(e, true)}</p></div>`; return; }
   if (!c) { app.innerHTML = `<div class="wrap"><p class="msg">Character not found.</p></div>`; return; }
   document.title = `${c.name?.full} — AnimeScout`;
   const edges = (c.media?.edges || []).filter(e => e.node && !e.node.isAdult);
@@ -3420,7 +3423,7 @@ const Q_STAFF = `query($id:Int){Staff(id:$id){id name{full native alternative} i
   characterMedia(sort:[POPULARITY_DESC],perPage:50){edges{characterRole node{${CARD} type isAdult} characters{id name{full} image{large}}}}}}`;
 async function renderStaff(id) {
   app.innerHTML = `<div class="wrap"><p class="msg">Loading…</p></div>`;
-  let p; try { p = (await gql(Q_STAFF, {id})).Staff; } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this person (${esc(e.message)}).</p></div>`; return; }
+  let p; try { p = (await gql(Q_STAFF, {id})).Staff; } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this person. ${tryAgain(e, true)}</p></div>`; return; }
   if (!p) { app.innerHTML = `<div class="wrap"><p class="msg">Not found.</p></div>`; return; }
   document.title = `${p.name?.full} — AnimeScout`;
   const roles = [], seen = new Set();
@@ -3445,7 +3448,7 @@ const so = {id: 0, page: 1, items: [], hasNext: false};
 async function renderStudio(id) {
   app.innerHTML = `<div class="wrap"><p class="msg">Loading studio…</p></div>`;
   Object.assign(so, {id, page: 1, items: [], hasNext: false});
-  let s; try { s = (await gql(Q_STUDIO, {id, page: 1})).Studio; } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this studio (${esc(e.message)}).</p></div>`; return; }
+  let s; try { s = (await gql(Q_STUDIO, {id, page: 1})).Studio; } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this studio. ${tryAgain(e, true)}</p></div>`; return; }
   if (!s) { app.innerHTML = `<div class="wrap"><p class="msg">Studio not found.</p></div>`; return; }
   document.title = `${s.name} — AnimeScout`;
   so.items = s.media.nodes.filter(m => m.type === 'ANIME' && !m.isAdult); so.hasNext = s.media.pageInfo.hasNextPage; so.page = 2;
@@ -3522,7 +3525,7 @@ async function calForIds(ids, btn, filename) {
     downloadFile(filename, buildICS(shows), 'text/calendar;charset=utf-8');
     const count = shows.reduce((a, m) => a + m.airingSchedule.nodes.length, 0);
     if (msg) msg.textContent = `Downloaded ${count} episode${count > 1 ? 's' : ''}. Open the file to add them to your calendar.`;
-  } catch (e) { if (msg) msg.textContent = `Couldn't build the calendar (${e.message}).`; }
+  } catch (e) { if (msg) msg.textContent = `Couldn't build the calendar. ${tryAgain(e)}`; }
   finally { btn.disabled = false; btn.innerHTML = old; }
 }
 document.addEventListener('click', e => {
@@ -3702,7 +3705,7 @@ async function loadSeasons(id) {
       const ok = wlGet(m.id)?.s === 'completed';
       return `<label class="srowchk ${ok ? 'ok' : ''}"><input type="checkbox" data-sdone="${Number(m.id)}" ${ok ? 'checked' : ''}><span class="tag">${esc(labels[i])}</span><span class="stt">${esc(titleOf(m))}</span><small>${esc([m.seasonYear, m.episodes ? m.episodes + ' ep' : ''].filter(Boolean).join(' · '))}</small></label>`;
     }).join('');
-  } catch (e) { box.innerHTML = `<p class="hint">Couldn't load seasons (${esc(e.message)}).</p>`; }
+  } catch (e) { box.innerHTML = `<p class="hint">Couldn't load seasons. ${tryAgain(e)}</p>`; }
 }
 document.addEventListener('click', e => {
   const s = e.target.closest('[data-seasons]');
@@ -3966,7 +3969,7 @@ async function startImport() {
       const info = await fetchByIds([...new Set(lc.flatMap(x => x.ids))]);
       lc.forEach(x => { const l = createList(x.name); x.ids.forEach(id => info.has(id) && addToList(l, info.get(id))); });
       location.hash = '#/lists';
-    } catch (e) { msg.textContent = `Couldn't load those lists (${e.message}).`; }
+    } catch (e) { msg.textContent = `Couldn't load those lists. ${tryAgain(e)}`; }
     return;
   }
   if (wc?.length) { msg.textContent = 'That is a watchlist code — open the Watchlist page and paste it in “Back up, move or share”.'; return; }
@@ -4324,7 +4327,7 @@ async function renderGuess(practice) {
   app.innerHTML = `<section class="wrap guess"><p class="msg">Loading today's puzzle…</p></section>`;
   g.practice = !!practice; g.day = dayNum();
   const seed = practice ? Math.floor(Math.random() * 100000) : g.day;
-  try { g.ans = await pickAnswer(seed); } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load the puzzle (${esc(e.message)}).</p></div>`; return; }
+  try { g.ans = await pickAnswer(seed); } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load the puzzle. ${tryAgain(e)}</p></div>`; return; }
   if (!g.ans) { app.innerHTML = `<div class="wrap"><p class="msg">No puzzle today — try again later.</p></div>`; return; }
   const t = gs.today;
   if (!practice && t && t.day === g.day && t.id === g.ans.id) { g.guesses = t.guesses || []; g.done = !!t.done; g.won = !!t.won; }
@@ -5114,7 +5117,7 @@ async function alStart() {
   catch (e) {
     msg.textContent = /private/i.test(e.message) ? `${u}'s list is private. On AniList, open Settings → Lists, untick “Private”, then try again.`
       : /not found|invalid|no user/i.test(e.message) ? `We couldn't find an AniList user called “${u}”. Check the spelling.`
-      : `Couldn't reach AniList (${e.message}). Try again in a minute.`;
+      : `Couldn't reach AniList. ${tryAgain(e)}`;
     btn.disabled = false; return;
   }
   btn.disabled = false;
@@ -5229,7 +5232,7 @@ async function renderWrapped(yArg, mArg) {
       : `<a href="#/wrapped/${year}/${i + 1}" aria-current="${month === i ? 'page' : 'false'}" aria-label="${m} recap: ${yr.monthEps[i]} episodes"><i style="height:${Math.round(yr.monthEps[i] / maxM * 70)}px"></i>${m.slice(0, 3)}</a>`).join('')}</nav>`;
   app.innerHTML = `<section class="wrap">${nav}<div class="wrapped sk" style="min-height:300px"></div></section>`;
   const ids = [...cur.per.keys()];
-  try { await wrapLoad(ids); } catch (e) { if (location.hash.startsWith('#/wrapped')) app.innerHTML = `<section class="wrap">${nav}<p class="msg">Couldn't load your shows (${esc(e.message)}). Check your connection and try again.</p></section>`; return; }
+  try { await wrapLoad(ids); } catch (e) { if (location.hash.startsWith('#/wrapped')) app.innerHTML = `<section class="wrap">${nav}<p class="msg">Couldn't load your shows. ${tryAgain(e)}</p></section>`; return; }
   if (!location.hash.startsWith('#/wrapped')) return;
   const rows = ids.map(id => ({id, r: cur.per.get(id), m: wrapInfo.get(id) || wlGet(id)})).filter(x => x.m);
   const active = rows.filter(x => x.r.eps > 0 || x.r.done);
@@ -5724,7 +5727,7 @@ function renderPfp() {
     try {
       const d = await gql(Q_PFP, {s: PFP_ANIME[i][1]});
       if (pfpCat === i && grid.isConnected) paint(pfpPick(d.Media?.characters?.edges || []).map(c => ({...c, anime: PFP_ANIME[i][0]})));
-    } catch (e) { if (grid.isConnected) grid.innerHTML = `<p class="hint">Couldn't load characters (${esc(e.message)}). Try again in a moment.</p>`; }
+    } catch (e) { if (grid.isConnected) grid.innerHTML = `<p class="hint">Couldn't load characters. ${tryAgain(e)}</p>`; }
   };
   document.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => load(Number(b.dataset.cat)));
   let t;
@@ -5767,7 +5770,7 @@ async function renderCharGuess(practice) {
   app.innerHTML = `<section class="wrap guess"><p class="msg">Loading today's character…</p></section>`;
   cg.practice = !!practice; cg.day = dayNum();
   const seed = practice ? Math.floor(Math.random() * 100000) : cg.day * 7 + 3;
-  try { cg.ans = await pickChar(seed); } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load the puzzle (${esc(e.message)}).</p></div>`; return; }
+  try { cg.ans = await pickChar(seed); } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load the puzzle. ${tryAgain(e)}</p></div>`; return; }
   if (!location.hash.startsWith('#/guess-character')) return;
   if (!cg.ans) { app.innerHTML = `<div class="wrap"><p class="msg">No puzzle today. Try again later.</p></div>`; return; }
   const t = cgs.today;
@@ -5912,7 +5915,7 @@ async function renderProfilePage(name) {
   app.innerHTML = `<section class="wrap acct"><div class="acard"><p class="msg" style="padding:30px 0">Loading profile…</p></div></section>`;
   let p;
   try { p = (await rpc('get_profile', {name}))?.[0]; }
-  catch (e) { app.innerHTML = /function|schema cache/i.test(e.message) ? notReady() : `<div class="wrap"><p class="msg">Couldn't load this profile (${esc(niceAuthError(e))}).</p></div>`; return; }
+  catch (e) { app.innerHTML = /function|schema cache/i.test(e.message) ? notReady() : `<div class="wrap"><p class="msg">Couldn't load this profile. ${tryAgain(e)}</p></div>`; return; }
   if (!location.hash.startsWith('#/u/')) return;
   if (!p) { app.innerHTML = `<section class="wrap acct"><div class="acard"><h1>No one called “${esc(name)}”</h1><p class="hint">Check the spelling of the username.</p><div class="linkrow"><a class="btn ghost" href="#/friends/manage">Find friends</a></div></div></section>`; return; }
   const d = p.public_data, s = p.stats || {}, rel = p.relation;
@@ -5975,7 +5978,7 @@ async function renderFriends() {
   if (!session) { app.innerHTML = needSignIn('Friends'); return; }
   app.innerHTML = `<section class="wrap acct"><div class="acard"><p class="msg" style="padding:30px 0">Loading friends…</p></div></section>`;
   let rows;
-  try { rows = await friendRows(); } catch (e) { app.innerHTML = /function|schema cache|relation|does not exist/i.test(e.message) ? notReady() : `<div class="wrap"><p class="msg">Couldn't load friends (${esc(niceAuthError(e))}).</p></div>`; return; }
+  try { rows = await friendRows(); } catch (e) { app.innerHTML = /function|schema cache|relation|does not exist/i.test(e.message) ? notReady() : `<div class="wrap"><p class="msg">Couldn't load friends. ${tryAgain(e)}</p></div>`; return; }
   if (!location.hash.startsWith('#/friends')) return;
   const inc = rows.filter(r => r.status === 'pending' && r.incoming), out = rows.filter(r => r.status === 'pending' && !r.incoming), fr = rows.filter(r => r.status === 'accepted');
   const who = r => `<a class="fwho" href="${profLink(r.card.username)}">${avatarHTML(r.card, 48)}<b>${esc(r.card.username)}</b></a>`;
@@ -6010,7 +6013,7 @@ async function renderTogether(name) {
   if (!acctOn()) { app.innerHTML = `<div class="wrap"><p class="msg">Coming soon.</p></div>`; return; }
   app.innerHTML = `<section class="wrap"><p class="msg">Comparing your lists…</p></section>`;
   let p;
-  try { p = (await rpc('get_profile', {name}))?.[0]; } catch (e) { app.innerHTML = /function|schema cache/i.test(e.message) ? notReady() : `<div class="wrap"><p class="msg">Couldn't load (${esc(niceAuthError(e))}).</p></div>`; return; }
+  try { p = (await rpc('get_profile', {name}))?.[0]; } catch (e) { app.innerHTML = /function|schema cache/i.test(e.message) ? notReady() : `<div class="wrap"><p class="msg">Couldn't load. ${tryAgain(e)}</p></div>`; return; }
   if (!location.hash.startsWith('#/together/')) return;
   if (!p?.public_data) { app.innerHTML = `<section class="wrap acct"><div class="acard"><h1>Can't compare yet</h1><p class="hint">${p ? `${esc(p.username)}'s list is private. Once you're friends, you can watch together.` : `No one called “${esc(name)}”.`}</p><div class="linkrow"><a class="btn" href="#/friends">Friends</a></div></div></section>`; return; }
   const them = p.public_data, mine = buildPublic();
@@ -6052,7 +6055,7 @@ async function renderLeaderboard(kind, scope) {
   if (scope === 'friends' && !session) { body.innerHTML = '<p class="msg"><a href="#/account">Sign in</a> to compare streaks with your friends.</p>'; return; }
   if (session) await publishPublic().catch(() => {});
   let rows;
-  try { rows = await rpc('leaderboard', {kind, scope}); } catch (e) { body.innerHTML = /function|schema cache/i.test(e.message) ? notReady() : `<p class="msg">Couldn't load the leaderboard (${esc(niceAuthError(e))}).</p>`; return; }
+  try { rows = await rpc('leaderboard', {kind, scope}); } catch (e) { body.innerHTML = /function|schema cache/i.test(e.message) ? notReady() : `<p class="msg">Couldn't load the leaderboard. ${tryAgain(e)}</p>`; return; }
   if (!body.isConnected) return;
   body.innerHTML = rows?.length ? `<ol class="lb">${rows.map((r, i) => `<li class="${r.me ? 'me' : ''}"><span class="lbr">${i + 1}</span>
       <a class="fwho" href="${profLink(r.username)}">${avatarHTML(r, 40)}<b>${esc(r.username)}${r.me ? ' <small>(you)</small>' : ''}</b></a>
@@ -6122,7 +6125,7 @@ async function loadReviews(m) {
   const aid = Number(m.id);
   let sc, list;
   try { [sc, list] = await Promise.all([rpc('anime_score', {aid}), rpc('anime_reviews', {aid, lim: 40})]); community = true; }
-  catch (e) { if (missingSetup(e)) { community = false; sec.hidden = true; } else if (sec.isConnected) document.getElementById('revList').innerHTML = `<p class="hint">Couldn't load reviews (${esc(niceAuthError(e))}).</p>`; return; }
+  catch (e) { if (missingSetup(e)) { community = false; sec.hidden = true; } else if (sec.isConnected) document.getElementById('revList').innerHTML = `<p class="hint">Couldn't load reviews. ${tryAgain(e)}</p>`; return; }
   if (!sec.isConnected) return;
   const s = sc?.[0] || {}, n = Number(s.n) || 0;
   document.getElementById('revScore').innerHTML = n ? `<span class="ascore"><svg class="ico fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg> ${Number(s.avg).toFixed(1)}<small>/10</small></span> AnimeScout score from ${n} rating${n === 1 ? '' : 's'}.` : 'No ratings from AnimeScout members yet. Be the first!';
@@ -6219,7 +6222,7 @@ async function loadFeed() {
   const list = document.getElementById('feed'), more = document.getElementById('feedMore'); if (!list) return;
   let rows;
   try { rows = await rpc('friend_feed', {lim: 30, before: feedItems.length ? feedItems[feedItems.length - 1].id : null}); }
-  catch (e) { list.innerHTML = missingSetup(e) ? '<li class="msg">The activity feed needs one more setup step in the database.</li>' : `<li class="msg">Couldn't load activity (${esc(niceAuthError(e))}).</li>`; return; }
+  catch (e) { list.innerHTML = missingSetup(e) ? '<li class="msg">The activity feed needs one more setup step in the database.</li>' : `<li class="msg">Couldn't load activity. ${tryAgain(e)}</li>`; return; }
   if (!list.isConnected) return;
   feedItems.push(...(rows || [])); feedDone = (rows || []).length < 30;
   list.innerHTML = feedItems.length ? feedItems.map(feedItemHTML).join('')
@@ -6459,7 +6462,7 @@ async function runDescribe(text) {
     }).sort((a, b) => b.score - a.score).slice(0, 24);
     box.innerHTML = scored.length ? `<h3 class="dh">${scored.length} match${scored.length === 1 ? '' : 'es'}</h3><div class="grid">${scored.map(({m, hit}) => card(m, {note: hit.length ? 'Matches: ' + hit.slice(0, 3).map(t => t.name).join(', ') : metaLine(m)})).join('')}</div>`
       : '<p class="msg">Nothing matched all of that. Tap × on a filter above to loosen it.</p>';
-  } catch (e) { box.innerHTML = `<p class="msg">Couldn't search right now (${esc(e.message)}).</p>`; }
+  } catch (e) { box.innerHTML = `<p class="msg">Couldn't search right now. ${tryAgain(e)}</p>`; }
 }
 const D_EXAMPLES = ['a kid finds a notebook that kills people', 'pirate crew with a rubber guy', 'short sad romance with great animation', 'dark fantasy like Berserk but newer', 'cozy show about camping', 'guy reborn in another world as a slime', 'underrated sports anime about volleyball'];
 function renderDescribe(q) {
@@ -6553,7 +6556,7 @@ function renderShelf() {
 async function renderPublicShelf(name) {
   document.title = `${name}'s anime shelf — AnimeScout`;
   app.innerHTML = `<section class="shf-shelfroom"><div class="wrap"><p class="msg">Loading shelf…</p></div></section>`;
-  let p; try { p = (await rpc('get_profile', {name}))?.[0]; } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this shelf (${esc(niceAuthError(e))}).</p></div>`; return; }
+  let p; try { p = (await rpc('get_profile', {name}))?.[0]; } catch (e) { app.innerHTML = `<div class="wrap"><p class="msg">Couldn't load this shelf. ${tryAgain(e)}</p></div>`; return; }
   if (!location.hash.startsWith('#/u/')) return;
   const items = p?.public_data?.shelf || [];
   if (!p || !p.public_data) { app.innerHTML = `<section class="wrap acct"><div class="acard"><h1>${p ? 'This shelf is private' : 'No one by that name'}</h1><p class="hint">${p ? `${esc(p.username)} only shares with friends.` : 'Check the username.'}</p></div></section>`; return; }
@@ -6847,7 +6850,7 @@ async function doPull() {
   if (!pullsReady()) return;
   const z = document.getElementById('packZone'); z.querySelector('.pack, .reveal')?.classList.add('opening');
   const msg = document.getElementById('pullMsg'); if (msg) msg.textContent = 'Opening…';
-  let c; try { c = await rollCard(cs.grand ? 3 : 0); } catch (e) { paintPack(); const m2 = document.getElementById('pullMsg'); if (m2) m2.textContent = `Couldn't open the pack (${e.message}).`; return; }
+  let c; try { c = await rollCard(cs.grand ? 3 : 0); } catch (e) { paintPack(); const m2 = document.getElementById('pullMsg'); if (m2) m2.textContent = `Couldn't open the pack. ${tryAgain(e)}`; return; }
   if (cs.day !== dayNum()) cs.day = dayNum(); else cs.bonus = Math.max(0, (cs.bonus || 0) - 1);
   delete cs.grand; cs.pulls = (cs.pulls || 0) + 1; cs.pity = RI(c.r) >= 3 ? 0 : (cs.pity || 0) + 1;
   c.isNew = addCard(c); saveCs(); questCheck(); raidHit('pull');
@@ -7485,7 +7488,7 @@ function renderMatch() {
   document.getElementById('mNope').onclick = () => swipe(-1);
   document.getElementById('mLike').onclick = () => swipe(1);
   document.getElementById('mSeen').onclick = () => swipe(0);
-  (async () => { try { await fillDeck(); } catch (e) { const d = document.getElementById('deck'); if (d) d.innerHTML = `<p class="msg">Couldn't load shows (${esc(e.message)}).</p>`; return; } paintDeck(); loadFriendWants(); })();
+  (async () => { try { await fillDeck(); } catch (e) { const d = document.getElementById('deck'); if (d) d.innerHTML = `<p class="msg">Couldn't load shows. ${tryAgain(e)}</p>`; return; } paintDeck(); loadFriendWants(); })();
 }
 function paintDeck() {
   const el = document.getElementById('deck'); if (!el) return;
