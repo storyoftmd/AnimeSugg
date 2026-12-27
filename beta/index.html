@@ -1820,6 +1820,12 @@ footer{border-top:2px solid var(--rule)}
 .cday{min-height:44px;border:2px solid var(--line);border-radius:4px;background:var(--bg);color:var(--zink);font-weight:700;font-size:14px;cursor:pointer;padding:0}.cday.blank{border:0;background:none;cursor:default}
 .cday.cdone{background:var(--zink);color:var(--zpaper);border-color:var(--zink)}.cday.gold{background:var(--zmus);color:#1b1712;border-color:var(--zink);box-shadow:2px 2px 0 var(--zink)}
 .cday.today{outline:3px solid var(--zred);outline-offset:1px}
+/* higher or lower (#116) */
+.hlpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:14px 0}
+.hlcard{display:flex;flex-direction:column;gap:6px;min-width:0;padding:8px;text-align:left;cursor:pointer;color:var(--zink);background:var(--surf);border:2px solid var(--zink);border-radius:4px;box-shadow:4px 4px 0 var(--zink)}
+.hlcard img{width:100%;aspect-ratio:2/3;object-fit:cover;background:var(--surf2);border-radius:2px}.hlcard b{font-size:15px;line-height:1.25;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.hlcard small{color:var(--mute)}
+.hls{margin-top:auto;font-weight:800;font-size:18px;text-align:center;padding:6px;border:2px solid var(--zink);border-radius:3px}
+.hlcard:disabled{cursor:default;opacity:1}.hlcard.hi .hls{background:var(--zmus);color:#1b1712}.hlcard.lo{box-shadow:none}
 </style>
 </head>
 <body>
@@ -1868,7 +1874,7 @@ footer{border-top:2px solid var(--rule)}
 
 <footer><div class="wrap fgrid">
  <div><a class="logo" href="#/">Anime<b>Scout</b></a><p>Find your next favourite anime by genre, mood or season — then track every episode.</p></div>
- <nav class="fnav" aria-label="Footer"><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Discover</h2><ul><li><a href="#/season">This season</a></li><li><a href="#/top">Top 100</a></li><li><a href="#/top/gems">Hidden gems</a></li><li><a href="#/free">Free to watch</a></li><li><a href="#/schedule">Schedule</a></li><li><a href="#/powers">Power systems</a></li><li><a href="#/describe">Describe it</a></li><li><a href="#/watch">Watch order guide</a></li><li><a href="#/quiz">Find my anime</a></li><li><a href="#/vs/0/0">Anime vs anime</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.5 5 6.8 5c2 0 3.4 1.1 4.2 2.4.8-1.3 2.2-2.4 4.2-2.4 3.3 0 5.2 3.3 3.8 6.4-2 4.2-9 8.6-9 8.6z"/></svg>Your anime</h2><ul><li><a href="#/watchlist">My watchlist</a></li><li><a href="#/lists">My lists</a></li><li><a href="#/import">Import a list</a></li><li><a href="#/shelf">My shelf</a></li><li><a href="#/stats">My stats</a></li><li><a href="#/wrapped">Wrapped</a></li><li><a href="#/achievements">Achievements</a></li><li><a href="#/account">My account</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.8" cy="13.8" r=".6"/></svg>Play</h2><ul><li><a href="#/play">All games</a></li><li><a href="#/guess">Guess the anime</a></li><li><a href="#/guess-character">Guess the character</a></li><li><a href="#/leaderboard">Leaderboards</a></li><li><a href="#/wheel">Spin the wheel</a></li><li><a href="#/tiers">Tier list</a></li><li><a href="#/emoji">Emoji puzzle</a></li><li><a href="#/raid">Boss raid</a></li><li><a href="#/duels">Dragon duels</a></li><li><a href="#/expeditions">Dragon expeditions</a></li><li><a href="#/league">Fantasy league</a></li><li><a href="#/takes">Hot takes</a></li><li><a href="#/dragons">Dragon den</a></li><li><a href="#/match">AnimeScout Match</a></li><li><a href="#/cards">Card pulls</a></li><li><a href="#/bracket">Bracket battle</a></li><li><a href="#/stand">Stand generator</a></li><li><a href="#/advent">Winter calendar</a></li><li><a href="#/secrets">Secrets</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.5-3.6 3.2-5.5 6.5-5.5s6 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.6.2 4.2 1.9 4.5 4.5"/></svg>Community</h2><ul><li><a href="#/friends">Friends activity</a></li><li><a href="#/friends/manage">Add friends</a></li><li><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></nav>
+ <nav class="fnav" aria-label="Footer"><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Discover</h2><ul><li><a href="#/season">This season</a></li><li><a href="#/top">Top 100</a></li><li><a href="#/top/gems">Hidden gems</a></li><li><a href="#/free">Free to watch</a></li><li><a href="#/schedule">Schedule</a></li><li><a href="#/powers">Power systems</a></li><li><a href="#/describe">Describe it</a></li><li><a href="#/watch">Watch order guide</a></li><li><a href="#/quiz">Find my anime</a></li><li><a href="#/vs/0/0">Anime vs anime</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.6C1.6 8.3 3.5 5 6.8 5c2 0 3.4 1.1 4.2 2.4.8-1.3 2.2-2.4 4.2-2.4 3.3 0 5.2 3.3 3.8 6.4-2 4.2-9 8.6-9 8.6z"/></svg>Your anime</h2><ul><li><a href="#/watchlist">My watchlist</a></li><li><a href="#/lists">My lists</a></li><li><a href="#/import">Import a list</a></li><li><a href="#/shelf">My shelf</a></li><li><a href="#/stats">My stats</a></li><li><a href="#/wrapped">Wrapped</a></li><li><a href="#/achievements">Achievements</a></li><li><a href="#/account">My account</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.8" cy="13.8" r=".6"/></svg>Play</h2><ul><li><a href="#/play">All games</a></li><li><a href="#/guess">Guess the anime</a></li><li><a href="#/guess-character">Guess the character</a></li><li><a href="#/leaderboard">Leaderboards</a></li><li><a href="#/wheel">Spin the wheel</a></li><li><a href="#/tiers">Tier list</a></li><li><a href="#/emoji">Emoji puzzle</a></li><li><a href="#/higher-lower">Higher or Lower</a></li><li><a href="#/raid">Boss raid</a></li><li><a href="#/duels">Dragon duels</a></li><li><a href="#/expeditions">Dragon expeditions</a></li><li><a href="#/league">Fantasy league</a></li><li><a href="#/takes">Hot takes</a></li><li><a href="#/dragons">Dragon den</a></li><li><a href="#/match">AnimeScout Match</a></li><li><a href="#/cards">Card pulls</a></li><li><a href="#/bracket">Bracket battle</a></li><li><a href="#/stand">Stand generator</a></li><li><a href="#/advent">Winter calendar</a></li><li><a href="#/secrets">Secrets</a></li></ul></div><div class="fcol"><h2 class="fh"><svg class="fico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.5-3.6 3.2-5.5 6.5-5.5s6 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14.5c2.6.2 4.2 1.9 4.5 4.5"/></svg>Community</h2><ul><li><a href="#/friends">Friends activity</a></li><li><a href="#/friends/manage">Add friends</a></li><li><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></li></ul></div></nav>
  <div class="fprefs" id="fprefs" role="group" aria-label="Look and sound"></div>
  <p class="fapp"><button class="installbtn btn ghost" hidden>Install AnimeScout as an app</button> <span>On iPhone: tap Share, then “Add to Home Screen”.</span></p>
  <p class="fsmall">Beta preview: visits here are not counted. On the live site, visits are counted anonymously with GoatCounter (no cookies, no personal data). Anime data, artwork and character info from <a href="https://anilist.co" rel="noopener">AniList</a>. AnimeScout is a fan-made discovery tool.</p>
@@ -4556,7 +4562,7 @@ const DAYS_KEY = 'animescout.days.v1';
 let playDays = {};
 try { const x = JSON.parse(localStorage.getItem(DAYS_KEY)); if (x && typeof x === 'object' && !Array.isArray(x)) playDays = x; } catch {}
 function recordDay(game) { const d = dayNum(), arr = playDays[d] || (playDays[d] = []); if (!arr.includes(game)) { arr.push(game); try { localStorage.setItem(DAYS_KEY, JSON.stringify(playDays)); } catch {} } }
-const GAME_NAMES = {guess: 'Guess the anime', character: 'Guess the character', bingo: 'Bingo', trivia: 'Daily trivia', emoji: 'Emoji puzzle'};
+const GAME_NAMES = {guess: 'Guess the anime', character: 'Guess the character', bingo: 'Bingo', trivia: 'Daily trivia', emoji: 'Emoji puzzle', higherlower: 'Higher or Lower'};
 const calState = {off: 0};
 function calendarHTML() {
   const now = new Date(dayNum() * 86400000), y0 = now.getUTCFullYear(), m0 = now.getUTCMonth() + calState.off;
@@ -4642,6 +4648,7 @@ function renderPlay() {
   const t = gs.today, today = t && t.day === dayNum();
   const PICON = {"#/guess": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.8" cy="13.8" r=".6"/></svg>`, "#/guess-character": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.2 3.8-6.5 8-6.5s7.4 2.3 8 6.5"/><path d="M17.5 3.5l1 1.5 1.5 1-1.5 1-1 1.5-1-1.5-1.5-1 1.5-1z"/></svg>`, "#/leaderboard": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="5"/><path d="M8.5 11 6 3h4l2 5 2-5h4l-2.5 8"/></svg>`, "#/wheel": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6 6 18"/></svg>`, "#/tiers": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1.5"/><rect x="3" y="10" width="13" height="4" rx="1.5"/><rect x="3" y="16" width="8" height="4" rx="1.5"/></svg>`, "#/whoami": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9.5 8.5h.01M14.5 8.5h.01M10 11.5c1.2 1 2.8 1 4 0"/><path d="M5 21c1-3 3.8-4.5 7-4.5s6 1.5 7 4.5"/></svg>`, "#/quiz": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>`, "#/vs/0/0": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg>`,
     "#/emoji": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c2 2 5 2 7 0"/><circle cx="9" cy="10" r=".8"/><circle cx="15" cy="10" r=".8"/></svg>`,
+    "#/higher-lower": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4"/></svg>`,
     "#/duels": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l9 9M20 4l-9 9M7 14l-3 3 3 3 3-3M17 14l3 3-3 3-3-3"/></svg>`,
     "#/festival": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="2.5"/></svg>`,
     "#/raid": `<svg class="pci" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 14 10M14 10l2-6 4 4-6 2M7 13l4 4M5 21l-2-2"/></svg>`,
@@ -4667,6 +4674,7 @@ function renderPlay() {
     ...(festOn() || festPreview() ? [['#/festival', 'New Year festival', festOn() ? 'Draw today\u2019s fortune and light a lantern.' : 'Preview: opens 31 December.', 'linear-gradient(120deg,#b91c1c,#b45309 55%,#0b0b0c)']] : []),
     ['#/emoji', 'Emoji puzzle', `Daily puzzle #${puzzleNo(dayNum())}: guess the anime from emoji.`, 'linear-gradient(120deg,#a16207,#0f766e)'],
     ['#/trivia', 'Daily trivia', 'Five anime questions a day. Build a streak!', 'linear-gradient(120deg,#0f766e,#1d4ed8)'],
+    ['#/higher-lower', 'Higher or Lower', hl.today?.day === dayNum() && hl.today.done ? 'Done for today. New pairs tomorrow.' : 'Two anime, one question: which has the higher score?', 'linear-gradient(120deg,#0b2545,#b45309)'],
     ['#/bingo', 'Anime Bingo', 'A new card every month. Watch your way to a bingo!', 'linear-gradient(120deg,#7c3aed,#0f766e)'],
     ['#/duels', 'Dragon duels', 'Battle rivals and friends\u2019 dragons for XP.', 'linear-gradient(120deg,#0b0b0c,#be123c)'],
     ['#/raid', 'Boss raid', `This week: ${BOSSES[((brNow().w % 4) + 4) % 4].n}. Every action hits it!`, 'linear-gradient(120deg,#7f1d1d,#0b0b0c)'],
@@ -4683,7 +4691,7 @@ function renderPlay() {
   ];
   app.innerHTML = `<section class="wrap"><div class="bar" style="margin-top:34px"><h2>Play</h2><a class="btn ghost" href="#/achievements">Achievements</a></div>
     <p class="sub" style="margin:-6px 0 18px;color:var(--mute)">Games and tools for picking, ranking and testing your anime knowledge.</p>
-    ${[['Daily', 'New every day', ['#/festival', '#/guess', '#/guess-character', '#/emoji', '#/trivia', '#/cards', '#/raid', '#/bracket', '#/advent']], ['Collect &amp; play', 'Grow, swipe and show off', ['#/bingo', '#/league', '#/takes', '#/expeditions', '#/duels', '#/dragons', '#/match', '#/stand', '#/whoami', '#/secrets', '#/leaderboard']], ['Tools', 'Pick, rank and compare', ['#/quiz', '#/wheel', '#/tiers', '#/vs/0/0']]].map(([gt, gs2, hs]) => { const list = hs.map(h => games.find(g => g[0] === h)).filter(Boolean); return list.length ? `<h2 class="playh">${gt} <small>${gs2}</small></h2><div class="playgrid">${list.map(([h, n, d, bg]) => `<a class="playcard" href="${h}" style="background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.25),transparent 45%),${bg}">${PICON[h] || ''}<b>${esc(n)}</b><span>${esc(d)}</span><em>Play <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>`).join('')}</div>` : ''; }).join('')}
+    ${[['Daily', 'New every day', ['#/festival', '#/guess', '#/guess-character', '#/emoji', '#/trivia', '#/higher-lower', '#/cards', '#/raid', '#/bracket', '#/advent']], ['Collect &amp; play', 'Grow, swipe and show off', ['#/bingo', '#/league', '#/takes', '#/expeditions', '#/duels', '#/dragons', '#/match', '#/stand', '#/whoami', '#/secrets', '#/leaderboard']], ['Tools', 'Pick, rank and compare', ['#/quiz', '#/wheel', '#/tiers', '#/vs/0/0']]].map(([gt, gs2, hs]) => { const list = hs.map(h => games.find(g => g[0] === h)).filter(Boolean); return list.length ? `<h2 class="playh">${gt} <small>${gs2}</small></h2><div class="playgrid">${list.map(([h, n, d, bg]) => `<a class="playcard" href="${h}" style="background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.25),transparent 45%),${bg}">${PICON[h] || ''}<b>${esc(n)}</b><span>${esc(d)}</span><em>Play <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></a>`).join('')}</div>` : ''; }).join('')}
     <div class="fbrow"><p>Found a bug or have an idea for a new game?</p><a class="fb" href="https://github.com/storyoftmd/AnimeSugg/issues/new" target="_blank" rel="noopener">Report a problem / suggest a feature<span class="sr"> (opens in a new tab)</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></section>`;
 }
 
@@ -7967,6 +7975,51 @@ function triviaSet(day) { // 2 easy + 2 medium + 1 hard a day; each tier rotates
     for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
     const start = (((day - G_DAY1) * n) % idx.length + idx.length) % idx.length; return Array.from({length: n}, (_, i) => idx[(start + i) % idx.length]); };
   return [...pick('e', 2, 1), ...pick('m', 2, 2), ...pick('h', 1, 3)]; }
+/* #116 Higher or Lower: 8 pairs a day. The pairs and scores are saved when first loaded, so a score changing on AniList cannot flip an answer mid-game. */
+const HL_KEY = 'animescout.hilo.v1', HL_N = 8;
+const Q_HL = `query($page:Int){Page(page:$page,perPage:50){media(type:ANIME,isAdult:false,sort:[POPULARITY_DESC],format_in:[TV,MOVIE]){id title{romaji english} coverImage{large} seasonYear averageScore relations{edges{relationType(version:2) node{id type}}}}}}`;
+let hl = {stats: {played: 0, streak: 0, max: 0, lastDay: -1, best: 0}, today: null}, hlShow = -1;
+try { const x = JSON.parse(localStorage.getItem(HL_KEY)); if (x?.stats) hl = {stats: {...hl.stats, ...x.stats}, today: Array.isArray(x.today?.pairs) && Array.isArray(x.today?.answers) ? x.today : null}; } catch {}
+const saveHl = () => { try { localStorage.setItem(HL_KEY, JSON.stringify(hl)); } catch {} };
+function hlPairs(media, day) { // no sequels, scores 60 to 90, each pair at least 4 points apart, no show twice
+  const r = seeded(9176 + day), pool = [...new Map(media.map(m => [m.id, m])).values()].filter(m => m.averageScore >= 60 && m.averageScore <= 90 && m.coverImage?.large && !hasRel(m, 'PREQUEL')).sort((a, b) => a.id - b.id);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const out = [], slim = m => ({id: m.id, t: titleOf(m), c: m.coverImage.large, y: m.seasonYear || '', s: m.averageScore});
+  while (pool.length > 1 && out.length < HL_N) { const a = pool.shift(), k = pool.findIndex(b => Math.abs(a.averageScore - b.averageScore) >= 4); if (k >= 0) out.push([slim(a), slim(pool.splice(k, 1)[0])]); }
+  return out;
+}
+async function renderHiLo() {
+  document.title = 'Higher or Lower — AnimeScout'; app.onclick = null;
+  const d = dayNum();
+  if (hl.today?.day !== d) {
+    hlShow = -1; app.innerHTML = '<section class="wrap"><p class="msg">Loading today\'s pairs…</p></section>';
+    let pairs = [];
+    try { const pg = d % 3; pairs = hlPairs((await Promise.all([pg + 1, pg + 2].map(page => gql(Q_HL, {page})))).flatMap(x => x.Page.media), d); } catch {}
+    if (location.hash !== '#/higher-lower') return;
+    if (pairs.length < HL_N) { app.innerHTML = '<section class="wrap"><p class="msg">Couldn\'t load today\'s pairs. Check your connection and try again.</p><div class="linkrow" style="justify-content:center"><button class="btn" id="hlRetry">Try again</button><a class="btn ghost" href="#/play">All games</a></div></section>'; document.getElementById('hlRetry').onclick = renderHiLo; return; }
+    if (hl.today?.day !== d) { hl.today = {day: d, pairs, answers: [], done: false}; saveHl(); }
+  }
+  const t = hl.today, right = i => t.answers[i] === (t.pairs[i][0].s > t.pairs[i][1].s ? 0 : 1), score = t.answers.filter((_, i) => right(i)).length;
+  if (t.answers.length >= HL_N && !t.done) { t.done = true; const s = hl.stats; s.played++; s.streak = s.lastDay === d - 1 ? s.streak + 1 : 1; s.lastDay = d; s.max = Math.max(s.max, s.streak); s.best = Math.max(s.best, score); saveHl(); markPlayed('higherlower'); }
+  const top = (k, h) => `<div class="bar" style="margin-top:30px"><div><p class="chapk">Higher or Lower · #${puzzleNo(t.day)}${k}</p><h1 class="pgtitle">${h}</h1></div><a class="btn ghost" href="#/play">All games</a></div>`;
+  const dots = `<div class="emtries" role="img" aria-label="${score} right out of ${t.answers.length} so far">${Array.from({length: HL_N}, (_, i) => `<i class="${i < t.answers.length ? (right(i) ? 'ok' : 'no') : ''}"></i>`).join('')}</div>`;
+  if (hlShow < 0 && t.done) {
+    const grid = t.answers.map((_, i) => right(i) ? '🟩' : '🟥').join('');
+    app.innerHTML = `<section class="wrap emroom">${top('', `You scored ${score}/${HL_N}`)}<div class="emdone ${score >= 7 ? 'win' : ''}"><p style="font-size:24px;margin:0">${grid}</p><p>${hl.stats.streak > 1 ? `🔥 ${hl.stats.streak}-day streak · ` : ''}Best streak ${hl.stats.max} · Best score ${hl.stats.best}/${HL_N}</p>
+      <ol class="emhints">${t.pairs.map((p, i) => `<li>${right(i) ? '✅' : '❌'} ${p.map(m => `<a href="#/anime/${Number(m.id)}">${esc(m.t)}</a> <b>${Number(m.s)}</b>`).join(' vs ')}</li>`).join('')}</ol>
+      <div class="linkrow" style="margin:0"><button class="btn" id="hlShare">Share result</button></div><p class="hint">New pairs every day. Scores are AniList averages out of 100, saved when you started today's game.</p></div></section>`;
+    document.getElementById('hlShare').onclick = e => copyText(`AnimeScout Higher or Lower #${puzzleNo(t.day)}\n${score}/${HL_N} ${grid}\nsot-animescout.com/#/higher-lower`, e.currentTarget);
+    if (!t.party) { t.party = true; saveHl(); if (score >= 7) confetti(80); if (score === HL_N) petSay('Perfect! You know your scores!', 'jump'); }
+    return;
+  }
+  const n = hlShow >= 0 ? hlShow : t.answers.length, shown = hlShow >= 0, p = t.pairs[n], win = p[0].s > p[1].s ? 0 : 1;
+  app.innerHTML = `<section class="wrap emroom">${top(` · Round ${n + 1} of ${HL_N}`, 'Which one has the higher score?')}${dots}
+    <div class="hlpair">${p.map((m, i) => `<button class="hlcard${shown ? (i === win ? ' hi' : ' lo') : ''}" data-hl="${i}"${shown ? ' disabled' : ''}><img src="${esc(m.c)}" alt=""><b>${esc(m.t)}</b><small>${esc(m.y)}</small><span class="hls">${shown ? `${Number(m.s)}${i === win ? ' · Higher' : ''}` : '?'}<span class="sr">${shown ? '' : ' score hidden'}</span></span></button>`).join('')}</div>
+    <p class="hint" role="status">${shown ? `<b>${right(n) ? 'Correct!' : 'Not this time.'}</b> ${esc(p[win].t)} is ${Math.abs(p[0].s - p[1].s)} points higher.` : 'Tap the anime you think AniList users rate higher.'}</p>
+    ${shown ? `<div class="linkrow"><button class="btn" id="hlNext">${n + 1 < HL_N ? 'Next round' : 'See my score'}</button></div>` : ''}</section>`;
+  if (shown) { const nx = document.getElementById('hlNext'); nx.onclick = () => { hlShow = -1; renderHiLo(); }; nx.focus({preventScroll: true}); return; }
+  app.querySelectorAll('[data-hl]').forEach(b => b.onclick = () => { if (t.answers.length !== n) return; t.answers.push(Number(b.dataset.hl)); saveHl(); hlShow = n; const ok = right(n); sfx(ok ? 'ok' : 'bad'); announce(`${ok ? 'Correct' : 'Not this time'}. ${p[0].t} ${p[0].s}, ${p[1].t} ${p[1].s}`); renderHiLo(); });
+}
 function renderTrivia() {
   document.title = 'Daily trivia — AnimeScout';
   const d = dayNum(), set = triviaSet(d);
@@ -8216,7 +8269,7 @@ function route() {
   const qi = h.indexOf('?');
   if (qi >= 0 && BROWSE_KINDS.includes(h.slice(0, qi).split('/')[0])) { qs = h.slice(qi + 1); h = h.slice(0, qi); }
   const [kind, ...rest] = h.split('/');
-  const navKey = kind === 'import' ? 'lists' : ['play', 'guess', 'quiz', 'vs', 'tiers', 'wheel', 'whoami', 'guess-character', 'leaderboard', 'cards', 'advent', 'stand', 'secrets', 'bracket', 'trivia', 'match', 'league', 'dragons', 'takes', 'expeditions', 'raid', 'emoji', 'bingo', 'duels', 'festival'].includes(kind) ? 'play' : ['lists', 'season', 'schedule', 'free', 'top', 'powers'].includes(kind) ? kind : kind ? '-' : '';
+  const navKey = kind === 'import' ? 'lists' : ['play', 'guess', 'quiz', 'vs', 'tiers', 'wheel', 'whoami', 'guess-character', 'leaderboard', 'cards', 'advent', 'stand', 'secrets', 'bracket', 'trivia', 'higher-lower', 'match', 'league', 'dragons', 'takes', 'expeditions', 'raid', 'emoji', 'bingo', 'duels', 'festival'].includes(kind) ? 'play' : ['lists', 'season', 'schedule', 'free', 'top', 'powers'].includes(kind) ? kind : kind ? '-' : '';
   document.querySelectorAll('[data-nav]').forEach(a => a.setAttribute('aria-current', a.dataset.nav === navKey ? 'page' : 'false'));
   paintTabbar(kind, navKey);
   const arg = decodeURIComponent(rest.join('/') || '');
@@ -8246,6 +8299,7 @@ function route() {
   if (kind === 'raid') { window.scrollTo(0, 0); return renderRaid(); }
   if (kind === 'emoji') { window.scrollTo(0, 0); return renderEmoji(); }
   if (kind === 'bingo') { window.scrollTo(0, 0); return renderBingo(); }
+  if (kind === 'higher-lower') { hlShow = -1; window.scrollTo(0, 0); return renderHiLo(); }
   if (kind === 'trivia') { window.scrollTo(0, 0); return renderTrivia(); }
   if (kind === 'watch') { window.scrollTo(0, 0); return renderWatch(arg); }
   if (kind === 'duels') { window.scrollTo(0, 0); return renderDuels(rest[0] ? decodeURIComponent(rest[0]) : ''); }
