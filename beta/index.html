@@ -1826,6 +1826,11 @@ footer{border-top:2px solid var(--rule)}
 .hlcard img{width:100%;aspect-ratio:2/3;object-fit:cover;background:var(--surf2);border-radius:2px}.hlcard b{font-size:15px;line-height:1.25;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.hlcard small{color:var(--mute)}
 .hls{margin-top:auto;font-weight:800;font-size:18px;text-align:center;padding:6px;border:2px solid var(--zink);border-radius:3px}
 .hlcard:disabled{cursor:default;opacity:1}.hlcard.hi .hls{background:var(--zmus);color:#1b1712}.hlcard.lo{box-shadow:none}
+/* bottom bar (#119): ink pill for the active tab, like the Watchlist tabs; accent colours still win when chosen */
+:root:not([data-accent]) .tabbar [aria-current=page]::before,:root:not([data-accent]) .tabbar [aria-expanded=true]::before,:root:not([data-accent]) .tabbar .on::before{background:var(--zink);border-radius:4px;height:30px}
+:root:not([data-accent]) .tabbar [aria-current=page],:root:not([data-accent]) .tabbar [aria-expanded=true],:root:not([data-accent]) .tabbar .on{color:var(--zpaper)}
+:root:not([data-accent]) .tabbar [aria-current=page] svg,:root:not([data-accent]) .tabbar [aria-expanded=true] svg,:root:not([data-accent]) .tabbar .on svg{position:relative}
+:root:not([data-accent]) .tabbar [aria-current=page] span,:root:not([data-accent]) .tabbar [aria-expanded=true] span,:root:not([data-accent]) .tabbar .on span{color:var(--zink)}
 </style>
 </head>
 <body>
