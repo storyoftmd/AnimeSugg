@@ -1820,6 +1820,7 @@ footer{border-top:2px solid var(--rule)}
 .cday{min-height:44px;border:2px solid var(--line);border-radius:4px;background:var(--bg);color:var(--zink);font-weight:700;font-size:14px;cursor:pointer;padding:0}.cday.blank{border:0;background:none;cursor:default}
 .cday.cdone{background:var(--zink);color:var(--zpaper);border-color:var(--zink)}.cday.gold{background:var(--zmus);color:#1b1712;border-color:var(--zink);box-shadow:2px 2px 0 var(--zink)}
 .cday.today{outline:3px solid var(--zred);outline-offset:1px}
+.chapk .tvtheme{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:#14b8a6;color:#04201d;font-weight:700}
 /* higher or lower (#116) */
 .hlpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:14px 0}
 .hlcard{display:flex;flex-direction:column;gap:6px;min-width:0;padding:8px;text-align:left;cursor:pointer;color:var(--zink);background:var(--surf);border:2px solid var(--zink);border-radius:4px;box-shadow:4px 4px 0 var(--zink)}
@@ -7949,7 +7950,7 @@ async function renderEmoji() {
     if (ok || t.guesses.length >= 5) { t.done = true; t.won = !!ok; const s = em.stats; s.played++;
       if (ok) { s.wins++; s.streak = s.lastWin === d - 1 ? s.streak + 1 : 1; s.lastWin = d; s.max = Math.max(s.max, s.streak); confetti(80); petSay(`You got it in ${t.guesses.length}!`, 'jump'); raidHit('emoji'); } else s.streak = 0; }
     else petSay('Not quite! Here’s a hint.', 'hop');
-    saveEm(); queueAch(); renderEmoji(); };
+    saveEm(); if (t.done) markPlayed('emoji'); queueAch(); renderEmoji(); };
 }
 
 const BINGO_SQ = ["Finish a 12-episode show", "Watch a sports anime", "Try a show from before 2000", "Watch an anime movie", "Rewatch an old favourite", "Watch a show with a female lead", "Try a genre you usually skip", "Finish a show in one weekend", "Watch a comedy that makes you laugh out loud", "Watch a show a friend recommended", "Try a show with fewer than 13 episodes", "Watch an isekai", "Watch a slice-of-life show", "Watch a mystery or thriller", "Try a show from a studio you don't know", "Watch a show set in school", "Watch a fantasy adventure", "Watch an anime that made you cry", "Watch a mecha or sci-fi show", "Try a show from the current season", "Watch a horror anime with the lights on", "Watch a romance", "Watch a show with great music", "Watch the first episode of a hyped show", "Watch a show with a one-word title", "Pick something from Hidden gems", "Watch a show from the Top 100", "Watch a show with a villain you loved", "Watch a movie from Studio Ghibli", "Watch with a friend or family", "Finish a show you dropped", "Watch a show on a tiny screen (phone)", "Watch a sequel or spin-off", "Watch an anime from a country-themed setting", "Watch a short (under 15 min) anime", "Watch a manga adaptation you haven't read"];
@@ -7991,7 +7992,15 @@ function triviaSet(day) { // 2 easy + 2 medium + 1 hard a day; each tier rotates
   const pick = (tier, n, salt) => { const idx = TRIVIA.map((q, i) => q[3] === tier ? i : -1).filter(i => i >= 0), r = seeded(4421 + salt);
     for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
     const start = (((day - G_DAY1) * n) % idx.length + idx.length) % idx.length; return Array.from({length: n}, (_, i) => idx[(start + i) % idx.length]); };
+  const th = triviaTheme(day);
+  if (th) { const idx = TRIVIA.map((q, i) => th.test(q) ? i : -1).filter(i => i >= 0), r = seeded(9100 + Math.floor((day - G_DAY1) / 7));
+    for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+    if (idx.length >= 5) return idx.slice(0, 5); }
   return [...pick('e', 2, 1), ...pick('m', 2, 2), ...pick('h', 1, 3)]; }
+function triviaTheme(day) { const dow = (day + 4) % 7; // 0 = Sunday
+  if (dow === 6) return {name: 'Studios & creators Saturday', test: q => /^(Which studio|Who (directed|created|wrote|composed|illustrated)|Who is the author)/.test(q[0])};
+  if (dow === 0) return {name: 'Hard mode Sunday', test: q => q[3] === 'h'};
+  return null; }
 /* #116 Higher or Lower: 8 pairs a day. The pairs and scores are saved when first loaded, so a score changing on AniList cannot flip an answer mid-game. */
 const HL_KEY = 'animescout.hilo.v1', HL_N = 8;
 const Q_HL = `query($page:Int){Page(page:$page,perPage:50){media(type:ANIME,isAdult:false,sort:[POPULARITY_DESC],format_in:[TV,MOVIE]){id title{romaji english} coverImage{large} seasonYear averageScore relations{edges{relationType(version:2) node{id type}}}}}}`;
@@ -8058,7 +8067,7 @@ function renderTrivia() {
     return;
   }
   const q = TRIVIA[set[n]];
-  app.innerHTML = `<section class="wrap emroom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Daily trivia · #${puzzleNo(d)} · Question ${n + 1} of 5</p><h1 class="pgtitle">${esc(q[0])}</h1></div><a class="btn ghost" href="#/play">All games</a></div>${vsBanner}
+  app.innerHTML = `<section class="wrap emroom"><div class="bar" style="margin-top:30px"><div><p class="chapk">Daily trivia · #${puzzleNo(d)} · Question ${n + 1} of 5${triviaTheme(d) ? `<span class="tvtheme">${esc(triviaTheme(d).name)}</span>` : ''}</p><h1 class="pgtitle">${esc(q[0])}</h1></div><a class="btn ghost" href="#/play">All games</a></div>${vsBanner}
     <div class="emtries" role="img" aria-label="Question ${n + 1} of 5">${Array.from({length: 5}, (_, i) => `<i class="${i < n ? (t.answers[i] === TRIVIA[set[i]][2] ? 'ok' : 'no') : ''}"></i>`).join('')}</div>
     <div class="pickq" style="display:grid;gap:10px;max-width:560px;border:0;padding:0;background:none">${q[1].map((o, i) => `<button class="btn ghost" data-tv="${i}" style="min-height:48px;justify-content:flex-start;text-align:left">${esc(o)}</button>`).join('')}</div>
     <p class="hint" role="status" id="tvMsg">${tv.stats.streak > 0 ? `🔥 ${tv.stats.streak}-day streak. ` : ''}Pick one answer.</p></section>`;
