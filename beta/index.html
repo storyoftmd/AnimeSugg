@@ -1837,9 +1837,10 @@ footer{border-top:2px solid var(--rule)}
 /* achievements cards (#126) */
 .ach{border-color:var(--zink)!important;background:var(--zpaper2)}
 .ach.ok{background:var(--zpaper);box-shadow:4px 4px 0 var(--zink)!important}
-.ach .pbar{height:12px;border:2px solid var(--zink);border-radius:2px;background:transparent}
-.ach .pbar i{border-radius:0;background:var(--acc-bg)}
-:root:not([data-accent]) .ach .pbar i{background:var(--zred)}
+/* one progress bar style everywhere (#142) */
+.pbar,.pbar.big{height:12px;border:2px solid var(--zink);border-radius:2px;background:transparent}
+.pbar i{border-radius:0;background:var(--acc-bg)}
+:root:not([data-accent]) .pbar i{background:var(--zred)}
 .ach .adone{display:inline-block;padding:2px 10px;background:var(--zmus);color:#1b1712;border:2px solid #1b1712;transform:rotate(-2deg);font-size:13px}
 </style>
 </head>
